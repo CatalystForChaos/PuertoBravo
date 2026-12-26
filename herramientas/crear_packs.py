@@ -391,6 +391,11 @@ EXTRA = {
     "compartimento": ("@various-sound-effects", "sounds_8/drawer_close", {"dur": 0.5}),
     # detrás del mostrador y los locales que tomas (issue 55): la campanilla de la puerta y las llaves del local
     "campanilla_tienda": ("C100", "bell_01", {"dur": 0.9}), "llaves_local": ("@100-cc0-metal-and-wood-sfx", "100-CC0-wood-metal-SFX/keys_01", {"dur": 1.0}),
+    # el gas de las criptas y la protección por piezas (1.8.10). El gato y las historias van con el sonido del juego
+    "cripta_gas": ("@steam-release-sounds", "steam_hisses/steam hisses - Marker #3", {"dur": 1.6, "entrada": 0.15, "fundido": 0.5, "hi": 5000}),
+    "proteccion_poner": ("RK", "clothBelt2", {"hi": 7000, "mezcla": [("RK", "cloth4", {"hi": 6000}, 0.4, 0.8), ("@fantasy-weapons-and-apparel-sfx-library", "weapons-apparel/sfx/belt-buckle-01", {}, 0.95, 0.8)]}),
+    "proteccion_rota": ("K", "impactPlate_heavy_002", {"dur": 0.45, "mezcla": [("K", "impactPlank_medium_002", {}, 0.04, 0.9), ("K", "impactWood_light_001", {}, 0.42, 0.4)]}),
+    "casco_rebota": ("K", "impactPlate_medium_001", {"dur": 0.4, "fundido": 0.2}),
 }
 # La calle (1.7.1): gritos y quejas con voz de hombre y de mujer, la munición que se recoge y el helicóptero de la policía.
 # El megáfono se queda en todos los packs con el sonido del juego: lo que dice lo lee el lector, y una grabación con palabras estorbaría.
