@@ -34,6 +34,26 @@ from juego import menus_juego, menus_partidas, packs, sintesis
 from juego.i18n import tr
 
 
+def _nucleos_rapidos():
+    """En un procesador con núcleos rápidos y lentos, Windows deja lo que se lanza en segundo plano en los lentos: la batería se
+    amontonaba en ellos con los rápidos libres, y los hilos que leen la música no llegaban a avanzar. Se pide la velocidad
+    normal para este proceso. En otro sistema no hace nada."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    class Freno(ctypes.Structure):
+        _fields_ = [("version", ctypes.c_ulong), ("control", ctypes.c_ulong), ("estado", ctypes.c_ulong)]
+    k = ctypes.WinDLL("kernel32")
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.SetProcessInformation.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_ulong]
+    freno = Freno(1, 1, 0)                                       # sin el freno de velocidad de ejecución (ProcessPowerThrottling, 4)
+    k.SetProcessInformation(k.GetCurrentProcess(), 4, ctypes.byref(freno), ctypes.sizeof(freno))
+
+
+_nucleos_rapidos()
+
+
 def _recordar_sonidos():
     """Cada prueba crea su App, y cada App lee del disco los seiscientos sonidos del juego y mide lo fuerte que suena cada
     uno (packs.nivel): siempre los mismos archivos y las mismas cuentas, más de un segundo por prueba. En las pruebas:
