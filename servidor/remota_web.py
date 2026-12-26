@@ -34,7 +34,7 @@ def textos():
         "dentro_ya": tr("Has entrado. Llevas el servidor {nombre}."), "has_salido": tr("Has salido."),
         "caduca_pronto": tr("La sesión se va a cerrar en menos de dos minutos porque no has hecho nada, o porque ha llegado a su tope de horas. "
                             "Para seguir, pulsa Seguir conectado."),
-        "seguir": tr("Seguir conectado"), "b_salir": tr("Salir"), "cambiar_clave": tr("Cambiar la clave"),
+        "seguir": tr("Seguir conectado"), "b_salir": tr("Cerrar la sesión"), "cambiar_clave": tr("Cambiar la clave"),
         "nueva_ayuda": tr("Al menos doce letras. Mejor una frase larga que una palabra rara. Las demás sesiones abiertas se cierran."),
         "clave_actual": tr("Clave actual"), "clave_nueva": tr("Clave nueva"), "clave_otra": tr("Clave nueva, otra vez"), "b_clave": tr("Cambiar la clave"),
         "no_iguales": tr("Las dos claves nuevas no son iguales."),
