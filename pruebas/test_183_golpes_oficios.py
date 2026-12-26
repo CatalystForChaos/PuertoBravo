@@ -467,6 +467,24 @@ def test_una_carrera_ilegal(robot):
     assert p.ci()["actual"] is None and p.ci()["ganadas"] == 1 and p.j.dinero == 1200
 
 
+def test_los_puntos_de_una_carrera_valen_desde_la_calzada(robot):
+    """Un sitio que queda lejos de la calle no se puede pisar en coche: el punto cuenta al pasar por la calzada de enfrente."""
+    from types import SimpleNamespace
+    p = _partida(robot)
+    lejos = 0
+    for l in list(p.lugares.values()):
+        m = p.mapas[l.mapa]
+        if m.tipo in ("mar", "recinto") or not getattr(m, "plaza_en", None):
+            continue
+        cx, cy, _r = m.plaza_en(l.x, l.y)
+        lejos += (cx - l.x) ** 2 + (cy - l.y) ** 2 > CI.AJ("radio_punto") ** 2
+        falso = SimpleNamespace(pos=lambda x=cx, y=cy: (x, y), gps=None, mundo=m, j=SimpleNamespace(veh=object()))
+        assert CI.CarrerasIlegales._ci_en_punto(falso, {"pts": [(l.x, l.y, l.nombre)], "idx": 0}), l.id
+        falso.pos = lambda x=cx, y=cy: (x + 300, y + 300)
+        assert not CI.CarrerasIlegales._ci_en_punto(falso, {"pts": [(l.x, l.y, l.nombre)], "idx": 0}), l.id
+    assert lejos                                                 # los hay de verdad: si no, la prueba no probaría nada
+
+
 def test_convocatoria_y_opcion(robot):
     p = _partida(robot)
     CI.AJ.n["prob"] = 100
