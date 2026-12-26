@@ -638,6 +638,8 @@ POR_DEFECTO = {
     "tener_hijos": False,          # los hijos de las parejas (1.8.3, issue 78, familia.py): embarazo o adopción, crianza, custodia
     "familia_ritmo": "normal",     # cuánto duran el embarazo y las etapas de los hijos: normal, rapido o lento (familia.py)
     "familia_tiempo": "juntos",    # mientras crecen tus hijos, tú y tu pareja cumplís los mismos años (juntos) o los hijos van más deprisa (hijos_deprisa) (vida_sigue._vs_anios_en)
+    "casa_hijos": "normal",        # dar una casa a tus hijos mayores: normal (desde la edad de los datos) | adulto | no (casa_hijos.py)
+    "casa_hijos_enfado": "normal",  # si está enfadado, en su casa: normal (no abre y con el tiempo se va) | suave (no abre) | no (casa_hijos.py)
     "familia_cuidados": "normal",  # cuánto te necesitan tus hijos: normal, poco, mucho o nada (familia.py)
     "citas_vuelven": "normal",     # Brava Cita: cuándo vuelven los perfiles que pasaste (normal, pronto, tarde o nunca) (1.8.3, issue 82)
     "mascotas_perdidas": "normal", # las mascotas perdidas de El Muelle: normal, a_menudo, poco o nunca (1.8.3, issue 82, mascotas.py)
@@ -984,6 +986,8 @@ OPCIONES = {
     "mudanza_normas": ["normales", "suaves", "estrictas", "ninguna"],
     "mudanza_gastos": ["mitad", "poco", "nada"],
     "familia_cuidados": ["normal", "poco", "mucho", "nada"],
+    "casa_hijos": ["normal", "adulto", "no"],
+    "casa_hijos_enfado": ["normal", "suave", "no"],
     "hijos_noches": ["noches", "aparte"],
     "salidas_hijos": ["normal", "tranquilas", "movidas", "no"],
     "hijos_adultos": ["normal", "tranquila", "agitada", "no"],

@@ -912,6 +912,8 @@ class VidaSigue:
         # lo que no le toca a quien sigue, se va con quien lo hereda
         if (t.get("casas") or relevo) != relevo:
             j.propiedades = [i for i in j.propiedades if not (self.lug(i) and self.lug(i).tipo == "casa")]
+        if relevo.startswith("h:"):
+            self.sis.casa_hijos.heredar(relevo[2:])              # la casa que le habían dado es suya, diga lo que diga el testamento
         if (t.get("negocios") or relevo) != relevo:
             j.propiedades = [i for i in j.propiedades if not (self.lug(i) and self.lug(i).tipo == "negocio")]
         if (t.get("dinero") or relevo) != relevo:

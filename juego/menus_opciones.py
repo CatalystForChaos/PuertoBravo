@@ -28,6 +28,7 @@ from . import adicciones_pareja, agresion_social, amistades, conocidos_mas, menu
 from . import aspecto_gente, peinado, plazos_fijos, ropa_usada      # cómo es la gente (issue 213); peinarse y la ropa gastada; los plazos fijos del banco (issue 258)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
+from . import casa_hijos      # la casa que les das a tus hijos mayores
 from . import instituto      # el instituto y el permiso para salir de tus hijos adolescentes (issue 224)
 from .config import OPCIONES
 from .opciones_pantalla import opciones_pantalla      # la ventana para baja visión
@@ -1353,6 +1354,7 @@ def opciones(app, abrir=True, construir=False):
                     depende=D("tener_hijos")),
             *ninera.opciones(lista_p, depende=D("tener_hijos")),      # la niñera y la guardería (1.8.5, issue 114)
             *instituto.opciones(lista_p, depende=D("tener_hijos")),   # el instituto y el permiso para salir de los adolescentes (issue 224)
+            *casa_hijos.opciones(lista_p, D),      # la casa que les das de mayores
             *ropa_hijos.opciones(si_no, depende=D("tener_hijos")),      # la ropa de tus hijos (1.8.5, issue 114)
             lista_p("hijos_noches", tr("Buscar un hijo en la noche con tu pareja"),
                     {"noches": tr("se decide en cada noche"), "aparte": tr("llega solo con los días")},

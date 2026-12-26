@@ -1167,7 +1167,7 @@ def _a_cambiar_lluvia(p, t):
 
 
 def _a_todas_las_propiedades(p, t):
-    nuevas = [l.id for l in p.lugares.values() if l.tipo in ("casa", "negocio") and l.id not in p.j.propiedades and not p.sv_dueno(l)]
+    nuevas = [l.id for l in p.lugares.values() if l.tipo in ("casa", "negocio") and l.id not in p.j.propiedades and not p.sv_dueno(l) and not p.sis.casa_hijos.ocupada(l)]
     if not nuevas:
         raise _NoSePuede(tr("Ya son tuyas todas las casas y negocios."))
     p.j.propiedades.extend(nuevas)

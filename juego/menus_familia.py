@@ -42,7 +42,7 @@ def _custodia_txt(p, h):
 
 def _custodia_sin_huecos(p, h):
     if p.fam_es_adulto(h):
-        return huecos(tr("vive por su cuenta"), h)
+        return p.sis.casa_hijos.donde_vive(h) or huecos(tr("vive por su cuenta"), h)
     if p.fam_retirado(h):
         return tr("está unos días fuera de casa, por los servicios sociales")
     s = p.fp_retenido("hijo", h.get("id"))
@@ -389,6 +389,7 @@ def menu_hijo(p, h, l=None):
                                 ayuda=tr("En casa salen los momentos de cada día: comer, jugar, el baño, un cuento, el colegio. Recogerle del colegio se hace desde aquí, estés donde estés, "
                                          "y el médico, en el hospital.")))
         lista += p.sis.ninera.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))          # la niñera y la guardería (issue 114)
+        lista += p.sis.casa_hijos.opciones_hijo(h, l, lambda: mh.refrescar(False))            # la casa que le das de mayor (casa_hijos.py)
         lista += p.sis.instituto.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))       # el instituto y el permiso para salir (issue 224)
         lista += p.sis.ropa_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))      # vestirle con lo suyo (issue 114)
         lista += p.sis.padrinos.opciones_hijo(h, lambda: mh.refrescar(False))                  # sus padrinos y su bautizo o su fiesta de bienvenida (padrinos.py)

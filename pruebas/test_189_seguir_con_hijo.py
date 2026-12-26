@@ -16,7 +16,7 @@ def test_llevar_tambien_su_vida_y_volver(robot):
     _adulta(p, "Hugo", "h")
     p.j.dinero = 5000
     o, _ = hm.llevar_vida(hm.candidatos()[0])
-    assert o is not None and alba.get("vida") == o["id"]
+    assert o is not None and hm._vida_de(alba) == o["id"]
     assert [c["nombre"] for c in hm.candidatos()] == ["Hugo"]          # ya es otra de tus vidas: no toma el testigo
     assert "Alba: tu hija, otra de tus vidas" in hm.arbol()
     ok, _ = p.vp_cambiar_a(o)

@@ -466,6 +466,9 @@ def _casa(p, l):
                                Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
             return
 
+        if p.sis.casa_hijos.menu_puerta(l, _menu_lugar):     # es de un hijo tuyo: se le visita (casa_hijos.py)
+            return
+
         if not venta_lugares.se_vende(l):                    # sin un precio válido no se vende, y menos por cero (issue 178)
             _menu_lugar(p, l, [Opcion(venta_lugares.no_en_venta_txt(l), ayuda=tr("Aquí no hay nada que comprar. Si es de un mod, a quien lo hizo le falta ponerle precio.")),
                                Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
@@ -482,6 +485,7 @@ def _casa(p, l):
                 app.decir(tr('¡{nombre} es tuya! Aquí puedes guardar la partida, descansar y dejar {get} vehículos.').format(nombre=(l.nombre), get=(l.get('garaje', 0))), True)
         p.sis.mercado_precios.visto(aid, precio)
         m = _menu_lugar(p, l, [Opcion(tr('Comprar por {precio} euros').format(precio=(precio)), comprar, ayuda=l.desc)] + __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))
+                        + p.sis.casa_hijos.opciones_compra(l, lambda: app.cerrar(m))      # para un hijo mayor
                         + [Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))], tr("Esta vivienda está en venta"))
         return
     if p.alquilada(l.id):                                    # vive un inquilino: solo se ve el contrato y se puede recuperar

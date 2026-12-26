@@ -12293,6 +12293,82 @@
       ]
     }
   ],
+  "casa_hijos": [
+    {
+      "id": "general",
+      "edad_min": 20,
+      "regalo_carino": 20,
+      "regalo_animo": 6,
+      "pareja_afinidad": 3,
+      "mudanza_dias": 7,
+      "visita_desde": 9,
+      "visita_hasta": 23,
+      "visita_minutos": 60,
+      "visita_carino": 3,
+      "visita_animo": 3,
+      "visita_pareja_afinidad": 2,
+      "echa_dias": 10,
+      "enfado_carino": 15,
+      "paces_carino": 6,
+      "enfado_dias": 14,
+      "enfado_aviso": 5,
+      "problemas_casa": [
+        "piso"
+      ],
+      "frases_casa_regalada": [
+        "Le das a {n} las llaves de {casa}. Se queda mirándolas, sin saber qué decir, y te abraza. Desde hoy es suya.",
+        "{n} recorre {casa} como si no la hubiera visto nunca. «¿De verdad es para mí?» Desde hoy es suya."
+      ],
+      "frases_casa_regalada_dos": [
+        "{pareja} y tú le dais a {n} las llaves de {casa}. Se queda mirándolas, sin saber qué decir, y os abraza a los dos. Desde hoy es suya.",
+        "{pareja} abre la puerta y tú le das las llaves a {n}. «¿De verdad es para mí?» Desde hoy, {casa} es suya."
+      ],
+      "frases_casa_mudanza": [
+        "{n} deja {antes}, que vuelve a ser tuya, y se muda a {casa}."
+      ],
+      "frases_casa_problema": [
+        "Y ya no tiene que buscar piso."
+      ],
+      "frases_casa_abre": [
+        "{n} te abre en zapatillas. «¡Pasa, pasa! No mires el desorden».",
+        "{n} te abre con un trapo en la mano. «Estaba cocinando. ¿Te quedas?»",
+        "Te abre {n}, que te esperaba con la mesa puesta."
+      ],
+      "frases_casa_abre_dos": [
+        "{n} os abre en zapatillas. «¡Los dos! Pasad, no miréis el desorden».",
+        "{n} os abre y {pareja} le da un abrazo antes de cruzar la puerta."
+      ],
+      "frases_casa_dentro": [
+        "Te enseña lo que ha cambiado: una estantería, unas plantas y una lámpara que ha montado sol{o}.",
+        "Os sentáis en la cocina. Huele a café y hay fotos vuestras en la nevera.",
+        "Pone algo de picar y os ponéis al día sin prisa."
+      ],
+      "frases_casa_no_horas": [
+        "Llamas y no contesta nadie. A estas horas no se va de visita: ven entre las {desde} y las {hasta}."
+      ],
+      "frases_casa_no_abre": [
+        "Llamas al timbre. Oyes pasos, la mirilla y nada más: {n} no te abre."
+      ],
+      "frases_casa_paces": [
+        "«No quiero verte», dice {n} por el telefonillo. Pero no cuelga, y le dices lo que venías a decirle."
+      ],
+      "frases_casa_paces_hechas": [
+        "Hay un silencio largo en el telefonillo. Luego suena el portero automático: {n} te abre. Habéis hecho las paces."
+      ],
+      "frases_casa_enfado": [
+        "{n} no quiere saber nada de ti. Mientras siga así, no te abrirá la puerta de su casa. Ve a verl{lo} y haced las paces."
+      ],
+      "frases_casa_aviso": [
+        "{n} lleva días sin querer verte y habla de irse a vivir por su cuenta. Quedan {dias} días: ve a su casa, {casa}, y haced las paces."
+      ],
+      "frases_casa_se_va": [
+        "{n} se ha ido de {casa}. Ha dejado las llaves en tu buzón, con una nota: «No quiero nada tuyo». La casa vuelve a ser tuya; {el} vive por su cuenta."
+      ],
+      "frases_casa_echa": [
+        "{n} te escribe: «Hace mucho que no vienes a verme a casa. ¿Te pasas un día de estos?»"
+      ]
+    }
+  ],
   "aficiones_material": [
     {
       "id": "guitarra",
