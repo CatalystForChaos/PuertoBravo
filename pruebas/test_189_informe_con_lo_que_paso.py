@@ -85,3 +85,23 @@ def test_solo_el_archivo_no_abre_github(robot, sesion, tmp_path):
     IF.menu(robot.app)
     _elegir(robot, "Solo preparar el archivo")
     assert os.listdir(tmp_path / "informes") and not any("GitHub" in o.texto for o in robot.app.pila[-1].opciones)
+
+
+def test_el_nombre_lleva_la_version_y_la_ia_no_deja_rutas(sesion, tmp_path):
+    """Issue 311: se adjuntaba el informe de otra versión. Y la salida de la IA local no pasaba por el filtro del registro."""
+    with open(os.path.join(sesion, "sesion.log"), "w", encoding="utf-8") as f:
+        f.write("10:00:00.1  0.00 INFO  [sesion] Empieza la sesión de juego | version=1.8.10, compilado=True\n")
+    with open(os.path.join(sesion, "ia_local.txt"), "w", encoding="utf-8") as f:
+        f.write("load_model: loading model 'C:\\Users\\pepita\\Juegos\\data\\ia_local\\m.gguf'\nlista\n")
+    ruta = IF.preparar(sesion)
+    assert os.path.basename(ruta) == "PuertoBravo_informe_v1.8.10_2026-12-20_10-00-00_juego.zip"
+    with zipfile.ZipFile(ruta) as z:
+        ia = z.read("2026-12-20_10-00-00_juego/ia_local.txt").decode("utf-8")
+    assert "pepita" not in ia and "lista" in ia
+
+
+def test_la_carpeta_se_abre_con_el_informe_elegido(monkeypatch, tmp_path):
+    ordenes = []
+    monkeypatch.setattr(IF.subprocess, "Popen", lambda o, **k: ordenes.append(o))
+    ruta = str(tmp_path / "con espacios" / "a.zip")
+    assert IF.mostrar_en_carpeta(ruta) and ordenes[0].endswith('/select,"' + ruta + '"')

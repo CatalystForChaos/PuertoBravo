@@ -10,6 +10,7 @@ anterior se cerró por un error, lo ofrece una vez (opción informe_tras_fallo).
 """
 from .i18n import tr
 import os
+import re
 import subprocess
 import urllib.parse
 import webbrowser
@@ -66,12 +67,23 @@ def ultimo_fallo():
     return None
 
 
+def version_de(ruta_sesion):
+    """La versión del juego de esa sesión, que se apunta en su primera línea; vacía si no se sabe."""
+    try:
+        with open(os.path.join(ruta_sesion, "sesion.log"), encoding="utf-8", errors="replace") as f:
+            m = re.search(r"version=([0-9]+(?:\.[0-9]+)*)", f.readline())
+    except OSError:
+        m = None
+    return m.group(1) if m else ""
+
+
 def preparar(ruta_sesion, destino=None, que=""):
     """Comprime la carpeta de una sesión, con lo que se ha contado de lo que pasó. Devuelve la ruta del ZIP, o None si no se pudo."""
     if not ruta_sesion or not os.path.isdir(ruta_sesion):
         return None
     destino = destino or carpeta()
-    nombre = "PuertoBravo_informe_" + os.path.basename(ruta_sesion) + ".zip"
+    v = version_de(ruta_sesion)                              # con la versión en el nombre, no se confunde con uno de antes (issue 311)
+    nombre = "PuertoBravo_informe_" + ("v" + v + "_" if v else "") + os.path.basename(ruta_sesion) + ".zip"
     actual = ruta_sesion == registro.carpeta_sesion()
     try:
         os.makedirs(destino, exist_ok=True)
@@ -82,7 +94,7 @@ def preparar(ruta_sesion, destino=None, que=""):
                 if not os.path.isfile(origen):
                     continue
                 dentro = os.path.basename(ruta_sesion) + "/" + archivo
-                if actual and archivo == "fallo_grave.log":       # sin pasar aún por el filtro: se limpia línea a línea
+                if archivo == "ia_local.txt" or actual and archivo == "fallo_grave.log":      # no pasan por el filtro al escribirse: se limpian línea a línea
                     with open(origen, encoding="utf-8", errors="replace") as f:
                         z.writestr(dentro, "\n".join(registro.limpiar(l) for l in f.read().splitlines()))
                 else:
@@ -164,15 +176,26 @@ def _abrir_github(app, ruta, que):
     app.decir(tr("Se abre GitHub con lo que has escrito. Antes de enviarlo, adjunta el archivo: pulsa el botón de adjuntar archivos y pega la ruta con Control V."), True)
 
 
-def _abrir_carpeta(app, ruta):
-    if not app.pruebas:
+def mostrar_en_carpeta(ruta):
+    """Abre la carpeta con este archivo elegido, para que no se adjunte otro de antes. Devuelve si se ha podido abrir."""
+    try:
+        explorador = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "explorer.exe")
+        subprocess.Popen('"{}" /select,"{}"'.format(explorador, os.path.abspath(ruta)))
+        return True
+    except (OSError, ValueError):
         try:
             os.startfile(os.path.dirname(ruta))
+            return True
         except (OSError, AttributeError):
-            app.son("error")
-            app.decir(tr("No se ha podido abrir la carpeta. Está en data, {c}.").format(c=CARPETA), True)
-            return
-    app.decir(tr("Se abre la carpeta con el archivo {a}.").format(a=os.path.basename(ruta)), True)
+            return False
+
+
+def _abrir_carpeta(app, ruta):
+    if not app.pruebas and not mostrar_en_carpeta(ruta):
+        app.son("error")
+        app.decir(tr("No se ha podido abrir la carpeta. Está en data, {c}.").format(c=CARPETA), True)
+        return
+    app.decir(tr("Se abre la carpeta con el archivo {a} ya elegido.").format(a=os.path.basename(ruta)), True)
 
 
 def _copiar(app, ruta):
