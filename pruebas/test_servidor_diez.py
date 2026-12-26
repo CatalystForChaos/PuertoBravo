@@ -604,6 +604,7 @@ def test_diez_en_tres_bandas_cajas_barrios_alianzas_y_una_guerra(tmp_path):
         g[0].enviar({"t": "banda_fuego", "si": True})
         assert g[3].leer("banda", filtro=lambda m: m["b"]["fuego"])
         time.sleep(3.1)                                          # el motivo de un fallo no se repite antes de tres segundos
+        banco.hacer(lambda: setattr(banco.srv, "rng", random.Random(1)))       # este tiro acierta
         g[0].enviar({"t": "ataque", "a": g[1].id, "arma": "pistola"})
         assert g[0].leer(("impacto", "fallo"))["t"] == "impacto"
         assert g[1].leer(("herido", "silbido"))
@@ -877,6 +878,7 @@ def test_diez_con_casas_negocios_atracos_vehiculos_trafico_y_gente_de_la_calle(t
         g[6].est(v="sedan")
         g[6].enviar({"t": "veh_dejar", "id": vid, "x": bar["x"] + 38, "y": bar["y"] + 30, "r": 0, "salud": 60})
         g[6].est(v=None)
+        sinc(g[6])                                               # que lo haya dejado antes de que otro le dé
         # a un coche aparcado se le puede dar: lo saben los de la localidad; si revienta, todos
         g[8].est(x=bar["x"] + 36, y=bar["y"] + 30)
         sinc(g[8])
