@@ -387,6 +387,8 @@ def test_hay_patrullas_que_circulan_sin_buscarte(robot, datos_de_serie):
     assert all(v in p.vehiculos and v.sirena is None for v in rondas) and p.j.estrellas == 0       # siguen ahí, sin sirena, y nadie te busca
     assert any(abs(v.x - x) + abs(v.y - y) > 20 for v, (x, y) in zip(rondas, donde))              # y se mueven
     # ven los delitos que cometes cerca, y dan pie a las multas de tráfico
+    for k, v in enumerate(rondas):                                # en su ronda han podido acercarse: lejos, para la primera mitad
+        v.x, v.y = p.pos()[0] + 400 + 20 * k, p.pos()[1]
     p.delito(2, "prueba")
     lejos = p.j.puntos_busqueda
     v = rondas[0]
