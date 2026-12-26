@@ -130,8 +130,9 @@ class MisVehiculos:
         return v, d
 
     def puede_ser_mio(self, v):
-        """¿Se puede quedar el jugador con este vehículo? No los de una misión o de la banda, ni los barcos (van por su lado)."""
-        return v is not None and not v.muerto and not v.tag and not v.modelo.get("barco") and self.mundo.tipo != "mar"
+        """¿Se puede quedar el jugador con este vehículo? No los de una misión o de la banda, ni uno prestado o alquilado, ni los
+        barcos (van por su lado)."""
+        return v is not None and not v.muerto and not v.tag and not getattr(v, "alquilado", False) and not v.modelo.get("barco") and self.mundo.tipo != "mar"
 
     def hacer_mio(self, v, callar=False):
         """Desde ahora este vehículo es tuyo: no desaparece, se guarda con la partida y sale en Mis vehículos."""

@@ -515,6 +515,7 @@ POR_DEFECTO = {
     "mundo_se_abre": False,        # algunas localidades se abren al cumplir algo (1.8.5, mundo_abierto.py)
     "autoguardado_minutos": "no",  # guardar sola cada tanto: no | 10 | 20 | 30 (mundo_abierto.py)
     "mientras_no_estabas": False,  # al volver tras días, tus negocios han dado algo (mundo_abierto.py)
+    "llaves_puerta": "si",         # subirte sin robar al vehículo de la puerta de tu negocio, o de un servicio en el que trabajas: si | negocios | no (vehiculo_puerta.py)
     "confirmar_robo": "preguntar", # preguntar antes de robar un vehículo con la F: preguntar | no (1.8.5, foro 1023, novatos.py)
     "pregunta_ayuda": True,        # Mayúsculas F1, pregúntale al juego (novatos.py)
     "ritmo_necesidades": "suave",  # lo deprisa que suben el hambre, la sed y el sueño: suave | muy_suave | realista (necesidades.py)
@@ -541,6 +542,7 @@ POR_DEFECTO = {
     "coches_obstaculo": True,      # a pie, los vehículos parados no se atraviesan: se chocan como una pared de chapa, con aviso antes
     "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "bomberos_manguera": True,     # de bombero, o en un camión de bomberos, el fuego al que acudes sigue hasta que lo apagas tú con la manguera (1.8.3)
+    "policia_moto": True,          # en los pueblos que lo dicen, la patrulla sale en moto o en cuatrimoto de la policía (policia_mapa.py)
     "helicoptero_dispara": True,   # ese helicóptero también dispara, avisando antes, según policia_dureza (helicoptero_ataque.py, foro)
     "fijar_filtro": "todos",       # a quién fija la Q: todos | bandas | policia | peatones; Alt Q lo cambia (fijar_filtro.py, foro)
     "cielo_ambiente": "normal",    # aviones y helicópteros que cruzan el cielo, solo de oído: no | pocos | normal | muchos (cielo_ambiente.py, foro)
@@ -1137,6 +1139,7 @@ OPCIONES = {
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
     "mercado_precios": ["consulta", "vivo", "no"],
     "autoguardado_minutos": ["no", "10", "20", "30"],
+    "llaves_puerta": ["si", "negocios", "no"],
     "confirmar_robo": ["preguntar", "no"],
     "asaltos_sede": ["raros", "normales", "frecuentes", "no"],
     "sedes_barrio": ["elegir", "trasladar", "auto"],

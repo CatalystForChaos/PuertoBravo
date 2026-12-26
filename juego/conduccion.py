@@ -368,7 +368,7 @@ class Conduccion:
             return
         if v.ia == "chofer":                                     # tu chófer, que todavía está llegando: para y te recoge
             self._chofer_llega(v)
-        elif self.sis.novatos.preguntar_robo(v, self._entrar_salir):      # si no es tuyo, antes se pregunta (novatos.py, foro 1023)
+        elif self.sis.vehiculo_puerta.al_entrar(v) or self.sis.novatos.preguntar_robo(v, self._entrar_salir):      # si no es tuyo, antes se pregunta (novatos.py, foro 1023)
             return
         if v.ia in ("trafico", "huida") and v.ocupado:
             if abs(v.vel) > 6:

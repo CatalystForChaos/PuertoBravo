@@ -1221,6 +1221,18 @@
       "frases_no_robo": [
         "Lo dejas estar."
       ],
+      "frases_llave_negocio": [
+        "Es de tu negocio, {lugar}: tienes la llave."
+      ],
+      "frases_llave_servicio": [
+        "En {lugar} ya te conocen y te lo dejan para trabajar. Pulsa J para empezar el turno."
+      ],
+      "frases_llave_pregunta": [
+        "{vehiculo}, de {lugar}: ¿quieres empezar un turno de {oficio}?"
+      ],
+      "frases_llave_dejar": [
+        "Lo dejas donde está."
+      ],
       "frases_pensando": [
         "Buscando en la ayuda..."
       ],

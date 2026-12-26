@@ -16,6 +16,7 @@ sección grupos_ciudad.
 from .i18n import tr
 import math
 import random
+import re
 
 from .ajustes import Ajustes
 from .crimen_memoria import pares, huecos, may, activo_aqui
@@ -63,6 +64,21 @@ def configurar(datos):
                   "rival": str(g.get("rival") or ""), "favor": str(g.get("favor") or ""), "favor_euros": max(0, int(_num(g.get("favor_euros"), 0))),
                   "favor_horas": max(0.0, _num(g.get("favor_horas"), 1.0)), "frases_saludo": _textos(g.get("frases_saludo"))}
                  for g in lista] or [dict(g) for g in GRUPOS_SERIE]
+
+
+def saludos_de_la_hora(frases, hora):
+    """Los saludos que valen a esta hora. Uno que solo valga a unas horas las lleva delante, desde y hasta: «9-13|A la salida de
+    misa...». De noche también: «21-2|...». Sin horas, vale siempre."""
+    out = []
+    for f in frases:
+        m = re.match(r"\s*(\d{1,2})\s*-\s*(\d{1,2})\s*\|\s*", f)
+        if m:
+            a, b = int(m.group(1)) % 24, int(m.group(2)) % 24
+            if a != b and not (a <= hora < b if a < b else hora >= a or hora < b):
+                continue
+            f = f[m.end():]
+        out.append(f)
+    return out
 
 
 def activo(p):
@@ -140,8 +156,9 @@ class GruposCiudad:
     def gr_frase(self, g):
         t = self.gr_tramo(self.gr_opinion(g["id"]))
         frase = huecos(AJ.frase("frases_" + t), "h", grupo=g["nombre"], Grupo=may(g["nombre"]))
-        if t in ("respeto", "aprecio") and g.get("frases_saludo"):
-            frase += " " + random.choice(g["frases_saludo"])
+        saludos = saludos_de_la_hora(g.get("frases_saludo") or (), self.reloj // 60 % 24) if t in ("respeto", "aprecio") else []
+        if saludos:
+            frase += " " + random.choice(saludos)
         return frase
 
     # ------------------------------------------------------------------ cada segundo

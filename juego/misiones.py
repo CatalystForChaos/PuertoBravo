@@ -1894,6 +1894,7 @@ class Misiones:
         policía, es el propio paso el que la trae, con el nivel que dicen sus datos. Y lo que quedó de la pelea ya no está."""
         self._cuentas_saldadas()
         self.pd_olvidar()
+        self.sis.vigia.olvidar()                                 # ni se cuenta ahora la detención o la caída de antes de volver
         self.despejar_escena()
 
     def fallar_mision(self, motivo):

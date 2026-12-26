@@ -66,6 +66,11 @@ class Vigia(Subsistema):
         self.p.eventos.emitir(nombre, **datos)
         self.p.eventos.emitir("evento", cual=nombre, datos=datos)      # para las reglas, que escuchan todos
 
+    def olvidar(self):
+        """Vuelves a una misión fallida: lo que pasó con el juego parado (te detuvieron, caíste) no se cuenta al reintentarla.
+        La próxima mirada empieza de nuevo."""
+        self._antes = None
+
     def foto(self):
         p, j = self.p, self.p.j
         lugar = p.lugar_cercano(12) if hasattr(p, "lugar_cercano") else None
