@@ -239,8 +239,6 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.sup_act = None
         self.lugar_act = None
         self.canales_lugar = {}
-        self.amb_canal = None
-        self.amb_nombre = None
         self.noche_canal = None
         self.lluvia_canal = None
         self.lluvia_capa = None
@@ -2827,18 +2825,10 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
     def _ambiente(self, dt):
         x, y = self.pos()
         b = self.mundo.barrio(x, y)
-        nombre = b["ambiente"]
         techo = self.mundo.tipo == "recinto"                     # bajo techo (el pabellón): ni noche, ni lluvia, ni pájaros
         noche = self.es_noche() and not techo
         lluvia = self.lluvia and not techo
-        if nombre != self.amb_nombre and self.mez.pedir(nombre):      # los ambientes largos se cargan al entrar en el barrio
-            if self.amb_canal:
-                self.amb_canal.parar()
-            self.amb_nombre = nombre
-            self.amb_canal = self.son(nombre, bucle=True, cat="ambiente", vol=0.5)
-            self.mez.soltar({nombre, "amb_noche", "lluvia"} if (noche or lluvia) else {nombre})
-        if self.amb_canal:
-            self.amb_canal.volumen(0.22 if noche else 0.5)
+        self.sis.ambiente_barrios.poner(b, noche, lluvia)        # el fondo del barrio y el de la localidad, con su fundido
         if noche and self.noche_canal is None and self.mez.pedir("amb_noche"):
             self.noche_canal = self.son("amb_noche", bucle=True, cat="ambiente", vol=0.4)
         elif not noche and self.noche_canal is not None:
@@ -2890,7 +2880,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 return
             ops = {"amb_puerto": ["gaviota", "gaviota", "martillo"], "amb_playa": ["gaviota", "pajaro"],
                    "amb_ciudad": ["claxon_lejano", "sirena_lejana", "claxon_lejano"], "amb_industrial": ["martillo", "claxon_lejano"],
-                   "amb_parque": ["pajaro", "pajaro", "ladrido"], "amb_residencial": ["ladrido", "pajaro", "claxon_lejano"]}.get(nombre, ["pajaro"])
+                   "amb_parque": ["pajaro", "pajaro", "ladrido"], "amb_residencial": ["ladrido", "pajaro", "claxon_lejano"]}.get(b["ambiente"], ["pajaro"])
             if noche:
                 ops = [o for o in ops if o not in ("pajaro", "gaviota", "martillo")] or ["ladrido"]
             s = random.choice(ops)
@@ -3068,11 +3058,11 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         for c in self.canales_lugar.values():
             c.parar()
         self.canales_lugar.clear()
-        for c in (self.amb_canal, self.noche_canal, self.lluvia_canal, self.lluvia_capa, self.latido_canal, getattr(self, "rodadura", None)):
+        self.sis.ambiente_barrios.callar()
+        for c in (self.noche_canal, self.lluvia_canal, self.lluvia_capa, self.latido_canal, getattr(self, "rodadura", None)):
             if c:
                 c.parar()
-        self.amb_canal = self.noche_canal = self.lluvia_canal = self.lluvia_capa = self.latido_canal = None
-        self.amb_nombre = None
+        self.noche_canal = self.lluvia_canal = self.lluvia_capa = self.latido_canal = None
         self.rodadura = None
         if self.forzando:
             self.forzando["canal"].parar()

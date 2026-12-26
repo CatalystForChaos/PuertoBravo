@@ -13,6 +13,8 @@ POR_DEFECTO = {
     "vol_maestro": 0.8,
     "vol_efectos": 1.0,
     "vol_ambiente": 0.6,
+    "vol_ambiente_general": 1.0,   # el fondo propio de una localidad, debajo del de sus barrios (ambiente_barrios.py)
+    "ambiente_fundido": "suave",   # al cambiar de barrio, el fondo cambia: golpe | suave | muy_suave (ambiente_barrios.py)
     "vol_musica": 0.5,
     "musica_igualar": "normal",    # igualar el volumen de la música propia y la radio: no | suave | normal | fuerte (1.8.3, foro, musica.py)
     "vol_interfaz": 0.8,
@@ -1091,6 +1093,7 @@ OPCIONES = {
     "ia_servicio": ["auto", "local", "gemini", "otro", "openai", "anthropic"],
     "pack_cambio": ["al_pararse", "al_momento"],
     "ia_local_arranque": ["normal", "siempre", "al_usar"],
+    "ambiente_fundido": ["golpe", "suave", "muy_suave"],
     "sonidos_a_la_vez": ["normal", "reducido", "minimo"],
     "detector_aviso": ["todo", "pitido", "voz", "no"],
     "ventanillas": ["realista", "sencillo", "no"],

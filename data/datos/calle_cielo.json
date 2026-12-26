@@ -66,6 +66,15 @@
       ]
     }
   ],
+  "ambiente_barrios": [
+    {
+      "id": "general",
+      "suave": 3,
+      "muy_suave": 8,
+      "salientes": 2,
+      "retirada": 0.3
+    }
+  ],
   "cielo_ambiente": [
     {
       "id": "general",

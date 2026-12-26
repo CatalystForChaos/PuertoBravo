@@ -1,9 +1,9 @@
 """Esquema del editor para la calle, la policía y el cielo (data/datos/calle_cielo.json, 1.8.9): los avisos de policía que se
 quedan a medias (juego/aviso_pendientes.py), el helicóptero que dispara (juego/helicoptero_ataque.py), los aparatos que
-cruzan el cielo (juego/cielo_ambiente.py), los nombres de los peatones (juego/nombres_gente.py) y cruzarte por la calle con
+cruzan el cielo (juego/cielo_ambiente.py), el fondo de los barrios (juego/ambiente_barrios.py), los nombres de los peatones (juego/nombres_gente.py) y cruzarte por la calle con
 gente que conoces (juego/gente_conocida.py)."""
 from juego.i18n import tr
-from juego import aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente
+from juego import ambiente_barrios, aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente
 from .esquema_policia_equipo import _campos_de, c
 
 _G_CIERRE = tr("El cierre de un aviso que no avanza")
@@ -55,6 +55,13 @@ _CIELO = {
     "recorrido": (tr("Metros a los que se le empieza y se le deja de oír"), _G_VUELO, "", 100, 5000),
     "desvio_max": (tr("Metros a los que pasa de ti, como mucho"), _G_VUELO, tr("0, siempre justo por encima."), 0, 1000),
 }
+_G_FUNDIDO = tr("El paso de un fondo a otro")
+_AMBIENTE = {
+    "suave": (tr("Con «suave», segundos que tarda en cambiar"), _G_FUNDIDO, "", 0.1, 60),
+    "muy_suave": (tr("Con «muy suave», segundos que tarda en cambiar"), _G_FUNDIDO, "", 0.1, 120),
+    "salientes": (tr("Cuántos fondos pueden estar apagándose a la vez"), _G_FUNDIDO, tr("Si cruzas varios barrios seguidos, los más antiguos se retiran enseguida."), 1, 6),
+    "retirada": (tr("Segundos en que se retira uno que sobra"), _G_FUNDIDO, "", 0.05, 10),
+}
 _NOMBRES = {
     "pocos": (tr("Peatones con nombre con «unos pocos»"), tr("Cuántos"), _PCT, 1, 100),
     "mitad": (tr("Peatones con nombre con «la mitad»"), tr("Cuántos"), _PCT, 1, 100),
@@ -100,6 +107,9 @@ ESQUEMAS = {
     "ajuste_cielo_ambiente": {"titulo": tr("Aviones y helicópteros que pasan: cada cuánto"),
                               "resumen": lambda d: tr("Con «normal», entre {a} y {b} segundos").format(a=d.get("normal_min", 240), b=d.get("normal_max", 540)),
                               "campos": _campos_de(cielo_ambiente.AJ, _CIELO)},
+    "ajuste_ambiente_barrios": {"titulo": tr("Ambiente de los barrios: cómo se pasa de uno a otro"),
+                                "resumen": lambda d: tr("Con «suave», {n} segundos").format(n=d.get("suave", 3)),
+                                "campos": _campos_de(ambiente_barrios.AJ, _AMBIENTE, ("suave", "muy_suave", "retirada"))},
     "aparato_cielo": {"titulo": tr("Aparato que cruza el cielo"), "resumen": lambda d: d.get("nombre") or d.get("id", ""), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True),
@@ -121,6 +131,7 @@ ESQUEMAS = {
 }
 SECCIONES = [("aviso_pendientes", tr("De agente: los avisos que se quedan a medias"), "ajuste_aviso_pendientes"),
              ("helicoptero_ataque", tr("El helicóptero de la policía que dispara"), "ajuste_helicoptero_ataque"),
+             ("ambiente_barrios", tr("Ambiente de los barrios: cómo se pasa de uno a otro"), "ajuste_ambiente_barrios"),
              ("cielo_ambiente", tr("Aviones y helicópteros que pasan: cada cuánto"), "ajuste_cielo_ambiente"),
              ("aparatos_cielo", tr("Aviones y helicópteros que pasan: cuáles"), "aparato_cielo"),
              ("nombres_gente", tr("Peatones con los nombres del jugador"), "ajuste_nombres_gente"),

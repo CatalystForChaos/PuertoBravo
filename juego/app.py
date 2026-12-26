@@ -474,7 +474,7 @@ class App:
             if getattr(self, "act_aviso", None) is not None or getattr(self, "comp_aviso", 0):
                 from . import menus_actualizar
                 menus_actualizar.paso(self)
-        self.mez.actualizar()
+        self.mez.actualizar(dt)
 
     def inyectar(self, key, mod=0, unicode="", soltar=True):
         """Simula una pulsación (pruebas automáticas)."""
