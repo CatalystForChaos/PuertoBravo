@@ -204,6 +204,13 @@ _NUMEROS["mascotas_mas"].update({
     "aranazo_vinculo": (tr("Cariño por debajo del que puede arañarte"), tr("Sin comer del todo también puede. 0 para que solo sea por hambre."), 0, 100),
     "aranazo_pct": (tr("Probabilidad de que no se deje tocar si está muy descuidado"), _PCT, 0, 100),
     "aranazo_salud": (tr("Salud que quita un arañazo"), tr("Nunca tumba al jugador."), 0, 50),
+    "escapa_dias": (tr("Días de avisos con el cariño a cero antes de escaparse"), tr("Con la opción encendida."), 1, 365),
+    "escapa_dias_paciente": (tr("Y con la opción con más paciencia"), "", 1, 365),
+    "escapa_visitas": (tr("Visitas a la protectora para hacer las paces"), tr("Una al día."), 1, 30), "escapa_visita_minutos": (tr("Minutos que dura cada visita"), "", 0, 600),
+    "escapa_vuelve": (tr("Cariño o confianza con los que vuelve"), "", 1, 100),
+    "escapa_perro_baja": (tr("Confianza que pierde cada día un perro sin comer"), tr("Solo con la opción encendida. 0 para que tu perro no se escape nunca."), 0, 100),
+    "escapa_rompe_desde": (tr("Desde qué día de avisos rompe cosas"), "", 1, 365), "escapa_rompe_euros": (tr("Lo que cuesta reponer lo que rompe"), tr("En euros, de lo que lleves encima."), 0, 100000),
+    "escapa_rompe_animo": (tr("Ánimo que quita cada cosa rota"), "", 0, 50),
 })
 _NUMEROS["desgaste"] = {
     "por_disparo_suave": (tr("Suciedad por disparo, en suave"), "", 0, 100), "por_disparo_realista": (tr("En realista"), "", 0, 100), "aviso": (tr("Limpieza por debajo de la que se avisa"), "", 0, 100),

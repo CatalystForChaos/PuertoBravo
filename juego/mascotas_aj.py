@@ -15,6 +15,9 @@ AJ = Ajustes("mascotas_mas", {
     "gato_juegos_dia": 2, "gato_vinculo_juego": 5, "gato_animo_juego": 2, "gato_juego_minutos": 10,
     "gato_lecciones_dia": 2, "gato_vinculo_leccion": 2, "gato_leccion_minutos": 15, "gato_animo_truco": 2,
     "aranazo_vinculo": 15, "aranazo_pct": 35, "aranazo_salud": 2,
+    # los que se escapan (mascotas_escapan.py)
+    "escapa_dias": 3, "escapa_dias_paciente": 7, "escapa_visitas": 3, "escapa_visita_minutos": 30, "escapa_vuelve": 50, "escapa_perro_baja": 25,
+    "escapa_rompe_desde": 2, "escapa_rompe_euros": 20, "escapa_rompe_animo": 2,
     # dónde vive cada animal y el vecino que los cuida
     "traslado_precio": 15, "vecino_precio": 20, "vecino_vinculo": 2,
     # los perros que guardan tus sitios
@@ -41,6 +44,17 @@ AJ = Ajustes("mascotas_mas", {
     "frases_gato_aprende": [tr("¡Se lo sabe! Desde ahora puedes pedirle el truco: {truco}. Si le apetece.")],
     "frases_gato_arana": [tr("{gato} te bufa y te suelta un zarpazo. No es más que un arañazo, pero el mensaje está claro: lleva días sin que le hagas caso.")],
     "frases_gato_bufa": [tr("{gato} te bufa y se aparta. Dale de comer y dale tiempo.")],
+    "frases_escapa_hambre": [tr("{animal} lleva mucho sin comer y se va fiando menos de ti. Dale de comer.")],
+    "frases_escapa_aviso": [tr("{animal} ya no te tiene ningún cariño. Quedan {dias} días para que se escape: dale de comer y hazle caso.")],
+    "frases_escapa_aviso_ultimo": [tr("{animal} no te quita ojo a la puerta. Es el último día: si hoy no le das de comer y le haces caso, esta noche se escapa.")],
+    "frases_escapa_rompe": [tr("{animal} ha destrozado un cojín y ha repartido el relleno por todas partes."), tr("{animal} ha tirado un jarrón y se ha quedado mirando los trozos."),
+                            tr("{animal} ha dejado unas zapatillas tuyas hechas trizas.")],
+    "frases_escapa_se_va": [tr("{animal} se ha escapado. No está por ninguna parte. Alguien lo encontrará y l{o} llevará a la protectora.")],
+    "frases_escapa_aparece": [tr("Te llaman de la protectora: han encontrado a {animal}, san{o} y salv{o}. Ve a verl{o} y haced las paces: nadie más se l{o} llevará.")],
+    "frases_escapa_visita_primera": [tr("{animal} se queda en el fondo, de espaldas. Te sientas en el suelo sin decir nada. Al rato, gira una oreja.")],
+    "frases_escapa_visita": [tr("{animal} se acerca un poco más que ayer y te huele la mano. Luego se lo piensa y vuelve a su rincón.")],
+    "frases_escapa_manana": [tr("{animal} ya te ha visto hoy. Dale tiempo y vuelve mañana.")],
+    "frases_escapa_paces": [tr("{animal} viene derech{o} hacia ti y apoya la cabeza en tu mano. Habéis hecho las paces.")],
     "nombres_vecino": [tr("la señora Remedios, tu vecina"), tr("el señor Tomás, tu vecino"), tr("Nuria, la vecina del tercero"), tr("Julián, el vecino del bajo")],
     "frases_traslado": [tr("{animal} se muda a {casa}. Ahora vive allí.")],
     "frases_traslado_solo": [tr("{animal} vivía en {antes}, que ya no es para ti: l{o} llevas a {casa}, y ahora vive allí.")],
@@ -63,6 +77,6 @@ AJ = Ajustes("mascotas_mas", {
     "frases_vecino_enfermo": [tr("{vecino} te escribe: {animal} está mal. Habría que llevarl{o} al veterinario de la protectora.")],
 }, cero=("enferma_pct", "enferma_vacunado_pct", "gato_animo", "gato_raciones_regalo", "gato_ganas_base", "gato_ganas_carino", "gato_ganas_hambre", "gato_juegos_dia", "gato_vinculo_juego",
          "gato_animo_juego", "gato_juego_minutos", "gato_lecciones_dia", "gato_vinculo_leccion", "gato_leccion_minutos", "gato_animo_truco", "aranazo_vinculo",
-         "aranazo_pct", "aranazo_salud", "traslado_precio", "vecino_precio", "vecino_vinculo", "guarda_base", "guarda_por_proteccion",
+         "aranazo_pct", "aranazo_salud", "escapa_visita_minutos", "escapa_perro_baja", "escapa_rompe_euros", "escapa_rompe_animo", "traslado_precio", "vecino_precio", "vecino_vinculo", "guarda_base", "guarda_por_proteccion",
          "guarda_por_adiestra", "guarda_por_perro", "hiere_pct", "mata_pct", "mata_fiero_pct", "herida_min", "herida_max", "salud_guarda", "guardian_hambre_dia",
          "barrio_por_proteccion", "sede_por_proteccion"))
