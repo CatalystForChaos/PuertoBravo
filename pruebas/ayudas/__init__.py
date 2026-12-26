@@ -19,6 +19,7 @@ Fixtures (pruebas/conftest.py los da a todas las pruebas):
 
 Lo que se añada aquí tiene que servir a más de un archivo y decir en su docstring qué deja preparado.
 """
+import gc
 import pygame
 import pytest
 
@@ -126,6 +127,7 @@ def mas_juegos():
 
     def abrir():
         menus_partidas.CARPETA = CARPETA_PARTIDAS
+        gc.collect()
         a = App(pruebas=True)
         a.ia_abrir = _sin_red
         abiertos.append(a)
