@@ -486,6 +486,8 @@ POR_DEFECTO = {
     "llamada_excepcional": True,   # en un asalto a gran escala acuden más de los tuyos (coaliciones.py)
     "asociacion_bandas": True,     # la asociación de bandas: cuota, congresos y acuerdos (asociacion_bandas.py)
     "asociacion_fondo": True,      # su fondo común para sobornar a la policía (asociacion_bandas.py)
+    "banda_ajena": "invitaciones",   # entrar en una banda que ya existe: invitaciones | presentarte | no (banda_ajena.py)
+    "banda_ajena_ritmo": "normal",   # su dureza: suave | normal | exigente
     "seguridad_privada": True,     # seguridad contratada en casas y negocios, y almacenes que se amplían (1.8.5, seguridad_privada.py)
     "ritmo_experiencia": "normal", # lo deprisa que suben las habilidades: normal | lento | rapido (1.8.5, habilidades_mas.py)
     "mascotas_mas": True,          # el perro espera y vigila el coche, su salud, y un gato en casa (mascotas_mas.py)
@@ -1147,6 +1149,8 @@ OPCIONES = {
     "asaltos_sede": ["raros", "normales", "frecuentes", "no"],
     "sedes_barrio": ["elegir", "trasladar", "auto"],
     "coaliciones_bandas": ["normales", "raras", "frecuentes", "no"],
+    "banda_ajena": ["invitaciones", "presentarte", "no"],
+    "banda_ajena_ritmo": ["normal", "suave", "exigente"],
     "banda_tope": ["sedes", "fijo", "sin"],
     "banda_negocios": ["cuenta", "caja", "no"],
     "llamadas_banda": ["todas", "pocas", "no"],

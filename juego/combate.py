@@ -637,6 +637,7 @@ class Combate:
                         self.cambiar_rep_banda(banda, -4)        # matar a los suyos no se olvida
                     if p.tag != "evento" and not self.es_agresor(p):      # tumbar a quien te ha atacado primero es defensa propia
                         self.delito(0.6, tr("matar a quien no te atacaba"))
+                self.sis.banda_ajena.al_abatir(banda, p, defensa)      # de la banda en la que estás, o de sus enemigas (banda_ajena.py)
                 if not sin_guerra:
                     self.guerra_baja(p)
                 self.cm_suceso("abatido", p.x, p.y)              # la calle lo cuenta y los grupos lo opinan (crimen_memoria.py)

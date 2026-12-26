@@ -337,7 +337,8 @@ def aliados_apuntar(p):
     """Al guardar: los de tu banda que van contigo, con su salud, su arma y dónde esperan. Devuelve cuántos guardaespaldas llevas."""
     p.j.banda_viva.contigo[:] = [{"id": e.bid, "salud": round(float(e.salud), 1), "arma": e.arma, "espera": list(getattr(e, "espera", None) or [])}
                                  for e in miembros_presentes(p) if getattr(e, "bid", None) is not None]
-    return sum(1 for e in p.personas if e.tipo == "aliado" and not e.muerto and not getattr(e, "de_banda", False))
+    return sum(1 for e in p.personas if e.tipo == "aliado" and not e.muerto and not getattr(e, "de_banda", False)
+               and not getattr(e, "prestado", False))      # prestado: de la banda ajena en la que estás
 
 
 def aliados_reponer(p):

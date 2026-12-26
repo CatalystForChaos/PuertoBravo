@@ -510,7 +510,10 @@ def respetar(p):
 
 
 def motivo_barrio(p, b):
-    """Por qué no puedes ir a por este barrio (es de tu otra vida y se respetan), o vacío."""
+    """Por qué no puedes ir a por este barrio (es de tu otra vida y se respetan), o de la banda en la que has entrado, o vacío."""
+    ajena = p.sis.banda_ajena.motivo_barrio(b)
+    if ajena:
+        return ajena
     o = otra_vida_de_barrio(p, b["id"])
     if o is None or not respetar(p):
         return ""

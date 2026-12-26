@@ -316,6 +316,7 @@
       "nombre": "Tratos con las bandas",
       "modulos": [
         "pactos",
+        "banda_ajena",
         "conspiraciones",
         "proteccion_barrios",
         "guerra",
