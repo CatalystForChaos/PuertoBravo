@@ -96,7 +96,7 @@ TECLAS = {
                            "Abierto, izquierda y derecha giran, flecha arriba avanza más y flecha abajo frena: frenar al llegar al suelo es tomar tierra con suavidad. La W dice la altura y dónde está la diana, que marca el GPS")),
         ("U", tr("caminar solo: con un destino marcado en el GPS, el personaje sigue la ruta él solo hasta llegar. Mantén Mayúsculas para que corra. Cualquier flecha, o la U otra vez, lo detiene")),
         (tr("Mayúsculas I"), tr("junto a un coche aparcado, mirar por la ventanilla: el modelo, el color, cómo está, si tiene alarma, si la puerta tiene el seguro puesto y si se ve algo de valor dentro. "
-                             "Lo que se ve te lo llevas si robas el coche; pulsándola otra vez enseguida, rompes la ventanilla y coges solo eso")),
+                             "Lo que se ve te lo llevas si robas el coche; pulsándola otra vez enseguida, rompes la ventanilla y coges solo eso. Si no hay nada que coger, la segunda vez oyes cómo es por fuera; y junto a una moto, una bicicleta, un barco o una aeronave, a la primera")),
     ],
     "coche": [
         (tr("Flecha arriba"), tr("acelerar")),

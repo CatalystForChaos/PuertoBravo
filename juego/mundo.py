@@ -226,7 +226,7 @@ SECCIONES_ALCALDIA = ("alcaldia", "localidades_alcaldia", "grupos_alcaldia", "pr
                       "crisis_alcaldia", "asuntos_alcaldia", "corrupcion_alcaldia", "delitos_alcaldia", "preguntas_alcaldia", "escenarios_alcaldia")
 # La policía en los golpes (policia_golpes.json, 1.8.4, issue 90): el cerco, el negociador, los medios para detenerte, cuándo
 # disparan a matar y el castigo (policia_golpes.py)
-SECCIONES_POLICIA_GOLPES = ("policia_golpes", "suplantacion")    # y el disfraz de policía y la placa de un agente muerto (suplantacion.py, 1.8.4, foro)
+SECCIONES_POLICIA_GOLPES = ("policia_golpes", "suplantacion", "alarma_golpes")    # y el disfraz de policía y la placa de un agente muerto (suplantacion.py, 1.8.4, foro)
 # El arte de crear caos (caos.json, 1.8.4, issue 92): los números y las frases de golpear y destrozar vehículos y atacar a
 # la gente de la calle, con sus consecuencias (caos.py)
 SECCIONES_CAOS = ("caos",)
@@ -268,10 +268,11 @@ SECCIONES_SUENOS_NOCHE = ("ajuste_suenos_noche", "suenos_noche", "ruidos_despert
 # Marli, la curandera de Fuentefría (marli.json; marli.py, marli_menus.py y marli_historia.py): los números y las frases, sus
 # protecciones, lo que le interesa, lo que enseña, lo que dice de tu vida y de tus sueños, los rumores y las escenas de su historia
 SECCIONES_MARLI = ("ajuste_marli", "marli_protecciones", "marli_ingredientes", "marli_recetas", "marli_lecturas", "marli_suenos", "marli_rumores", "marli_escenas")
-# La vida honrada con más recorrido (vida_honrada.json; plantilla_oficina.py, licitaciones.py, charla_pasajeros.py y puesto_mercado.py): la gente
+# La vida honrada con más recorrido (vida_honrada.json; plantilla_oficina.py, licitaciones.py, charla_pasajeros.py, puesto_mercado.py y turnos_base.py): la gente
 # que manda la Oficina de Empleo y sus rasgos, los concursos y las empresas rivales, lo que se oye trabajando y sus datos, y el puesto del mercado
 SECCIONES_VIDA_HONRADA = ("ajuste_plantilla_oficina", "rasgos_empleado", "ajuste_licitaciones", "licitaciones", "empresas_rivales",
-                          "ajuste_charla_pasajeros", "charlas_pasajeros", "pistas_pasajeros", "ajuste_puesto_mercado")
+                          "ajuste_charla_pasajeros", "charlas_pasajeros", "pistas_pasajeros", "ajuste_puesto_mercado",
+                          "ajuste_turnos_hosteleria", "carta_turnos", "clientes_turnos")
 # La vida cívica (vida_civica.json; emergencias.py, juicios_orales.py e informante.py): los rescates graves y los avisos de los
 # vecinos, los juicios orales con sus papeles y sus casos, y los corruptos a los que se investiga para el periódico
 SECCIONES_VIDA_CIVICA = ("ajuste_emergencias", "emergencias", "avisos_vecinos", "ajuste_juicios_orales", "roles_juicio", "juicios_orales",
@@ -856,7 +857,8 @@ def configurar_modulos(d):
     banda_ajena_datos.configurar(d)                            # los rangos, los encargos y lo demás de la banda en la que entras
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
-    from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado      # noqa: F401  (apuntan sus ajustes al cargarse)
+    from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado, turnos_base      # noqa: F401  (apuntan sus ajustes al cargarse)
+    turnos_base.configurar(d)                                  # la carta y la clientela de los turnos de cocinero y de camarero
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)

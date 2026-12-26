@@ -65,6 +65,7 @@ POR_DEFECTO = {
     "preguntar_cambio_protagonista": True,   # al cambiar de protagonista, preguntar antes si se guarda o no (1.8.3, menus_vida_prot.cambiar_a)
     "permitir_trucos": False,      # los trucos (1.8.2): la sección Trucos del móvil; la partida que los usa no gana logros (trucos.py)
     "trucos_amigos": False,        # dejar usar trucos en la partida que abres a tus amigos (trucos.py)
+    "vehiculos_aspecto": "aparte",  # cómo son los vehículos por fuera: aparte (cuando lo pides) | siempre (seguido) | no (solo lo que escribas tú) (aspecto_vehiculos.py)
     "coches_a_la_vista": True,     # coches aparcados con algo de valor a la vista, sin el seguro echado o con algún golpe (tactica.py)        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
     "sucesos_apagados": [],        # los sucesos callejeros que no quieres que salgan, por su id (Opciones, La calle)
     "servidores": [],
@@ -568,6 +569,8 @@ POR_DEFECTO = {
     "policia_golpes": "detener",   # en los golpes, la policía intenta detenerte: detener | como_antes (1.8.4, issue 90, policia_golpes.py)
     "redadas_agencia": "normal",   # redadas sorpresa en agencias clandestinas como El Purgatorio: normal | frecuentes | nunca (contratos.py)
     "golpes_condenas": "normales", # dureza del castigo si te cogen en un golpe: normales | blandas | duras
+    "golpes_alarma": "como_ahora",   # cuándo se entera la policía de un atraco: como_ahora | margen (cuanto más limpio, más tarda) | sin_margen (alarma_golpes.py)
+    "golpes_botin": "como_ahora",    # lo que hay en las cajas, y lo dura que es la búsqueda: como_ahora | alto | muy_alto (alarma_golpes.py)
     "disfraz_policia": "normal",   # el disfraz de policía de las tiendas de ropa: normal | suave | atentos | no (1.8.4, foro, suplantacion.py)
     "placa_policia": "normal",     # coger la placa de un agente muerto y usarla: normal | creible | dudosa | no (1.8.4, foro)
     "placa_busqueda": "normal",    # la búsqueda especial cuando se descubre la placa robada: normal | suave | dura (1.8.4, foro)
@@ -830,6 +833,9 @@ POR_DEFECTO = {
     "avisos_importantes": "todo",       # lo urgente y lo que espera respuesta: todo (sonido propio y vibración) | sonido | vibracion | no (avisar.py)
     "urgentes_siempre": False,          # lo urgente suena aunque el móvil esté en no molestar
     "avisos_donde": True,               # cuando alguien te pide algo, decir que se contesta en Por contestar (por_contestar.py)
+    "turnos_hosteleria": "pasos",  # los turnos de cocinero y de camarero: pasos (jugados enteros) | casos (como antes) (turnos_hosteleria.py)
+    "turnos_dificultad": "normal",  # lo difíciles que son: facil | normal | dificil
+    "turnos_reloj": "con_tiempo",  # su reloj: con_tiempo | mucho (el doble) | sin_prisa
     "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
     "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
@@ -935,6 +941,9 @@ OPCIONES = {
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "calle_ausencia": ["acecho", "retirar", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
+    "vehiculos_aspecto": ["aparte", "siempre", "no"],
+    "golpes_alarma": ["como_ahora", "margen", "sin_margen"],
+    "golpes_botin": ["como_ahora", "alto", "muy_alto"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],
     "placa_policia": ["normal", "creible", "dudosa", "no"],
     "placa_busqueda": ["normal", "suave", "dura"],
@@ -950,6 +959,9 @@ OPCIONES = {
     "perfil_juego": ["gusto", "accion", "completa"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
     "cocina_vacia": ["come", "menu"],
+    "turnos_hosteleria": ["pasos", "casos"],
+    "turnos_dificultad": ["facil", "normal", "dificil"],
+    "turnos_reloj": ["con_tiempo", "mucho", "sin_prisa"],
     "cocina_pasos": ["no", "sencillo", "completo"],
     "limpiar_casa": ["no", "suave", "realista"],
     "puerta_sucio": ["no", "suave", "realista"],

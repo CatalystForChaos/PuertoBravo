@@ -186,7 +186,7 @@ class PoliciaGolpes:
         pd = getattr(self, "_pd", None)
         if pd is None and self._pd_mision_golpe():
             pd = self._pd_empezar(self.lug(self.mision["def"].get("lugar")))
-        if pd is not None and not self._pd_mision_golpe() and self.j.puntos_busqueda <= 0 and self.j.estrellas == 0:
+        if pd is not None and not self._pd_mision_golpe() and self.j.puntos_busqueda <= 0 and self.j.estrellas == 0 and not self.sis.alarma_golpes.esperando():
             self._pd = pd = None
         return pd
 

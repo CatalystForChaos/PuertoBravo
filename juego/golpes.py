@@ -555,7 +555,8 @@ class Golpes:
             else:
                 retraso = AJ("vigilante_retraso") * (0.5 + 0.75 * self.aptitud(r["ficha"], r["papel"]["atributo"]))
                 self._golpe_radio(r, "radio_vigilante_alarma", segundos=int(round(retraso)))
-        g["llegan"] = self.t + retraso + g.get("rec_seg", 0.0)      # el plan de entrada del reconocimiento retrasa a la policía (1.8.3)
+        retraso += g.get("rec_seg", 0.0)                         # el plan de entrada del reconocimiento retrasa a la policía (reconocimiento.py)
+        g["llegan"] = self.t + self.sis.alarma_golpes.golpe(g, retraso, antes)      # y con la opción, lo limpio que haya sido el trabajo (alarma_golpes.py)
         if antes:
             self.son("alarma", vol=0.4)
 
@@ -564,6 +565,8 @@ class Golpes:
         if g["llegado"]:
             return
         g["llegado"] = True
+        if g.get("nadie"):                                       # redondo: nadie ha llamado (alarma_golpes.py)
+            return
         r = self._golpe_de("vigilante")
         if r and g["fallos"].get("vigilante") != "dormido":
             self._golpe_radio(r, "radio_vigilante_llegan")

@@ -40,7 +40,7 @@ _LISTAS = {
 LISTAS = {k: list(v) for k, v in _LISTAS.items()}
 NOMBRE_MAX = 30
 # Lo que se queda en la ficha de un vehículo de otra localidad al llevarlo a un garaje: todo menos dónde estaba.
-FICHA = ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "motor_aviso", "motor_roto", "palmares", "ajuste",
+FICHA = ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "motor_aviso", "motor_roto", "palmares", "ajuste", "aspecto",
          "robado", "alquilado", "ventanillas", "fb_sacas", "fb_baliza")
 
 
@@ -1429,6 +1429,7 @@ def menu_mis_vehiculos(p):
                 mejoras = d.get("mejoras") if d is not None else getattr(v, "mejoras", None)
                 ops.append(Opcion(tr("Ficha técnica: ") + ficha_vehiculo.ficha(modelo, mejoras),
                                   ayuda=tr("Las cifras de este vehículo con las mejoras del taller que lleva. En el concesionario, F1 sobre cada modelo dice su ficha y cómo queda frente al tuyo.")))
+                ops += p.sis.aspecto_vehiculos.opciones_de(cosa, f["nombre"], lambda: (app.cerrar(mm), m.refrescar(False)), tuyo=tipo not in ("trabajo", "ultimo"))
                 ops.append(Opcion(p.sis.palmares.ficha_txt(d if d is not None else v),      # issue 158
                                   ayuda=tr("Las carreras legales y los piques que ha ganado este vehículo, y cuáles. Con la opción del palmarés, suben lo que paga el desguace.")))
             ops.append(Opcion(f["texto"], ayuda=tr("Su nombre, dónde está, cómo está de daños y las mejoras que lleva.")))

@@ -800,6 +800,7 @@ ESQUEMAS["oficio_jugado"] = {"titulo": tr("Oficio que se juega"), "resumen": lam
     c("paga", tr("Paga por caso bien hecho"), "entero", minimo=0, maximo=100000, defecto=30), c("horas", tr("Horas de la jornada"), "entero", minimo=1, maximo=24, defecto=6),
     c("casos_jornada", tr("Casos por jornada"), "entero", minimo=1, maximo=20, defecto=4), c("sonido", tr("Sonido al empezar"), "texto"),
     c("intro", tr("Lo que se dice al empezar"), "largo"),
+    c("turno", tr("Turno jugado"), "opcion", tr("En la cocina: con la opción de los turnos por pasos, en vez de los casos llegan comandas y se cocina cada plato."), ops=[("", tr("No, casos")), ("cocina", tr("En la cocina"))], defecto=""),
     c("casos", tr("Casos"), "lista", tr("Se sacan al azar en cada jornada."), sub="caso_oficio", req=True)]}
 ESQUEMAS["meta_vida"] = {"titulo": tr("Meta de vida"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo se dice"), req=True),

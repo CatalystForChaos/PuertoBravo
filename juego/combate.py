@@ -468,6 +468,7 @@ class Combate:
             self.danar_vehiculo(blanco, e["dano"] * 1.3)
             return
         self.son("explosion", xy=(x, y), ref=30, maxd=400)
+        self.sis.alarma_golpes.ruido()
         self.sv_explosion(x, y, e.get("arma"))
         __import__("juego.trucos_mundo", fromlist=["x"]).explosion(self, x, y)      # con el truco, prende fuego (trucos_mundo.py)
         self.delito(3, tr("uso de explosivos"), siempre=self.mundo.policia and random.random() < 0.5)
@@ -560,6 +561,7 @@ class Combate:
             self.delito(0.4, tr("disparos en la vía pública"), tope=UMBRAL[nivel] - 0.01 if 1 <= nivel <= 4 else None)
             self.cm_suceso("disparos", x, y)                     # pruebas, rumores, grupos y vigilancia (crimen_memoria.py)
         self.susto_por_tiros(x, y)
+        self.sis.alarma_golpes.ruido()                           # un tiro que se oye estropea un atraco limpio (alarma_golpes.py)
 
     def susto_por_tiros(self, x, y, radio=40):
         """Unos disparos asustan a la gente de alrededor, la que pasea y la que estaba parada: echa a correr."""
@@ -585,6 +587,7 @@ class Combate:
         dano = self.truco_golpe(p, dano, atropello)              # crecer, el Espíritu y los atropellos de los trucos (trucos.py)
         if self.se_rinde_con(p, dano):                           # uno al que hay que asustar o detener: se rinde en vez de caer
             return
+        self.sis.alarma_golpes.al_herir(p)
         self.sis.gente_conocida.al_golpe(p, atropello)           # alguien que conoces y te has cruzado por la calle (gente_conocida.py)
         if self.sis.noqueo.al_golpe(p, dano, atropello):         # queda KO en vez de caer, o ya lo estaba (noqueo.py)
             return

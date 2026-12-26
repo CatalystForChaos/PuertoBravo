@@ -299,7 +299,9 @@ ESQUEMAS = {
         c("deposito", tr("Litros que caben en el depósito"), "entero", tr("Solo cuenta con la opción de combustible activada. Vacío, el juego lo pone según el motor: 45 litros un coche, "
           "14 una moto, 70 una furgoneta, 60 un deportivo y 160 un camión. Los barcos y lo que vuela no gastan. En un eléctrico, los kilovatios hora de su batería."), minimo=1, maximo=600),
         c("sin_motor", tr("No gasta combustible"), "si_no", tr("Para bicicletas, patinetes y cualquier cosa que no lleve motor de gasolina.")),
-        c("desc", tr("Descripción"), "largo")]},
+        c("desc", tr("Descripción"), "largo"),
+        c("aspecto", tr("Cómo es por fuera"), "largo", tr("La forma, el tamaño, el color habitual y los detalles, en una o dos frases y hasta trescientas letras, para quien no lo puede ver. Sin marcas de verdad. "
+          "Se oye en Mis vehículos, en las tiendas y al mirar uno aparcado, según la opción Cómo son los vehículos por fuera. Vacío, el juego no dice nada."))]},
     "carrera": {"titulo": tr("Carrera"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('mapa', '?')})", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("mapa", tr("Localidad"), "ref", ref="mapa", req=True, defecto="puerto_bravo"),
@@ -1877,6 +1879,8 @@ from . import esquema_policia_golpes  # noqa: E402  (1.8.4, issue 90: la policí
 esquema_policia_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_suplantacion  # noqa: E402  (1.8.4, foro: el disfraz de policía y la placa de un agente muerto, con la búsqueda especial)
 esquema_suplantacion.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_alarma_golpes  # noqa: E402  (la alarma y el botín de los atracos)
+esquema_alarma_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_caos  # noqa: E402  (1.8.4, issue 92: el caos: destrozar vehículos y atacar a la gente, con sus consecuencias)
 esquema_caos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_portatil  # noqa: E402  (1.8.4: el ordenador portátil: números, frases, reparto de las aplicaciones, modelos y tiendas)
@@ -1970,6 +1974,8 @@ from . import esquema_reglas  # noqa: E402  (los sucesos que duran varios días 
 esquema_reglas.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, ir con mala pinta y la ventanilla)
 esquema_tiendas_casa.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_turnos  # noqa: E402  (los turnos de cocinero y de camarero: la carta, la clientela y los números)
+esquema_turnos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)

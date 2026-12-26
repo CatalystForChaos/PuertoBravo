@@ -40,6 +40,8 @@ from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza,
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
+from .alarma_golpes import EstadoAlarmaGolpes
+from .aspecto_vehiculos import EstadoAspecto
 from .estado_acuicultura import EstadoAcuicultura
 from .estado_conservera import EstadoConservera
 from .estado_litoral import EstadoLitoral
@@ -104,6 +106,8 @@ class Jugador:
         self.mascotas_mas = EstadoMascotasMas()   # tu perro que espera o vigila, su salud y tu gato (mascotas_mas.py)
         self.desgaste = EstadoDesgaste()     # armas sucias y averías de tus locales (desgaste.py)
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)
+        self.aspecto_vehiculos = EstadoAspecto()   # tus descripciones de los vehículos que tienes en la calle de un servidor (aspecto_vehiculos.py)
+        self.alarma_golpes = EstadoAlarmaGolpes()  # la policía que aún no sabe de tu atraco y lo que cuesta despistarla (alarma_golpes.py)
         self.tiendas_casa = EstadoTiendasCasa()   # el calzado que se gasta y lo sucias que están tus casas (estado_tiendas_casa.py)
         self.plazos_fijos = EstadoPlazosFijos()   # tus plazos fijos del banco (plazos_fijos.py, issue 258)
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)

@@ -245,6 +245,7 @@ def empleo(p, l):
         return f
     ops = [Opcion(tr('{nombre}: ocho horas, unos {int} euros').format(nombre=(nombre), int=(int(paga * p.mult_trabajo('jornada')))), (lambda c=clave, n=nombre, pg=paga, s=salud: p.jornada(c, n, pg, s)),
                   ayuda=tr("Trabajo sin vehículo: pasan ocho horas y cobras. Una jornada al día. Sube tu prestigio entre los vecinos.")) for clave, nombre, paga, salud in ((x["id"], x["nombre"], int(x.get("paga", 0)), float(x.get("salud", 0))) for x in p.datos.get("jornadas", []))]
+    ops += p.sis.turnos.opciones_empleo()                        # el turno de camarero, jugado en un bar (turnos_hosteleria.py)
     from . import universidad
     ops += [Opcion(tr('{nombre}: ocho horas, unos {int} euros. Para titulados').format(nombre=nombre, int=int(paga * p.mult_trabajo('jornada'))),
                    (lambda c=clave, n=nombre, pg=paga: p.jornada(c, n, pg, 0)),

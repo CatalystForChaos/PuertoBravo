@@ -637,7 +637,7 @@ class Misiones:
         if tipo == "policia":
             ms["pendiente"] = False
             # la policía puede tardar en llegar: lo que diga el paso, y en un golpe preparado, lo que la entretenga el vigilante
-            espera = self.golpe_retraso_policia(p.get("nivel", 2)) if getattr(self, "golpe", None) else self._num_paso(p, "retraso")
+            espera = self.golpe_retraso_policia(p.get("nivel", 2)) if getattr(self, "golpe", None) else self.sis.alarma_golpes.retraso(ms, self._num_paso(p, "retraso"))
             ventaja = self._ventaja_policia(ms)
             espera = max(espera, ventaja)
             if espera > 0 and self.j.estrellas == 0 and not self.cfg["sin_policia"]:

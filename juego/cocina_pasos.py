@@ -75,8 +75,18 @@ class CocinaPasos:
         md = self.app.mando                                      # con mando, su botón
         return md.boton_pantalla(key, nombre) if md is not None else nombre
 
+    def tecla_seguir(self):
+        return self._tecla(pygame.K_RETURN, tr("Intro"))
+
+    def tecla_echar(self):
+        return self._tecla(pygame.K_SPACE, tr("Espacio"))
+
+    def factor(self):
+        """Cuánto más duran los relojes de los pasos."""
+        return factor_tiempo(self.p)
+
     def instruccion(self, entera=False):
-        intro, espacio = self._tecla(pygame.K_RETURN, tr("Intro")), self._tecla(pygame.K_SPACE, tr("Espacio"))
+        intro, espacio = self.tecla_seguir(), self.tecla_echar()
         paso = self.paso()
         if paso == "cortar":
             return tr("Corta los ingredientes: pulsa {n} veces {tecla}.").format(n=AJ.entero("cortes"), tecla=intro)
@@ -183,13 +193,13 @@ class CocinaPasos:
             else:
                 self.app.decir(tr("Todavía le falta. Espera a la campanilla."), True)
             return
-        self._acabar(not self.con_tiempo or self.t <= self.listo_en + AJ("margen_punto") * factor_tiempo(self.p))
+        self._acabar(not self.con_tiempo or self.t <= self.listo_en + AJ("margen_punto") * self.factor())
 
     def actualizar(self, dt):
         if self.hecho:
             return
         self.t += dt
-        paso, f = self.paso(), factor_tiempo(self.p)
+        paso, f = self.paso(), self.factor()
         if paso == "punto":
             if not self.avisado and self.t >= self.listo_en:
                 self.avisado = True

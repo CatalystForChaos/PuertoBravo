@@ -37,7 +37,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "suenos_noche", "voluntad", "tiempo_real", "palmares", "clasif_partida", "llamar_encargado", "torre",
            "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia", "mercado_precios", "alcaldia_red",
            "arsenal_red", "golpes_red", "jurisdiccion", "marli",
-           "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
+           "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado", "turnos_hosteleria",
            "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_banda",
            "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",
@@ -57,6 +57,8 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "descarga_obra",      # descargar los materiales en tu obra con la X
            "proteccion_piezas",      # chalecos, cascos y protecciones de brazos y de piernas: comprarlos, repararlos y llevarlos
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios",      # la calle, la policía y el cielo
+           "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
+           "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 
 _CLASES = []

@@ -15,7 +15,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import furgon_blindado, palmares, vehiculo_ajustado, ventanillas, a_deber
+from . import aspecto_vehiculos, furgon_blindado, palmares, vehiculo_ajustado, ventanillas, a_deber
 
 AJUSTES = {
     "sed_horas": 9, "higiene_horas": 30,
@@ -174,6 +174,7 @@ class Realismo:
         if getattr(v, "fianza_taxi", 0):                         # el taxi alquilado con sus llaves: lo que te devuelven (taxi_alquilado.py)
             d["fianza_taxi"] = int(v.fianza_taxi)
             d["de_trabajo"] = True
+        aspecto_vehiculos.a_dict(v, d)                           # la descripción que le has escrito
         palmares.a_dict(v, d)                                    # las carreras que ha ganado (issue 158)
         vehiculo_ajustado.a_dict(v, d)                           # lo cambiado con el truco Ajustar tu vehículo
         furgon_blindado.a_dict(v, d)                             # las sacas y la baliza de un furgón blindado
@@ -200,6 +201,7 @@ class Realismo:
             v.fianza_taxi = 0
         if v.fianza_taxi:
             v.de_trabajo = True
+        aspecto_vehiculos.de_dict(v, d)
         palmares.de_dict(v, d)
         furgon_blindado.de_dict(v, d)
         ventanillas.de_dict(v, d)
