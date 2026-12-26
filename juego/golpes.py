@@ -152,7 +152,9 @@ class Golpes:
         if not nombre:
             nombre = random.choice(G.nombres(genero))
         nombre = G.con_apellido(nombre, usados=usados)          # con apellido, para no confundir a dos que se llaman igual
-        return {"id": max([int(f.get("id", 0)) for f in j.banda_gente if isinstance(f, dict)] or [0]) + 1, "n": nombre, "g": genero,
+        # quien sigue en tu Vida social, aunque la banda ya no exista, conserva su número: nadie nuevo puede quedarse con el suyo
+        suyos = [int(k[6:]) for k in (j.relaciones or {}) if str(k).startswith("banda_") and str(k)[6:].isdigit()]
+        return {"id": max([int(f.get("id", 0)) for f in j.banda_gente if isinstance(f, dict)] + suyos + [0]) + 1, "n": nombre, "g": genero,
                 "punteria": random.randint(a, b), "conduccion": random.randint(a, b),
                 "nervios": int(nervios) if nervios is not None else random.randint(a, b),
                 "lealtad": int(lealtad) if lealtad is not None else random.randint(max(a, 40), max(b, 60)), "exp": 0, "baja": 0, "alta": self.dia,

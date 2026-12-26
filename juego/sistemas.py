@@ -322,6 +322,40 @@ def reclutar(p):
     return True, (tr('{n} entra en {banda_nombre}.').format(n=(nuevo['n']), banda_nombre=(j.banda_nombre)) if nuevo else tr('Uno más en {banda_nombre}.').format(banda_nombre=(j.banda_nombre))) + tr(' Ya sois {banda} además de ti. Cada uno cobra {precio} euros cada medianoche.').format(banda=(j.banda), precio=(p.bp_sueldo(nuevo) if nuevo else p.precio('sueldo_banda', SUELDO)))
 
 
+def _a_tu_lado(p, f, salud=95.0, arma=None):
+    """Uno de la banda, por su ficha, se pone a tu lado."""
+    a = p.crear_aliado()
+    a.nombre = tr('{n}, de {v}').format(n=(f['n']), v=(p.j.banda_nombre or tr('tu banda')))
+    a.salud = salud
+    a.arma = p.sis.arsenal.arma_de(f) or arma or random.choice(["pistola", "pistola", "bate", "navaja"])      # la suya del armero (arsenal_banda.py, 1.8.5)
+    a.de_banda = True
+    a.bid = f["id"]
+    return a
+
+
+def aliados_apuntar(p):
+    """Al guardar: los de tu banda que van contigo, con su salud, su arma y dónde esperan. Devuelve cuántos guardaespaldas llevas."""
+    p.j.banda_viva.contigo[:] = [{"id": e.bid, "salud": round(float(e.salud), 1), "arma": e.arma, "espera": list(getattr(e, "espera", None) or [])}
+                                 for e in miembros_presentes(p) if getattr(e, "bid", None) is not None]
+    return sum(1 for e in p.personas if e.tipo == "aliado" and not e.muerto and not getattr(e, "de_banda", False))
+
+
+def aliados_reponer(p):
+    """Al cargar: vuelven a tu lado tus guardaespaldas y los de tu banda que iban contigo."""
+    for _ in range(int(p.j.guardaespaldas)):
+        p.crear_aliado()
+    contigo = p.j.banda_viva.contigo if isinstance(p.j.banda_viva.contigo, list) else []
+    if p.mundo.tipo == "mar" and not p.j.veh or not p.bp_activa():
+        return
+    for x in [x for x in contigo if isinstance(x, dict)]:
+        f = p.banda_ficha(x.get("id"))
+        if f is None or f.get("detenido") or any(getattr(e, "bid", None) == f["id"] for e in miembros_presentes(p)):
+            continue
+        a = _a_tu_lado(p, f, max(5.0, float(x.get("salud") or 95.0)), x.get("arma") if x.get("arma") in p.armas_d else None)
+        if len(x.get("espera") or []) == 2:                      # le dijiste que esperara: sigue en su sitio
+            a.x, a.y = a.espera = tuple(float(n) for n in x["espera"])
+
+
 def llamar(p):
     """Acuden los de la banda que no estén ya contigo. Devuelve cuántos llegan y la frase."""
     j = p.j
@@ -349,12 +383,7 @@ def llamar(p):
         return 0, tr("Ya está toda tu gente contigo.") + (tr(' {v} de baja, curándose.').format(v=(tr('Falta uno, que está') if de_baja == 1 else tr('Faltan {de_baja}, que están').format(de_baja=(de_baja)))) if de_baja else "") \
             + (tr(' Otros {n} siguen con sus tareas.').format(n=ocupados) if ocupados else "")
     for f in libres[:faltan]:
-        a = p.crear_aliado()
-        a.nombre = tr('{n}, de {v}').format(n=(f['n']), v=(j.banda_nombre or tr('tu banda')))
-        a.salud = 95.0
-        a.arma = p.sis.arsenal.arma_de(f) or random.choice(["pistola", "pistola", "bate", "navaja"])      # la suya del armero (arsenal_banda.py, 1.8.5)
-        a.de_banda = True
-        a.bid = f["id"]
+        _a_tu_lado(p, f)
     p.banda_ligar()                                              # cada uno es alguien de tu gente, con su nombre
     p.son("notificacion", cat="interfaz", vol=0.5)
     resto = len(libres) - faltan
@@ -922,7 +951,7 @@ def con_recorrido(p, lugar, menu, Opcion):
 
     def ops():
         lista = list(fuente() if callable(fuente) else fuente)
-        if any(o.texto.startswith(tr("Recorrer")) for o in lista):
+        if p.sis.licitaciones.precintado(lugar) or any(o.texto.startswith(tr("Recorrer")) for o in lista):
             return lista
         for pers in personas_aqui(p, lugar):
             if not (p.acompanante and p.acompanante["pid"] == pers["id"]):

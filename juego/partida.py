@@ -6,7 +6,7 @@ import time
 
 import pygame
 
-from . import genero, gente, inicio_personaje, registro, teclado
+from . import genero, gente, inicio_personaje, registro, sistemas, teclado
 from . import mundo as M
 from .combate import Combate
 from .conduccion import Conduccion
@@ -326,8 +326,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.naufragar(callar=True)
         self._reponer_veh_fuera()
         self._reponer_mis_vehiculos()
-        for _ in range(int(self.j.guardaespaldas)):
-            self.crear_aliado()
+        sistemas.aliados_reponer(self)
         if self.j.perro and self.mundo.tipo != "mar" and not self.j.perro_en_casa:
             self.crear_perro()
 
@@ -655,12 +654,12 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
     # ------------------------------------------------------------- guardado
     def a_dict(self):
         px, py = self.pos()
+        self.j.guardaespaldas = sistemas.aliados_apuntar(self)
         j = self.j.a_dict()
         j["x"], j["y"] = px, py
         j["mapa"] = self.mundo.id
         if self.mundo.tipo == "recinto":                         # en el pabellón o la galería no se queda nadie: la partida te deja en su puerta
             j["mapa"], j["x"], j["y"] = self.vuelta_arena()
-        j["guardaespaldas"] = sum(1 for p in self.personas if p.tipo == "aliado" and not p.muerto and not getattr(p, "de_banda", False))
         d = {"version": FORMATO, "jugador": j, "reloj": self.reloj, "dia": self.dia, "momento": time.time(),
              "fallos": dict(self.fallos), "decisiones": dict(self.decisiones), "saltadas": list(self.saltadas),
              "completadas": list(self.completadas), "lluvia": self.lluvia, "atracadas": self.atracadas,
@@ -2353,7 +2352,6 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
     def vehiculo_estado_txt(self, v):
         """Mayúsculas W al volante: cómo está el vehículo. Su estado, la velocidad, sus mejoras (el blindaje), el combustible
         y las averías. Antes iba todo en la V."""
-        from . import sistemas
         t = tr('{nombre}, a {int} kilómetros por hora, estado {int2} por ciento.').format(nombre=v.nombre, int=int(abs(v.vel) * 3.6), int2=int(100 * v.salud / v.salud_max))
         mejoras = sistemas.resumen(v)
         if mejoras:
@@ -2449,7 +2447,6 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         if self.cubierto and (j.veh or math.hypot(j.x - self.cubierto[0], j.y - self.cubierto[1]) > 0.8):
             self.dejar_cobertura()
         if self.acompanante:
-            from . import sistemas
             sistemas.paso_acompanante(self, dt)
         if self.j.quedadas or (getattr(self, "chofer", None) or {}).get("pareja"):      # con tu pareja de camino, aunque ya no haya quedada
             from . import encuentros
@@ -2658,7 +2655,6 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.dia_poder()                                         # los relevos, las venganzas y quien te vio y quiere cobrar (poder.py, 1.8.3)
         self.dia_politica()                                      # la campaña, el recuento, el pleno y lo de hoy en el periódico (politica.py, 1.8.3)
         self.dia_crimen_memoria()                                # se olvidan los rumores, conspiran las bandas, baja la vigilancia... (crimen_memoria.py)
-        from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
         self.rentas_decisiones()
@@ -2801,7 +2797,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                         aviso = self.mision_vehiculo_txt(m)      # antes de aceptarla: si te dan vehículo, si hay que traerlo o si puedes elegir
                         extra = __import__("juego.mision_al_entrar", fromlist=["x"]).anuncio_txt(self, m, aviso)     # según la opción: empezarla o elegir (1.8.4, foro)
                     elif j.veh and nuevo.tipo not in ("taller", "desguace", "casa", "carrera", "salida", "muelle"):
-                        extra = self.sis.ventanilla_comida.anuncio(nuevo)
+                        extra = self.sis.ventanilla_comida.anuncio(nuevo) or self.sis.negocios_mas.anuncio(nuevo)
                     elif nuevo.tipo == "salida":
                         extra = " " + self.pista_de_llegada(nuevo)
                     elif nuevo.tipo in ("muelle", "embarcadero", "estacion", "pesca"):

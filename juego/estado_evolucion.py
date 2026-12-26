@@ -175,6 +175,7 @@ class EstadoBandaViva(Estado):
               ("llamadas_hoy", "bv_llamadas_hoy", 0),
               ("momento", "bv_momento", -1),         # el último día en que hicisteis algo juntos
               ("opiniones", "bv_opiniones", []),     # lo último que han dicho de tus decisiones: [texto]
+              ("contigo", "bv_contigo", []),         # [{"id", "salud", "arma", "espera"}]: los que iban contigo al guardar (sistemas.py)
               ("chofer", "bv_chofer", {}))           # {"id", "hasta"}: quien conduce por ti hoy
 
 

@@ -933,8 +933,9 @@ def taberna(p, l):
             contratos.menu_contratos(p, l)
 
     def despedir():
-        n = sum(1 for e in p.personas if e.tipo == "aliado")
-        p.personas = [e for e in p.personas if e.tipo != "aliado"]
+        suyos = [e for e in p.personas if e.tipo == "aliado" and not getattr(e, "de_banda", False)]      # los de tu banda no son guardaespaldas: se quedan
+        n = len(suyos)
+        p.personas = [e for e in p.personas if e not in suyos]
         app.decir(tr("Despides a tus guardaespaldas.") if n else tr("No tienes guardaespaldas."), True)
     AY_DADOS = tr("Tiras dos dados contra la casa. Si sacas más, ganas lo apostado; si empatáis, lo recuperas; si sacas menos, lo pierdes.")
     ops = ([Opcion(tr('Tomar una copa: {precio} euros').format(precio=(p.precio('copa_bar', 6))), lambda: p.consumir("alcohol", de_inventario=False) if p.pagar(p.precio("copa_bar", 6)) else None, ayuda=tr("Alcohol: sube el ánimo, pero caminas torcido y apuntas peor."))] if p.modo_adulto() else []) + \
