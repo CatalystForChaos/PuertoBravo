@@ -16,6 +16,7 @@ import time
 
 import numpy as np
 from . import registro
+from .catalogo_sonidos import SIN_SITIO
 
 SR = 44100
 ITD_MAX = 28.0      # muestras de retardo máximo entre oídos
@@ -361,7 +362,7 @@ class Mezclador:
             opciones = self.tomas[nombre]
             muestra = self._azar_tomas.choice([k for k in opciones if k != self.ultima_toma.get(nombre)])
             self.ultima_toma[nombre] = muestra
-        if cat == "interfaz" and xy is None and not pan and isinstance(muestra, str) and muestra + "@estereo" in self.sonidos:
+        if xy is None and not pan and isinstance(muestra, str) and (cat == "interfaz" or muestra in SIN_SITIO) and muestra + "@estereo" in self.sonidos:
             muestra += "@estereo"                                # un aviso sin sitio, en estéreo como su archivo (issue 207, packs.py)
         c.muestra = muestra
         d = self.datos_tomas[muestra] if isinstance(muestra, tuple) else self.sonidos.get(muestra)

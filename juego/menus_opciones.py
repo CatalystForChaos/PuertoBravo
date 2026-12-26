@@ -376,7 +376,7 @@ def opciones(app, abrir=True, construir=False):
                   tr("Para quien oye por un solo oído o usa un solo auricular. Se pierde la sensación de izquierda y derecha: oriéntate con el radar, el escáner y el GPS hablado."),
                   al_cambiar=app.aplicar_volumenes),
             si_no("sonido_interfaz_estereo", tr("Sonidos de los menús y de los avisos en estéreo"),
-                  tr("Con sí, que es como viene, los sonidos de los menús, del móvil y de los avisos que no salen de ningún sitio del mundo suenan en estéreo si su archivo es estéreo, "
+                  tr("Con sí, que es como viene, los sonidos de los menús, del móvil, de los avisos y de dentro de los sitios, como el público de un concierto, que no salen de ningún sitio del mundo suenan en estéreo si su archivo es estéreo, "
                   "como en un pack de sonidos grabado así. Los sonidos que se colocan a tu alrededor (pasos, coches, disparos, lugares) siguen en mono, porque el juego los pone a la izquierda "
                   "o a la derecha. Con no, todo suena en mono, como antes. Los sonidos de serie ya son casi todos mono: se nota sobre todo con packs. Con el sonido mono encendido se oye todo igual por los dos oídos."),
                   al_cambiar=app.recargar_sonidos),

@@ -1158,11 +1158,22 @@ _ADULTOS = {"relaciones", "sustancias"}
 # Los grupos cuyos sonidos suenan como avisos, sin sitio en el mundo: con la opción «Sonidos de los menús y avisos en
 # estéreo» se guardan también en estéreo si su archivo lo es (issue 207, packs.py y audio.py).
 GRUPOS_INTERFAZ = ("avisos", "trabajo", "territorios", "linea")
+# Y los de dentro de un sitio, que te rodean: si suenan sin sitio en el mundo, también en estéreo; si se colocan, en mono.
+SIN_SITIO = frozenset((
+    "taller_ambiente", "carcel_ambiente", "astillero_ambiente", "recreativo_ambiente", "patio_carcel", "comedor_carcel", "taller_carcel",
+    "sala_juicio", "museo_sala", "publico_sala", "biblioteca_sala", "aula_clase", "planetario", "nave_iglesia", "ring_clandestino",
+    "aplausos", "aplausos_teatro", "abucheos", "risas_publico", "concierto_pop", "concierto_rock", "musica_clasica", "opera_aria",
+    "estadio_publico", "estadio_gol", "estadio_gol_rival", "estadio_ocasion", "estadio_pitos", "estadio_canticos", "puerta_entrar"))
 
 
 def es_de_interfaz(nombre):
     f = FICHAS.get(nombre)
     return bool(f) and _CLAVES[f[0]] in GRUPOS_INTERFAZ
+
+
+def admite_estereo(nombre):
+    """¿Se guarda también en estéreo, para cuando suena sin sitio en el mundo?"""
+    return nombre in SIN_SITIO or es_de_interfaz(nombre)
 
 
 def es_orientacion(nombre):
@@ -1216,7 +1227,7 @@ def clasificar(nombres):
     for s in nombres:
         if es_del_juego(s):
             grupos.setdefault(grupo_de(s), []).append(s)
-    return [(GRUPOS[k][0] if k < len(GRUPOS) else OTROS, sorted(set(v), key=lambda s: orden(nombre(s)))) for k, v in sorted(grupos.items())]
+    return [(GRUPOS[k][0] if k < len(GRUPOS) else OTROS, sorted(set(v), key=lambda s: (orden(nombre(s)), s))) for k, v in sorted(grupos.items())]
 
 
 def importantes(nombres):
