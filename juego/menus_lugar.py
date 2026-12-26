@@ -370,16 +370,6 @@ def opcion_pedir_carta(p, l):
     return [Opcion(tr("Pedir de la carta: algo de comer o de beber"), abrir, ayuda=tr("Lo que sirven aquí, con su precio. Cada cosa dice cuánta hambre y cuánta sed quita con la vida realista, y cuánta salud da."))]
 
 
-# Las protecciones que se venden en la armería además del chaleco están en los datos (vida.json, protecciones).
-def _proteccion(p, nombre, precio, tope):
-    if p.j.blindaje >= tope:
-        p.app.decir(tr("Ya llevas una protección igual o mejor, en perfecto estado."), True)
-    elif p.pagar(precio):
-        p.j.blindaje = float(tope)
-        p.son("dinero", cat="interfaz")
-        p.app.decir(tr('{nombre} puest[o|a]. Blindaje {tope}.').format(nombre=(nombre), tope=(tope)).replace("[o|a]", "a" if nombre.endswith("a") else "o"), True)
-
-
 def _comprar_walkman(p):
     o = next((x for x in p.datos["objetos"] if x["id"] == "walkman"), {"nombre": tr("Reproductor con auriculares"), "precio": 75, "desc": ""})
 
@@ -409,17 +399,12 @@ def _comprar_escaner(p):
 
 
 def _comprar_objeto(p, ident):
+    if ident == "chaleco":                                       # se lleva puesto (proteccion_piezas.py)
+        return p.sis.proteccion.opcion_chaleco()
     o = next(x for x in p.datos["objetos"] if x["id"] == ident)
 
     def f():
-        if ident == "chaleco":
-            if p.j.blindaje >= 100:
-                p.app.decir(tr("Ya llevas una protección igual o mejor, en perfecto estado."), True)
-            elif p.pagar(o["precio"]):
-                p.j.blindaje = 100.0
-                p.son("dinero", cat="interfaz")
-                p.app.decir(tr("Chaleco puesto. Blindaje 100."), True)
-        elif p.pagar(o["precio"]):
+        if p.pagar(o["precio"]):
             p.j.objetos[ident] = p.j.objetos.get(ident, 0) + 1
             p.son("dinero", cat="interfaz")
             p.app.decir(tr('{nombre} comprado. Tienes {v}.').format(nombre=(o['nombre']), v=(p.j.objetos[ident])), True)
@@ -430,8 +415,7 @@ def _comprar_objeto(p, ident):
             p.son("dinero", cat="interfaz")
             p.app.decir(tr('Compras {n}: {nombre}. Tienes {v}.').format(n=n, nombre=o['nombre'], v=p.j.objetos[ident]), True)
     return Opcion(lambda: tr('{nombre}: {precio} euros').format(nombre=(o['nombre']), precio=(o['precio'])), f,
-                  ayuda=o["desc"] + (" " + tr("Mayúsculas Intro compra varios de una vez: dices cuántos.") if ident != "chaleco" else ""),
-                  varios=None if ident == "chaleco" else varios)
+                  ayuda=o["desc"] + " " + tr("Mayúsculas Intro compra varios de una vez: dices cuántos."), varios=varios)
 
 
 def _casa(p, l):
@@ -778,10 +762,7 @@ def _armeria(p, l):
                 if not mio.get("ampliado") and a.get("cargador", 0) > 1:
                     lista.append(Opcion(tr('Cargador ampliado para {nombre}, de {cargador} a {int} balas: {int2} euros').format(nombre=(a['nombre']), cargador=(a['cargador']), int=(int(a['cargador'] * 1.5)), int2=(int(p.precio('cargador_ampliado', 600) * factor))), mejorar(a, "ampliado", p.precio("cargador_ampliado", 600)),
                                         ayuda=tr("Caben la mitad más de balas, así que recargas menos veces. Se pierde con el arma si te detienen.")))
-        lista.append(_comprar_objeto(p, "chaleco"))
-        for pr in p.datos.get("protecciones", []):
-            lista.append(Opcion(tr('{nombre}: {int} euros').format(nombre=(pr['nombre']), int=(int(pr['precio'] * factor))),
-                                (lambda pr=pr: _proteccion(p, pr["nombre"], int(pr["precio"] * factor), int(pr.get("blindaje", 100)))), ayuda=pr.get("desc", "")))
+        lista += p.sis.proteccion.opciones_armeria(factor, lambda: m.refrescar(False))      # chalecos, cascos y reparaciones (proteccion_piezas.py)
         lista.append(_comprar_objeto(p, "ganzua"))
         lista += __import__("juego.trucos_mundo", fromlist=["x"]).armeria(p, Opcion, comprar, factor, lambda: m.refrescar(False))      # las minas, el lanzallamas y el extintor (trucos)
         lista += p.sis.heridas.opciones_armeria(Opcion, factor, lambda: m.refrescar(False))      # munición especial (heridas.py, issue 143)

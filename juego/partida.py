@@ -1487,8 +1487,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         t = tr('Salud {int}').format(int=(int(j.salud)))
         if j.salud_max > 100:
             t += tr(' de {int}').format(int=(int(j.salud_max)))
-        if j.blindaje > 0:
-            t += tr(', blindaje {int}').format(int=(int(j.blindaje)))
+        t += self.sis.proteccion.estado_txt()                    # el blindaje y las prendas que están mal (proteccion_piezas.py)
         t += tr('. {dinero} euros').format(dinero=(j.dinero)) + (tr(' y {banco} en el banco. ').format(banco=(j.banco)) if j.banco else ". ")
         if j.pescado:
             t += tr('{len} capturas de pesca. ').format(len=(len(j.pescado)))

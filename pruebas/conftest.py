@@ -1,3 +1,4 @@
+import gc
 import os
 import shutil
 import sys
@@ -156,6 +157,7 @@ def app():
     menus_partidas.CARPETA = CARPETA_PARTIDAS                   # la carpeta de partidas vive en menus_partidas (issue 102)
     shutil.rmtree(rutas.data(CARPETA_PARTIDAS), ignore_errors=True)
     from juego.app import App
+    gc.collect()               # el juego de la prueba anterior, con sus sonidos: 350 megas que si no se acumulaban prueba tras prueba
     a = App(pruebas=True)
 
     def sin_red(url):                    # en las pruebas no se descarga nada: la ronda en inglés entraba en «instalar el modelo local» y bajaba gigas

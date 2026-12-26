@@ -672,7 +672,7 @@ class PoliciaGolpes:
         for ident in quitadas:
             del j.armas[ident]
         if not conserva:
-            j.blindaje = 0.0
+            self.sis.proteccion.perder()
         j.arma = "punos"
         veh_txt = "" if conserva else self._pd_requisar_vehiculo(v)
         a_salvo = conserva or self.oculto_esconde()

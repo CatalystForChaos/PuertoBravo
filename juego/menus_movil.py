@@ -290,8 +290,7 @@ def movil(p, aparato="movil", enchufe=None):
                 p.alimentar_perro()
             ops.append(Opcion(lambda: tr('Raciones de pienso para {perro}: {get}').format(perro=(j.perro), get=(j.objetos.get('pienso', 0))), dar_pienso,
                               ayuda=(desc_obj.get("pienso") or "") + " " + tr("Pulsa Intro para darle una ración, si está a tu lado.")))
-        ops.append(Opcion(tr('Blindaje: {int}').format(int=(int(j.blindaje))),
-                          ayuda=tr("Lo que aguanta tu chaleco o tu protección antes de que el daño te llegue a la salud. Se repone en la armería.")))
+        ops.append(p.sis.proteccion.opcion_inventario())         # el blindaje y, por piezas, cada prenda (proteccion_piezas.py)
         from . import mochila
         ops.append(Opcion(p.moc_txt() + tr(". Intro la abre"), lambda: mochila.menu_mochila(p),
                           ayuda=tr("Lo que llevas encima: objetos de valor encontrados o robados, y la mercancía. Se venden en las casas de empeños y se guardan en el armario de tus casas.")))

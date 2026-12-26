@@ -329,7 +329,7 @@ def enemigo(grupo, rng=random):
     """Lo que vale para un enemigo de un grupo de una misión: lo de su tipo («clase»), y por encima lo que el grupo diga.
 
     Un grupo sin tipo, como los de siempre (nombre, arma y salud), sigue valiendo igual. Devuelve un diccionario con
-    nombre, arma, salud, punteria, vehiculo (vacío, a pie), ocupantes, frases, voz y clase."""
+    nombre, arma, salud, punteria, vehiculo (vacío, a pie), ocupantes, frases, voz, clase y casco."""
     grupo = grupo or {}
     t = TIPOS.get(grupo.get("clase")) or {}
     armas = [a for a in (t.get("armas") or []) if a]
@@ -340,7 +340,8 @@ def enemigo(grupo, rng=random):
             "vehiculo": "" if grupo.get("a_pie") else str(grupo.get("vehiculo") or t.get("vehiculo") or ""),
             "ocupantes": int(_num(grupo.get("ocupantes", t.get("ocupantes")), 4, 1, 8)),
             "frases": _textos(grupo.get("frases")) or _textos(t.get("frases")),
-            "voz": grupo.get("voz") or t.get("voz") or "", "clase": grupo.get("clase") or ""}
+            "voz": grupo.get("voz") or t.get("voz") or "", "clase": grupo.get("clase") or "",
+            "casco": bool(t.get("casco"))}
 
 
 def grupo(clase, n=1, **serie):
@@ -356,6 +357,7 @@ def vestir(p, e, rng=random):
     p.punteria = float(e["punteria"])
     p.frases = list(e["frases"])
     p.clase = e["clase"]
+    p.de_casco = bool(e.get("casco"))                            # este tipo lleva casco (proteccion_piezas.py)
     if e["voz"] == "grave":
         p.tono = rng.uniform(0.78, 0.92)
     elif e["voz"] == "aguda":

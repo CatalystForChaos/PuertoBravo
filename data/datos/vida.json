@@ -98,8 +98,95 @@
     {"id": "gorra_atletico", "clase": "gorra", "nombre": "Gorra del Atlético Bravo", "precio": 20, "animo": 1, "aficion": true, "tiendas": ["ropa_pb", "boutique"], "desc": "Con el escudo del ancla en la visera. Para el sol de la grada."}
   ],
   "protecciones": [
-    {"id": "pechera", "nombre": "Pechera táctica", "precio": 1400, "blindaje": 150, "desc": "Placas rígidas por delante y por detrás, sobre el chaleco. Deja el blindaje en 150: aguanta la mitad más que el chaleco solo."},
-    {"id": "equipo_tactico", "nombre": "Equipo táctico completo", "precio": 2600, "blindaje": 200, "desc": "Pechera, hombreras, casco y protecciones de brazos y piernas. Deja el blindaje en 200, el doble que un chaleco. Pesa, pero aguanta."}
+    {"id": "chaleco_ligero", "nombre": "Chaleco ligero", "precio": 220, "blindaje": 55, "zona": "cuerpo", "absorbe": 70, "resto": 25, "peso": 1, "se_ve": true, "solo_piezas": true, "desc": "Fibra fina, sin placas. Aguanta poco, pero no pesa: para quien tiene que correr."},
+    {"id": "chaleco", "nombre": "Chaleco antibalas", "precio": 350, "blindaje": 100, "zona": "cuerpo", "resto": 40, "peso": 3, "se_ve": true, "desc": "El de siempre: aguanta bien y apenas se nota al andar."},
+    {"id": "chaleco_discreto", "nombre": "Chaleco discreto", "precio": 620, "blindaje": 75, "zona": "cuerpo", "resto": 30, "peso": 2, "solo_piezas": true, "desc": "Se lleva debajo de la camisa y nadie lo nota. Aguanta algo menos que el corriente y cuesta más."},
+    {"id": "pechera", "nombre": "Pechera táctica", "precio": 1400, "blindaje": 150, "zona": "cuerpo", "resto": 40, "peso": 7, "se_ve": true, "desc": "Placas rígidas por delante y por detrás, sobre el chaleco. Deja el blindaje en 150: aguanta la mitad más que el chaleco solo.", "desc_piezas": "Placas rígidas por delante y por detrás. Aguanta la mitad más que el chaleco corriente, pero pesa: te frena algo y te cansa antes."},
+    {"id": "chaleco_pesado", "nombre": "Chaleco pesado de placas", "precio": 2100, "blindaje": 220, "zona": "cuerpo", "resto": 50, "peso": 12, "se_ve": true, "solo_piezas": true, "desc": "Placas gruesas en el pecho, la espalda y los costados. Es lo que más aguanta, y lo que más frena y cansa. Con sigilo, se oye."},
+    {"id": "casco", "nombre": "Casco balístico", "precio": 650, "blindaje": 40, "zona": "cabeza", "resto": 8, "cabeza": 90, "peso": 1.5, "se_ve": true, "solo_piezas": true, "desc": "Para poco en general, pero quita casi todo el daño de más de un golpe en la cabeza."},
+    {"id": "gorra_reforzada", "nombre": "Gorra con refuerzo", "precio": 260, "blindaje": 15, "zona": "cabeza", "cabeza": 45, "peso": 0.3, "solo_piezas": true, "desc": "Una gorra corriente con una lámina dentro. Nadie la nota y ayuda algo en la cabeza, pero se rompe enseguida."},
+    {"id": "brazos", "nombre": "Protección de brazos", "precio": 320, "blindaje": 35, "zona": "brazos", "peso": 1.5, "solo_piezas": true, "desc": "Coderas y antebrazos rígidos, por debajo de la manga. Muchas veces evitan que un golpe en el brazo te estropee la puntería."},
+    {"id": "piernas", "nombre": "Protección de piernas", "precio": 380, "blindaje": 45, "zona": "piernas", "peso": 2.5, "se_ve": true, "solo_piezas": true, "desc": "Rodilleras, espinilleras y placas en los muslos. Muchas veces evitan que un golpe en la pierna te deje cojeando."},
+    {"id": "equipo_tactico", "nombre": "Equipo táctico completo", "precio": 2600, "blindaje": 200, "piezas": ["pechera", "casco", "brazos", "piernas"], "desc": "Pechera, hombreras, casco y protecciones de brazos y piernas. Deja el blindaje en 200, el doble que un chaleco. Pesa, pero aguanta.", "desc_piezas": "Todo de una vez, algo más barato que por separado."}
+  ],
+  "proteccion_piezas": [
+    {
+      "id": "general",
+      "para_pct": 80,
+      "resto_cuerpo": 40,
+      "herida_evita_pct": 75,
+      "avisa_pct": 35,
+      "reparar_pct": 60,
+      "reparar_min": 10,
+      "reparar_sin_perder": 2,
+      "reparar_pierde_pct": 10,
+      "reparar_suelo_pct": 40,
+      "reparar_conviene_pct": 60,
+      "peso_libre": 4,
+      "velocidad_kilo": 2,
+      "velocidad_suelo": 65,
+      "cansancio_kilo": 5,
+      "ruido_kilo": 0.15,
+      "peso_suave_pct": 50,
+      "policia_metros": 14,
+      "policia_pct": 10,
+      "policia_espera": 240,
+      "policia_vigila": 5,
+      "gente_metros": 7,
+      "gente_pct": 8,
+      "gente_espera": 180,
+      "gente_vigila": 1,
+      "vista_suave_pct": 40,
+      "casco_aguanta": 25,
+      "casco_para_pct": 50,
+      "casco_muchos_pct": 30,
+      "frases_rota": [
+        "{pieza}: ya no aguanta más."
+      ],
+      "frases_queda_poco": [
+        "{pieza}: le queda poco."
+      ],
+      "frases_conviene": [
+        "«Esto ya está muy remendado. Te conviene comprarte otra cosa», te dice el armero."
+      ],
+      "frases_policia": [
+        "Un agente te mira de arriba abajo y se detiene en lo que llevas puesto: {pieza}. Lo apunta en su libreta.",
+        "Desde la acera de enfrente, un agente se fija en lo que llevas puesto: {pieza}. Habla por la emisora sin quitarte ojo."
+      ],
+      "frases_gente": [
+        "Alguien se cambia de acera al verte así: {pieza}.",
+        "Dos personas cuchichean a tu paso: «¿Has visto lo que lleva puesto? ¿Adónde irá así?».",
+        "Una madre coge de la mano a su hijo y aprieta el paso al verte llegar."
+      ],
+      "frases_puerta": [
+        "En la puerta te paran: «Así no se entra. Quítate eso». Se refiere a esto: {pieza}. Te lo quitas desde el inventario, en el móvil."
+      ],
+      "frases_casco": [
+        "{nombre} lleva casco: le para una parte de cada golpe."
+      ],
+      "frases_casco_roto": [
+        "Le has roto el casco: {nombre} ya no lleva protección."
+      ],
+      "tipos_puerta": [
+        "banco",
+        "joyeria",
+        "casino",
+        "club",
+        "museo"
+      ],
+      "sonidos_poner": [
+        "proteccion_poner"
+      ],
+      "sonidos_rota": [
+        "proteccion_rota"
+      ],
+      "sonidos_reparar": [
+        "chapa_martillo"
+      ],
+      "sonidos_casco": [
+        "casco_rebota"
+      ]
+    }
   ],
   "jornadas": [
     {"id": "camarero", "nombre": "Jornada de camarero", "paga": 70, "salud": 0},

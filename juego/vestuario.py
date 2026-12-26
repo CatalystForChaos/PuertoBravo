@@ -184,8 +184,7 @@ def poner_prenda(p, pr):
         v["prendas"].append(j.ropa)
     txt = tr('Te pones {lower}.').format(lower=(pr['nombre'].lower()))
     tope = int(pr.get("blindaje", 0) or 0)
-    if tope and j.blindaje < tope:
-        j.blindaje = float(tope)
+    if p.sis.proteccion.refuerzos(tope):                         # los de la ropa (proteccion_piezas.py)
         txt += tr(' Lleva refuerzos: blindaje {tope}.').format(tope=(tope))
     return _despiste(p, txt)
 
