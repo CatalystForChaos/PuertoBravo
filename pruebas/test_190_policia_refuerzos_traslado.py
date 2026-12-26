@@ -141,7 +141,10 @@ def test_llevarlo_tu_a_comisaria_cobra_un_extra(robot, datos_de_serie):
     assert t["aviso"] is None and len(t["custodia"]) == 1                 # el aviso se cobra; él sigue contigo
     ganado = t["ganado"]
     # te sigue esposado
-    p.j.x += 10
+    x, y = p.pos()
+    dx, dy = next(d for d in ((1, 0), (-1, 0), (0, 1), (0, -1))             # por donde se pueda andar, sin nada en medio
+                  if all(p.mundo.transitable(x + d[0] * k, y + d[1] * k) for k in range(1, 11)))
+    p.j.x, p.j.y = x + 10 * dx, y + 10 * dy
     robot.frames(60)
     assert s.dist(*p.pos()) < 4
     # Intro junto al coche patrulla, traído hasta aquí, le mete detrás
