@@ -543,12 +543,6 @@ ESQUEMAS = {
         c("aficion", tr("Es del Atlético Bravo"), "si_no", tr("Con sí, va en el apartado del Atlético de la tienda y, puesto, se nota en el estadio y por la calle. Necesita la opción de la ropa del Atlético."), defecto=False),
         c("tiendas", tr("Tiendas de ropa que lo venden"), "refs", tr("Sin marcar ninguna, todas."), ref="lugar"),
         c("desc", tr("Descripción"), "largo", tr("La dice F1 en la tienda."))]},
-    "proteccion": {"titulo": tr("Protección de la armería"), "resumen": lambda d: tr('{get}: blindaje {get2}').format(get=(d.get('nombre', '?')), get2=(d.get('blindaje', '?'))), "campos": [
-        c("id", tr("Identificador"), req=True),
-        c("nombre", tr("Nombre"), req=True),
-        c("precio", tr("Precio"), "entero", req=True, minimo=0),
-        c("blindaje", tr("Blindaje en el que te deja"), "entero", tr("El chaleco deja 100."), req=True, minimo=1, maximo=400, defecto=150),
-        c("desc", tr("Descripción"), "largo")]},
     "jornada": {"titulo": tr("Jornada de trabajo"), "resumen": lambda d: tr('{get}: {get2} euros').format(get=(d.get('nombre', '?')), get2=(d.get('paga', '?'))), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Por ejemplo: Jornada de panadero. Sale en la oficina de empleo.")),
@@ -817,6 +811,7 @@ ESQUEMAS = {
         c("ocupantes", tr("Cuántos caben en el vehículo"), "entero", tr("Si el grupo es mayor, vienen en varios vehículos. En la policía, cuántos agentes se bajan de cada patrulla."), minimo=1, maximo=8, defecto=2,
           si=lambda d: d.get("vehiculo")),
         c("voz", tr("Voz"), "opcion", tr("El tono de sus gritos. Sin valor, cada uno la suya."), ops=[("grave", tr("Grave")), ("aguda", tr("Aguda"))]),
+        c("casco", tr("Lleva casco"), "si_no", tr("Para la mitad de cada golpe hasta que se le rompe, y se dice al verte. Se quita con la opción Enemigos con casco."), defecto=False),
         c("frases", tr("Frases que grita al verte"), "textos", tr("Una por línea. Las dice el lector, con su nombre delante. Lo que cambie según el protagonista sea él o ella va entre corchetes: A por [él|ella]."))]},
     "policia_nivel": {"titulo": tr("Policía de un nivel de búsqueda"), "resumen": lambda d: tr('Nivel {get}: {v}').format(get=(d.get('nivel', '?')), v=(', '.join(d.get('tipos') or []) or tr('sin tipos'))), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("El juego usa nivel_1, nivel_2, nivel_3, nivel_4 y nivel_5: con uno de esos cambias ese nivel.")),
@@ -1942,6 +1937,8 @@ from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso ca
 esquema_sucesos_entorno.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal; antes que el ámbito para que sus secciones también lo reciban)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_proteccion  # noqa: E402  (los chalecos, los cascos y las demás prendas de la armería, por piezas)
+esquema_proteccion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_calle_cielo  # noqa: E402  (los avisos a medias, el helicóptero que dispara, el cielo, los nombres de los peatones y cruzarte con quien conoces)
 esquema_calle_cielo.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)

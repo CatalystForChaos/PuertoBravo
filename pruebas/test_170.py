@@ -181,14 +181,13 @@ def test_complementos_y_ropa_con_refuerzos(robot):
 
 
 def test_protecciones_de_la_armeria(robot):
-    from juego import menus_juego as mj
     p = robot.nueva_partida()
+    p.cfg["proteccion_modo"] = "sencilla"                      # por piezas, en test_1810_proteccion.py
     p.j.dinero = 10000
-    pr = p.datos["protecciones"][0]
-    nombre, precio, tope = pr["nombre"], pr["precio"], pr["blindaje"]
-    mj._proteccion(p, nombre, precio, tope)
+    precio, tope = next((x["precio"], x["blindaje"]) for x in p.datos["protecciones"] if x["id"] == "pechera")
+    p.sis.proteccion.comprar("pechera", precio)
     assert p.j.blindaje == tope == 150 and p.j.dinero == 10000 - precio and "Pechera táctica puesta" in robot.dicho()
-    mj._proteccion(p, nombre, precio, tope)
+    p.sis.proteccion.comprar("pechera", precio)
     assert p.j.dinero == 10000 - precio                        # ya la llevas: no se cobra dos veces
 
 

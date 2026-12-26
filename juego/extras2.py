@@ -335,9 +335,9 @@ class Extras2:
     def dar_objeto_de_suceso(self, o):
         ficha = next((x for x in self.datos.get("objetos") or [] if isinstance(x, dict) and x.get("id") == o.item), {})
         if o.item == "chaleco":
-            self.j.blindaje = 100.0
-        else:
-            self.j.objetos[o.item] = self.j.objetos.get(o.item, 0) + o.cantidad
+            self.decir(self.sis.proteccion.dar_chaleco())        # se lleva puesto (proteccion_piezas.py)
+            return
+        self.j.objetos[o.item] = self.j.objetos.get(o.item, 0) + o.cantidad
         self.decir(tr("Te lo quedas: {nombre}. Tienes {n}.").format(nombre=ficha.get("nombre") or o.nombre, n=self.j.objetos.get(o.item, 1)))
 
     def sucesos_posibles(self):

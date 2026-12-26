@@ -55,12 +55,22 @@ from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .estado_reglas import EstadoAccionesLugar, EstadoSucesosFases
 from .estado_tiendas_casa import EstadoTiendasCasa
+from .estado_proteccion import EstadoProteccion
 from .subsistemas import Estado
 
 
 class Jugador:
     dinero = Cuenta("dinero")           # lo que llevas y lo del banco: números normales, pero cada cambio se puede oír (cuentas.py)
     banco = Cuenta("banco")
+
+    @property
+    def blindaje(self):
+        """Lo que aguanta la protección que llevas puesta, en total (estado_proteccion.py)."""
+        return self.proteccion.total()
+
+    @blindaje.setter
+    def blindaje(self, n):
+        self.proteccion.poner_total(n)
 
     def __init__(self):
         self.x = 0.0
@@ -265,7 +275,7 @@ class Jugador:
         self.bolsa_noticias = []     # las últimas noticias de la bolsa
         self.bolsa = {}
         self.gimnasio_dia = 0
-        self.blindaje = 0.0
+        self.proteccion = EstadoProteccion()     # las prendas de protección, puestas y quitadas (proteccion_piezas.py)
         self.dinero = 50
         self.armas = {"punos": {"cargador": 0, "reserva": 0}}
         self.arma = "punos"

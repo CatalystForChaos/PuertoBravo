@@ -1279,7 +1279,7 @@ class Misiones:
                 g["t_paso"] = 0.8
                 self.son("paso_npc", xy=(g["x"], g["y"]), ref=3, maxd=35, vol=1.0)
             cerca = min(cerca, math.hypot(g["x"] - x, g["y"] - y))
-        oido = (oido + (self.vs_olor_sigilo(ms, cerca, oido) if guardias_sig else 0.0)) * self.sis.marli.deteccion()      # oliendo mal, te huelen antes (vida_sigue.py); con el velo de Marli, te oyen más tarde
+        oido = (oido + self.sis.proteccion.ruido() + (self.vs_olor_sigilo(ms, cerca, oido) if guardias_sig else 0.0)) * self.sis.marli.deteccion()      # oliendo mal, te huelen antes (vida_sigue.py); con el velo de Marli, te oyen más tarde; y una protección pesada se oye
         ms["t_aviso"] = ms.get("t_aviso", 0.0) - dt
         ent = ms.get("sig_entrada")
         if ent is not None and not ms.get("sig_dentro") and l is not None and l.mapa == self.mundo.id and                 (math.hypot(ent[0] - x, ent[1] - y) <= 4 or math.hypot(l.x - x, l.y - y) <= 16):
@@ -1814,8 +1814,7 @@ class Misiones:
             if self.persona_social(pid):
                 self.sumar_afinidad(pid, n)
         if r.get("chaleco"):
-            self.j.blindaje = 100.0
-            self.decir(tr("Te pones un chaleco antibalas."))
+            self.decir(self.sis.proteccion.dar_chaleco())
         if karma_de(r):                                          # prestigio entre los vecinos, de -100 a 100 (issue 176)
             self.cambiar_ciudadania(karma_de(r))
         if r.get("barco"):

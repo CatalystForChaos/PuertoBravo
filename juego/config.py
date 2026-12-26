@@ -278,6 +278,11 @@ POR_DEFECTO = {
     "golpes_policia": True,        # asaltar el almacén de pruebas y emboscar el furgón de las pruebas (tratos_hampa.py)
     "heridas_zonas": True,         # dónde te dan: cabeza, pecho, brazo, pierna (heridas.py, issue 143)
     "hemorragia": "normal",        # hemorragias y shock: normal | suave | no (heridas.py)
+    "proteccion_modo": "piezas",   # chalecos, cascos y demás, cada uno con su zona, o un solo número: piezas | sencilla (proteccion_piezas.py, issue 312)
+    "proteccion_reparar": "desgaste",   # reparar la protección en la armería: desgaste (aguanta menos desde la tercera vez) | sin_desgaste | no
+    "proteccion_peso": "normal",   # lo que pesa la protección por piezas frena, cansa y hace ruido: normal | suave | no
+    "proteccion_vista": "normal",  # la policía y la gente se fijan en la protección que se ve: normal | suave | realista (y en algunos sitios no te dejan pasar) | no
+    "enemigos_casco": "algunos",   # enemigos con casco: algunos | muchos | no (proteccion_piezas.py)
     "silenciador_gasta": True,     # el silenciador se gasta (heridas.py)
     "municion_especial": True,     # munición perforante, expansiva y subsónica (heridas.py)
     "armas_a_la_vista": True,      # las armas largas no se esconden a pie (heridas.py)
@@ -1164,6 +1169,11 @@ OPCIONES = {
     "noquear": ["agresores", "todos", "no"],
     "noqueo_duracion": ["normal", "corto", "largo"],
     "hemorragia": ["normal", "suave", "no"],
+    "proteccion_modo": ["piezas", "sencilla"],
+    "proteccion_reparar": ["desgaste", "sin_desgaste", "no"],
+    "proteccion_peso": ["normal", "suave", "no"],
+    "proteccion_vista": ["normal", "suave", "realista", "no"],
+    "enemigos_casco": ["algunos", "muchos", "no"],
     "cuadro_windows": ["f2", "siempre", "no"],
     "contrato_boda": ["azar", "siempre", "no"],
     "atracos_noche": ["no", "a_veces", "a_menudo"],

@@ -589,6 +589,7 @@ class Combate:
         if self.sis.noqueo.al_golpe(p, dano, atropello):         # queda KO en vez de caer, o ya lo estaba (noqueo.py)
             return
         p.activo = True                                         # quien recibe un disparo deja de esperar: va a por ti
+        dano = self.sis.proteccion.casco_enemigo(p, dano, atropello)      # si lleva casco, le para una parte (proteccion_piezas.py)
         p.salud -= dano
         if p.salud <= 0:
             p.muerto = True
@@ -681,13 +682,9 @@ class Combate:
         if getattr(self, "cubierto", None):
             dano *= 0.3                                          # a cubierto te llega mucho menos
         antes = j.salud
-        if j.blindaje > 0:
-            abs_ = min(j.blindaje, dano * 0.8)
-            j.blindaje -= abs_
-            dano -= abs_
-            if j.blindaje <= 0:
-                self.decir(tr("El chaleco ya no aguanta más."), canal="combate", prioridad="urgente")
-        j.salud -= dano + self.sis.heridas.al_herido(dano, origen)      # dónde te dan y si sangra (heridas.py, issue 143)
+        zona = self.sis.heridas.zona_golpe(origen)               # dónde te dan (heridas.py): la prenda de esa zona para casi todo (proteccion_piezas.py)
+        dano = self.sis.proteccion.parar(dano, zona)
+        j.salud -= dano + self.sis.heridas.al_herido(dano, origen, zona=zona)      # y si sangra (heridas.py, issue 143)
         self.app.vibrar(min(1.0, 0.3 + dano / 40.0), 0.4, 220)
         if origen:
             self.son("dolor", vol=0.7)
@@ -1098,7 +1095,7 @@ class Combate:
                     continue
                 p.avisado = True
                 self.son("grito", xy=(p.x, p.y), vol=0.5, tono=0.8)
-                self.decir(tr('¡Un {nombre} te ha visto! {situar}. Pulsa Q para fijarlo.').format(nombre=(p.nombre), situar=(self.situar(p.x, p.y, tr('Está')))), canal="combate", prioridad="urgente")
+                self.decir(tr('¡Un {nombre} te ha visto! {situar}. Pulsa Q para fijarlo.').format(nombre=p.nombre + self.sis.proteccion.casco_txt(p), situar=(self.situar(p.x, p.y, tr('Está')))), canal="combate", prioridad="urgente")
             if getattr(p, "frases", None) and not getattr(p, "ha_gritado", False) and d < 32:      # los enemigos con frases gritan la suya al verte, de uno en uno
                 p.ha_gritado = True
                 if self.t - getattr(self, "t_frase_enemigo", -99.0) > 5.0:
@@ -1279,7 +1276,7 @@ class Combate:
         self.salir_arena()                                       # te sacan del pabellón: al hospital de la localidad del gimnasio
         h = self._reaparecer("hospital")
         j.salud = j.salud_max
-        j.blindaje = 0.0
+        self.sis.proteccion.perder()
         j.agachado = False
         self.pasar_horas(6)
         self.despejar_escena()                                   # seis horas después, lo de la pelea ya no está
@@ -1374,7 +1371,7 @@ class Combate:
         for ident in quitadas:
             del j.armas[ident]
         if todas and not conserva:
-            j.blindaje = 0.0
+            self.sis.proteccion.perder()
         j.arma = "punos"
         j.animo = max(0.0, j.animo - 15)
         j.reputacion = max(0.0, j.reputacion - 3)
