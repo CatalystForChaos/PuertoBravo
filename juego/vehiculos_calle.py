@@ -117,7 +117,7 @@ CLASES_SERIE = [
      "herida_pct": 40, "sonido": "golpe", "modelos": ["taxi_electrico", "coche_electrico"], "motores": ["motor_coche", "motor_deportivo"]},
     {"id": "moto", "nombre": tr("una moto"), "masa": 220, "largo": 2.2, "ancho": 0.9, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 2.2, "fractura_vel": 6, "fractura_pct": 55,
      "herida_pct": 50, "sonido": "golpe", "modelos": ["moto", "cross", "scooter", "quad", "buggy", "moto_rayo", "chopper", "trail", "ciclomotor",
-     "moto_electrica"], "motores": ["motor_moto", "motor_chopper", "motor_electrico"]},
+     "moto_electrica", "patrulla_moto", "patrulla_quad"], "motores": ["motor_moto", "motor_chopper", "motor_electrico"]},
     {"id": "bici", "nombre": tr("una bicicleta"), "masa": 90, "largo": 1.8, "ancho": 0.7, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 1.6, "fractura_vel": 5, "fractura_pct": 30,
      "herida_pct": 45, "sonido": "golpe", "modelos": ["bici"], "motores": ["motor_bici"]},
 ]

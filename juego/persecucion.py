@@ -59,7 +59,7 @@ AJ = Ajustes("policia_persecucion", {
     "jurisdiccion_seg": 10,
 }, {
     "colores": [tr("gris"), tr("azul"), tr("verde"), tr("granate"), tr("beige"), tr("naranja"), tr("marrón"), tr("burdeos"), tr("turquesa"), tr("gris plata")],
-    "radio_vehiculos": ["patrulla", "furgon_asalto"],
+    "radio_vehiculos": ["patrulla", "patrulla_moto", "patrulla_quad", "furgon_asalto"],
     "nombres_perro": [tr("Rayo"), tr("Tizón"), tr("Brisa"), tr("Sultán"), tr("Lúa"), tr("Trueno"), tr("Kira"), tr("Bruno"), tr("Niebla"), tr("Coco")],
     "tipos_especial": ["especial"],
     "nombres_especial": [tr("Furgón blindado de la Unidad Especial")],

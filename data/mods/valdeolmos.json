@@ -527,6 +527,9 @@
    },
    "trafico": 1,
    "peatones": 3,
+   "policia": {
+    "vehiculo": "cuatrimoto"
+   },
    "casetes": [
     [
      60,

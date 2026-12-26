@@ -758,6 +758,9 @@
    },
    "trafico": 2,
    "peatones": 4,
+   "policia": {
+    "vehiculo": "moto"
+   },
    "casetes": [
     [
      50,

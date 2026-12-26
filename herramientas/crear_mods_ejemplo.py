@@ -61,7 +61,7 @@ def costa_dorada():
     aeronave = primero(VEHICULOS, lambda v: v.get("vuela"))
     furgo = "furgoneta" if "furgoneta" in VEHICULOS else "utilitario"
     mapa = {
-        "id": "costa_dorada", "tipo": "pueblo", "nombre": "Costa Dorada", "trafico": 2, "peatones": 4,
+        "id": "costa_dorada", "tipo": "pueblo", "nombre": "Costa Dorada", "trafico": 2, "peatones": 4, "policia": {"vehiculo": "moto"},
         "avenidas": ["Avenida del Espigón", "Calle de las Redes", "Calle del Azafrán", "Avenida de los Naranjos", "Camino del Faro Viejo"],
         "calles": ["Paseo de la Costa", "Calle de la Lonja", "Calle del Mercado", "Carretera de Puerto Bravo"],
         "barrios": [
@@ -279,7 +279,7 @@ def valdeolmos():
     tractor = "tractor" if "tractor" in VEHICULOS else "utilitario"
     todo = "todoterreno" if "todoterreno" in VEHICULOS else "utilitario"
     mapa = {
-        "id": "valdeolmos", "tipo": "pueblo", "nombre": "Valdeolmos", "trafico": 1, "peatones": 3,
+        "id": "valdeolmos", "tipo": "pueblo", "nombre": "Valdeolmos", "trafico": 1, "peatones": 3, "policia": {"vehiculo": "cuatrimoto"},
         "avenidas": ["Camino de las Viñas", "Calle del Lagar", "Calle de la Vendimia", "Carretera de la Bodega"],
         "calles": ["Carretera de Puerto Bravo", "Calle de la Plaza", "Calle de los Olmos", "Camino del Río"],
         "barrios": [
