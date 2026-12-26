@@ -411,6 +411,9 @@ ESQUEMAS = {
         c("perfil_policia", tr("Cómo es la policía de aquí"), "objeto", tr("Opcional. Vacío, la policía de siempre. Con algo puesto, la localidad lleva un perfil de policía: "
           "cuántas patrullas, hasta qué nivel de búsqueda llega, lo que tarda, qué medios tiene, cómo se llama y qué pasa al cruzar a otra localidad con ella detrás. "
           "En el archivo del mod se guarda dentro de «policia», junto con si la hay."), sub="perfil_policia", junto_a="policia", si=lambda d: d.get("tipo") != "mar", grupo=tr("Policía")),
+        c("ambiente_general", tr("Ambiente general de la localidad"), "ref", tr("Opcional. Un sonido en bucle que suena más bajo debajo del de cada barrio: el viento de una sierra, el mar de una isla. "
+          "Calla en los barrios que ya tienen ese mismo sonido. Vacío, solo suena el de cada barrio."), ref="sonido", grupo=tr("Sonido")),
+        c("ambiente_general_volumen", tr("Volumen del ambiente general, por ciento"), "entero", tr("Respecto al del ambiente de los barrios. Vacío, 40."), minimo=1, maximo=100, grupo=tr("Sonido")),
         c("aparcados", tr("Hay coches aparcados"), "si_no", defecto=True, grupo=tr("Vida")),
         c("sucesos", tr("Sucesos callejeros que admite"), "refs", tr("Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. "
           "Cada jugador puede quitar además los que no quiera, en Opciones, La calle."), ref="suceso", si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),

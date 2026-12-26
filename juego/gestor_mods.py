@@ -61,6 +61,9 @@ def lineas_ficha(nombre):
     out = [tr("Autor: {quien}").format(quien=dato("autor"))] if dato("autor") else []
     if dato("voces"):
         out.append(tr("Voces hechas por {quien}").format(quien=dato("voces")))
+    if dato("licencia"):
+        out.append(tr("Licencia: {licencia}").format(licencia=dato("licencia")))
+    out += [tr("Créditos: {texto}").format(texto=t.strip()) for t in dato("creditos").splitlines() if t.strip()]
     if dato("version"):
         out.append(tr("Versión {version}").format(version=dato("version")))
     out.append(tr("Está desactivado") if nombre.lower().endswith(DESACTIVADO) else tr("Está activado"))

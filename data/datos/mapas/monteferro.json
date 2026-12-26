@@ -4,6 +4,8 @@
   "nombre": "Monteferro",
   "trafico": 5,
   "peatones": 6,
+  "ambiente_general": "amb_montana",
+  "ambiente_general_volumen": 40,
   "avenidas": ["Avenida de la Mina", "Calle del Carbón", "Avenida del Hierro", "Gran Vía de Monteferro", "Calle de los Barrenos", "Avenida de la Sierra", "Ronda de la Ladera"],
   "calles": ["Carretera de Villaseca", "Calle de la Fundición", "Calle del Sindicato", "Calle de la Estación", "Calle del Penal", "Carretera de Fuentefría"],
   "barrios": [

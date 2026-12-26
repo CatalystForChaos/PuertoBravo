@@ -148,7 +148,7 @@ SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectac
 SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
 # La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
-SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida")
+SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -895,7 +895,7 @@ def configurar_modulos(d):
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
-    from . import aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import ambiente_barrios, aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
@@ -1131,6 +1131,15 @@ def crear_mapas(datos):
     return mapas
 
 
+def ambiente_general(c):
+    """El fondo propio de una localidad, que suena debajo del de sus barrios (ambiente_barrios.py): (sonido o None, volumen de
+    0 a 1 respecto al de los barrios). En los datos el volumen va por ciento; si falta o no vale, el 40."""
+    nombre = c.get("ambiente_general")
+    v = c.get("ambiente_general_volumen", 40)
+    v = v if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100 else 40
+    return (nombre.strip() or None) if isinstance(nombre, str) else None, v / 100.0
+
+
 class Mundo:
     def __init__(self, c):
         if "ciudad" in c and "avenidas" not in c:
@@ -1152,6 +1161,7 @@ class Mundo:
         self.sucesos = [] if c.get("sin_sucesos") else c.get("sucesos") if isinstance(c.get("sucesos"), list) else None    # los sucesos callejeros que admite; None, todos
         self.peces_solo_locales = bool(c.get("peces_solo_locales"))      # pesca: solo peces con esta localidad en «mapas» (extras.py)
         self.nombre_objeto = c.get("nombre_objeto", tr("Cinta de casete"))
+        self.ambiente_general, self.ambiente_general_volumen = ambiente_general(c)
         self.nombre = c["nombre"]
         self.avenidas = c["avenidas"]
         self.calles = c["calles"]
@@ -1579,6 +1589,7 @@ class Mar(Mundo):
         self.perfil_policia = policia_mapa.perfil(False)
         self.policia = False
         self.nombre_objeto = c.get("nombre_objeto", tr("Botella con mensaje"))
+        self.ambiente_general, self.ambiente_general_volumen = ambiente_general(c)
         self.nombre = c["nombre"]
         self.avenidas = ["mar"]
         self.calles = ["mar"]
