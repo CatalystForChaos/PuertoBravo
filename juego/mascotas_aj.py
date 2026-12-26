@@ -10,6 +10,11 @@ from .ajustes import Ajustes
 AJ = Ajustes("mascotas_mas", {
     "enferma_pct": 2, "enferma_vacunado_pct": 0.5, "vacuna_dias": 60, "vacuna_precio": 60, "veterinario_precio": 90, "vigila_metros": 15,
     "gato_precio": 50, "gato_hambre_dia": 40, "gato_animo": 3, "gato_vinculo_caricia": 6, "gato_vinculo_comida": 4,
+    # el gato en casa: sus ganas de hacerte caso, los juegos, los trucos y los arañazos (gato_casa.py)
+    "gato_raciones_regalo": 2, "gato_ganas_base": 35, "gato_ganas_carino": 0.6, "gato_ganas_hambre": 0.3,
+    "gato_juegos_dia": 2, "gato_vinculo_juego": 5, "gato_animo_juego": 2, "gato_juego_minutos": 10,
+    "gato_lecciones_dia": 2, "gato_vinculo_leccion": 2, "gato_leccion_minutos": 15, "gato_animo_truco": 2,
+    "aranazo_vinculo": 15, "aranazo_pct": 35, "aranazo_salud": 2,
     # dónde vive cada animal y el vecino que los cuida
     "traslado_precio": 15, "vecino_precio": 20, "vecino_vinculo": 2,
     # los perros que guardan tus sitios
@@ -28,6 +33,14 @@ AJ = Ajustes("mascotas_mas", {
     "frases_cura": [tr("El veterinario cura a {perro} y le pone la vacuna. Vuelve a mover el rabo.")],
     "frases_gato_casa": [tr("{gato} sale a recibirte y se te enreda en las piernas.")],
     "frases_gato_esconde": [tr("{gato} no sale a recibirte: lleva días sin que le hagas caso.")],
+    "frases_gato_sin_comida": [tr("No te queda comida de gato, y {gato} te mira como si fuera culpa tuya. La venden en la protectora y en las tiendas donde hay pienso de perro.")],
+    "frases_gato_sin_hambre": [tr("{gato} huele el plato, te mira y se va: no tiene hambre.")],
+    "frases_gato_pasa": [tr("{gato} te mira, bosteza y se va a otro sitio."), tr("{gato} se tumba de espaldas a ti. Hoy no."),
+                         tr("{gato} se queda sentad{o}, moviendo solo la punta de la cola. Te ha entendido perfectamente.")],
+    "frases_gato_harto": [tr("{gato} ya ha tenido bastantes lecciones por hoy. Mañana más.")],
+    "frases_gato_aprende": [tr("¡Se lo sabe! Desde ahora puedes pedirle el truco: {truco}. Si le apetece.")],
+    "frases_gato_arana": [tr("{gato} te bufa y te suelta un zarpazo. No es más que un arañazo, pero el mensaje está claro: lleva días sin que le hagas caso.")],
+    "frases_gato_bufa": [tr("{gato} te bufa y se aparta. Dale de comer y dale tiempo.")],
     "nombres_vecino": [tr("la señora Remedios, tu vecina"), tr("el señor Tomás, tu vecino"), tr("Nuria, la vecina del tercero"), tr("Julián, el vecino del bajo")],
     "frases_traslado": [tr("{animal} se muda a {casa}. Ahora vive allí.")],
     "frases_traslado_solo": [tr("{animal} vivía en {antes}, que ya no es para ti: l{o} llevas a {casa}, y ahora vive allí.")],
@@ -48,6 +61,8 @@ AJ = Ajustes("mascotas_mas", {
     "frases_vecino": [tr("{vecino} se ocupará de tus animales: comida, agua y un paseo cada día, también si estás fuera o en prisión.")],
     "frases_vecino_deja": [tr("{vecino} deja de cuidar a tus animales: no le ha llegado el pago de hoy.")],
     "frases_vecino_enfermo": [tr("{vecino} te escribe: {animal} está mal. Habría que llevarl{o} al veterinario de la protectora.")],
-}, cero=("enferma_pct", "enferma_vacunado_pct", "gato_animo", "traslado_precio", "vecino_precio", "vecino_vinculo", "guarda_base", "guarda_por_proteccion",
+}, cero=("enferma_pct", "enferma_vacunado_pct", "gato_animo", "gato_raciones_regalo", "gato_ganas_base", "gato_ganas_carino", "gato_ganas_hambre", "gato_juegos_dia", "gato_vinculo_juego",
+         "gato_animo_juego", "gato_juego_minutos", "gato_lecciones_dia", "gato_vinculo_leccion", "gato_leccion_minutos", "gato_animo_truco", "aranazo_vinculo",
+         "aranazo_pct", "aranazo_salud", "traslado_precio", "vecino_precio", "vecino_vinculo", "guarda_base", "guarda_por_proteccion",
          "guarda_por_adiestra", "guarda_por_perro", "hiere_pct", "mata_pct", "mata_fiero_pct", "herida_min", "herida_max", "salud_guarda", "guardian_hambre_dia",
          "barrio_por_proteccion", "sede_por_proteccion"))

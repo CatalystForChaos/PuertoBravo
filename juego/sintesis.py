@@ -34,6 +34,7 @@ from .sintesis_monte import _sonidos_monte  # noqa: F401
 from .sintesis_cuidados import _sonidos_cuidados  # noqa: F401
 from .sintesis_granja import _sonidos_granja  # noqa: F401
 from .sintesis_viaje_casa import _sonidos_viaje_casa  # noqa: F401
+from .sintesis_gato import _sonidos_gato  # noqa: F401
 
 VERSION_CACHE = 78
 
@@ -1083,6 +1084,7 @@ def generar(semilla=7):
     S.update(_sonidos_cuidados())                               # el peine, el secador, el zurcido y la ropa que se dona (1.8.9)
     S.update(_sonidos_granja())                                 # la granja, el monte y el litoral: el corral, las colmenas, el heno... (1.8.9)
     S.update(_sonidos_viaje_casa())                             # la carretera, las tareas de casa, los hermanos, las criptas y los avisos del móvil
+    S.update(_sonidos_gato())                                   # tu gato: ronronea, bufa y juega
     return S
 
 

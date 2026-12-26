@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import antiguo_dueno, decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, perfil_juego, vida_honrada
+from . import antiguo_dueno, decisiones_pendientes, gato_casa, menus_campo, menus_clasificaciones, menus_gestion_locales, perfil_juego, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -290,6 +290,7 @@ def movil(p, aparato="movil", enchufe=None):
                 p.alimentar_perro()
             ops.append(Opcion(lambda: tr('Raciones de pienso para {perro}: {get}').format(perro=(j.perro), get=(j.objetos.get('pienso', 0))), dar_pienso,
                               ayuda=(desc_obj.get("pienso") or "") + " " + tr("Pulsa Intro para darle una ración, si está a tu lado.")))
+        ops += gato_casa.opciones_inventario(p)                  # la comida de tu gato (gato_casa.py)
         ops.append(Opcion(tr('Blindaje: {int}').format(int=(int(j.blindaje))),
                           ayuda=tr("Lo que aguanta tu chaleco o tu protección antes de que el daño te llegue a la salud. Se repone en la armería.")))
         from . import mochila

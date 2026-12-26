@@ -711,6 +711,48 @@
       "gato_animo": 3,
       "gato_vinculo_caricia": 6,
       "gato_vinculo_comida": 4,
+      "gato_raciones_regalo": 2,
+      "gato_ganas_base": 35,
+      "gato_ganas_carino": 0.6,
+      "gato_ganas_hambre": 0.3,
+      "gato_juegos_dia": 2,
+      "gato_vinculo_juego": 5,
+      "gato_animo_juego": 2,
+      "gato_juego_minutos": 10,
+      "gato_lecciones_dia": 2,
+      "gato_vinculo_leccion": 2,
+      "gato_leccion_minutos": 15,
+      "gato_animo_truco": 2,
+      "aranazo_vinculo": 15,
+      "aranazo_pct": 35,
+      "aranazo_salud": 2,
+      "traslado_precio": 15,
+      "vecino_precio": 20,
+      "vecino_vinculo": 2,
+      "guarda_base": 30,
+      "guarda_por_proteccion": 5,
+      "guarda_por_adiestra": 0.2,
+      "guarda_por_perro": 10,
+      "guarda_max": 95,
+      "guarda_fiero": 1.3,
+      "guarda_ladra": 0.7,
+      "muerde_fuerza": 4,
+      "hiere_pct": 60,
+      "mata_fuerza": 8,
+      "mata_pct": 8,
+      "mata_fiero_pct": 20,
+      "herida_min": 5,
+      "herida_max": 25,
+      "salud_guarda": 30,
+      "guardian_hambre_dia": 30,
+      "hambre_max": 85,
+      "guardian_confianza": 60,
+      "barrio_por_proteccion": 1.5,
+      "sede_por_proteccion": 3,
+      "rastreo_metros": 150,
+      "rastreo_fino": 1.5,
+      "rastreo_herido_salud": 40,
+      "rastreo_perdido_metros": 40,
       "nombres_gato": [
         "Mishi",
         "Canela",
@@ -740,33 +782,29 @@
       "frases_gato_esconde": [
         "{gato} no sale a recibirte: lleva días sin que le hagas caso."
       ],
-      "traslado_precio": 15,
-      "vecino_precio": 20,
-      "vecino_vinculo": 2,
-      "guarda_base": 30,
-      "guarda_por_proteccion": 5,
-      "guarda_por_adiestra": 0.2,
-      "guarda_por_perro": 10,
-      "guarda_max": 95,
-      "guarda_fiero": 1.3,
-      "guarda_ladra": 0.7,
-      "muerde_fuerza": 4,
-      "hiere_pct": 60,
-      "mata_fuerza": 8,
-      "mata_pct": 8,
-      "mata_fiero_pct": 20,
-      "herida_min": 5,
-      "herida_max": 25,
-      "salud_guarda": 30,
-      "guardian_hambre_dia": 30,
-      "hambre_max": 85,
-      "guardian_confianza": 60,
-      "barrio_por_proteccion": 1.5,
-      "sede_por_proteccion": 3,
-      "rastreo_metros": 150,
-      "rastreo_fino": 1.5,
-      "rastreo_herido_salud": 40,
-      "rastreo_perdido_metros": 40,
+      "frases_gato_sin_comida": [
+        "No te queda comida de gato, y {gato} te mira como si fuera culpa tuya. La venden en la protectora y en las tiendas donde hay pienso de perro."
+      ],
+      "frases_gato_sin_hambre": [
+        "{gato} huele el plato, te mira y se va: no tiene hambre."
+      ],
+      "frases_gato_pasa": [
+        "{gato} te mira, bosteza y se va a otro sitio.",
+        "{gato} se tumba de espaldas a ti. Hoy no.",
+        "{gato} se queda sentad{o}, moviendo solo la punta de la cola. Te ha entendido perfectamente."
+      ],
+      "frases_gato_harto": [
+        "{gato} ya ha tenido bastantes lecciones por hoy. Mañana más."
+      ],
+      "frases_gato_aprende": [
+        "¡Se lo sabe! Desde ahora puedes pedirle el truco: {truco}. Si le apetece."
+      ],
+      "frases_gato_arana": [
+        "{gato} te bufa y te suelta un zarpazo. No es más que un arañazo, pero el mensaje está claro: lleva días sin que le hagas caso."
+      ],
+      "frases_gato_bufa": [
+        "{gato} te bufa y se aparta. Dale de comer y dale tiempo."
+      ],
       "nombres_vecino": [
         "la señora Remedios, tu vecina",
         "el señor Tomás, tu vecino",
@@ -829,6 +867,90 @@
       ],
       "frases_vecino_enfermo": [
         "{vecino} te escribe: {animal} está mal. Habría que llevarl{o} al veterinario de la protectora."
+      ]
+    }
+  ],
+  "juegos_gato": [
+    {
+      "id": "cuerda",
+      "nombre": "Con una cuerda",
+      "desc": "La arrastras por el suelo, despacio y a tirones.",
+      "sonido": "gato_juega",
+      "frases": [
+        "Arrastras la cuerda por el suelo. {gato} se agazapa, menea el trasero y salta encima. La cuerda no tenía nada que hacer.",
+        "{gato} persigue la cuerda por toda la casa, derrapa en la esquina y vuelve a por más."
+      ],
+      "frases_pasa": [
+        "Mueves la cuerda un buen rato. {gato} mira la cuerda, te mira a ti y se lame una pata."
+      ]
+    },
+    {
+      "id": "cascabel",
+      "nombre": "Con un ratón de cascabel",
+      "desc": "Lo lanzas y lo busca. Devolvértelo es otra cosa.",
+      "sonido": "gato_juega",
+      "frases": [
+        "Lanzas el ratón de cascabel. {gato} sale disparad{o}, lo caza y lo mete debajo del sofá. Lo sacas tú, claro.",
+        "{gato} se tumba de lado con el ratón entre las patas y lo patea sin piedad."
+      ],
+      "frases_pasa": [
+        "Lanzas el ratón. {gato} lo ve pasar. Si lo quieres, ve tú a por él."
+      ]
+    },
+    {
+      "id": "caja",
+      "nombre": "Con una caja de cartón",
+      "desc": "Una caja vacía. No hace falta más.",
+      "sonido": "gato_juega",
+      "frases": [
+        "Dejas una caja en el suelo. {gato} se mete dentro y ataca todo lo que pasa por delante: hoy, tu mano.",
+        "{gato} da una vuelta alrededor de la caja, entra y ya no es una caja: es su castillo."
+      ],
+      "frases_pasa": [
+        "Dejas la caja abierta. {gato} se sienta al lado, no dentro. Solo para que lo sepas."
+      ]
+    }
+  ],
+  "trucos_gato": [
+    {
+      "id": "sentarse",
+      "nombre": "Sentarse",
+      "desc": "El más fácil: ya sabe sentarse, falta que lo haga cuando se lo pides.",
+      "leccion": 34,
+      "sonido": "mascota_gato",
+      "frases_leccion": [
+        "Le enseñas un trocito de comida por encima de la cabeza. {gato} se sienta para no perderlo de vista."
+      ],
+      "frases_hace": [
+        "{gato} se sienta, muy dign{o}, como si la idea hubiera sido suya.",
+        "{gato} se sienta y espera su premio. Lo del truco era un intercambio."
+      ]
+    },
+    {
+      "id": "chocar",
+      "nombre": "Chocar la pata",
+      "desc": "Le ofreces la palma y te da con la pata.",
+      "leccion": 25,
+      "sonido": "gato_juega",
+      "frases_leccion": [
+        "Le acercas la palma abierta. {gato} la toca con la pata, por si se come."
+      ],
+      "frases_hace": [
+        "Pones la palma. {gato} levanta la pata y te la choca, sin sacar las uñas. Casi."
+      ]
+    },
+    {
+      "id": "venir",
+      "nombre": "Venir cuando le llamas",
+      "desc": "El más difícil para un gato: venir porque se lo pides tú.",
+      "leccion": 20,
+      "sonido": "gato_juega",
+      "frases_leccion": [
+        "Le llamas desde la otra punta de la casa, agitando la comida. Primero asoma la cabeza; luego, todo lo demás."
+      ],
+      "frases_hace": [
+        "Le llamas. Silencio. Y luego, patitas por el pasillo: {gato} llega y se sienta sobre tu pie.",
+        "Le llamas y viene. Un gato. Nadie te va a creer."
       ]
     }
   ],

@@ -193,6 +193,18 @@ _NUMEROS["mascotas_mas"] = {
     "rastreo_metros": (tr("Metros que rastrea un perro de olfato 5 sin adiestrar"), "", 1, 5000), "rastreo_fino": (tr("Veces más lejos con más alcance"), "", 1, 5),
     "rastreo_herido_salud": (tr("Salud por debajo de la que uno de los tuyos cuenta como herido"), "", 0, 100),
     "rastreo_perdido_metros": (tr("Metros desde los que uno de los tuyos se ha quedado atrás"), "", 1, 1000)}
+_NUMEROS["mascotas_mas"].update({
+    "gato_raciones_regalo": (tr("Raciones que te dan al adoptar un gato"), "", 0, 100),
+    "gato_ganas_base": (tr("Las ganas que tiene el gato de hacerte caso, de base"), _PCT, 0, 100),
+    "gato_ganas_carino": (tr("Lo que suma cada punto de cariño a sus ganas"), "", 0, 5), "gato_ganas_hambre": (tr("Lo que le quita cada punto de hambre"), "", 0, 5),
+    "gato_juegos_dia": (tr("Juegos al día que cuentan"), "", 0, 50), "gato_vinculo_juego": (tr("Cariño por jugar con él"), "", 0, 100),
+    "gato_animo_juego": (tr("Ánimo por jugar con él"), "", 0, 50), "gato_juego_minutos": (tr("Minutos que dura un juego"), "", 0, 600),
+    "gato_lecciones_dia": (tr("Lecciones de trucos al día"), "", 0, 50), "gato_vinculo_leccion": (tr("Cariño por una lección"), "", 0, 100),
+    "gato_leccion_minutos": (tr("Minutos que dura una lección"), "", 0, 600), "gato_animo_truco": (tr("Ánimo la primera vez del día que hace un truco"), "", 0, 50),
+    "aranazo_vinculo": (tr("Cariño por debajo del que puede arañarte"), tr("Sin comer del todo también puede. 0 para que solo sea por hambre."), 0, 100),
+    "aranazo_pct": (tr("Probabilidad de que no se deje tocar si está muy descuidado"), _PCT, 0, 100),
+    "aranazo_salud": (tr("Salud que quita un arañazo"), tr("Nunca tumba al jugador."), 0, 50),
+})
 _NUMEROS["desgaste"] = {
     "por_disparo_suave": (tr("Suciedad por disparo, en suave"), "", 0, 100), "por_disparo_realista": (tr("En realista"), "", 0, 100), "aviso": (tr("Limpieza por debajo de la que se avisa"), "", 0, 100),
     "punteria_sucia": (tr("Puntería de menos con el arma sucia del todo"), tr("En tanto por uno."), 0, 1), "limpiar_precio": (tr("Precio de limpiar cada arma en una armería"), "", 0, 10000),
@@ -770,6 +782,16 @@ ESQUEMAS["material_aficion"] = {"titulo": tr("Lo que pide una afición"), "resum
     c("objeto", tr("El objeto que pide"), "ref", tr("Un objeto de tienda. Para que se pueda comprar, ponlo en lo que vende alguna tienda."), ref="objeto", req=True),
     c("gasta", tr("Se gasta uno en cada rato"), "si_no", tr("Sí para lo que se acaba, como las pinturas o las semillas; no para lo que dura, como la guitarra.")),
     c("sonido", tr("Sonido al practicar"), "ref", tr("Sin valor, sin sonido."), ref="sonido")]}
+_FRASES_GATO = tr("Una por línea; se dice una al azar. {gato} es su nombre y {o} acaba en o si es macho y en a si es hembra.")
+ESQUEMAS["juego_gato"] = {"titulo": tr("Juego con el gato"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre, como sale en el menú"), req=True, ayuda=tr("Con una cuerda, con una caja...")), c("desc", tr("Lo que dice F1"), "largo"),
+    c("sonido", tr("Sonido"), "ref", tr("Sin valor, el del gato que juega."), ref="sonido"),
+    c("frases", tr("Lo que pasa si juega"), "textos", _FRASES_GATO), c("frases_pasa", tr("Lo que pasa si no le apetece"), "textos", _FRASES_GATO)]}
+ESQUEMAS["truco_gato"] = {"titulo": tr("Truco del gato"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+    c("id", tr("Identificador"), req=True, ayuda=tr("No lo cambies: con él se guarda lo que lleva aprendido.")), c("nombre", tr("Nombre del truco"), req=True), c("desc", tr("Lo que dice F1"), "largo"),
+    c("leccion", tr("Lo que aprende en cada lección en la que colabora"), "entero", tr("Por ciento. Con 100, a la primera; con 20, en cinco."), minimo=1, maximo=100, defecto=34),
+    c("sonido", tr("Sonido al hacerlo"), "ref", tr("Sin valor, un maullido."), ref="sonido"),
+    c("frases_leccion", tr("Lo que pasa en una lección"), "textos", _FRASES_GATO), c("frases_hace", tr("Lo que pasa cuando lo hace"), "textos", _FRASES_GATO)]}
 ESQUEMAS["enfermedad"] = {"titulo": tr("Enfermedad"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre, con su artículo"), req=True, ayuda=tr("Como se dice: el resfriado, la gripe.")),
     c("sintoma", tr("Lo que notas al empezar"), "largo"),
@@ -1053,7 +1075,8 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("seguridad_privada", _TITULOS["seguridad_privada"], "ajuste_seguridad_privada"),
              ("niveles_seguridad", tr("La seguridad contratada: los escalones"), "nivel_seguridad"),
              ("habilidades_mas", _TITULOS["habilidades_mas"], "ajuste_habilidades_mas"), ("talentos", tr("Los talentos de las habilidades"), "talento"),
-             ("mascotas_mas", _TITULOS["mascotas_mas"], "ajuste_mascotas_mas"), ("desgaste", _TITULOS["desgaste"], "ajuste_desgaste"),
+             ("mascotas_mas", _TITULOS["mascotas_mas"], "ajuste_mascotas_mas"), ("juegos_gato", tr("Los juegos con el gato"), "juego_gato"),
+             ("trucos_gato", tr("Los trucos del gato"), "truco_gato"), ("desgaste", _TITULOS["desgaste"], "ajuste_desgaste"),
              ("mercado_vivo", _TITULOS["mercado_vivo"], "ajuste_mercado_vivo"), ("negocios_vida", _TITULOS["negocios_vida"], "ajuste_negocios_vida"),
              ("especialidades_negocio", tr("Las especialidades de los negocios"), "especialidad_negocio"),
              ("mundo_abierto", _TITULOS["mundo_abierto"], "ajuste_mundo_abierto"), ("aperturas", tr("Lo que abre cada localidad"), "apertura"),

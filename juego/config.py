@@ -649,6 +649,9 @@ POR_DEFECTO = {
     "perros_max": 3,               # cuántos perros puedes tener: 3, 1 o 6 (perros_guardia.py)
     "perros_guardan": "normal",    # tus perros guardan tus sitios: normal, fiero, ladra o no (perros_guardia.py)
     "perro_rastreo": "normal",     # tu perro rastrea a personas: normal, fino o no (perros_guardia.py)
+    "gato_comida": "racion",       # dar de comer a tu gato gasta una ración comprada (racion) o siempre hay en casa (siempre) (gato_casa.py)
+    "gato_trucos": "normal",       # enseñarle trucos a tu gato: normal, listo (aprende enseguida) o no (gato_casa.py)
+    "gato_aranazo": "normal",      # si está muy descuidado, tu gato puede arañarte (normal), solo bufa o no (gato_casa.py)
     "vecino_animales": True,       # un vecino de confianza cuida de tus animales (mascotas_hogar.py)
     # la vida social del foro (1.8.3, social_foro.py y sus módulos)
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
@@ -998,6 +1001,9 @@ OPCIONES = {
     "perro_defensa": ["guardianes", "todos", "no"],
     "perro_adiestramiento": ["normal", "rapido", "lento", "sin"],
     "animales_traslado": ["preguntar", "solo"],
+    "gato_comida": ["racion", "siempre"],
+    "gato_trucos": ["normal", "listo", "no"],
+    "gato_aranazo": ["normal", "bufa", "no"],
     "perros_max": [3, 1, 6],
     "perros_guardan": ["normal", "fiero", "ladra", "no"],
     "perro_rastreo": ["normal", "fino", "no"],
