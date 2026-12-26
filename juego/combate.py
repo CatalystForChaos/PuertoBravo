@@ -1157,6 +1157,8 @@ class Combate:
                 self.son(a["sonido"], xy=(p.x, p.y), ref=4)
                 if self.amen_esquivado(p):                       # te has agachado a tiempo: el golpe pasa por encima (amenazas.py)
                     continue
+                if self.sis.ventanillas.para_golpe(p, a):        # vas en un vehículo: la chapa, o la marcha, te protegen (ventanillas.py)
+                    continue
                 if random.random() < 0.7 * self.sis.marli.esquiva():      # El Instinto del Superviviente (marli.py)
                     self.danar_jugador(a["dano"] * 0.5, (p.x, p.y))
                 continue

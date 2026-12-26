@@ -532,6 +532,7 @@ POR_DEFECTO = {
     "pregunta_ayuda": True,        # Mayúsculas F1, pregúntale al juego (novatos.py)
     "ritmo_necesidades": "suave",  # lo deprisa que suben el hambre, la sed y el sueño: suave | muy_suave | realista (necesidades.py)
     "ventanillas_amortiguar": "normal",   # con ellas subidas, la calle se oye: no | poco | normal | mucho
+    "golpes_vehiculo": "realista",       # los golpes a mano contra quien va en un vehículo: realista | suave | antes (ventanillas.py)
     "desarmar": "normal",          # con los puños, la E le quita el arma a quien te ataca: normal | facil | dificil | no (desarme.py)
     "noquear": "agresores",        # con los puños, el golpe que tumba deja KO: agresores | todos | no (noqueo.py)
     "noqueo_duracion": "normal",   # cuánto dura el KO: normal | corto | largo (noqueo.py)
@@ -1136,6 +1137,7 @@ OPCIONES = {
     "piloto_avisos": ["todo", "barrios", "nada"],
     "noticias_a_pie": ["movil", "auriculares"],
     "ventanillas_amortiguar": ["no", "poco", "normal", "mucho"],
+    "golpes_vehiculo": ["realista", "suave", "antes"],
     "elecciones_votar": ["todo", "votar", "no"],
     "ir_al_bano": ["sin_apuros", "realista", "no"],
     "ritmo_necesidades": ["suave", "muy_suave", "realista"],

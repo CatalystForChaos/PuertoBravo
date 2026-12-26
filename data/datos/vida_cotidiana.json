@@ -160,6 +160,11 @@
       "amortiguar_poco": 0.4,
       "amortiguar_normal": 0.7,
       "amortiguar_mucho": 1,
+      "golpe_kmh": 20,
+      "golpe_bajada_pct": 50,
+      "golpe_abierto_pct": 80,
+      "golpe_chapa": 0.3,
+      "golpe_suave": 0.4,
       "armas_pesadas": [
         "subfusil",
         "fusil",
@@ -204,6 +209,9 @@
       ],
       "frases_hablar_lejos": [
         "Junto al coche no hay nadie con quien hablar."
+      ],
+      "frases_golpe_chapa": [
+        "Con las ventanillas subidas no te alcanzan: los golpes se los lleva la chapa."
       ]
     }
   ],
