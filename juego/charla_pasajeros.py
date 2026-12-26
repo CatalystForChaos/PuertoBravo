@@ -188,15 +188,29 @@ class CharlaPasajeros(Subsistema):
         p.app.decir(texto, True)
         return texto
 
-    def contar_policia(self, ident):
+    def _opciones_policia(self, f):
+        """Contar un dato en la comisaría: una opción o, con antecedentes y eligiendo cada vez, dos."""
+        dinero = tr("Te dan una recompensa y los vecinos te aprecian algo más. Se cuenta una vez.")
+        servicio = tr("Con antecedentes, en vez de recompensa cuenta como un servicio a la comunidad: acorta el más grave. Los vecinos te aprecian algo más. Se cuenta una vez.")
+        i, r = f["id"], f.get("resumen", "")
+        if self._servicio() and self.p.cfg["charla_antecedentes"] == "elegir":
+            return [Opcion(tr("Contar a la policía lo que oíste, por tus antecedentes: {r}").format(r=r), lambda: self.contar_policia(i, True), callado=True, ayuda=servicio),
+                    Opcion(tr("Contar a la policía lo que oíste, por la recompensa: {r}").format(r=r), lambda: self.contar_policia(i, False), callado=True, ayuda=dinero)]
+        return [Opcion(tr("Contar a la policía lo que oíste: {r}").format(r=r), lambda: self.contar_policia(i), callado=True, ayuda=servicio if self._servicio() else dinero)]
+
+    def _servicio(self, elegido=None):
+        """¿Lo que cuentas a la policía va a tus antecedentes? Lo dice la opción o, si eliges cada vez, lo que hayas elegido."""
+        modo = self.p.cfg["charla_antecedentes"]
+        return bool(self.p.hon_antecedentes()) and modo != "recompensa" and (modo != "elegir" or elegido is not False)
+
+    def contar_policia(self, ident, servicio=None):
         p = self.p
         f = VH.ficha("pistas", ident)
         if f is None or not self.gastar(ident):
             return None
         p.cambiar_ciudadania(AJ("policia_prestigio"))
-        v = p.hon_antecedentes()
-        if v:                                                    # con antecedentes, en vez del dinero, un servicio a la comunidad
-            a = v[0]
+        if self._servicio(servicio):                             # con antecedentes, en vez del dinero, un servicio a la comunidad
+            a = p.hon_antecedentes()[0]
             a["c"] = max(p.dia, a["c"] - honrado.AJ.entero("servicio_quita"))
             p.j.stats["servicios_comunidad"] = p.j.stats.get("servicios_comunidad", 0) + 1
             resto = a["c"] - p.dia
@@ -222,10 +236,7 @@ class CharlaPasajeros(Subsistema):
                            ayuda=tr("Un dato que oíste trabajando. Con él ganas más a menudo que a ciegas, pero no siempre: quizá ya lo han arreglado. Se usa una vez."))
                     for f in self.pistas("casino")]
         if l.tipo == "comisaria":
-            return [Opcion(tr("Contar a la policía lo que oíste: {r}").format(r=f.get("resumen", "")), (lambda i=f["id"]: self.contar_policia(i)), callado=True,
-                           ayuda=tr("Te dan una recompensa y los vecinos te aprecian algo más. Se cuenta una vez.") if not self.p.hon_antecedentes() else
-                           tr("Con antecedentes, en vez de recompensa cuenta como un servicio a la comunidad: acorta el más grave. Los vecinos te aprecian algo más. Se cuenta una vez."))
-                    for f in self.pistas("policia")]
+            return [o for f in self.pistas("policia") for o in self._opciones_policia(f)]
         return []
 
     _DONDE = {"casino": tr("Sirve en el casino."), "policia": tr("Se cuenta en una comisaría, por una recompensa."),

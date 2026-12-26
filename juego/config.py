@@ -308,6 +308,7 @@ POR_DEFECTO = {
     "marli_reloj": "agenda",       # el reloj sigue a la historia de Marli: agenda | siempre | no (marli_historia.py)
     "plantilla_oficina": "normal",  # la Oficina de Empleo manda gente a tus negocios: normal | suave | dura | no (plantilla_oficina.py)
     "licitaciones": "normal",      # concursos grandes para tu empresa: normal | limpias | duras | no (licitaciones.py)
+    "charla_antecedentes": "servicio",      # lo que cuentas a la policía si tienes antecedentes: servicio | elegir | recompensa (charla_pasajeros.py)
     "charla_pasajeros": "normal",  # lo que se oye de taxista o de repartidor: normal | pocas | muchas | no (charla_pasajeros.py)
     "puesto_mercado": True,        # tu puesto en el mercado y tu equipo (puesto_mercado.py)
     "reloj_sistema": True,         # con el día de tiempo real, el reloj del juego va con la hora del ordenador (tiempo_real.py)
@@ -1190,6 +1191,7 @@ OPCIONES = {
     "marli_reloj": ["agenda", "siempre", "no"],            # el reloj en la historia de Marli (marli_historia.py)
     "plantilla_oficina": ["normal", "suave", "dura", "no"],      # la gente de la Oficina de Empleo (plantilla_oficina.py)
     "licitaciones": ["normal", "limpias", "duras", "no"],        # los concursos de tu empresa (licitaciones.py)
+    "charla_antecedentes": ["servicio", "elegir", "recompensa"],
     "charla_pasajeros": ["normal", "pocas", "muchas", "no"],     # lo que se oye trabajando (charla_pasajeros.py)
     "rescates_graves": ["normal", "facil", "dificil", "no"],      # los rescates graves (emergencias.py)
     "juicios_orales": ["normal", "facil", "dificil", "no"],       # los juicios orales (juicios_orales.py)

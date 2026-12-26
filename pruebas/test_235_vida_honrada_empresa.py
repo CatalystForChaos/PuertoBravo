@@ -485,6 +485,20 @@ def test_con_antecedentes_lo_que_cuentas_en_la_comisaria_es_un_servicio_a_la_com
     assert p.reloj - reloj < 60                                    # sin las cuatro horas del parque
 
 
+def test_con_antecedentes_se_elige_entre_el_servicio_y_la_recompensa(robot, datos_de_serie):
+    p = _p(robot, charla_antecedentes="elegir")
+    p.hon_antecedente(3, "un atraco")
+    a = p.hon_antecedentes()[0]
+    p.sis.charla_pasajeros.dar_pista("policia_almacen")
+    fin, dinero = a["c"], p.j.dinero
+    _entrar(robot, p, "comisaria")
+    assert sum(str(o.texto).startswith("Contar a la policía lo que oíste, por") for o in robot.app.pila[-1].opciones) == 2
+    elegir(robot, "Contar a la policía lo que oíste, por la recompensa")
+    assert a["c"] == fin and p.j.dinero > dinero
+    p.cfg["charla_antecedentes"] = "recompensa"
+    assert not p.sis.charla_pasajeros._servicio()
+
+
 def test_con_la_charla_apagada_se_viaja_en_silencio(robot):
     p = _p(robot, charla_pasajeros="no")
     al_juego(robot)
