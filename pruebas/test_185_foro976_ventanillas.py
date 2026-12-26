@@ -266,12 +266,14 @@ def _pandillero_encima(p, v):
 def _golpes(robot, p, v, n=60, vel=0.0):
     """Le lanzan n golpes seguidos: lo que baja tu salud y la del vehículo."""
     q = _pandillero_encima(p, v)
-    p.j.salud, v.salud, v.ardiendo = 100000.0, v.salud_max, -1.0
+    tuyo = suyo = 0.0
     for _ in range(n):
+        p.j.salud, v.salud, v.ardiendo = 1000.0, v.salud_max, -1.0
         q.x, q.y, q.t_disparo, v.vel = v.x + 1.5, v.y, 0.0, vel
         p.actualizar_personas(0.01)
-        v.salud = max(v.salud, v.salud_max * 0.5) if vel else v.salud
-    return 100000.0 - p.j.salud, v.salud_max - v.salud
+        tuyo += 1000.0 - p.j.salud
+        suyo += v.salud_max - v.salud
+    return tuyo, suyo
 
 
 def test_dentro_del_coche_los_golpes_se_los_lleva_la_chapa(robot, monkeypatch):
