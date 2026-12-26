@@ -218,7 +218,7 @@ def radios_policia(p):
 def despiste_total(p, n):
     """Los segundos sin que te vean que hacen falta para perder a la policía con el nivel de búsqueda n."""
     base = (9 + 4 * n) if p.j.veh else (7 + 3 * n)
-    return base * (2.0 if p.t < getattr(p, "t_represalia", -1.0) else 1.0)
+    return base * (2.0 if p.t < getattr(p, "t_represalia", -1.0) else 1.0) * p.sis.alarma_golpes.factor_despiste()      # tras un botín grande, más (alarma_golpes.py)
 
 
 class Tactica:

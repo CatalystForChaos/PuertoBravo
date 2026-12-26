@@ -484,6 +484,7 @@ class Extras2:
     def empezar_atraco_banco(self, l, golpe=None):
         caja = self.caja_de_local(l) or {"dinero": random.randint(7000, 13000), "guardias": 5, "busqueda": 4}
         self.atracadas["banco:" + l.id] = self.dia
+        self.sis.alarma_golpes.empezar(l)                        # cuánto costará despistar a la policía con este botín (alarma_golpes.py)
         if not golpe:
             self.cm_suceso("atraco_banco", lugar=l)              # pruebas, rumores, grupos y vigilancia (crimen_memoria.py)
         n = max(1, int(caja["guardias"]) or 5)
@@ -515,7 +516,7 @@ class Extras2:
         rng = random.Random(f"caja:{self.j.semilla}:{self.dia}:{getattr(l, 'id', l)}")
         c = dict(c, dinero=rng.randint(c["minimo"], c["maximo"]))
         c["enemigos"] = [{"n": c["guardias"], "clase": c["guardia"]}] if c["guardias"] and c["guardia"] else []
-        return c
+        return self.sis.alarma_golpes.caja(c, getattr(l, "tipo", l))      # con la opción, más botín y más búsqueda (alarma_golpes.py)
 
     def empezar_encargo_coche(self, l):
         from . import desguace

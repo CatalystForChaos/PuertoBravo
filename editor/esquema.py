@@ -1879,6 +1879,8 @@ from . import esquema_policia_golpes  # noqa: E402  (1.8.4, issue 90: la policí
 esquema_policia_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_suplantacion  # noqa: E402  (1.8.4, foro: el disfraz de policía y la placa de un agente muerto, con la búsqueda especial)
 esquema_suplantacion.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_alarma_golpes  # noqa: E402  (la alarma y el botín de los atracos)
+esquema_alarma_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_caos  # noqa: E402  (1.8.4, issue 92: el caos: destrozar vehículos y atacar a la gente, con sus consecuencias)
 esquema_caos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_portatil  # noqa: E402  (1.8.4: el ordenador portátil: números, frases, reparto de las aplicaciones, modelos y tiendas)

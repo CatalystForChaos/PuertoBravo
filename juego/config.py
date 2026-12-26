@@ -556,6 +556,8 @@ POR_DEFECTO = {
     "policia_golpes": "detener",   # en los golpes, la policía intenta detenerte: detener | como_antes (1.8.4, issue 90, policia_golpes.py)
     "redadas_agencia": "normal",   # redadas sorpresa en agencias clandestinas como El Purgatorio: normal | frecuentes | nunca (contratos.py)
     "golpes_condenas": "normales", # dureza del castigo si te cogen en un golpe: normales | blandas | duras
+    "golpes_alarma": "como_ahora",   # cuándo se entera la policía de un atraco: como_ahora | margen (cuanto más limpio, más tarda) | sin_margen (alarma_golpes.py)
+    "golpes_botin": "como_ahora",    # lo que hay en las cajas, y lo dura que es la búsqueda: como_ahora | alto | muy_alto (alarma_golpes.py)
     "disfraz_policia": "normal",   # el disfraz de policía de las tiendas de ropa: normal | suave | atentos | no (1.8.4, foro, suplantacion.py)
     "placa_policia": "normal",     # coger la placa de un agente muerto y usarla: normal | creible | dudosa | no (1.8.4, foro)
     "placa_busqueda": "normal",    # la búsqueda especial cuando se descubre la placa robada: normal | suave | dura (1.8.4, foro)
@@ -923,6 +925,8 @@ OPCIONES = {
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "calle_ausencia": ["acecho", "retirar", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
+    "golpes_alarma": ["como_ahora", "margen", "sin_margen"],
+    "golpes_botin": ["como_ahora", "alto", "muy_alto"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],
     "placa_policia": ["normal", "creible", "dudosa", "no"],
     "placa_busqueda": ["normal", "suave", "dura"],

@@ -56,6 +56,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "avisos_voz",      # hablar menos y decir antes lo que importa
            "descarga_obra",      # descargar los materiales en tu obra con la X
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida",      # la calle, la policía y el cielo
+           "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 
 _CLASES = []
