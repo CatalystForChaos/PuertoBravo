@@ -265,4 +265,4 @@ def pytest_unconfigure(config):
     (código 3221225477) aunque todas las pruebas hayan pasado: le pasaba a test_187_radio_recuerda en la CI."""
     for hilo in threading.enumerate():
         if hilo is not threading.main_thread() and hilo.is_alive():
-            hilo.join(timeout=10)
+            hilo.join(timeout=60)                      # con el equipo cargado, una pieza puede tardar más de diez segundos
