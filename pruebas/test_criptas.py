@@ -275,6 +275,7 @@ def test_las_trampas_en_dicho_se_dicen_y_en_no_no_hay(robot, monkeypatch):
 def test_con_tu_perro_dice_por_donde_se_pasa_y_siguiendolo_no_salta_ninguna(robot, monkeypatch):
     p = partida(robot, dinero=5000)
     _sitios(monkeypatch, p, vigilante_pct=0)
+    CR.AJ.n["perro_hallazgo"] = 0                          # con dos piezas se sube antes de la última trampa
     _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=0, trampa_pct=100)
     l = _ir(robot, p, "cementerio", 10)
     assert not p.sis.criptas.compania_posible()

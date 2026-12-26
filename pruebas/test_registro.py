@@ -280,6 +280,8 @@ def test_menu_del_registro(con_registro):
     for k in range(len(m.opciones) - 1):
         m.i = k
         robot.tecla(pygame.K_RETURN)
+        while app.pila[-1] is not m:                                 # la que abre su propio menú (el informe) vuelve a este
+            app.cerrar(app.pila[-1])
     dicho = robot.dicho()
     assert os.path.basename(carpeta) in dicho and "cinco últimas sesiones" in dicho and "Comprímela en un ZIP" in dicho
     assert "GitHub" in dicho and "Mastodon" in dicho and "No contiene nada de lo que escribes" in dicho and "Marca añadida" in dicho
