@@ -174,7 +174,7 @@ QUÉ SONIDO SALE DE DÓNDE
   cohete.flac: rocket_01.ogg, de 50 cc0 sci fi sfx. Dura 1,00 segundos.
   comer.flac: crunch.5.ogg, de 7 eating crunches. Dura 0,61 segundos.
   compartimento.flac: drawer_close.wav, de various sound effects. Dura 0,50 segundos.
-  cripta_gas.flac: steam hisses - Marker #3.wav, de steam release sounds. Dura 0,85 segundos.
+  cripta_gas.flac: steam hisses - Marker #3.wav, de steam release sounds. Mezclada con steam hisses - Marker #5, de steam release sounds. Dura 1,26 segundos.
   cripta_losa_cae.flac: bfh1_rock_breaking_02.ogg, de 75 CC0 breaking, falling, hit SFX. Mezclada con impactPlate_heavy_001, de Impact Sounds, de Kenney; bfh1_rock_falling_01, de 75 CC0 breaking, falling, hit SFX. Dura 1,00 segundos.
   cristal.flac: bfh1_glass_breaking_03.ogg, de 75 CC0 breaking, falling, hit SFX. Dura 0,59 segundos.
   curar.flac: Chime_Confirm.mp3, de Chimey UI sounds. Dura 0,97 segundos.

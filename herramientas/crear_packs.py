@@ -392,7 +392,8 @@ EXTRA = {
     # detrás del mostrador y los locales que tomas (issue 55): la campanilla de la puerta y las llaves del local
     "campanilla_tienda": ("C100", "bell_01", {"dur": 0.9}), "llaves_local": ("@100-cc0-metal-and-wood-sfx", "100-CC0-wood-metal-SFX/keys_01", {"dur": 1.0}),
     # el gas de las criptas y la protección por piezas (1.8.10). El gato y las historias van con el sonido del juego
-    "cripta_gas": ("@steam-release-sounds", "steam_hisses/steam hisses - Marker #3", {"dur": 1.6, "entrada": 0.15, "fundido": 0.5, "hi": 5000}),
+    "cripta_gas": ("@steam-release-sounds", "steam_hisses/steam hisses - Marker #3", {"dur": 0.85, "entrada": 0.15, "fundido": 0.4, "hi": 5000,
+                    "mezcla": [("@steam-release-sounds", "steam_hisses/steam hisses - Marker #5", {"dur": 1.1, "entrada": 0.3, "fundido": 0.5, "hi": 5000}, 0.45, 0.8)]}),
     "proteccion_poner": ("RK", "clothBelt2", {"hi": 7000, "mezcla": [("RK", "cloth4", {"hi": 6000}, 0.4, 0.8), ("@fantasy-weapons-and-apparel-sfx-library", "weapons-apparel/sfx/belt-buckle-01", {}, 0.95, 0.8)]}),
     "proteccion_rota": ("K", "impactPlate_heavy_002", {"dur": 0.45, "mezcla": [("K", "impactPlank_medium_002", {}, 0.04, 0.9), ("K", "impactWood_light_001", {}, 0.42, 0.4)]}),
     "casco_rebota": ("K", "impactPlate_medium_001", {"dur": 0.4, "fundido": 0.2}),
