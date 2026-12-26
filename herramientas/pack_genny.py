@@ -1785,6 +1785,23 @@ r("restaurar_frotar", [sfx("noise", dur=0.2, color="pink", at=t, gain=0.5, fx=[b
 r("restaurar_rompe", [sfx("noise", dur=0.12, color="pink", gain=0.4, fx=[bp(1400, 1.0)]), sfx("wood_crack", size=0.1, seed=529, at=0.1, fx=[lp(4000)]), nota("glass", "A5", 0.2, at=0.34, vel=0.5, gain=0.3), nota("glass", "E5", 0.2, at=0.45, vel=0.4, gain=0.25)],
   fx=[lp(4200)], dur=0.6)
 
+# Lo de la 1.8.10: el gas de las criptas, las historias, la protección y el gato en casa.
+r("cripta_gas", [sfx("noise", dur=1.6, color="pink", gain=0.8, fx=[bp(2000, 0.8), trem(2.3, 0.4), fade(0.18, 0.5)]),
+                 sfx("noise", dur=1.6, color="pink", gain=0.4, fx=[bp(600, 0.8), fade(0.2, 0.5)])]
+  + [sfx("bubble", seed=540 + i, at=t, gain=0.5, fx=[tono(-10), lp(1200)]) for i, t in enumerate((0.35, 0.62, 0.98))], fx=[lp(3600)], dur=1.6)
+r("historia_paso", [sfx("paper", action="turn", seed=543, gain=0.6), nota("marimba", "G4", 0.3, at=0.36, vel=0.6), nota("marimba", "C5", 0.4, at=0.55, vel=0.55)], dur=1.1)
+r("proteccion_poner", [sfx("static", dur=0.34, seed=544, gain=0.45, fx=[bp(2400, 0.7), fade(0.03, 0.06)]), sfx("cloth", dur=0.5, weight=0.9, seed=545, at=0.35),
+                       sfx("knock", count=1, surface="wood", force=0.4, seed=546, at=0.85, gain=0.4, fx=[lp(900)]), sfx("switch", state="on", seed=547, at=1.0, gain=0.7)], fx=[lp(5000)], dur=1.25)
+r("proteccion_rota", [sfx("punch", seed=548, gain=0.8, fx=[lp(1800)]), sfx("wood_crack", size=0.3, seed=549, at=0.06, fx=[lp(4200)])]
+  + [sfx("knock", count=1, surface="wood", force=0.4, seed=550 + i, at=t, gain=0.35, fx=[bp(1500, 0.8)]) for i, t in enumerate((0.4, 0.55, 0.66))], fx=[lp(5000)], dur=0.95)
+r("casco_rebota", [sfx("knock", count=1, surface="wood", force=0.9, seed=553, fx=[lp(2600)]), nota("marimba", "A4", 0.25, vel=0.7, gain=0.45)], fx=[lp(4500)], dur=0.45)
+r("gato_ronronea", [sfx("noise", dur=2.2, color="brown", gain=0.9, fx=[bp(170, 0.7), trem(25.0, 0.9), trem(0.9, 0.35), fade(0.12, 0.15)]),
+                    sfx("tone", freq=98, dur=2.2, wave="triangle", gain=0.3, fx=[trem(25.0, 0.9), trem(0.9, 0.35), fade(0.12, 0.15)])], fx=[lp(1600)], dur=2.2)
+r("gato_bufa", [sfx("noise", dur=0.45, color="white", gain=0.7, fx=[bp(2800, 0.6), fade(0.03, 0.2)]), sfx("noise", dur=0.4, color="pink", gain=0.4, fx=[bp(500, 1.0), trem(38.0, 0.7), fade(0.04, 0.18)]),
+                sfx("noise", dur=0.12, color="pink", at=0.6, gain=0.7, fx=[bp(2000, 0.8), fade(0.04, 0.05)])], fx=[lp(5200)], dur=0.9)
+r("gato_juega", [sfx("knock", count=1, surface="wood", force=0.3, seed=560 + i, at=t, gain=0.5, fx=[lp(1100)]) for i, t in enumerate((0.03, 0.115, 0.2, 0.285, 0.37, 0.62))]
+  + [nota("celesta", n, 0.15, at=t, vel=0.45, gain=g) for n, t, g in (("D7", 0.63, 0.5), ("G7", 0.75, 0.38), ("D7", 0.84, 0.4), ("F7", 0.98, 0.28), ("D7", 1.1, 0.2))], fx=[lp(5300)], dur=1.6)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.
