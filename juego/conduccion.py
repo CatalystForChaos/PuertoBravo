@@ -928,6 +928,9 @@ class Conduccion:
             objetivo = tope
         else:
             objetivo = min(mo["vel_max"] * 0.85, 21.0) if prisa else min(mo["vel_max"] * 0.6, 14.0)
+            entierro = None if prisa else self.sis.coche_funebre.tope_piloto(v)     # con el ataúd dentro, al paso del cortejo (coche_funebre.py)
+            if entierro is not None:
+                objetivo = min(objetivo, entierro)
         quien = self.chofer["nombre"].split(",")[0] if self.chofer_conduce() else tr("El piloto")
         el_piloto = tr('el piloto') if quien in ('El piloto', tr('El piloto')) else quien
         estado = (prisa, salta, carrera_sin_parar)

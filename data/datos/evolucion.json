@@ -10833,7 +10833,7 @@
       "vel_calma": 12,
       "vel_lluvia": 9,
       "radio": 22,
-      "plazo_base": 45,
+      "plazo_base": 60,
       "plazo_metro": 0.12,
       "misa_seg": 14,
       "casa_seg": 6,
@@ -10844,6 +10844,7 @@
       "aviso_seg": 6,
       "exigente_pct": 150,
       "tranquilo_pct": 50,
+      "tranquilo_plazo_pct": 150,
       "tarde_pct": 30,
       "calma_min_pct": 30,
       "irse_resta": 25,
@@ -10900,6 +10901,9 @@
       "frases_frenazo": [
         "El ataúd se desliza dentro. Detrás, alguien de la familia se lleva la mano a la boca.",
         "Un frenazo con el ataúd dentro. Por el retrovisor ves que la familia se mira."
+      ],
+      "frases_velocidad": [
+        "Para que el cortejo no te pierda, no pases de {kmh} kilómetros por hora."
       ],
       "frases_rapido": [
         "Vas demasiado deprisa: los coches de la familia se quedan atrás. Levanta el pie.",

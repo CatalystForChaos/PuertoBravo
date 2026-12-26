@@ -35,6 +35,7 @@ _NUMEROS = {
         "aviso_seg": (tr("Segundos como poco entre dos quejas de la familia"), _SEG, 0, 120),
         "exigente_pct": (tr("Lo que pesa cada brusquedad con la opción exigente"), _PCT, 0, 500),
         "tranquilo_pct": (tr("Lo que pesa con la opción sin apurarte"), _PCT, 0, 500),
+        "tranquilo_plazo_pct": (tr("Tiempo para llegar con la opción sin apurarte"), _PCT, 100, 500),
         "tarde_pct": (tr("Lo que se descuenta por llegar tarde"), _PCT, 0, 100), "calma_min_pct": (tr("Lo menos que se cobra, por mala que sea la calma"), _PCT, 0, 100),
         "irse_resta": (tr("Calma que quita irse antes de que acabe el funeral"), "", 0, 100),
         "atasco_pct": (tr("Probabilidad de un atasco"), _PCT, 0, 100), "obra_pct": (tr("Probabilidad de una calle cortada por obras"), _PCT, 0, 100),
