@@ -317,3 +317,17 @@ def test_al_llegar_y_al_bajarse_no_queda_nada_sonando(robot):
     robot.frames(10)
     assert all(c.fin for c in canales)
     assert vj.entorno.pasos == [] and vj.entorno.coche is None
+
+
+def test_un_animal_en_asfalto_pide_frenar_segun_el_limite_y_no_a_paso_de_burra(robot, ajustes, monkeypatch):
+    """En una nacional de 90, un jabalí pide 45 y no 30; en tierra, lo que digan los datos."""
+    p = partida(robot)
+    vj = _viaje(robot, p, elementos=[])
+    jabali = {"tipo": "animal", "firme": "", "peso": 1, "velocidad": 30, "texto": "¡Un jabalí a {metros}! Frena por debajo de {vel}."}
+    monkeypatch.setattr(CV.C, "sucesos", lambda datos: [jabali])
+    vj.km, vj.km_suceso = 5.0, 5.0
+    vj._sucesos(vj.tramo())
+    assert vj.suceso["vel"] == 45 and "por debajo de 45" in robot.dicho()
+    vj.suceso, vj.km_suceso = None, vj.km
+    vj._sucesos(dict(vj.tramo(), firme="tierra", limite=40))
+    assert vj.suceso["vel"] == 30

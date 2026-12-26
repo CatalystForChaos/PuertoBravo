@@ -29,6 +29,7 @@
       "dano_frontal": 45,
       "suceso_cada_km": 10,
       "suceso_aviso": 0.4,
+      "suceso_asfalto_pct": 50,
       "aviso_lejos": 2.0,
       "aviso_cerca": 0.5,
       "vel_parada": 35,

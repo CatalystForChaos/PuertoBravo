@@ -429,6 +429,7 @@ POR_DEFECTO = {
     "acciones_lugar": True,        # las acciones de los sitios escritas en los datos y en los mods (acciones_lugar.py)
     "reglas_mundo": True,          # las reglas del mundo de los datos y los mods: cuándo, si, qué pasa (reglas.py, issues 146 a 148)
     "familia_prota": True,         # tu familia: madre, hermanos y primos en los pueblos (familia_prota.py, issue 141)
+    "alquiler_oficio_dias": True,  # el taxi y la grúa alquilados con sus llaves se pagan cada medianoche (taxi_alquilado.py)
     "alquileres": True,            # alquilar coche, bici, scooter o moto de agua (alquileres.py, issue 141)
     "metas_vida": "semana",        # metas de vida y resumen: semana | estacion | no (metas.py, issue 141)
     "deportes": True,              # deportes que juegas tú: fútbol, surf y caballo (deportes.py, issue 141)

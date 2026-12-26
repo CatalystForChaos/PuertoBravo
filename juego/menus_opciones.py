@@ -1293,7 +1293,7 @@ def opciones(app, abrir=True, construir=False):
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
             taxi_alquilado.opcion(si_no),                # el taxi alquilado, con sus llaves, para trabajar y devolverlo (foro)
-            taxi_alquilado.opcion_grua(si_no),           # la grúa alquilada, con sus llaves, en el negocio de grúas (issue 224)
+            taxi_alquilado.opcion_grua(si_no), taxi_alquilado.opcion_dias(si_no),           # la grúa alquilada, con sus llaves, en el negocio de grúas (issue 224)
             *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)

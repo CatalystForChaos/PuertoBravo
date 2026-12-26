@@ -626,7 +626,10 @@ class Viaje:
             if cand:
                 x = self.azar.choices(cand, weights=[max(0.01, C._num(c.get("peso"), 1)) for c in cand])[0]
                 km = self.km + aviso
-                s = {"tipo": x["tipo"], "km": km, "hasta": km + 0.5, "dicho": False, "vel": C._num(x.get("velocidad"), 20),
+                vel = C._num(x.get("velocidad"), 20)
+                if x["tipo"] == "animal" and t["firme"] != "tierra":      # en asfalto, frenar hasta una parte del límite: no se pasa de 120 a 30
+                    vel = max(vel, 5 * round(t["limite"] * AJ("suceso_asfalto_pct") / 500.0))
+                s = {"tipo": x["tipo"], "km": km, "hasta": km + 0.5, "dicho": False, "vel": vel,
                      "carril": (t["carriles"] - 1) if x.get("carril") == "izquierdo" else 0}
                 self.suceso = s
                 self.app.son("alarma_cabina" if x["tipo"] == "animal" else "rampa_aviso", vol=0.5)

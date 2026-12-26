@@ -37,7 +37,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "suenos_noche", "voluntad", "tiempo_real", "palmares", "clasif_partida", "llamar_encargado", "torre",
            "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia", "mercado_precios", "alcaldia_red",
            "arsenal_red", "golpes_red", "jurisdiccion", "marli",
-           "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado", "turnos_hosteleria",
+           "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado", "turnos_hosteleria", "taxi_alquilado",
            "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_banda",
            "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",

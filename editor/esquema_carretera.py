@@ -61,6 +61,7 @@ _NUM_CARRETERA = {
     "dano_frontal": (tr("Daño de un choque de frente"), _G_TRA, "", 1, 500),
     "suceso_cada_km": (tr("Kilómetros entre suceso y suceso"), _G_TRA, tr("Más o menos. Con cero, no hay sucesos."), 0, 200),
     "suceso_aviso": (tr("Kilómetros de aviso de un suceso"), _G_TRA, "", 0.05, 3),
+    "suceso_asfalto_pct": (tr("En asfalto, cuánto hay que frenar por un animal: por ciento del límite de la vía"), _G_TRA, "", 0, 100),
     "aviso_lejos": (tr("Kilómetros a los que se avisa de una parada"), _G_PAR, "", 0.2, 10),
     "aviso_cerca": (tr("Kilómetros del segundo aviso"), _G_PAR, "", 0.05, 3),
     "vel_parada": (tr("Velocidad para entrar en una parada"), _G_PAR, tr("Kilómetros por hora, por el carril derecho."), 5, 120),

@@ -1263,7 +1263,7 @@ def _taxi(p, l):
     # los otros taxis que alquila la parada, como el eléctrico (campo «vehiculos_oficio», issue 169)
     otros = [Opcion(tr('Alquilar {nombre} para trabajar de taxista: {precio}').format(nombre=mo["nombre"].lower(), precio=euros(p.precio('alquiler_taxi', 40))),
                     lambda mo=mo: alquilar(mo["id"]), ayuda=mo.get("desc") or tr("Te lo dejan aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras."))
-             for mo in p.otros_vehiculos_oficio(l, "taxi")]
+             for mo in p.otros_vehiculos_oficio(l, "taxi")] if not taxi_alquilado.con_llaves(p) else []      # con las llaves, los da opciones_parada
 
     def viajar():
         if p.j.estrellas or p.mision:

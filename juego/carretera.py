@@ -32,7 +32,7 @@ AJ = Ajustes("ajuste_carretera", {
     "firme_factor": 0.6, "bache_cada_km": 0.4, "bache_dano": 1.5,
     "calor_sube": 9, "calor_baja": 5, "calor_aviso": 60, "calor_fatiga": 0.35,
     "trafico_poco": 0.4, "trafico_mucho": 1.8, "trafico_vista": 0.25, "trafico_aviso": 0.12, "trafico_choque": 0.015, "carril_libre": 0.04,
-    "dano_choque": 0.6, "dano_frontal": 45, "suceso_cada_km": 10, "suceso_aviso": 0.4,
+    "dano_choque": 0.6, "dano_frontal": 45, "suceso_cada_km": 10, "suceso_aviso": 0.4, "suceso_asfalto_pct": 50,
     "aviso_lejos": 2.0, "aviso_cerca": 0.5, "vel_parada": 35, "ventana_parada": 0.2,
     "autonomia_km": 500, "precio_gasoleo": 1.3, "cafe_precio": 2, "comida_precio": 12, "descanso_horas": 1, "dormir_horas": 7,
     "animo_mirador": 4, "animo_descanso": 2,
