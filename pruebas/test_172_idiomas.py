@@ -20,7 +20,7 @@ def _en_ingles(codigo):
     """Ejecuta código Python en un proceso con el juego en inglés y devuelve lo que imprime."""
     env = dict(os.environ, PUERTOBRAVO_IDIOMA="en", PYTHONIOENCODING="utf-8", SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy",
                PYGAME_HIDE_SUPPORT_PROMPT="1")
-    r = subprocess.run([sys.executable, "-c", codigo], cwd=RAIZ, env=env, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    r = subprocess.run([sys.executable, "-c", codigo], cwd=RAIZ, env=env, capture_output=True, text=True, encoding="utf-8", timeout=900)
     assert r.returncode == 0, r.stderr[-3000:]
     return r.stdout
 

@@ -41,7 +41,7 @@
  "Sonido al hacerlo": "Звук при выполнении",
  "Truco del gato": "Трюк кота",
  "Turno jugado": "Сыгранная смена",
- "Una por línea; se dice una al azar. Huecos: {n} su nombre, {casa}, {antes} la que deja, {pareja}, {dias}, {desde} y {hasta} las horas, {o}, {el} y {lo} según sea hijo o hija; [o|a] lo tuyo.": "По одной в строке; произносится случайная. Подстановки: {n} — имя, {casa}, {antes} — прежний дом, {pareja}, {dias}, {desde} и {hasta} — часы, {o}, {el} и {lo} зависят от того, сын это или дочь; [o|a] — от вашего героя.",
+ "Una por línea; se dice una al azar. Huecos: {n} su nombre, {casa}, {antes} la que deja, {pareja}, {dias}, {desde} y {hasta} las horas, {o}, {el} y {lo} según sea hijo o hija; [o|a] lo tuyo.": "По одной в строке; произносится случайная. Подстановки: {n} — имя, {casa}, {antes} — прежний дом, {pareja}, {dias}, {desde} и {hasta} — часы, {o}, {el} и {lo} зависят от того, сын это или дочь; [|а] — от вашего героя.",
  "Una por línea; se dice una al azar. {gato} es su nombre y {o} acaba en o si es macho y en a si es hembra.": "По одной в строке; произносится случайная. {gato} — имя, а {o} превращается в o, если это кот, и в a, если кошка.",
  "Visitas a la protectora para hacer las paces": "Визитов в приют, чтобы помириться",
  "Y con la opción con más paciencia": "И при опции с большим терпением",
