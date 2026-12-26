@@ -356,6 +356,7 @@ def test_nunca_te_quedas_atrapado_ni_mueres_abajo(robot, monkeypatch):
 
 def test_con_escape_se_sale_desde_cualquier_menu(robot, monkeypatch):
     p = partida(robot, dinero=500)
+    p.cfg["criptas_equipo"] = "no"                               # sin aire viciado, que hace daño sin que se elija nada
     _sitios(monkeypatch, p, vigilante_pct=0)
     _salas(monkeypatch, p, derrumbe_pct=0, hallazgo_pct=100, trampa_pct=100)
     e = p.sis.criptas.bajar(p.lugares["cementerio"], "capilla_vieja")

@@ -47,6 +47,7 @@
         "dependiente",
         "cesta_ropa",
         "ventanilla_comida",
+        "proteccion_piezas",
         "acciones_lugar"
       ],
       "funciones": []
@@ -241,6 +242,7 @@
         "trabajos_mundo",
         "menus_trabajos_mundo",
         "faenas",
+        "turno_sala",
         "ferrocarril",
         "ferrocarril_sucesos",
         "vida",
@@ -317,6 +319,7 @@
       "modulos": [
         "pactos",
         "banda_ajena",
+        "banda_ajena_golpe",
         "conspiraciones",
         "proteccion_barrios",
         "guerra",
@@ -392,6 +395,7 @@
         "familia_prota",
         "ninera",
         "ropa_hijos",
+        "casa_hijos",
         "vida_en_casa"
       ],
       "funciones": []
@@ -465,6 +469,8 @@
         "mascotas",
         "mascotas_mas",
         "mascotas_hogar",
+        "gato_casa",
+        "mascotas_escapan",
         "menus_animales"
       ],
       "funciones": []
