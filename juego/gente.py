@@ -239,19 +239,37 @@ def activa_en(b, mapa):
     return not m or not mapa or mapa in m
 
 
-def nombres_bandas(epoca=ACTUAL, mapa=ACTUAL):
+FUERA = set()      # las bandas que tu protagonista se ha quedado: ya no andan por ahí como rivales (banda_ajena.py las pone al día)
+
+
+def nombres_bandas(epoca=ACTUAL, mapa=ACTUAL, tomadas=False):
     """Las bandas de una época: por defecto, las de la época donde estás (en 1929, las de 1929; hoy, las de hoy). Con
     TODAS, todas. Si en esa época no hay ninguna, las de hoy, para que nunca venga vacía si hay bandas.
 
     Y de esas, las que operan en una localidad (mapas_banda): por defecto, con la época de donde estás, las de la localidad
-    donde estás; con una época dada, en todas, salvo que se diga la localidad. Si allí no opera ninguna, todas las de la época."""
+    donde estás; con una época dada, en todas, salvo que se diga la localidad. Si allí no opera ninguna, todas las de la época.
+
+    Las que te has quedado (FUERA) no salen, salvo con `tomadas` o si no queda otra."""
     if epoca == TODAS:
         return [b["nombre"] for b in BANDAS]
     e = EPOCA[0] if epoca == ACTUAL else (epoca or None)
     de_epoca = ([b for b in BANDAS if b.get("_epoca") == e] or [b for b in BANDAS if not b.get("_epoca")] or list(BANDAS))
     mid = (MAPA[0] if epoca == ACTUAL else None) if mapa == ACTUAL else mapa
     aqui = [b for b in de_epoca if activa_en(b, mid)] if mid else de_epoca
-    return [b["nombre"] for b in (aqui or de_epoca)]
+    nombres = [b["nombre"] for b in (aqui or de_epoca)]
+    if not FUERA or tomadas:
+        return nombres
+    return ([n for n in nombres if n not in FUERA] or [b["nombre"] for b in de_epoca if b["nombre"] not in FUERA]
+            or [b["nombre"] for b in BANDAS if b["nombre"] not in FUERA and b.get("_epoca") == e] or nombres)
+
+
+def de_siempre(bandas, numero):
+    """La banda que le toca a algo que no cambia en toda la partida (un barrio sin dueño), por su número: si te la has quedado, la siguiente."""
+    for k in range(len(bandas)):
+        n = bandas[(numero + k) % len(bandas)]
+        if n not in FUERA:
+            return n
+    return ""
 
 
 def _mapas_bandas(datos, bandas):

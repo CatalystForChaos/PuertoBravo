@@ -293,6 +293,10 @@ SECCIONES_AVISOS_MOVIL = ("ajuste_movimientos", "conceptos_dinero", "ajuste_avis
 # La vida con los tuyos (vida_comun.json, 1.8.9): lo tuyo mientras estás en la cárcel (prision_fuera.py), cómo acaba una cita
 # (fin_cita.py) y la vida en casa, con sus escenas, los antojos y los cuidados del embarazo (vida_en_casa.py)
 SECCIONES_VIDA_COMUN = ("prision_fuera", "fin_cita", "vida_en_casa", "escenas_casa", "antojos_embarazo", "cuidados_embarazo")
+# Entrar en una banda que ya existe (banda_ajena.json, banda_ajena.py): los números y las frases, los rangos, los encargos, los
+# caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
+SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
+                         "banda_ajena_preparativos", "banda_ajena_perfiles")
 # La naturaleza (naturaleza.json, naturaleza.py, issue 203): los números y las frases, los entornos (el campo, la ribera, la
 # espesura, las dunas...) y los animales que se dejan ver
 SECCIONES_NATURALEZA = ("ajuste_naturaleza", "entornos_naturaleza", "animales_naturaleza")
@@ -570,6 +574,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "vida_civica.json", SECCIONES_VIDA_CIVICA)      # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
     _secciones(d, "estilos.json", SECCIONES_ESTILOS)      # unos datos antiguos, sin el archivo: sin estilos que elegir
     _secciones(d, "avisos_movil.json", SECCIONES_AVISOS_MOVIL)      # unos datos antiguos, sin el archivo: los números y las frases de serie
+    _secciones(d, "banda_ajena.json", SECCIONES_BANDA_AJENA)      # unos datos antiguos, sin el archivo: todo vale lo de serie
     _secciones(d, "naturaleza.json", SECCIONES_NATURALEZA)      # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
     _secciones(d, "reglas_mundo.json", SECCIONES_REGLAS_MUNDO)      # unos datos antiguos, sin el archivo: ni sucesos por fases ni acciones de los sitios
     _secciones(d, "almacenes.json", SECCIONES_ALMACENES)      # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
@@ -624,7 +629,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -847,7 +852,8 @@ def configurar_modulos(d):
     avisos_juego.configurar(d)                                 # los retos de la semana (1.8.5)
     from . import seguridad_privada
     seguridad_privada.configurar(d)                            # los escalones de la seguridad contratada (1.8.5)
-    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas      # noqa: F401
+    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas, banda_ajena_datos      # noqa: F401
+    banda_ajena_datos.configurar(d)                            # los rangos, los encargos y lo demás de la banda en la que entras
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado      # noqa: F401  (apuntan sus ajustes al cargarse)

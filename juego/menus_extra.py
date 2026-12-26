@@ -763,6 +763,7 @@ def territorios(p):
     ops += abajo
     from . import proteccion_barrios
     ops += proteccion_barrios.opciones_territorios(p, Opcion)           # el precio de la protección en tus barrios (1.8.3)
+    ops += p.sis.banda_ajena.opciones_territorios()                     # entrar en una banda que ya existe, o la que ya tienes (banda_ajena.py)
     from .menus import EntradaTexto
     if not p.en_servidor:
         ops.append(Opcion(lambda: tr("Negociar con las bandas") + (tr(': {len} te {v} tributo').format(len=(len(j.tributos)), v=(tr('paga') if len(j.tributos) == 1 else tr('pagan'))) if j.tributos else ""),
