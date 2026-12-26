@@ -20,7 +20,7 @@ import pygame
 from . import talleres as T
 from . import taller_red as TR
 from . import mecanico_mas as MM, taller_pistas as TP
-from . import sistemas, tuneo
+from . import gestion_locales, sistemas, tuneo
 from .talleres import AJ, euros, paso_txt
 from .menus import Menu, Opcion
 from .taller_restaurar import chatarras_hoy, precio_chatarra, precio_restaurado, menu_restaurar, vender_restaurado, quedar_restaurado  # noqa: F401
@@ -1717,7 +1717,8 @@ def menu_negocio(p, l):
                 continue
             lista.append(Opcion(tr("Comprar {m}: {euros}").format(m=mq["nombre"].lower(), euros=euros(mq["precio"])), h(comprar_maquina, mq["id"]), callado=True, ayuda=mq["desc"]))
         lista += [Opcion(lambda: tr("Pedir piezas para llenar la estantería: {euros}").format(euros=euros(coste_piezas(p, l))), h(pedir_piezas), callado=True,
-                         ayuda=tr("Lo que gastas en tus reparaciones sale de aquí. Si una pieza se acaba en mitad del turno, se pide al momento y sale más cara.")),
+                         ayuda=tr("Lo que gastas en tus reparaciones sale de aquí. Si una pieza se acaba en mitad del turno, se pide al momento y sale más cara.")
+                         + (" " + tr("Con la política de reposición de este taller activa, el encargado la rellena solo, con la caja del taller.") if gestion_locales.piezas_solas(p, l.id) else "")),
                   Opcion(lambda: tr("Precios: {pre}").format(pre=PRECIOS_TXT.get(p.tal_mio(l)["precios"], "")), h(precios), callado=True,
                          ayuda=tr("Intro cambia entre bajos, normales y altos. Con precios altos ganas más por coche; con bajos, los clientes se van más contentos.")),
                   Opcion(tr("Restaurar coches del desguace"), lambda: menu_restaurar(p, l), ayuda=tr("Compras chatarra, la restauras fase a fase y la vendes, te la quedas o la llevas a tu concesionario."))]

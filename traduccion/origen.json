@@ -34165,6 +34165,12 @@
 "Con la policía, la recompensa": [
 "editor/esquema_vida_honrada.py"
 ],
+"Con la política de reposición activa, se piden las piezas que bajen de esto": [
+"editor/esquema_talleres.py"
+],
+"Con la política de reposición de este taller activa, el encargado la rellena solo, con la caja del taller.": [
+"juego/menus_taller.py"
+],
 "Con la política municipal en solo noticias, no puedes intervenir.": [
 "juego/politica.py"
 ],
@@ -34360,6 +34366,10 @@
 ],
 "Con las ventanillas en la carretera quitadas en Opciones, van siempre subidas.": [
 "juego/carretera_viaje.py"
+],
+"Con las ventanillas subidas no te alcanzan: los golpes se los lleva la chapa.": [
+"juego/ventanillas.py",
+"data/datos/vida_cotidiana.json"
 ],
 "Con las ventanillas subidas, la calle se oye": [
 "juego/ventanillas.py"
@@ -36359,6 +36369,9 @@
 ],
 "Con sí, que es lo de serie, en un negocio de grúas que no es tuyo, como Grúas y Depósito Hierro en el Polígono, pagas el alquiler y una fianza, te dan las llaves y sales con la grúa ya haciendo el servicio de grúa: subirte no es robarla, y la J termina el servicio. Al acabar, la devuelves en cualquier negocio de grúas, aparcada en la puerta o montado en ella, y te devuelven la fianza; si la destrozas, la pierdes. Con no, como antes: la grúa solo se tiene comprando el negocio de grúas o un taller. En un servidor en línea no se alquila, porque el negocio de grúas es solo sin conexión. Los precios, en el editor de mods.": [
 "juego/taxi_alquilado.py"
+],
+"Con sí, que es lo de serie, en un taller tuyo con la política de reposición activa el encargado rellena también la estantería de piezas con la que se reparan los coches, con la caja del taller, la caja común y el tope diario del género. Con no, las piezas las pides tú.": [
+"juego/gestion_locales.py"
 ],
 "Con sí, que es lo de serie, en una parada de taxis pagas el alquiler y una fianza, te dan las llaves y sales con el taxi ya trabajando de taxista: subirte no es robarlo, y la J termina el servicio. Al acabar, lo devuelves en cualquier parada de taxis, aparcado junto a ella o montado en él, y te devuelven la fianza; si lo destrozas, la pierdes. Con no, como antes: te lo dejan aparcado en la calle, sin fianza, y lo usas mientras quieras. En un servidor en línea, siempre como antes. Los precios, en el editor de mods.": [
 "juego/taxi_alquilado.py"
@@ -59940,6 +59953,9 @@
 "El encargado de la lonja no quiere hablar, pero deja caer un nombre y una dirección: la náutica del puerto deportivo de San Lucero.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
+"El encargado de tu taller pide también las piezas": [
+"juego/gestion_locales.py"
+],
 "El encargado de {local} ha vendido el {coche} por {precio}. Se queda {comision} de comisión y deja {neto} en la caja, para cuando pases a recogerla.": [
 "juego/locales.py",
 "data/datos/vida.json"
@@ -59958,6 +59974,9 @@
 ],
 "El encargado ha limpiado {local} al cierre por {euros}, de la caja del local y la caja común.": [
 "juego/negocios_vivos.py"
+],
+"El encargado las rellena hasta las que caben, con la caja del taller y el tope diario del género.": [
+"editor/esquema_talleres.py"
 ],
 "El encargado le pide que no vuelva a esa zona. Te vas a casa tranquil[o|a] y sin sustos.": [
 "data/datos/evolucion.json"
@@ -75697,6 +75716,9 @@
 ],
 "Es para cocinar: se usa en las recetas": [
 "juego/menus_cocina.py"
+],
+"Es para los golpes con las manos y con armas blancas; los disparos no cambian. Con «te protege la chapa», que es lo de serie, con las ventanillas subidas los golpes dañan un poco el vehículo y a ti no te alcanzan. Con ellas bajadas, o en una moto o un descapotable, te pueden dar si vas parado. En marcha casi siempre fallan. Con «te protege más», aciertan menos y el vehículo apenas se daña. Con «como a pie», te dan igual que si fueras andando.": [
+"juego/ventanillas.py"
 ],
 "Es primavera": [
 "juego/trabajos_mundo.py"
@@ -106197,6 +106219,9 @@
 "La primera vez que apuntas a mano": [
 "editor/esquema_accesibilidad.py"
 ],
+"La primera vez que la chapa para un golpe": [
+"editor/esquema_ventanillas.py"
+],
 "La primera vez que pisas un barrio, además de su nombre, el juego dice cómo es. Las demás veces solo dice el nombre. La tecla N lo repite cuando quieras.": [
 "juego/menus_opciones.py"
 ],
@@ -125613,6 +125638,9 @@
 "Los gatos del puerto están mejor alimentados que yo.": [
 "juego/respuestas_datos1.py"
 ],
+"Los golpes a mano contra tu vehículo": [
+"editor/esquema_ventanillas.py"
+],
 "Los golpes contra la policía están apagados en Opciones.": [
 "juego/tratos_hampa.py",
 "juego/tratos_hampa.py"
@@ -135894,6 +135922,9 @@
 "Multiplicador de todo con «difícil de pillar»": [
 "editor/esquema_vida_cotidiana.py"
 ],
+"Multiplicador de todo eso con «te protege más»": [
+"editor/esquema_ventanillas.py"
+],
 "Multiplicador del gasto con la batería que dura el doble": [
 "editor/esquema_portatil.py"
 ],
@@ -136410,6 +136441,9 @@
 ],
 "Más deprisa, con más riesgo.": [
 "juego/banda_chofer.py"
+],
+"Más despacio, fallan a veces.": [
+"editor/esquema_ventanillas.py"
 ],
 "Más despacio, solo te roza.": [
 "editor/esquema_vehiculos_calle.py"
@@ -150770,6 +150804,9 @@
 "Parte del coste de las piezas que cuenta en tu taller, por ciento": [
 "editor/esquema_talleres.py"
 ],
+"Parte del daño del golpe que se lleva el vehículo, de 0 a 1": [
+"editor/esquema_ventanillas.py"
+],
 "Parte del día: ": [
 "juego/sistemas.py"
 ],
@@ -161329,6 +161366,9 @@
 ],
 "Probabilidad de que suelte el arma que lleva, por ciento": [
 "editor/esquema_defensa.py"
+],
+"Probabilidad de que te alcancen con la ventanilla bajada": [
+"editor/esquema_ventanillas.py"
 ],
 "Probabilidad de que te avisen al empezar": [
 "editor/esquema_familia_peligro.py"
@@ -182093,6 +182133,9 @@
 ],
 "Si te alejas tanto del sitio.": [
 "editor/esquema_golpes_oficios.py"
+],
+"Si te atacan a golpes dentro de un vehículo": [
+"juego/ventanillas.py"
 ],
 "Si te busca la policía": [
 "editor/esquema_golpes_oficios.py"
@@ -217518,6 +217561,9 @@
 "Velocidad a la que se va, como poco, en metros por segundo": [
 "editor/esquema_policia_equipo.py"
 ],
+"Velocidad a partir de la que los golpes a mano fallan siempre, en kilómetros por hora": [
+"editor/esquema_ventanillas.py"
+],
 "Velocidad a pie al seguirte, en metros por segundo": [
 "editor/esquema_policia_equipo.py"
 ],
@@ -222006,6 +222052,9 @@
 ],
 "Y en un edificio terminado sin permiso": [
 "editor/esquema_constructor.py"
+],
+"Y en una moto, una bicicleta o un descapotable": [
+"editor/esquema_ventanillas.py"
 ],
 "Y en una obra con permiso (busca material robado)": [
 "editor/esquema_constructor.py"
@@ -227981,6 +228030,9 @@
 ],
 "como": [
 "juego/novatos.py"
+],
+"como a pie": [
+"juego/ventanillas.py"
 ],
 "como adorno, sin efectos": [
 "juego/joyas_puestas.py"
@@ -244185,6 +244237,12 @@
 "data/datos/golpes_oficios.json",
 "data/datos/golpes_oficios.json"
 ],
+"piezas del taller aplazadas: no alcanzan la caja del local y la caja común": [
+"juego/gestion_locales.py"
+],
+"piezas del taller aplazadas: se alcanzó el tope diario": [
+"juego/gestion_locales.py"
+],
 "piloto del GPS": [
 "juego/mando.py"
 ],
@@ -248133,6 +248191,12 @@
 ],
 "te pregunta si te apuntas": [
 "juego/golpes_red.py"
+],
+"te protege la chapa": [
+"juego/ventanillas.py"
+],
+"te protege más": [
+"juego/ventanillas.py"
 ],
 "te queda una ración": [
 "juego/gato_casa.py"

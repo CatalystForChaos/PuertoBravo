@@ -38,7 +38,14 @@ class Total:
         self.leido = len(reg)
 
     def atras(self):
-        """Sale de lo que haya encima: con Escape, y del trabajo de taller, por su menú, que es lo que abre Escape allí."""
+        """Sale de lo que haya encima: con Escape; del trabajo de taller, por su menú, que es lo que abre Escape allí; y de un
+        turno en la sala o en la cocina, diciendo que sí a dejarlo a medias."""
+        cima = self.app.pila[-1]
+        deja = next((k for k, o in enumerate(cima.opciones) if o.texto.startswith("Sí, terminar ya")), None) if isinstance(cima, Menu) else None
+        if deja is not None:
+            cima.i = deja
+            self.robot.tecla(pygame.K_RETURN)
+            return
         self.robot.tecla(pygame.K_ESCAPE)
         m = self.app.pila[-1]
         if isinstance(m, Menu) and len(self.app.pila) > 1 and isinstance(self.app.pila[-2], PantallaTaller):

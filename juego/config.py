@@ -513,6 +513,7 @@ POR_DEFECTO = {
     "clientela_repone": "pregunta",     # cuando se acaba el género: pregunta | solo (repone tu encargado) | nadie
     "gestion_stock": True,              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
     "mensajeria_propia": True,          # tu mensajería lleva el género de tus almacenes y cobra el flete (almacenes_locales.py)
+    "taller_piezas_solas": True,        # el encargado de tu taller pide también las piezas de la estantería (gestion_locales.py)
     "limpieza_automatica": True,        # el encargado limpia al cierre por debajo del umbral de cada local (gestion_locales.py)
     "produccion_legal": True,           # tus plantas producen cada noche para tus tiendas (produccion_legal.py)
     "clientela_escala": "realista",     # cuánta gente entra en tus negocios: realista (cada clase la suya) | antes (afluencia.py)
