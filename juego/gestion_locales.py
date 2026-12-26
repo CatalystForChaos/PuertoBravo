@@ -20,7 +20,7 @@ dinero y el mismo tope; negocios_vivos.py la llama) y, a medianoche, la caja de 
 Subsistema p.sis.almacenes; lo que guarda, en j.almacenes (estado_almacenes.py). Los números, en almacenes.json. Con la
 opción «Gestión de stock y almacenes» en no, o en un servidor, nada de esto: todo como antes.
 """
-from . import almacenes_locales as alm, locales
+from . import almacenes_locales as alm, clientela, locales
 from .formato import euros
 from .i18n import tr
 from .logistica_locales import Politica, dividir_ingreso, faltan_para_pedir
@@ -365,7 +365,9 @@ def opciones(si_no, D):
         si_no("mensajeria_propia", tr("Tu mensajería hace los repartos de tus almacenes"),
               tr("Con sí, que es lo de serie, si tienes una empresa de mensajería en una localidad con almacén, ella lleva el género a tus locales cuando no va "
                  "una furgoneta tuya: el flete se paga una vez, de la caja del local o de la caja común, y a medianoche entra como lo que da tu mensajería, "
-                 "con sus impuestos. Con no, lo lleva un reparto contratado y el flete se va."), depende=madre),
+                 "con sus impuestos. También trae a veces, un {pct} por ciento de ellas, el género que encargas a los mayoristas para tus negocios de esa localidad: "
+                 "su porte, el {porte} por ciento del pedido, vuelve a ti a medianoche. Con no, lo lleva un reparto contratado y el flete se va.").format(
+                     pct=clientela.AJ.entero("reparto_propio_pct"), porte=clientela.AJ.entero("reparto_propio_porte_pct")), depende=madre),
         si_no("limpieza_automatica", tr("Limpieza automática de tus negocios"),
               tr("Con sí, que es lo de serie, en la gestión de stock de cada local puedes poner por debajo de cuánta limpieza la hace el encargado al cierre, "
                  "pagada como el género: de la caja del local y de la caja común, dentro del tope diario, y después del género. Si ese día ya se limpió, en "

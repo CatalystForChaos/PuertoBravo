@@ -39,6 +39,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
+from .licitaciones import cobrar_multa
 from . import desguace, menus_extra, menus_lugar, ocio, ocio_poquer, taxi_alquilado, tragaperras
 
 AJ = Ajustes("negocios_mas", {"suceso_pct": 6, "redada_multa_pct": 100, "redada_sospecha": 12, "venta_flota_pct": 50,
@@ -316,7 +317,7 @@ class NegociosMas(Subsistema):
         p.decir(AJ.frase("frases_grua_despiece", coche=coche, local=l.nombre, euros=euros(n)))
         if rng.random() * 100 < AJ("grua_denuncia_pct"):
             multa = AJ.entero("grua_denuncia_multa")
-            p.j.banco -= multa
+            cobrar_multa(p.j, multa)
             p.hon_sospechar(AJ("grua_sospecha"))
             p.son("estrella_sube", cat="interfaz", vol=0.6)
             p.decir(AJ.frase("frases_grua_denuncia", coche=coche, local=l.nombre, euros=euros(multa)))
@@ -350,6 +351,8 @@ class NegociosMas(Subsistema):
             return
         p = self.p
         for l in self.mios():
+            if p.sis.licitaciones.precintado(l):                 # cerrado por la policía: esta noche no pasa nada dentro
+                continue
             t = tipo_de(l)
             e = self.estado(l)
             pr = self.programa(l)
@@ -360,7 +363,7 @@ class NegociosMas(Subsistema):
                     p.cambiar_reputacion(_n(pr, "fama_dia"))
                 if pr.get("riesgo_pct") and random.random() * 100 < _n(pr, "riesgo_pct"):
                     multa = int(_n(pr, "multa"))
-                    p.j.banco -= multa
+                    cobrar_multa(p.j, multa)
                     p.decir(AJ.frase("frases_multa", local=l.nombre, euros=euros(multa), programa=pr.get("nombre", "")))
             prod = _parte(t, "produccion", _PRODUCCION)
             mat = material(prod) if prod else None
@@ -370,7 +373,7 @@ class NegociosMas(Subsistema):
             elif prod and e.get("produce"):
                 if random.random() * 100 < _n(prod, "riesgo_pct"):
                     multa = int(_n(prod, "multa") * AJ("redada_multa_pct") / 100.0)
-                    p.j.banco -= multa
+                    cobrar_multa(p.j, multa)
                     e["produce"] = False
                     if mat:
                         e["material"] = 0                   # la policía se lleva lo que había
@@ -466,6 +469,43 @@ class NegociosMas(Subsistema):
         if g == "poquer":
             return Opcion(tr("Mesas de póquer"), lambda: ocio_poquer.menu_mesas(p, l, None), ayuda=tr("Texas hold'em contra los jugadores del casino."))
         return None
+
+    def _lavados(self, l):
+        """Los servicios que lavan el vehículo que llevas, si este negocio los tiene y está abierto para ti."""
+        t = tipo_de(l)
+        v = self.j.veh
+        if not t or v is None or v.modelo.get("vuela") or v.modelo.get("barco") or not self.activa() or self.p.sis.licitaciones.precintado(l):
+            return []
+        dueno = l.id in self.p.j.propiedades
+        return [s for s in t.get("servicios") or [] if s.get("lava") and (dueno or not s.get("solo_dueno"))]
+
+    def anuncio(self, l):
+        """Lo que se añade al nombre del sitio al llegar en un vehículo que se puede lavar."""
+        return tr(" Se lava sin bajarte: para y pulsa Intro.") if self._lavados(l) else ""
+
+    def abrir_en_vehiculo(self, l):
+        """Entrar en el lavadero sin bajarte: solo el lavado; para lo demás, a pie. True si se ocupa de la llegada."""
+        lavados = self._lavados(l)
+        if not lavados:
+            return False
+        app = self.p.app
+        if abs(self.j.veh.vel) > 3:
+            app.decir(tr("Detén el vehículo primero."), True)
+            return True
+        dueno = l.id in self.p.j.propiedades
+
+        def lavar(s):
+            hacer = self._servicio(l, s, dueno)
+
+            def f():
+                app.cerrar(m)
+                hacer()
+            return f
+        m = Menu(app, tr("{n}. Entras en el lavadero con {v}. Para lo demás, bájate").format(n=l.nombre, v=self.j.veh.nombre),
+                 [Opcion(s["nombre"] + ("" if dueno or not _n(s, "precio") else ": " + euros(int(_n(s, "precio")))), lavar(s), ayuda=s.get("texto") or None) for s in lavados]
+                 + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve atrás."))])
+        app.abrir(m)
+        return True
 
     def opciones_cliente(self, l):
         """Lo que se puede hacer como cliente en uno de estos negocios que no es tuyo."""

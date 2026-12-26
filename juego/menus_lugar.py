@@ -59,6 +59,8 @@ def lugar(p, l):
     if en_coche and p.sis.ventanilla_comida.atiende(l):          # pedir comida sin bajarte (ventanilla_comida.py)
         p.sis.ventanilla_comida.abrir(l)
         return
+    if en_coche and p.sis.negocios_mas.abrir_en_vehiculo(l):     # un lavadero: se entra con el vehículo
+        return
     from .combustible import tiene_surtidor
     if en_coche and tiene_surtidor(l) and p.gasta(j.veh):
         pass                                                     # en una gasolinera se reposta sin bajarse
@@ -1193,6 +1195,8 @@ def _negocio(p, l):
         p.sis.contenido.avisar("negocios_mas")                   # por qué, una vez por sesión
         _menu_lugar(p, l, [Opcion(tr("Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común."),
                                   ayuda=contenido.motivo(p, "negocios_mas") + " " + str(l.desc or ""))])
+        return
+    if l.id in j.propiedades and p.sis.licitaciones.menu_precintado(l):
         return
     if l.id in j.propiedades:
         mm = _menu_lugar(p, l, lambda: [

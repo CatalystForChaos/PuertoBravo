@@ -1,7 +1,8 @@
 """Issue 135 (1.8.6): los negocios nuevos, cada uno con lo suyo, y las tragaperras distintas en cada sitio."""
 import random
 
-from juego import config, mundo as M, negocios_mas as NM, tragaperras as TG
+from juego import config, menus_lugar, mundo as M, negocios_mas as NM, tragaperras as TG
+from juego.licitaciones import cobrar_multa
 from juego.enlinea import huella_datos
 from pruebas.test_180_locales import _empezar
 
@@ -70,9 +71,9 @@ def test_la_produccion_ilegal_da_dinero_negro_o_una_redada(robot):
     p.sis.negocios_mas._al_dia(p.dia + 1)
     assert p.j.dinero == antes + 2500 and p.hon()["negro"] >= 2500
     tipos["produccion_riesgo_pct"] = 100
-    banco = p.j.banco
+    tenias = p.j.dinero + p.j.banco
     p.sis.negocios_mas._al_dia(p.dia + 2)
-    assert not e["produce"] and p.j.banco < banco
+    assert not e["produce"] and 0 <= p.j.dinero + p.j.banco < tenias
     tipos["produccion_riesgo_pct"] = 7
 
 
@@ -267,9 +268,9 @@ def test_en_tu_chatarreria_lo_despiezas_en_negro_y_su_dueno_puede_denunciar(robo
     p.trabajo = None
     t, g = _grua_enganchando(robot, p)
     _elegir_que_empieza(robot, cha.nombre + ", tu chatarrería")
-    banco = p.j.banco
+    p.j.dinero, p.j.banco = 0, 400                           # no llega para la multa: el banco no se queda en negativo
     _llevar(robot, p, g, cha)
-    assert p.j.banco == banco - NM.AJ.entero("grua_denuncia_multa") and "ha denunciado" in " | ".join(robot.app.voz.registro)
+    assert p.j.dinero == max(0, t["despiece"] + 400 - NM.AJ.entero("grua_denuncia_multa")) == p.j.banco == 0 and "ha denunciado" in " | ".join(robot.app.voz.registro)
     NM.AJ.n["grua_denuncia_pct"] = 20
 
 
@@ -321,3 +322,50 @@ def test_sin_vehiculo_no_se_cobra_el_lavado(robot):
     dinero = p.j.dinero
     _lavar(p, l, dueno=False)
     assert p.j.dinero == dinero and "No tienes ningún vehículo aquí" in robot.dicho()
+
+
+def test_una_multa_se_paga_de_lo_que_llevas_y_luego_del_banco_sin_dejarlo_en_negativo(robot):
+    p = _empezar(robot)
+    for dinero, banco, multa, queda in ((900, 500, 400, (500, 500)), (300, 500, 400, (0, 400)), (100, 100, 5000, (0, 0))):
+        p.j.dinero, p.j.banco = dinero, banco
+        cobrar_multa(p.j, multa)
+        assert (p.j.dinero, p.j.banco) == queda
+
+
+def test_al_lavadero_se_entra_sin_bajarse_del_vehiculo(robot):
+    p = _empezar(robot)
+    l = p.lug("pb_lavado")
+    v = _coche_sucio(p, l)
+    assert "sin bajarte" in p.sis.negocios_mas.anuncio(l)
+    dinero = p.j.dinero
+    menus_lugar.lugar(p, l)
+    m = robot.app.pila[-1]
+    textos = [o.texto() if callable(o.texto) else o.texto for o in m.opciones]
+    assert len(textos) == 2 and textos[0].startswith("Lavar tu vehículo") and "8 euros" in textos[0]      # comprar el negocio, a pie
+    m.opciones[0].accion()
+    assert v.suciedad == 0.0 and p.j.dinero == dinero - 8 and p.j.veh is v and robot.app.pila[-1] is p
+    otro = p.lug("pb_cine")                                      # en los demás, como siempre
+    menus_lugar.lugar(p, otro)
+    assert robot.app.pila[-1] is p and "Bájate del vehículo" in robot.dicho() and p.sis.negocios_mas.anuncio(otro) == ""
+
+
+def test_en_un_negocio_precintado_no_se_hace_nada(robot):
+    p, l = _mio(robot, "pb_chatarreria")
+    e = p.sis.negocios_mas.estado(l)
+    e["produce"] = True
+    p.j.licitaciones.precintos[l.id] = p.dia + 3
+    p.j.x, p.j.y = l.x, l.y
+    menus_lugar.lugar(p, l)
+    textos = [o.texto() if callable(o.texto) else o.texto for o in robot.app.pila[-1].opciones]
+    assert textos[0].startswith("Precintado hasta el día") and not any(t.startswith(("Recorrer", "Recoger", "Cómo se lleva")) for t in textos)
+    assert "precintado" in p.ced_motivo(l)
+    assert not p.sis.clientela.abierto(l, 12)
+    antes = (p.j.dinero, p.j.banco, e["produce"])
+    for _ in range(40):
+        p.sis.negocios_mas._al_dia(p.dia)
+    assert (p.j.dinero, p.j.banco, e["produce"]) == antes
+    p.dia += 4
+    assert p.sis.clientela.abierto(l, 12)
+    for _ in range(40):
+        p.sis.negocios_mas._al_dia(p.dia)
+    assert (p.j.dinero, p.j.banco, e["produce"]) != antes

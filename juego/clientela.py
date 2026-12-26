@@ -165,8 +165,8 @@ class Clientela(Subsistema):
         return self._empresa(l)[3]
 
     def abierto(self, l, hora):
-        if self.cerrado_hoy(l):
-            return False                                       # lo has mandado cerrar hoy (llamar_encargado.py)
+        if self.cerrado_hoy(l) or self.p.sis.licitaciones.precintado(l):
+            return False                                       # lo has mandado cerrar hoy (llamar_encargado.py), o está precintado
         if self.p.sis.afluencia.realista():
             return self.p.sis.afluencia.abierto(l, hora) or self.p.sis.banda_negocios.abierto_noche(l)     # el horario de su clase (afluencia.py)
         _, horario, _, _ = self._empresa(l)

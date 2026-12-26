@@ -61,6 +61,13 @@ def nivel(p):
     return VH.nivel(p, "licitaciones")
 
 
+def cobrar_multa(j, multa):
+    """Una multa: lo que lleves encima y, si no llega, del banco, sin dejarlo por debajo de cero."""
+    de_mano = min(max(0, j.dinero), multa)
+    j.dinero -= de_mano
+    j.banco = max(0, j.banco - (multa - de_mano))
+
+
 @registrar
 class Licitaciones(Subsistema):
     nombre = "licitaciones"
@@ -245,10 +252,19 @@ class Licitaciones(Subsistema):
         return texto
 
     def _multar(self, multa):
-        j = self.j
-        de_mano = min(j.dinero, multa)
-        j.dinero -= de_mano
-        j.banco = max(0, j.banco - (multa - de_mano))
+        cobrar_multa(self.j, multa)
+
+    def menu_precintado(self, l):
+        """El menú de un negocio tuyo mientras está precintado: no se puede hacer nada dentro. True si lo ha abierto."""
+        if not self.precintado(l):
+            return False
+        app = self.p.app
+        app.son("error")
+        m = Menu(app, l.nombre, self.opciones_lugar(l) + [
+            Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio.")),
+            Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve atrás."))])
+        app.abrir(m)
+        return True
 
     def pillado(self, mias, c):
         """Te pillan jugando sucio: cada candidatura paga su multa, pierdes los negocios que hicieron trampa y el que fue
@@ -459,7 +475,8 @@ class Licitaciones(Subsistema):
             return []
         if self.precintado(l):
             return [Opcion(tr("Precintado hasta el día {d}: no abre ni da dinero").format(d=self.precintado(l) + 1),
-                           ayuda=tr("Lo precintaron cuando te pillaron amañando un concurso con otro negocio tuyo."))]
+                           ayuda=tr("Lo precintaron cuando te pillaron amañando un concurso con otro negocio tuyo. Hasta entonces no entran clientes, no se "
+                                    "produce nada dentro y no puedes llevarlo ni recoger la caja."))]
         if not (st.contrato.get("lid") == l.id or (self.concurso() and l in self.empresas())):
             return []
         return [Opcion(lambda: tr("Licitaciones: ") + self.estado_txt(), lambda: self.menu(l), ayuda=tr("El concurso abierto, tu oferta y las entregas del contrato que hace este negocio."))]
