@@ -158,6 +158,8 @@ def cerrar_juego(a):
     a.radio.cancelar()
     a.ambiente.cancelado = True
     a.mez.cerrar()
+    a.mez.sonidos.clear()                                        # esos hilos aún tienen a mano el mezclador: que no retengan sus 350 megas
+    a.mez._var.clear()
 
 
 @pytest.fixture
