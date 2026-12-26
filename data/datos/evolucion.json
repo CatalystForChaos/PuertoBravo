@@ -5001,6 +5001,7 @@
       "id": "cocinero",
       "nombre": "cocinero",
       "nombre_f": "cocinera",
+      "turno": "cocina",
       "lugares": [
         "restaurante",
         "pb_restaurante"

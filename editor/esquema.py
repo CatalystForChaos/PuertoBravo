@@ -1970,6 +1970,8 @@ from . import esquema_reglas  # noqa: E402  (los sucesos que duran varios días 
 esquema_reglas.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, ir con mala pinta y la ventanilla)
 esquema_tiendas_casa.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_turnos  # noqa: E402  (los turnos de cocinero y de camarero: la carta, la clientela y los números)
+esquema_turnos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)

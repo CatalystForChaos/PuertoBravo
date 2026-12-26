@@ -820,6 +820,9 @@ POR_DEFECTO = {
     "avisos_importantes": "todo",       # lo urgente y lo que espera respuesta: todo (sonido propio y vibración) | sonido | vibracion | no (avisar.py)
     "urgentes_siempre": False,          # lo urgente suena aunque el móvil esté en no molestar
     "avisos_donde": True,               # cuando alguien te pide algo, decir que se contesta en Por contestar (por_contestar.py)
+    "turnos_hosteleria": "pasos",  # los turnos de cocinero y de camarero: pasos (jugados enteros) | casos (como antes) (turnos_hosteleria.py)
+    "turnos_dificultad": "normal",  # lo difíciles que son: facil | normal | dificil
+    "turnos_reloj": "con_tiempo",  # su reloj: con_tiempo | mucho (el doble) | sin_prisa
     "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
     "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
@@ -942,6 +945,9 @@ OPCIONES = {
     "perfil_juego": ["gusto", "accion", "completa"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
     "cocina_vacia": ["come", "menu"],
+    "turnos_hosteleria": ["pasos", "casos"],
+    "turnos_dificultad": ["facil", "normal", "dificil"],
+    "turnos_reloj": ["con_tiempo", "mucho", "sin_prisa"],
     "cocina_pasos": ["no", "sencillo", "completo"],
     "limpiar_casa": ["no", "suave", "realista"],
     "puerta_sucio": ["no", "suave", "realista"],
