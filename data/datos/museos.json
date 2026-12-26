@@ -1017,6 +1017,9 @@
         "crujido_entibado",
         "pecio_cruje"
       ],
+      "sonidos_gas": [
+        "cripta_gas"
+      ],
       "sonidos_aire": [
         "tos"
       ]

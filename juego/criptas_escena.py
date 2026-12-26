@@ -1,6 +1,6 @@
 """La bajada a las criptas, como una escena de oído (criptas.py): sala por sala, con sus trampas, sus nichos y su atajo.
 
-Se empieza en la primera sala de la cripta, o en la de un atajo que ya conozcas. En cada una puede haber aire viciado, que avisa con la tos antes de dañar y se evita con una mascarilla; una trampa, que
+Se empieza en la primera sala de la cripta, o en la de un atajo que ya conozcas. En cada una puede haber aire viciado, que se oye silbar y avisa con la tos antes de dañar y se evita con una mascarilla; una trampa, que
 se oye antes de saltar (por qué lado cruje la viga, qué losa suena firme) y se evita de oído; luego el nicho, donde puede
 ceder el techo o salir una pieza; y después se elige: seguir más adentro, salir por el atajo si la sala lo tiene, o subir.
 Subir se puede siempre: con la última opción de cada menú, o con Escape. Cuanto más adentro, más hay y más se arriesga: si
@@ -137,11 +137,15 @@ class Bajada(Escena):
         if s["atajo"] and s["id"] not in self.c.st().atajos:
             self.c.st().atajos.append(s["id"])
             self.cuenta("frases_atajo", atajo=s["atajo"])
-        if self.c.toca_aire(self.azar):
-            self.c.suena(self, self.aj.lista("sonidos_aire"), azar=self.azar, vol=0.7)
-            self.cuenta("frases_aire_aviso")
-            return self.luego(tr("el aire"), self._resolver_aire)
+        if self.c.toca_aire(self.azar):                          # primero se oye el gas que escapa, y un momento después, la tos
+            self.c.suena(self, self.aj.lista("sonidos_gas"), azar=self.azar, vol=0.8)
+            return self.paso(1.1, tr("el aire"), self._avisa_aire)
         return self._a_trampa()
+
+    def _avisa_aire(self):
+        self.c.suena(self, self.aj.lista("sonidos_aire"), azar=self.azar, vol=0.7)
+        self.cuenta("frases_aire_aviso")
+        self.luego(tr("el aire"), self._resolver_aire)
 
     def _resolver_aire(self):
         if self.equipo and self.c.tiene("mascarilla"):

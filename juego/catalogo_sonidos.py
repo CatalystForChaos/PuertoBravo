@@ -561,6 +561,7 @@ SONIDOS = {
     ],
     "trabajo": [
         ("mision_ok", tr("Misión completada"), tr("Has completado una misión.")),
+        ("historia_paso", tr("Avanza una historia"), tr("Pasa una página y suenan dos notas suaves: has dado un paso en una de las historias que salen solas, que son aparte de las misiones.")),
         ("mision_fallo", tr("Misión fallida"), tr("Has fallado una misión, o has caído.")),
         ("jornada", tr("Jornada de trabajo"), tr("Haces una jornada de trabajo: la sirena de la fábrica y pasan las horas.")),
         ("cliente_contento", tr("Cliente contento"), tr("Detrás del mostrador, un cliente se va contento: dos notas de marimba que suben.")),
@@ -846,6 +847,7 @@ SONIDOS = {
     "museo": [
         ("cripta_losa", tr("Una losa bajo el bastón"), tr("Un golpe de bastón en la piedra: agudo y seco, la losa está firme; grave y con hueco, debajo no hay nada.")),
         ("cripta_losa_cae", tr("Una losa que cede"), tr("Piedra que se parte y cae al fondo: has pisado una losa suelta en una cripta.")),
+        ("cripta_gas", tr("El gas de una cripta"), tr("Un silbido flojo que sale de una grieta y burbujea: el aire de esa sala está viciado. Si llevas mascarilla, no te hace daño.")),
         ("restaurar_frotar", tr("Frotar una pieza"), tr("El pincel que limpia una pieza antigua: suena más agudo cuanto más limpia está. Para a tiempo.")),
         ("restaurar_rompe", tr("Una pieza que se estropea"), tr("Un crujido y trocitos que saltan: has frotado de más al restaurar una pieza.")),
         ("museo_sala", tr("Dentro de un museo"), tr("Estás dentro de un museo: el aire acondicionado, pasos lejanos con eco y alguien que habla bajito.")),

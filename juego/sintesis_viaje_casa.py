@@ -1,13 +1,13 @@
 """Los sonidos del viaje por carretera, de la casa, de las criptas y de los avisos del móvil: el puente, el túnel, el paso
 a nivel y lo que se cruza (carretera_entorno.py); barrer, fregar, quitar el polvo y los platos (casa_limpia.py); la sal y
 el altavoz de la ventanilla (tiendas_casa.json); los hermanos que juegan o se pelean y el baño (vida_comun.json); la losa
-que se tantea con el bastón y el taller donde se restaura (museos.json, criptas_museo.py); los avisos de urgencia y de
+que se tantea con el bastón, el gas que escapa y el taller donde se restaura (museos.json, criptas_museo.py); los avisos de urgencia y de
 contestar (avisar.py); el avión que cruza el cielo (calle_cielo.json); la sequía, la marea roja y la vacuna (reglas_mundo.json) y el intermitente con una bombilla fundida.
 
 Pensados para auriculares: casi todo cae por debajo de los 5500 Hz, sin silbidos y con los extremos suaves.
 Los bucles se hacen en redondo: el ruido se filtra dando la vuelta y cada golpe que se sale por el final sigue por el
 principio, así que no hay nada que fundir en la costura.
-Cada uno con su propio generador de azar (semillas 21946 a 21972), para no mover el ruido de los demás sonidos."""
+Cada uno con su propio generador de azar (semillas 21946 a 21974), para no mover el ruido de los demás sonidos."""
 import numpy as np
 
 from .sintesis_base import PI2, SR, _bordes, _decae, _filtro, _norm, _poner, _seno, _t, _voz_nino
@@ -481,6 +481,35 @@ def _cripta_losa_cae():
     return _norm(_bordes(_sala(_filtro(v, 42, 3800), r, cola=0.6, mezcla=0.2)[: len(v)], 15), 0.6)
 
 
+def _cripta_gas():
+    """El aire viciado que escapa por una grieta: un silbido ronco y flojo que va y viene, y unas burbujas hondas en el barro."""
+    r = np.random.default_rng(21973)
+    d = 1.6
+    t = _t(d)
+    v = 0.8 * _ruido(r, d, 1300, 3000) * (0.62 + 0.38 * np.sin(PI2 * 2.3 * t + 0.6) * np.sin(PI2 * 0.9 * t))
+    v += 0.5 * _ruido(r, d, 350, 900)
+    v *= _arco(d, 0.18, 0.5)
+    for t0, f, g in ((0.35, 190, 0.5), (0.62, 240, 0.4), (0.98, 170, 0.45), (1.2, 260, 0.25)):
+        dd = 0.13
+        tt = _t(dd)
+        _poner(v, np.sin(PI2 * (f * tt + f * 1.8 * tt ** 2)) * _arco(dd, 0.02, 0.07), t0, g)
+    return _norm(_bordes(_sala(_filtro(v, 90, 3600), r, cola=0.5, mezcla=0.2)[: len(v)], 20), 0.5)
+
+
+def _historia_paso():
+    """Avanza una historia: una página de papel que pasa y dos notas suaves, de madera. No se parece a la de misión completada."""
+    r = np.random.default_rng(21974)
+    d = 1.1
+    v = 0.0 * _t(d)
+    hoja = _ruido(r, 0.34, 900, 5200) * _arco(0.34, 0.16, 0.12)
+    _poner(v, hoja * (0.7 + 0.3 * np.sin(PI2 * 21.0 * _t(0.34))), 0.02, 0.42)
+    for t0, f, g in ((0.36, 392.0, 0.8), (0.55, 523.25, 0.7)):
+        dd = 0.5
+        tt = _t(dd)
+        _poner(v, (np.sin(PI2 * f * tt) + 0.22 * np.sin(PI2 * f * 3.93 * tt) * np.exp(-tt * 26)) * np.exp(-tt * 7.5) * _arco(dd, 0.006, 0.1), t0, g)
+    return _norm(_bordes(_filtro(v, 120, 6000), 12), 0.5)
+
+
 def _restaurar_frotar():
     """El pincel sobre una pieza antigua: cuatro pasadas cortas de ida y vuelta, con un tono propio para que se note cuándo
     suena limpia y cuándo sucia."""
@@ -517,4 +546,4 @@ def _sonidos_viaje_casa():
             "bano_nino": _bano_nino(), "puente_agua": _puente_agua(), "puente_junta": _puente_junta(), "tunel_dentro": _tunel_dentro(),
             "tunel_boca": _tunel_boca(), "avion_cielo": _avion_cielo(), "barrera_baja": _barrera_baja(), "barrera_sube": _barrera_sube(), "barrera_rota": _barrera_rota(),
             "tren_cruza": _tren_cruza(), "coche_pasa": _coche_pasa(), "limpiaparabrisas": _limpiaparabrisas(), "cripta_losa": _cripta_losa(),
-            "cripta_losa_cae": _cripta_losa_cae(), "restaurar_frotar": _restaurar_frotar(), "restaurar_rompe": _restaurar_rompe()}
+            "cripta_losa_cae": _cripta_losa_cae(), "cripta_gas": _cripta_gas(), "historia_paso": _historia_paso(), "restaurar_frotar": _restaurar_frotar(), "restaurar_rompe": _restaurar_rompe()}

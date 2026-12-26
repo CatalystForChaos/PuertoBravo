@@ -14,7 +14,7 @@ DURACION = {"intermitente_rapido": 0.8, "suceso_sequia": 3.0, "suceso_marea_roja
             "barrer_casa": 2.0, "fregar_suelo": 2.5, "quitar_polvo": 1.5, "fregar_platos": 2.5, "echar_sal": 0.3, "altavoz_ventanilla": 1.0,
             "hermanos_pelea": 2.0, "hermanos_juegan": 2.6, "bano_nino": 2.6, "puente_agua": 9.0, "puente_junta": 0.4, "tunel_dentro": 7.0,
             "tunel_boca": 0.8, "barrera_baja": 2.0, "barrera_sube": 2.0, "barrera_rota": 1.0, "tren_cruza": 7.0, "coche_pasa": 0.8,
-            "limpiaparabrisas": 2.0, "cripta_losa": 0.4, "cripta_losa_cae": 1.0, "restaurar_frotar": 1.0, "restaurar_rompe": 0.6, "avion_cielo": 8.0}
+            "limpiaparabrisas": 2.0, "cripta_losa": 0.4, "cripta_losa_cae": 1.0, "cripta_gas": 1.6, "historia_paso": 1.1, "restaurar_frotar": 1.0, "restaurar_rompe": 0.6, "avion_cielo": 8.0}
 BUCLES = {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas", "avion_cielo"}
 PACKS = [os.path.join(rutas.base(), "data", "sonidos", n) for n in ("por_defecto", "alternativo", "envolvente", "realista", "retro")]
 PACKS += [os.path.join(rutas.base(), "componentes_extra", n, "pack") for n in ("sonidos_genny", "sonidos_modelado_fisico", "sonidos_alquimia")]

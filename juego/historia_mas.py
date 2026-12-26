@@ -66,6 +66,7 @@ AJ = Ajustes("historia_mas", {
     "frases_fallo": [tr("No era {nombre}. El verdadero culpable se ha esfumado.")],
     "frases_cadena": [tr("Nueva historia: {texto}")],
     "frases_paso": [tr("Paso {n} de {t}. {texto}")],
+    "frases_avanza": [tr("Avanza la historia de {quien}, que es aparte de las misiones.")],
     "frases_cadena_fin": [tr("Historia acabada. Te pagan {euros}.")],
     "frases_heredero": [tr("Pasas el testigo. Desde hoy, la vida sigue con {nombre}.")],
 }, cero=("cadena_pct", "impuesto_herencia", "caso_fama"))
@@ -425,11 +426,11 @@ class HistoriaMas(Subsistema):
         if cual != "entra_lugar" or not c or not self.si("historias_generadas"):
             return
         datos = datos or {}
-        if datos.get("tipo") != c["pasos"][c["i"]]["tipo"] or int(c.get("dia", -1)) == p.dia:
-            return
+        if datos.get("tipo") != c["pasos"][c["i"]]["tipo"] or int(c.get("dia", -1)) == p.dia or p.mision:
+            return                                               # en una misión, la historia espera: sus avisos se confundían con los de la misión
         c["i"] += 1
         c["dia"] = p.dia                                         # el ritmo: un paso por día
-        p.son("mision_ok", cat="interfaz")
+        p.son("historia_paso", cat="interfaz")
         if c["i"] >= len(c["pasos"]):
             n = AJ.entero("cadena_paga")
             st.cadena = {}
@@ -438,7 +439,7 @@ class HistoriaMas(Subsistema):
             p.dar_dinero(n)
             p.decir(AJ.frase("frases_cadena_fin", euros=euros(n)), True)
         else:
-            p.decir(self.paso_txt(), True)
+            p.decir(AJ.frase("frases_avanza", quien=c.get("quien", "")) + " " + self.paso_txt(), True)
 
     def _al_dia(self, dia=None, azar=_AZAR):
         st = self.st()

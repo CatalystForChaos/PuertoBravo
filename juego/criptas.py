@@ -83,7 +83,7 @@ AJ = Ajustes("criptas", {
     "frases_pilas": [tr("La linterna se apaga. A tientas cambias las pilas y vuelve la luz.")],
     "frases_sin_luz": [tr("La linterna se apaga y no llevas pilas. Sigues a tientas: encontrarás menos y las trampas harán más daño.")],
     "frases_cuerda": [tr("La cuerda aguanta el tirón y te saca de entre las piedras: pierdes {dano} de salud, pero no lo que llevabas.")],
-    "bucles": ["galeria_mina"], "sonidos": ["crujido_entibado", "pecio_cruje"], "sonidos_aire": ["tos"],
+    "bucles": ["galeria_mina"], "sonidos": ["crujido_entibado", "pecio_cruje"], "sonidos_gas": ["cripta_gas"], "sonidos_aire": ["tos"],
 }, cero=("noche_vigilante", "venta_pillado_pct", "prestigio_pillado", "donar_fama", "despacio_derrumbe",
          "sala_horas", "salud_minima", "atajo_vigilante", "perro_hallazgo", "banda_vigilante", "banda_dano",
          "luz_suave", "hallazgo_sin_luz", "aire_pct"))

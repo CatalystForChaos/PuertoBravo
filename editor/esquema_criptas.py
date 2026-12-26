@@ -82,6 +82,7 @@ _FRASES = {
 _SONIDOS = {
     "bucles": (tr("Sonidos de fondo abajo"), tr("Uno por línea: el nombre del sonido, que suena en bucle mientras dura la bajada.")),
     "sonidos": (tr("Sonidos de la oscuridad"), tr("Uno por línea: se elige uno al azar al llegar abajo.")),
+    "sonidos_gas": (tr("Sonido del gas que escapa, antes de la tos"), tr("Uno por línea, por orden: suena el primero que exista en el juego o en tu mod.")),
     "sonidos_aire": (tr("Sonido del aire viciado antes de dañar"), tr("Uno por línea, por orden: suena el primero que exista en el juego o en tu mod.")),
 }
 

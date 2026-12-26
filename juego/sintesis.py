@@ -35,7 +35,7 @@ from .sintesis_cuidados import _sonidos_cuidados  # noqa: F401
 from .sintesis_granja import _sonidos_granja  # noqa: F401
 from .sintesis_viaje_casa import _sonidos_viaje_casa  # noqa: F401
 
-VERSION_CACHE = 78
+VERSION_CACHE = 80
 
 
 def _noqueado():
