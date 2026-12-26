@@ -626,7 +626,12 @@ _NUMEROS["negocios_mas"] = {
     "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
     "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
     "redada_sospecha": (tr("Sospecha de Hacienda y la policía tras una redada"), "", 0, 100),
-    "venta_flota_pct": (tr("Lo que te dan al vender una unidad de la flota, por ciento de lo que costó"), _PCT, 0, 100)}
+    "venta_flota_pct": (tr("Lo que te dan al vender una unidad de la flota, por ciento de lo que costó"), _PCT, 0, 100),
+    "anuncio_dias": (tr("Días que dura una campaña de publicidad en tu emisora"), "", 1, 365),
+    "anuncio_precio": (tr("Lo que cuesta grabar la cuña"), tr("En euros. La emisora es tuya: casi regalado."), 0, 100000),
+    "anuncio_ingreso_pct": (tr("Lo que da de más el negocio anunciado, por ciento"), _PCT, 0, 100),
+    "anuncio_rep_dia": (tr("Lo que sube cada día su nombre entre la clientela"), tr("De 0 a 100."), 0, 100),
+    "anuncio_max": (tr("Campañas a la vez en una emisora"), "", 1, 20)}
 _NUMEROS["tragaperras"] = {
     "bote_inicial": (tr("Bote con el que empieza el Gran Bote"), "", 0, 10000000), "bote_pct": (tr("Parte de cada apuesta que va al bote"), _PCT, 0, 100),
     "giros_gratis": (tr("Giros gratis por tres estrellas"), "", 0, 100), "doblar_max": (tr("Veces que se puede doblar en la escalera"), "", 0, 20)}
@@ -960,6 +965,7 @@ ESQUEMAS["tipo_negocio_mas"] = {"titulo": tr("Clase de negocio nuevo"), "resumen
     c("desc", tr("Qué es")), c("ilegal", tr("Del lado oscuro"), "si_no", defecto=False),
     c("blanqueo", tr("Veces que lava más como tapadera"), "decimal", minimo=0, maximo=20, defecto=1),
     c("verano", tr("Lo que da de más en verano"), "decimal", _PCT, minimo=0, maximo=500, defecto=0),
+    c("anuncia", tr("Desde aquí anuncias tus otros negocios"), "si_no", tr("Como la emisora: campañas que suben lo que dan y su nombre. Los números, con los de los negocios nuevos."), defecto=False),
     c("flota_unidad", tr("Flota: cómo se llama una unidad"), "texto", tr("Un taxi, una grúa... Vacío: sin flota."), grupo=tr("Flota")),
     c("flota_unidades", tr("Flota: y varias"), "texto", grupo=tr("Flota")), c("flota_precio", tr("Flota: precio de cada una"), "entero", minimo=0, maximo=10000000, defecto=0, grupo=tr("Flota")),
     c("flota_rinde", tr("Flota: lo que suma cada una al día"), "entero", minimo=0, maximo=1000000, defecto=0, grupo=tr("Flota")),

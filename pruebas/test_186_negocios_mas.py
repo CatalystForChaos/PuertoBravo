@@ -193,3 +193,59 @@ def test_las_mesas_de_poquer_del_gran_casino_se_abren(robot):
     assert m is not None and m is robot.app.pila[-1]
     assert any("ciegas" in (o.texto if isinstance(o.texto, str) else o.texto()) for o in m.opciones)
     robot.app.cerrar(m)
+
+
+# ====================================================================== la publicidad de tus negocios en tu emisora
+def _emisora_y_bar(robot):
+    p, em = _mio(robot, "pb_emisora")
+    bar = p.lug("bar_puerto")
+    p.j.propiedades.append(bar.id)
+    return p, em, bar
+
+
+def _txt(o):
+    return o.texto() if callable(o.texto) else str(o.texto)
+
+
+def _anunciar_desde_el_menu(robot, p, em, l):
+    nm = p.sis.negocios_mas
+    op = next(o for o in nm.opciones_negocio(em, lambda: None) if _txt(o).startswith("Anunciar tus negocios en la radio"))
+    op.accion()
+    m = robot.app.pila[-1]
+    o = next(x for x in m.opciones if _txt(x).startswith(l.nombre + ":"))
+    o.accion()
+    robot.app.cerrar(m)
+
+
+def test_tu_emisora_anuncia_tus_otros_negocios_y_dan_algo_mas(robot):
+    p, em, bar = _emisora_y_bar(robot)
+    nm = p.sis.negocios_mas
+    assert nm.factor(bar) == 1.0
+    dinero, rep = p.j.dinero, p.hon_emp(bar)["rep"]
+    _anunciar_desde_el_menu(robot, p, em, bar)
+    assert p.j.dinero == dinero - NM.AJ.entero("anuncio_precio") and "cuña" in robot.dicho()
+    assert nm.anunciado(bar) is em and abs(nm.factor(bar) - (1 + NM.AJ("anuncio_ingreso_pct") / 100.0)) < 1e-9
+    dia = p.dia
+    for d in range(1, NM.AJ.entero("anuncio_dias") + 1):
+        p.dia = dia + d
+        nm._al_dia_publicidad(p.dia)
+    assert p.hon_emp(bar)["rep"] > rep                              # su nombre ha subido mientras sonaba
+    assert nm.anunciado(bar) is None and nm.factor(bar) == 1.0 and "Se acaba la campaña" in robot.dicho()
+
+
+def test_la_emisora_tiene_un_tope_de_campanas_y_si_la_vendes_se_cortan(robot):
+    p, em, bar = _emisora_y_bar(robot)
+    nm = p.sis.negocios_mas
+    otros = [x for x in p.lugares.values() if x.tipo == "negocio" and x.id not in (em.id, bar.id)][:NM.AJ.entero("anuncio_max")]
+    casa = next(x for x in p.lugares.values() if x.tipo == "casa")
+    p.j.propiedades.append(casa.id)                                 # una casa tuya no es un negocio: no se anuncia
+    m = nm.menu_anunciar(em)
+    assert not any(_txt(o).startswith(casa.nombre + ":") for o in m.opciones) and any(_txt(o).startswith(bar.nombre + ":") for o in m.opciones)
+    robot.app.cerrar(m)
+    for x in otros:
+        p.j.propiedades.append(x.id)
+        nm.anunciar(em, x)
+    nm.anunciar(em, bar)
+    assert nm.anunciado(bar) is None and "No cabe más publicidad" in robot.dicho()
+    p.j.propiedades.remove(em.id)                                   # vendes la emisora
+    assert all(nm.anunciado(x) is None and nm.factor(x) == 1.0 for x in otros)

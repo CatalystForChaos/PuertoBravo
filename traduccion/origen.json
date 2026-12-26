@@ -13530,6 +13530,12 @@
 "Anunciar los lugares al llegar a su puerta": [
 "juego/menus_opciones.py"
 ],
+"Anunciar tus negocios en la radio: {n} de {m} campañas": [
+"juego/negocios_mas.py"
+],
+"Anunciar tus negocios en {emisora}": [
+"juego/negocios_mas.py"
+],
 "Anuncio a todos": [
 "panel_servidor/ventana.py"
 ],
@@ -24058,6 +24064,9 @@
 "juego/menus_alcaldia.py",
 "juego/menus_alcaldia.py"
 ],
+"Campañas a la vez en una emisora": [
+"editor/esquema_evolucion.py"
+],
 "Campeonato de Tute del Sindicato": [
 "data/datos/ocio_mesa.json",
 "data/datos/ocio_mesa.json",
@@ -30097,6 +30106,9 @@
 ],
 "Como la barba: en quien tiene el vello en la lista de géneros con vello que se nota (de serie, las protagonistas).": [
 "editor/esquema_vida_protagonista.py"
+],
+"Como la emisora: campañas que suben lo que dan y su nombre. Los números, con los de los negocios nuevos.": [
+"editor/esquema_evolucion.py"
 ],
 "Como la tecla A: aceptar uno acaba el turno y el GPS te lleva hasta el coche.": [
 "juego/menus_taller.py"
@@ -38982,6 +38994,9 @@
 ],
 "Cuando cesan los tiros, la orquesta sigue escondida detrás de la tarima. Ottavio no se ha movido del piano. Ha tocado todo el rato, muy bajito.": [
 "data/mods/new_calder.json"
+],
+"Cuando compres alguno, se anuncia desde aquí.": [
+"juego/negocios_mas.py"
 ],
 "Cuando deja de mirarte": [
 "editor/esquema_golpes_oficios.py"
@@ -48085,6 +48100,9 @@
 "Desde allí arriba se veía todo: las barcas que volvían a la lonja, las gaviotas peleándose por las tripas del pescado y, al fondo, la línea gris donde el cielo y el agua se confundían en los días malos.": [
 "data/datos/estadio_universidad.json"
 ],
+"Desde aquí anuncias tus otros negocios": [
+"editor/esquema_evolucion.py"
+],
 "Desde aquí mismo. El de pago le saca mañana; el de oficio no cobra, pero solo acorta la espera.": [
 "juego/detenidos.py"
 ],
@@ -52894,6 +52912,9 @@
 ],
 "Días que dura una barba arreglada": [
 "editor/esquema_vida_protagonista.py"
+],
+"Días que dura una campaña de publicidad en tu emisora": [
+"editor/esquema_evolucion.py"
 ],
 "Días que dura una moda": [
 "editor/esquema_imperio.py"
@@ -68034,6 +68055,9 @@
 ],
 "En euros. Es voluntario: casi siempre, cero.": [
 "editor/esquema_emergencias_campo.py"
+],
+"En euros. La emisora es tuya: casi regalado.": [
+"editor/esquema_evolucion.py"
 ],
 "En euros. La madera aserrada vale bastante más.": [
 "editor/esquema_bosque.py"
@@ -84366,6 +84390,10 @@
 ],
 "Grabarl{o} con el móvil": [
 "juego/menus_poder.py"
+],
+"Grabas la cuña de {negocio} en {emisora}: sonará {dias} días. Más gente lo conoce y se nota en la caja.": [
+"juego/negocios_mas.py",
+"data/datos/evolucion.json"
 ],
 "Gracias": [
 "juego/social_red.py",
@@ -115780,6 +115808,9 @@
 "Lo que cuesta fundar una banda, reclamar un barrio y declarar una guerra.": [
 "servidor/opciones.py"
 ],
+"Lo que cuesta grabar la cuña": [
+"editor/esquema_evolucion.py"
+],
 "Lo que cuesta invertir en un barrio": [
 "editor/esquema.py"
 ],
@@ -115969,6 +116000,9 @@
 "editor/esquema_evolucion.py"
 ],
 "Lo que da de menos un negocio con avería": [
+"editor/esquema_evolucion.py"
+],
+"Lo que da de más el negocio anunciado, por ciento": [
 "editor/esquema_evolucion.py"
 ],
 "Lo que da de más en verano": [
@@ -119151,6 +119185,9 @@
 ],
 "Lo que sube cada día si nadie le ayuda": [
 "editor/esquema_relaciones.py"
+],
+"Lo que sube cada día su nombre entre la clientela": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que sube cada nivel, por ciento": [
 "editor/esquema_locales.py"
@@ -129331,6 +129368,9 @@
 "Mientras sigues al furgón, ves que uno de los guardias anota algo mirando tu coche. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Mientras suena, el negocio da un {pct} por ciento más cada día y su nombre entre la clientela sube.": [
+"juego/negocios_mas.py"
+],
 "Mientras tapen los baches, me da igual quién mande.": [
 "juego/respuestas_datos1.py"
 ],
@@ -135398,6 +135438,9 @@
 "No cabe más madera en el patio": [
 "editor/esquema_bosque.py"
 ],
+"No cabe más publicidad: {emisora} ya emite {n} campañas.": [
+"juego/negocios_mas.py"
+],
 "No cabe más.": [
 "juego/menus.py"
 ],
@@ -139366,6 +139409,9 @@
 ],
 "No tienes otro barrio adonde llevarla.": [
 "juego/sedes_banda.py"
+],
+"No tienes otros negocios que anunciar": [
+"juego/negocios_mas.py"
 ],
 "No tienes para las facturas y los impuestos: faltan {falta} euros. Quedan a deber con un recargo. Si se repite, te embargarán parte de lo que ganes.": [
 "juego/honrado.py",
@@ -170440,6 +170486,10 @@
 "Se acaba la calma": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Se acaba la campaña de {negocio} en {emisora}.": [
+"juego/negocios_mas.py",
+"data/datos/evolucion.json"
+],
 "Se acaba la entrevista. ": [
 "juego/menus_alcaldia.py"
 ],
@@ -180966,6 +181016,9 @@
 ],
 "Su curso": [
 "editor/esquema_relaciones.py"
+],
+"Su cuña ya suena.": [
+"juego/negocios_mas.py"
 ],
 "Su dolor es real, pero no es el más urgente. Llegas al callado justo a tiempo, de milagro.": [
 "data/datos/evolucion.json"
@@ -203898,6 +203951,9 @@
 "Una custom de horquilla larga y manillar alto. Va sin prisa, retumbando: su motor de dos cilindros se oye llegar desde lejos.": [
 "data/datos/vehiculos.json",
 "data/datos/vehiculos.json"
+],
+"Una cuña de {dias} días para otro negocio tuyo, casi regalada porque la emisora es tuya: da algo más cada día y su nombre sube.": [
+"juego/negocios_mas.py"
 ],
 "Una cámara pequeña apunta a la entrada.": [
 "juego/robo_casas.py"
@@ -250386,6 +250442,15 @@
 "{negocio} va a peor: nadie lo atiende como debe.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"{negocio} ya suena en la radio.": [
+"juego/negocios_mas.py"
+],
+"{negocio}: en antena hasta el día {dia}": [
+"juego/negocios_mas.py"
+],
+"{negocio}: {euros}, {dias} días": [
+"juego/negocios_mas.py"
 ],
 "{nivel}, el de todos": [
 "juego/proteccion_barrios.py"

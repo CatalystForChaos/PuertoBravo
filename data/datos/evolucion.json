@@ -2435,6 +2435,11 @@
       "redada_multa_pct": 100,
       "redada_sospecha": 12,
       "venta_flota_pct": 50,
+      "anuncio_dias": 7,
+      "anuncio_precio": 50,
+      "anuncio_ingreso_pct": 5,
+      "anuncio_rep_dia": 1,
+      "anuncio_max": 3,
       "frases_redada": [
         "La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}."
       ],
@@ -2449,6 +2454,12 @@
       ],
       "frases_produccion_perdida": [
         "{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo."
+      ],
+      "frases_anuncio_radio": [
+        "Grabas la cuña de {negocio} en {emisora}: sonará {dias} días. Más gente lo conoce y se nota en la caja."
+      ],
+      "frases_anuncio_fin": [
+        "Se acaba la campaña de {negocio} en {emisora}."
       ]
     }
   ],
@@ -2841,6 +2852,7 @@
     {
       "id": "emisora",
       "nombre": "Emisora de radio",
+      "anuncia": true,
       "desc": "Tu propia emisora: oyentes, anunciantes y el poder de hablar de quien quieras.",
       "servicios": [
         {
