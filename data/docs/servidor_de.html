@@ -1174,6 +1174,96 @@ a { color: #9fd0ff; }
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
+<h3>Administración remota</h3>
+<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
+<h4>Administración remota: <code>remota</code></h4>
+<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<ul>
+<li>Werte: si oder no.</li>
+<li>Vorgabe: <code>no</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
+<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 0 und 65535.</li>
+<li>Vorgabe: <code>47830</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
+<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<ul>
+<li>Ein Text mit höchstens 60 Buchstaben.</li>
+<li>Vorgabe: <code>127.0.0.1</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Página web de administración: <code>remota_web</code></h4>
+<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<ul>
+<li>Werte: si oder no.</li>
+<li>Vorgabe: <code>si</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
+<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<ul>
+<li>Werte:<ul>
+<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
+<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
+<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+</ul></li>
+<li>Vorgabe: <code>todo</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
+<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<ul>
+<li>Ein Text mit höchstens 600 Buchstaben.</li>
+<li>Vorgabe: leer.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
+<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 1 und 50.</li>
+<li>Vorgabe: <code>5</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
+<p>Cuánto dura ese bloqueo.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 1 und 1440.</li>
+<li>Vorgabe: <code>15</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
+<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 5 und 1440.</li>
+<li>Vorgabe: <code>30</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
+<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 1 und 168.</li>
+<li>Vorgabe: <code>12</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
+<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 60 und 6000.</li>
+<li>Vorgabe: <code>300</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
+<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<ul>
+<li>Eine ganze Zahl zwischen 1 und 60.</li>
+<li>Vorgabe: <code>5</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
 <h3>Kampf zwischen Spielern</h3>
 <p>Die Regeln für Prügeleien, Überfälle und Kopfgelder.</p>
 <h4>Kampf zwischen Spielern: <code>pvp</code></h4>

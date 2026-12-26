@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: abrir esta guía. Control+H: explica el control en el que estás.</li>
 <li>Alt más la letra subrayada: ir a un control de la pestaña o abrir un menú.</li>
 <li>Tecla Aplicaciones, o Mayúsculas+F10, en las listas de jugadores y de cuentas: acciones sobre lo elegido.</li>
+<li>Control+T: conectar con un servidor remoto.</li>
 </ul>
 <h3>La configuración</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Casi todo se aplica con el servidor en marcha. Si cambias algo que pide reiniciar, como el puerto o el cifrado, el panel te lo dice y te ofrece reiniciar en ese momento.</li>
 <li>La configuración se guarda en <code>servidor.conf</code>, un archivo de texto con cada opción explicada, que también se puede cambiar con el Bloc de notas.</li>
 </ul>
+<p>En el menú Servidor están además la clave de la administración remota y la auditoría, que dice quién ha cambiado algo y cuándo.</p>
 <h3>Parar y cerrar</h3>
 <ul>
 <li>Mayúsculas+F5 para el servidor: avisa a los jugadores, guarda todo y los desconecta. Si hay gente dentro, antes pregunta.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>Si cambias el puerto en <code>servidor.conf</code>, cambia también los dos números de la línea <code>ports</code> de <code>docker-compose.yml</code>.</li>
 <li>Con Docker, todas las conexiones pueden llegarle al servidor desde la misma dirección interna. Por eso la opción <code>conexiones_por_ip</code> debe quedarse en 0.</li>
 </ul>
+<p>Para administrarlo desde otro equipo: en <code>datos/servidor.conf</code> pon <code>remota = si</code> y <code>remota_interfaz = 0.0.0.0</code>; deja la clave en <code>datos/datos_servidor/clave_administracion.txt</code>; quita la almohadilla de la línea del puerto 47830 en <code>docker-compose.yml</code>, y repite <code>docker compose up -d</code>. Según cómo esté montada la red de Docker, el servidor puede ver a todo el mundo con la misma dirección: entonces <code>remota_ips</code> no sirve y un bloqueo por claves malas afecta a todos.</p>
 
 <h2 id="synology">12. En un NAS Synology</h2>
 <h3>Con Container Manager</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>El tiempo que el servidor esté parado más de diez minutos se suma a los plazos. Con <code>encargos_jugadores = no</code> no se dejan ni se aceptan más, y los que ya hay se acaban con sus plazos. Lo que se cobra respeta <code>lonja_tope_hora</code>.</p>
 <p>El dinero nunca se crea ni se paga dos veces: el encargo sale de la lista y el pago se apunta en el mismo guardado, y cada pago lleva su número, que espera apuntado hasta que llega el personaje guardado que lo ha cobrado. Si la conexión se corta por medio, se vuelve a mandar y no se cobra otra vez. Esto vale cuando el servidor lleva el dinero, con <code>economia = si</code>; con <code>no</code>, lo que lleva cada uno lo dice su juego, como en todo lo demás.</p>
 <p>A un juego anterior a la 1.8.9 no se le manda nada de esto, salvo lo que se le encarga a él: lo ve como un contrato de la comunidad, que es lo que eran, y lo acepta y lo paga como siempre. Los contratos que hubiera guardados pasan solos a encargos al arrancar.</p>
+<h3 id="remota">Administrar el servidor desde otro equipo</h3>
+<p>Desde la versión 1.8.10 un servidor se puede llevar sin entrar en su equipo, de dos maneras: desde el Panel del servidor de cualquier Windows con el juego, y desde un navegador. Las dos hacen lo mismo. Está apagado de serie.</p>
+<p>Para encenderlo en el equipo del servidor:</p>
+<ol>
+<li>Pon la clave de administración, de al menos doce letras. No es la contraseña de los jugadores. En Windows: panel, menú Servidor, Clave de la administración remota. En Linux: <code>python3 -m servidor --clave-administracion</code>. Sin órdenes: deja un archivo <code>clave_administracion.txt</code> con la clave dentro, en la carpeta de datos; el servidor la recoge y borra el archivo.</li>
+<li>Pon la opción <code>remota</code> en si y <code>remota_interfaz</code> en 0.0.0.0. En el panel están en Configuración, pestaña Administración remota, y valen sin reiniciar. Si cambias <code>servidor.conf</code> a mano, reinicia el servidor.</li>
+<li>Mira el registro: dirá que la administración remota está abierta, el puerto (47830 de serie) y la huella del certificado. Apunta la huella.</li>
+<li>Abre ese puerto, TCP, en el cortafuegos del equipo.</li>
+</ol>
+<p><strong>Desde el panel de Windows:</strong> Control+T, Añadir, y escribe la dirección del servidor y el puerto. La primera vez te enseña la huella: compárala con la que apuntaste. Si un día cambia, el panel se para antes de mandar la clave y te lo dice. La clave se puede guardar, cifrada con tu cuenta de Windows, o escribirla cada vez. Cerrar esa ventana no para el servidor.</p>
+<p><strong>Desde un navegador:</strong> abre <code>https://</code>, la dirección, dos puntos y 47830. El navegador avisará de que no conoce el certificado, porque lo ha hecho el propio servidor: compara su huella SHA-256 con la del registro antes de seguir.</p>
+<p>Con <code>remota_permisos</code> decides si desde fuera se puede hacer todo, solo moderar o solo mirar. Con <code>remota_ips</code>, desde qué direcciones se admite. Tras cinco claves malas seguidas, esa dirección espera quince minutos. Todo lo que se hace queda en <code>auditoria.txt</code>, en la carpeta de datos.</p>
+<p>No abras este puerto en el router si no te hace falta. Para administrar desde fuera de casa es mejor una red privada virtual o un túnel de SSH. Quien tenga la clave con permiso para todo manda en el servidor: usa una frase larga que no uses en ningún otro sitio.</p>
 
 <h2 id="versiones">17. Jugar con versiones distintas del juego</h2>
 <p>En tu servidor pueden jugar juntas personas con versiones distintas del juego. No se echa a nadie por ir por detrás ni por ir por delante: solo se rechaza por versión si tú lo pides, con la versión mínima. Y a partir de ahí, todos lo más igualados posible.</p>
@@ -710,6 +726,14 @@ a { color: #9fd0ff; }
 <li>Quiero empezar de cero: para el servidor y borra o aparta la carpeta de datos. Se crea una nueva al arrancar, con un certificado nuevo.</li>
 <li>Para pedir ayuda, guarda el registro: en el panel, Control+G. No lleva nada personal salvo los nombres de jugador, y las direcciones si activaste <code>registro_ip</code>.</li>
 </ul>
+<h3>No puedo entrar en la administración remota</h3>
+<ul>
+<li>El registro del servidor dice por qué no se abre: falta la clave, el puerto está ocupado o no hay certificado.</li>
+<li>Si está abierta en 127.0.0.1, solo se llega desde su propio equipo: cambia <code>remota_interfaz</code>.</li>
+<li>Si has olvidado la clave, pon otra desde el equipo del servidor, igual que la primera vez. Vale al momento.</li>
+<li>Si dice demasiados intentos, espera los minutos que indica; reiniciar el servidor también quita el bloqueo.</li>
+<li>Si el panel dice que ha cambiado la huella, no sigas hasta saber por qué: un certificado nuevo o una copia restaurada la cambian.</li>
+</ul>
 
 <h2 id="privacidad">23. Qué guarda el servidor</h2>
 <ul>
@@ -722,6 +746,8 @@ a { color: #9fd0ff; }
 <li>Desde la 1.8.6, con el contenido en línea encendido: la auditoría de las liquidaciones de cada jugador (la fuente, lo declarado, lo aceptado, lo recortado y las anomalías), que se borra sola pasados los días de <code>auditoria_dias</code>; y, en su cuenta, el libro de lo privado: los negocios propios que ha comprado, las misiones de las Historias ya cobradas, sus anomalías y lo retenido. Las escenas privadas en marcha se guardan para poder recuperarlas tras un corte.</li>
 <li>La contraseña de entrada, si la usas, está escrita en <code>servidor.conf</code>: no compartas ese archivo.</li>
 <li>Si llevas un servidor abierto a desconocidos, eres responsable de sus datos: dilo a tu gente y borra la cuenta de quien te lo pida. Se hace con el botón Borrar la cuenta, en la pestaña Cuentas del panel, o con la orden <code>borrarcuenta</code> y el nombre.</li>
+<li><code>administracion.json</code>: el resumen de la clave de administración remota, del que no se puede sacar la clave. No va en las copias de seguridad.</li>
+<li><code>auditoria.txt</code>: lo que hace quien administra, con la fecha. Sin claves, y sin direcciones de red salvo que pongas <code>registro_ip</code> en si.</li>
 </ul>
 
 <h2 id="contenido">24. Lo de sin conexión que se juega en línea: el perfil de contenido</h2>
@@ -1173,6 +1199,96 @@ a { color: #9fd0ff; }
 <ul>
 <li>Valores: si o no.</li>
 <li>De serie: <code>no</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h3>Administración remota</h3>
+<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
+<h4>Administración remota: <code>remota</code></h4>
+<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<ul>
+<li>Valores: si o no.</li>
+<li>De serie: <code>no</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
+<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<ul>
+<li>Un número entero entre 0 y 65535.</li>
+<li>De serie: <code>47830</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
+<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<ul>
+<li>Un texto de hasta 60 letras.</li>
+<li>De serie: <code>127.0.0.1</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Página web de administración: <code>remota_web</code></h4>
+<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<ul>
+<li>Valores: si o no.</li>
+<li>De serie: <code>si</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
+<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<ul>
+<li>Valores:<ul>
+<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
+<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
+<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+</ul></li>
+<li>De serie: <code>todo</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
+<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<ul>
+<li>Un texto de hasta 600 letras.</li>
+<li>De serie: vacío.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
+<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<ul>
+<li>Un número entero entre 1 y 50.</li>
+<li>De serie: <code>5</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
+<p>Cuánto dura ese bloqueo.</p>
+<ul>
+<li>Un número entero entre 1 y 1440.</li>
+<li>De serie: <code>15</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
+<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<ul>
+<li>Un número entero entre 5 y 1440.</li>
+<li>De serie: <code>30</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
+<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<ul>
+<li>Un número entero entre 1 y 168.</li>
+<li>De serie: <code>12</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
+<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<ul>
+<li>Un número entero entre 60 y 6000.</li>
+<li>De serie: <code>300</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
+<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<ul>
+<li>Un número entero entre 1 y 60.</li>
+<li>De serie: <code>5</code>.</li>
 <li>Se aplica sin reiniciar el servidor.</li>
 </ul>
 <h3>Combate entre jugadores</h3>
