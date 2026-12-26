@@ -1788,11 +1788,11 @@ r("restaurar_rompe", [sfx("noise", dur=0.12, color="pink", gain=0.4, fx=[bp(1400
 # Lo de la 1.8.10: el gas de las criptas, las historias, la protección y el gato en casa.
 r("cripta_gas", [sfx("noise", dur=1.6, color="pink", gain=0.8, fx=[bp(2000, 0.8), trem(2.3, 0.4), fade(0.18, 0.5)]),
                  sfx("noise", dur=1.6, color="pink", gain=0.4, fx=[bp(600, 0.8), fade(0.2, 0.5)])]
-  + [sfx("bubble", seed=540 + i, at=t, gain=0.5, fx=[tono(-10), lp(1200)]) for i, t in enumerate((0.35, 0.62, 0.98))], fx=[lp(3600)], dur=1.6)
+  + [sfx("bubble", at=t, gain=0.5, fx=[tono(-10), lp(1200)]) for i, t in enumerate((0.35, 0.62, 0.98))], fx=[lp(3600)], dur=1.6)
 r("historia_paso", [sfx("paper", action="turn", seed=543, gain=0.6), nota("marimba", "G4", 0.3, at=0.36, vel=0.6), nota("marimba", "C5", 0.4, at=0.55, vel=0.55)], dur=1.1)
-r("proteccion_poner", [sfx("static", dur=0.34, seed=544, gain=0.45, fx=[bp(2400, 0.7), fade(0.03, 0.06)]), sfx("cloth", dur=0.5, weight=0.9, seed=545, at=0.35),
+r("proteccion_poner", [sfx("static", dur=0.34, gain=0.45, fx=[bp(2400, 0.7), fade(0.03, 0.06)]), sfx("cloth", dur=0.5, weight=0.9, seed=545, at=0.35),
                        sfx("knock", count=1, surface="wood", force=0.4, seed=546, at=0.85, gain=0.4, fx=[lp(900)]), sfx("switch", state="on", seed=547, at=1.0, gain=0.7)], fx=[lp(5000)], dur=1.25)
-r("proteccion_rota", [sfx("punch", seed=548, gain=0.8, fx=[lp(1800)]), sfx("wood_crack", size=0.3, seed=549, at=0.06, fx=[lp(4200)])]
+r("proteccion_rota", [sfx("punch", gain=0.8, fx=[lp(1800)]), sfx("wood_crack", size=0.3, seed=549, at=0.06, fx=[lp(4200)])]
   + [sfx("knock", count=1, surface="wood", force=0.4, seed=550 + i, at=t, gain=0.35, fx=[bp(1500, 0.8)]) for i, t in enumerate((0.4, 0.55, 0.66))], fx=[lp(5000)], dur=0.95)
 r("casco_rebota", [sfx("knock", count=1, surface="wood", force=0.9, seed=553, fx=[lp(2600)]), nota("marimba", "A4", 0.25, vel=0.7, gain=0.45)], fx=[lp(4500)], dur=0.45)
 r("gato_ronronea", [sfx("noise", dur=2.2, color="brown", gain=0.9, fx=[bp(170, 0.7), trem(25.0, 0.9), trem(0.9, 0.35), fade(0.12, 0.15)]),
