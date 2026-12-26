@@ -41,6 +41,8 @@ from .clasificaciones import AYUDA_CLASIF, Clasificaciones, ORDENES_EN_CLASIF
 from .alcaldia import AYUDA_ALCALDIA, AlcaldiaServidor, ORDENES_EN_ALCALDIA
 from .seguridad import Seguridad, ident
 from .mercado import MercadoPrecios
+from .registros import Registros
+from .remota import Remota
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
 
 VERSION_RED = 2                   # la versión del protocolo que habla este servidor
@@ -283,7 +285,7 @@ class Jugador:
 
 
 class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor, Clasificaciones,
-               MercadoPrecios, AlcaldiaServidor, Encargos):
+               MercadoPrecios, AlcaldiaServidor, Encargos, Registros, Remota):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -379,33 +381,6 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self.seguridad_iniciar()
         self._admins_al_dia()
         self.alm.guardar()
-
-    # El registro: lo que va diciendo el servidor. Quien lo arranca dice adónde va (la consola, el panel, una lista en las
-    # pruebas) con ``srv.log = función``; si la opción registro_archivo está puesta, va además a registro.txt.
-    @property
-    def log(self):
-        return self._anotar
-
-    @log.setter
-    def log(self, salida):
-        self._destino_registro = salida
-
-    def _anotar(self, texto):
-        if si(self.cfg.get("registro_archivo", "no")):
-            try:
-                ruta = os.path.join(self.cfg["datos"], "registro.txt")
-                if os.path.exists(ruta) and os.path.getsize(ruta) > 2 * 1024 * 1024:      # no crece sin fin: se guarda el anterior
-                    os.replace(ruta, os.path.join(self.cfg["datos"], "registro_anterior.txt"))
-                with open(ruta, "a", encoding="utf-8", newline="\n") as f:
-                    f.write("%s  %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), texto))
-                self._fallo_registro = None
-            except OSError as e:
-                # Que se sepa, una vez, por donde sí sale el registro (la consola, el panel): si no, se pierde sin que nadie
-                # se entere (issue 123, B9d). Vuelve a decirse si deja de fallar y falla otra vez.
-                if getattr(self, "_fallo_registro", None) is None:
-                    self._fallo_registro = str(e)
-                    self._destino_registro(tr("No se puede escribir en registro.txt: %s: %s") % (type(e).__name__, e))
-        self._destino_registro(texto)
 
     def _poner_mundo(self, mundo, guardar=True):
         """El mundo del juego con el que trabaja el servidor. Lo trae el juego, no el servidor: así un mismo servidor
@@ -644,8 +619,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         return False, (es("Los datos de tu juego no son los de este servidor, que va con la versión %s: llevas mods que cambian el mundo, "
                        "o una versión que el servidor no puede comprobar.") % self.mundo.get("version", "?"))
     # ================================================================ arranque
-    def _contexto_tls(self):
-        modo = str(self.cfg["cifrado"]).lower()
+    def _contexto_tls(self, modo=None):
+        modo = str(modo or self.cfg["cifrado"]).lower()
         if modo == "no":
             return None
         import ssl
@@ -715,7 +690,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self._t_guardado = self._t_copia = time.monotonic()
         loop = asyncio.get_event_loop()
         loop.set_exception_handler(self._error_del_bucle)
-        self.tareas = [loop.create_task(self._bucle_estados()), loop.create_task(self._bucle_lento())]
+        self.tareas = [loop.create_task(self._bucle_estados()), loop.create_task(self._bucle_lento()), loop.create_task(self.remota_vigilar())]
         self.log(tr("Servidor «%s» escuchando en el puerto %s, %s.") % (self.cfg["nombre"], self.puerto, tr("con cifrado") if self.cifrado else tr("SIN cifrado")))
 
     def _error_del_bucle(self, loop, contexto):
@@ -3345,17 +3320,6 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         partes = ([(tr("%d día") if d == 1 else tr("%d días")) % d] if d else []) + ([(tr("%d hora") if h == 1 else tr("%d horas")) % h] if h else [])
         return ", ".join(partes + [(tr("%d minuto") if m == 1 else tr("%d minutos")) % m])
 
-    def _auditar(self, quien, que, resto):
-        """Apunta una orden de administración en auditoria.txt, en la carpeta de datos: fecha, quién, la orden y a qué. Sin
-        contraseñas ni claves: las órdenes no las llevan. Si no se puede escribir, no para nada."""
-        try:
-            ruta = os.path.join(self.cfg["datos"], "auditoria.txt")
-            with open(ruta, "a", encoding="utf-8") as fa:
-                linea = (time.strftime("%Y-%m-%d %H:%M:%S"), str(quien), str(que), str(resto)[:120].replace(chr(10), " "))
-                fa.write(chr(9).join(linea) + chr(10))
-        except (OSError, KeyError, TypeError):
-            pass
-
     def orden(self, texto, quien="consola"):
         """Órdenes de administración: desde la consola del servidor, desde el panel, o desde el chat con una barra delante."""
         partes = texto.strip().split(None, 1)
@@ -3451,7 +3415,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                 return tr("%s sigue administrando porque está en la lista de administradores de la configuración. Quítalo también de ahí.") % fila["nombre"]
             return (tr("%s ya es administrador.") if pone else tr("%s ya no administra.")) % fila["nombre"]
         if que == "renombrar" and ":" in resto:
-            viejo, nuevo = (x.strip() for x in resto.split(":", 1))
+            viejo, nuevo = (x.strip() for x in resto.rsplit(":", 1))  # el último: el nombre de antes puede llevarlos
             fila = self.alm.cuenta_por_nombre(viejo)
             if fila is None:
                 return tr("No hay nadie con ese nombre.")

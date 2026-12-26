@@ -47,7 +47,8 @@ def servidor_completo_y_limpio(raiz):
         problemas.append("Sobra la carpeta servidor_despliegue: lo del servidor va ahora en la carpeta servidor")
     for base, dirs, archivos in os.walk(raiz):               # en ningún sitio de lo que se reparte
         for nombre in dirs + archivos:
-            if nombre in ("datos_servidor", "servidor.conf", "puertobravo.db", "firma_ed25519.key", "certificado.pem", "llave.pem", "claves"):
+            if nombre in ("datos_servidor", "servidor.conf", "puertobravo.db", "firma_ed25519.key", "certificado.pem", "llave.pem", "claves",
+                          "administracion.json", "clave_administracion.txt", "servidores_remotos.json"):
                 problemas.append("Dato de un servidor o clave que no debe repartirse: " + os.path.relpath(os.path.join(base, nombre), raiz))
     return problemas
 

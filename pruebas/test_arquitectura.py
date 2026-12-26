@@ -67,7 +67,7 @@ GRANDES = {
     "juego/alcaldia.py": 2326,
     "juego/constructor.py": 2047,
     "juego/honrado.py": 2015,
-    "servidor/nucleo.py": 3575,
+    "servidor/nucleo.py": 3539,
 }
 
 # La línea más larga de cada carpeta al poner la norma (issue 126, D4): no se pasa. Una línea muy larga es otra forma de
