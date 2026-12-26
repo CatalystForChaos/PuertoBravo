@@ -68,6 +68,7 @@ POR_DEFECTO = {
     "servidores": [],
     "comp_sin_interes": [],        # categorías de componentes que no quieres ver ni que te avisen: idioma, voces, documentacion, sonidos, mod              # servidores en línea guardados: nombre, dirección y huella de su certificado
     "mando_vibracion": True,
+    "mando_ps_completo": True,     # los mandos de PlayStation sin cable, con el botón del micrófono y la vibración (entrada_compatible.py)
     "mando_textos": True,          # con un mando conectado, decir los botones en lugar de las teclas
     "mando_nombres": "auto",       # cómo se llaman los botones del mando: auto | xbox | ps | nintendo | posicion (1.8.4)
     "invulnerable": False,
