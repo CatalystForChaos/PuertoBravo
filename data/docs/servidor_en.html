@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: open this guide. Control+H: explains the control you're on.</li>
 <li>Alt plus the underlined letter: go to a control on the tab or open a menu.</li>
 <li>Applications key, or Shift+F10, in the player and account lists: actions on the selected item.</li>
+<li>Control+T: connect to a remote server.</li>
 </ul>
 <h3>The settings</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Almost everything is applied with the server running. If you change something that needs a restart, like the port or the encryption, the panel tells you and offers to restart right then.</li>
 <li>The configuration is saved in <code>servidor.conf</code>, a text file with each option explained, which you can also change with Notepad.</li>
 </ul>
+<p>The Server menu also has the remote administration password and the audit log, which says who has changed something and when.</p>
 <h3>Stopping and closing</h3>
 <ul>
 <li>Shift+F5 stops the server: it warns the players, saves everything and disconnects them. If there are people on, it asks first.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>If you change the port in <code>servidor.conf</code>, also change both numbers on the <code>ports</code> line of <code>docker-compose.yml</code>.</li>
 <li>With Docker, all connections may reach the server from the same internal address. That's why the <code>conexiones_por_ip</code> option must stay at 0.</li>
 </ul>
+<p>To administer it from another computer: in <code>datos/servidor.conf</code> set <code>remota = si</code> and <code>remota_interfaz = 0.0.0.0</code>; leave the password in <code>datos/datos_servidor/clave_administracion.txt</code>; remove the hash sign from the port 47830 line in <code>docker-compose.yml</code>, and run <code>docker compose up -d</code> again. Depending on how the Docker network is set up, the server may see everyone with the same address: in that case <code>remota_ips</code> is no use, and a block for wrong passwords affects everyone.</p>
 
 <h2 id="synology">12. On a Synology NAS</h2>
 <h3>With Container Manager</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>Any time the server is down for more than ten minutes is added to the deadlines. With <code>encargos_jugadores = no</code> no more are left or accepted, and the ones already there end within their deadlines. What is paid respects <code>lonja_tope_hora</code>.</p>
 <p>Money is never created or paid twice: the job leaves the list and the payment is recorded in the same save, and each payment carries its number, which stays on record until the saved character that has collected it arrives. If the connection is cut halfway, it's sent again and isn't collected twice. This applies when the server handles the money, with <code>economia = si</code>; with <code>no</code>, what each player carries is stated by their game, as in everything else.</p>
 <p>A game older than 1.8.9 is sent none of this, except what is asked of that player: they see it as a community contract, which is what they used to be, and accept it and pay it as always. Any saved contracts turn into jobs by themselves on startup.</p>
+<h3 id="remota">Administering the server from another computer</h3>
+<p>Since version 1.8.10 a server can be run without going to its computer, in two ways: from the Server panel of any Windows computer with the game, and from a browser. Both do the same things. It's off by default.</p>
+<p>To turn it on, on the server's computer:</p>
+<ol>
+<li>Set the administration password, at least twelve characters long. It isn't the players' password. On Windows: panel, Server menu, Remote administration password. On Linux: <code>python3 -m servidor --clave-administracion</code>. Without commands: leave a file <code>clave_administracion.txt</code> with the password inside, in the data folder; the server picks it up and deletes the file.</li>
+<li>Set the <code>remota</code> option to si and <code>remota_interfaz</code> to 0.0.0.0. In the panel they're in Settings, on the Remote administration tab, and they apply without restarting. If you change <code>servidor.conf</code> by hand, restart the server.</li>
+<li>Check the log: it will say that remote administration is open, the port (47830 by default) and the certificate fingerprint. Write down the fingerprint.</li>
+<li>Open that port, TCP, in the computer's firewall.</li>
+</ol>
+<p><strong>From the Windows panel:</strong> Control+T, Add, and type the server's address and the port. The first time, it shows you the fingerprint: compare it with the one you wrote down. If it changes one day, the panel stops before sending the password and tells you. The password can be saved, encrypted with your Windows account, or typed each time. Closing that window doesn't stop the server.</p>
+<p><strong>From a browser:</strong> open <code>https://</code>, the address, a colon and 47830. The browser will warn you that it doesn't know the certificate, because the server itself made it: compare its SHA-256 fingerprint with the one in the log before going on.</p>
+<p>With <code>remota_permisos</code> you decide whether everything can be done from outside, only moderating or only viewing. With <code>remota_ips</code>, which addresses are admitted. After five wrong passwords in a row, that address has to wait fifteen minutes. Everything that is done is recorded in <code>auditoria.txt</code>, in the data folder.</p>
+<p>Don't open this port on the router if you don't need to. To administer from outside your home, a virtual private network or an SSH tunnel is better. Whoever has the password with permission for everything is in charge of the server: use a long phrase that you don't use anywhere else.</p>
 
 <h2 id="versiones">17. Playing with different versions of the game</h2>
 <p>People with different versions of the game can play together on your server. Nobody is kicked for being behind or ahead: someone is only refused because of their version if you ask for it, with the minimum version. And from there, everyone is kept as even as possible.</p>
@@ -711,6 +727,14 @@ a { color: #9fd0ff; }
 <li>I want to start from scratch: stop the server and delete or move away the data folder. A new one is created on startup, with a new certificate.</li>
 <li>To ask for help, save the log: in the panel, Control+G. It holds nothing personal except player names, and the addresses if you turned on <code>registro_ip</code>.</li>
 </ul>
+<h3>I can't get into remote administration</h3>
+<ul>
+<li>The server log says why it doesn't open: the password is missing, the port is in use or there's no certificate.</li>
+<li>If it's open on 127.0.0.1, it can only be reached from its own computer: change <code>remota_interfaz</code>.</li>
+<li>If you've forgotten the password, set another one from the server's computer, just like the first time. It applies right away.</li>
+<li>If it says too many attempts, wait the minutes it tells you; restarting the server also lifts the block.</li>
+<li>If the panel says the fingerprint has changed, don't go on until you know why: a new certificate or a restored backup changes it.</li>
+</ul>
 
 <h2 id="privacidad">23. What the server keeps</h2>
 <ul>
@@ -723,6 +747,8 @@ a { color: #9fd0ff; }
 <li>Since 1.8.6, with online content turned on: the audit of each player&#x27;s settlements (the source, what was declared, what was accepted, what was trimmed and the anomalies), which is deleted by itself after the days of <code>auditoria_dias</code>; and, in their account, the book of the private: the own businesses they have bought, the Stories missions already paid out, their anomalies and what is held back. The private scenes running are saved so they can be recovered after an outage.</li>
 <li>The entry password, if you use one, is written in <code>servidor.conf</code>: don't share that file.</li>
 <li>If you run a server open to strangers, you are responsible for their data: tell your people and delete the account of anyone who asks you to. It is done with the Delete the account button, in the panel's Accounts tab, or with the <code>borrarcuenta</code> command and the name.</li>
+<li><code>administracion.json</code>: the digest of the remote administration password, from which the password can't be obtained. It isn't included in backups.</li>
+<li><code>auditoria.txt</code>: what whoever administers does, with the date. No passwords, and no network addresses unless you set <code>registro_ip</code> to si.</li>
 </ul>
 
 <h2 id="contenido">24. Offline content played online: the content profile</h2>

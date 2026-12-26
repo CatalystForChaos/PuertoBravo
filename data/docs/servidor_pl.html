@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: otwarcie tego przewodnika. Control+H: wyjaśnia kontrolkę, na której jesteś.</li>
 <li>Alt z podkreśloną literą: przejście do kontrolki na karcie albo otwarcie menu.</li>
 <li>Klawisz kontekstowy albo Shift+F10 na listach graczy i kont: działania na wybranym.</li>
+<li>Control+T: połączenie ze zdalnym serwerem.</li>
 </ul>
 <h3>Konfiguracja</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Prawie wszystko działa przy włączonym serwerze. Jeśli zmienisz coś, co wymaga ponownego uruchomienia, na przykład port albo szyfrowanie, panel ci to powie i zaproponuje ponowne uruchomienie od razu.</li>
 <li>Konfiguracja jest zapisywana w <code>servidor.conf</code>, pliku tekstowym z objaśnieniem każdej opcji, który można też zmieniać w Notatniku.</li>
 </ul>
+<p>W menu Serwer są też hasło zdalnej administracji i audyt, który mówi, kto i kiedy coś zmienił.</p>
 <h3>Zatrzymywanie i zamykanie</h3>
 <ul>
 <li>Shift+F5 zatrzymuje serwer: ostrzega graczy, zapisuje wszystko i ich rozłącza. Jeśli ktoś jest w środku, najpierw pyta.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>Jeśli zmienisz port w <code>servidor.conf</code>, zmień też obie liczby w wierszu <code>ports</code> w <code>docker-compose.yml</code>.</li>
 <li>W Dockerze wszystkie połączenia mogą docierać do serwera z tego samego adresu wewnętrznego. Dlatego opcja <code>conexiones_por_ip</code> musi zostać ustawiona na 0.</li>
 </ul>
+<p>Żeby administrować nim z innego komputera: w <code>datos/servidor.conf</code> ustaw <code>remota = si</code> i <code>remota_interfaz = 0.0.0.0</code>; umieść hasło w <code>datos/datos_servidor/clave_administracion.txt</code>; usuń znak # z wiersza portu 47830 w <code>docker-compose.yml</code> i powtórz <code>docker compose up -d</code>. Zależnie od tego, jak zbudowana jest sieć Dockera, serwer może widzieć wszystkich pod tym samym adresem: wtedy <code>remota_ips</code> nic nie daje, a blokada za błędne hasła dotyczy wszystkich.</p>
 
 <h2 id="synology">12. Na serwerze NAS Synology</h2>
 <h3>Z Container Managerem</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>Czas, przez który serwer nie działa dłużej niż dziesięć minut, dolicza się do terminów. Przy <code>encargos_jugadores = no</code> nie można już zostawiać ani przyjmować nowych, a te, które już są, kończą się według swoich terminów. Wypłaty przestrzegają <code>lonja_tope_hora</code>.</p>
 <p>Pieniądze nigdy nie powstają z niczego ani nie są wypłacane dwa razy: zlecenie znika z listy i wypłata zostaje zapisana w tym samym zapisie, a każda wypłata ma swój numer, który czeka zapisany, dopóki nie nadejdzie zapisana postać, która ją dostała. Jeśli połączenie zerwie się w trakcie, wypłata jest wysyłana jeszcze raz, ale nie wypłacana ponownie. Działa to, gdy pieniądze prowadzi serwer, przy <code>economia = si</code>; przy <code>no</code> o tym, ile kto ma, mówi jego gra, jak we wszystkim innym.</p>
 <p>Do gry starszej niż 1.8.9 nic z tego nie jest wysyłane, poza tym, co ktoś zleca właśnie temu graczowi: widzi to jako umowę społeczności, bo tym to było, i przyjmuje ją oraz płaci jak zawsze. Zapisane wcześniej umowy same zamieniają się w zlecenia przy uruchomieniu.</p>
+<h3 id="remota">Administrowanie serwerem z innego komputera</h3>
+<p>Od wersji 1.8.10 serwerem można zarządzać bez siadania do jego komputera, na dwa sposoby: z Panelu serwera na dowolnym Windowsie z grą i z przeglądarki. Oba pozwalają na to samo. Domyślnie jest to wyłączone.</p>
+<p>Żeby włączyć to na komputerze z serwerem:</p>
+<ol>
+<li>Ustaw hasło administracji, co najmniej dwanaście znaków. To nie jest hasło graczy. Na Windowsie: panel, menu Serwer, Hasło zdalnej administracji. Na Linuksie: <code>python3 -m servidor --clave-administracion</code>. Bez poleceń: zostaw w folderze danych plik <code>clave_administracion.txt</code> z hasłem w środku; serwer je odczyta i usunie plik.</li>
+<li>Ustaw opcję <code>remota</code> na si, a <code>remota_interfaz</code> na 0.0.0.0. W panelu są w Konfiguracji, na karcie Zdalna administracja, i działają bez ponownego uruchomienia. Jeśli zmieniasz <code>servidor.conf</code> ręcznie, uruchom serwer ponownie.</li>
+<li>Zajrzyj do dziennika: poda, że zdalna administracja jest otwarta, port (domyślnie 47830) i odcisk certyfikatu. Zapisz ten odcisk.</li>
+<li>Otwórz ten port, TCP, w zaporze komputera.</li>
+</ol>
+<p><strong>Z panelu na Windowsie:</strong> Control+T, Dodaj, i wpisz adres serwera oraz port. Za pierwszym razem panel pokazuje odcisk: porównaj go z zapisanym. Jeśli kiedyś się zmieni, panel zatrzyma się przed wysłaniem hasła i ci to powie. Hasło można zapisać, zaszyfrowane twoim kontem Windows, albo wpisywać za każdym razem. Zamknięcie tego okna nie zatrzymuje serwera.</p>
+<p><strong>Z przeglądarki:</strong> otwórz <code>https://</code>, adres, dwukropek i 47830. Przeglądarka ostrzeże, że nie zna certyfikatu, bo utworzył go sam serwer: zanim przejdziesz dalej, porównaj jego odcisk SHA-256 z tym z dziennika.</p>
+<p>Opcją <code>remota_permisos</code> decydujesz, czy z zewnątrz można robić wszystko, tylko moderować czy tylko patrzeć. Opcją <code>remota_ips</code> ustalasz, z jakich adresów wolno wchodzić. Po pięciu błędnych hasłach z rzędu dany adres czeka piętnaście minut. Wszystko, co zostaje zrobione, trafia do <code>auditoria.txt</code> w folderze danych.</p>
+<p>Nie otwieraj tego portu na routerze, jeśli nie musisz. Do administrowania spoza domu lepsza jest prywatna sieć wirtualna albo tunel SSH. Kto ma hasło z pozwoleniem na wszystko, rządzi serwerem: użyj długiego zdania, którego nie używasz nigdzie indziej.</p>
 
 <h2 id="versiones">17. Gra na różnych wersjach gry</h2>
 <p>Na twoim serwerze mogą grać razem osoby z różnymi wersjami gry. Nikt nie jest wyrzucany za to, że ma starszą albo nowszą wersję: odrzuca się kogoś z powodu wersji tylko wtedy, gdy tego chcesz, ustawiając wersję minimalną. A poza tym wszyscy są możliwie równo traktowani.</p>
@@ -711,6 +727,14 @@ a { color: #9fd0ff; }
 <li>Chcę zacząć od zera: zatrzymaj serwer i usuń albo odłóż folder danych. Przy uruchomieniu powstanie nowy, z nowym certyfikatem.</li>
 <li>Żeby poprosić o pomoc, zapisz dziennik: w panelu Control+G. Nie zawiera niczego osobistego poza nazwami graczy i adresami, jeśli włączyłeś <code>registro_ip</code>.</li>
 </ul>
+<h3>Nie mogę wejść do zdalnej administracji</h3>
+<ul>
+<li>Dziennik serwera mówi, dlaczego się nie otwiera: brakuje hasła, port jest zajęty albo nie ma certyfikatu.</li>
+<li>Jeśli jest otwarta na 127.0.0.1, dostęp jest tylko z komputera serwera: zmień <code>remota_interfaz</code>.</li>
+<li>Jeśli nie pamiętasz hasła, ustaw nowe na komputerze serwera, tak jak za pierwszym razem. Działa od razu.</li>
+<li>Jeśli mówi, że było za dużo prób, poczekaj podaną liczbę minut; ponowne uruchomienie serwera też zdejmuje blokadę.</li>
+<li>Jeśli panel mówi, że odcisk się zmienił, nie idź dalej, dopóki nie wiesz dlaczego: zmienia go nowy certyfikat albo przywrócona kopia.</li>
+</ul>
 
 <h2 id="privacidad">23. Co przechowuje serwer</h2>
 <ul>
@@ -723,6 +747,8 @@ a { color: #9fd0ff; }
 <li>Od wersji 1.8.6, przy włączonych treściach online: audyt rozliczeń każdego gracza (źródło, to, co zadeklarowano, uznano i obcięto, oraz anomalie), który sam się kasuje po upływie dni z <code>auditoria_dias</code>; a na jego koncie księga tego, co prywatne: kupione własne interesy, odebrane już misje Historii, jego anomalie i to, co zatrzymano. Sceny prywatne w toku są zapisywane, żeby można je było odzyskać po przerwie.</li>
 <li>Hasło wejścia, jeśli go używasz, jest zapisane w <code>servidor.conf</code>: nie udostępniaj tego pliku.</li>
 <li>Jeśli prowadzisz serwer otwarty dla obcych, odpowiadasz za ich dane: powiedz o tym swoim ludziom i usuń konto każdego, kto o to poprosi. Robi się to przyciskiem Usuń konto, na karcie Konta w panelu, albo poleceniem <code>borrarcuenta</code> z nazwą.</li>
+<li><code>administracion.json</code>: skrót hasła zdalnej administracji, z którego nie da się odtworzyć hasła. Nie trafia do kopii zapasowych.</li>
+<li><code>auditoria.txt</code>: to, co robi osoba administrująca, z datą. Bez haseł i bez adresów sieciowych, chyba że ustawisz <code>registro_ip</code> na si.</li>
 </ul>
 
 <h2 id="contenido">24. To, co jest bez połączenia, a gra się online: profil treści</h2>

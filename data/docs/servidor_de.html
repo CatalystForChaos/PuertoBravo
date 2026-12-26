@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: diese Anleitung öffnen. Strg+H: erklärt das Bedienelement, auf dem du bist.</li>
 <li>Alt plus der unterstrichene Buchstabe: zu einem Element des Reiters gehen oder ein Menü öffnen.</li>
 <li>Anwendungstaste oder Umschalt+F10 in den Spieler- und Kontenlisten: Aktionen zum gewählten Eintrag.</li>
+<li>Strg+T: mit einem Remote-Server verbinden.</li>
 </ul>
 <h3>Die Einstellungen</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Fast alles wirkt bei laufendem Server. Änderst du etwas, das einen Neustart braucht, wie den Port oder die Verschlüsselung, sagt es dir das Fenster und bietet an, gleich neu zu starten.</li>
 <li>Die Konfiguration wird in <code>servidor.conf</code> gespeichert, einer Textdatei mit jeder Option erklärt, die du auch mit dem Editor ändern kannst.</li>
 </ul>
+<p>Im Menü Server stehen außerdem das Passwort der Fernverwaltung und das Änderungsprotokoll, das sagt, wer etwas geändert hat und wann.</p>
 <h3>Anhalten und schließen</h3>
 <ul>
 <li>Umschalt+F5 hält den Server an: Er warnt die Spieler, speichert alles und trennt sie. Sind Leute da, fragt er zuerst.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>Änderst du den Port in <code>servidor.conf</code>, ändere auch beide Zahlen in der Zeile <code>ports</code> von <code>docker-compose.yml</code>.</li>
 <li>Mit Docker kommen womöglich alle Verbindungen von derselben internen Adresse beim Server an. Deshalb muss die Option <code>conexiones_por_ip</code> auf 0 bleiben.</li>
 </ul>
+<p>Um ihn von einem anderen Computer aus zu verwalten: Setz in <code>datos/servidor.conf</code> <code>remota = si</code> und <code>remota_interfaz = 0.0.0.0</code>; leg das Passwort in <code>datos/datos_servidor/clave_administracion.txt</code> ab; entferne das Rautezeichen in der Zeile mit dem Port 47830 in <code>docker-compose.yml</code>, und wiederhole <code>docker compose up -d</code>. Je nachdem, wie das Netzwerk von Docker eingerichtet ist, sieht der Server womöglich alle mit derselben Adresse: Dann nützt <code>remota_ips</code> nichts, und eine Sperre wegen falscher Passwörter trifft alle.</p>
 
 <h2 id="synology">12. Auf einem Synology-NAS</h2>
 <h3>Mit dem Container Manager</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>Steht der Server länger als zehn Minuten still, wird diese Zeit zu den Fristen addiert. Mit <code>encargos_jugadores = no</code> werden keine mehr ausgeschrieben oder angenommen, und die bestehenden laufen mit ihren Fristen aus. Was ausgezahlt wird, hält <code>lonja_tope_hora</code> ein.</p>
 <p>Das Geld wird nie erschaffen und nie zweimal gezahlt: Der Auftrag verschwindet aus der Liste, und die Zahlung wird beim selben Speichern vermerkt, und jede Zahlung hat ihre Nummer, die vermerkt bleibt, bis die gespeicherte Figur ankommt, die das Geld bekommen hat. Bricht die Verbindung mittendrin ab, wird sie noch einmal geschickt und nicht ein zweites Mal ausgezahlt. Das gilt, wenn der Server das Geld führt, mit <code>economia = si</code>; mit <code>no</code> sagt das Spiel jedes Einzelnen, was er hat, wie bei allem anderen.</p>
 <p>Einem Spiel vor 1.8.9 wird nichts davon geschickt, außer dem, womit es selbst beauftragt wird: Es sieht das als einen Vertrag der Gemeinschaft, was es früher war, und nimmt ihn an und bezahlt ihn wie immer. Verträge, die noch gespeichert waren, werden beim Start von selbst zu Aufträgen.</p>
+<h3 id="remota">Den Server von einem anderen Computer aus verwalten</h3>
+<p>Seit Version 1.8.10 lässt sich ein Server verwalten, ohne an seinem Computer zu sitzen, auf zwei Arten: vom Verwaltungsfenster jedes Windows mit dem Spiel aus und aus einem Browser. Beide können dasselbe. In der Vorgabe ist das ausgeschaltet.</p>
+<p>So schaltest du es auf dem Computer des Servers ein:</p>
+<ol>
+<li>Setz das Verwaltungspasswort, mit mindestens zwölf Zeichen. Es ist nicht das Passwort der Spieler. Unter Windows: Verwaltungsfenster, Menü Server, Passwort der Fernverwaltung. Unter Linux: <code>python3 -m servidor --clave-administracion</code>. Ohne Befehle: Leg eine Datei <code>clave_administracion.txt</code> mit dem Passwort in den Datenordner; der Server übernimmt es und löscht die Datei.</li>
+<li>Stell die Option <code>remota</code> auf si und <code>remota_interfaz</code> auf 0.0.0.0. Im Verwaltungsfenster stehen sie in den Einstellungen, Reiter Fernverwaltung, und gelten ohne Neustart. Änderst du <code>servidor.conf</code> von Hand, starte den Server neu.</li>
+<li>Sieh ins Protokoll: Dort steht, dass die Fernverwaltung offen ist, der Port (Vorgabe: 47830) und der Fingerabdruck des Zertifikats. Notiere den Fingerabdruck.</li>
+<li>Öffne diesen Port, TCP, in der Firewall des Computers.</li>
+</ol>
+<p><strong>Vom Windows-Verwaltungsfenster aus:</strong> Strg+T, Hinzufügen, und gib die Adresse des Servers und den Port ein. Beim ersten Mal zeigt es dir den Fingerabdruck: Vergleiche ihn mit dem notierten. Ändert er sich eines Tages, hält das Fenster an, bevor es das Passwort sendet, und sagt es dir. Das Passwort kannst du speichern, verschlüsselt mit deinem Windows-Konto, oder jedes Mal eingeben. Schließt du dieses Fenster, läuft der Server weiter.</p>
+<p><strong>Aus einem Browser:</strong> Öffne <code>https://</code>, die Adresse, Doppelpunkt und 47830. Der Browser warnt, dass er das Zertifikat nicht kennt, weil der Server es selbst erstellt hat: Vergleiche seinen SHA-256-Fingerabdruck mit dem im Protokoll, bevor du weitermachst.</p>
+<p>Mit <code>remota_permisos</code> entscheidest du, ob man von außen alles darf, nur moderieren oder nur ansehen. Mit <code>remota_ips</code>, von welchen Adressen aus es erlaubt ist. Nach fünf falschen Passwörtern in Folge wartet diese Adresse fünfzehn Minuten. Alles, was getan wird, steht in <code>auditoria.txt</code>, im Datenordner.</p>
+<p>Öffne diesen Port nicht im Router, wenn du es nicht brauchst. Um von außerhalb deiner Wohnung zu verwalten, ist ein virtuelles privates Netzwerk oder ein SSH-Tunnel besser. Wer das Passwort mit allen Rechten hat, bestimmt über den Server: Nimm einen langen Satz, den du nirgendwo sonst benutzt.</p>
 
 <h2 id="versiones">17. Mit verschiedenen Spielversionen spielen</h2>
 <p>Leute mit verschiedenen Spielversionen können auf deinem Server zusammen spielen. Niemand fliegt raus, weil er zurückliegt oder voraus ist: Abgewiesen wird man wegen der Version nur, wenn du das mit der Mindestversion verlangst. Und von da an werden alle so weit wie möglich gleichgestellt.</p>
@@ -709,6 +725,14 @@ a { color: #9fd0ff; }
 <li>Ich will bei null anfangen: Halte den Server an und lösche oder verschiebe den Datenordner. Beim Start wird ein neuer angelegt, mit neuem Zertifikat.</li>
 <li>Wenn du um Hilfe bittest, speichere das Protokoll: im Verwaltungsfenster mit Strg+G. Es enthält nichts Persönliches außer Spielernamen, und die Adressen, wenn du <code>registro_ip</code> eingeschaltet hast.</li>
 </ul>
+<h3>Ich komme nicht in die Fernverwaltung</h3>
+<ul>
+<li>Das Protokoll des Servers sagt, warum sie sich nicht öffnet: Das Passwort fehlt, der Port ist belegt, oder es gibt kein Zertifikat.</li>
+<li>Ist sie auf 127.0.0.1 offen, erreicht man sie nur von ihrem eigenen Computer aus: Ändere <code>remota_interfaz</code>.</li>
+<li>Hast du das Passwort vergessen, setz auf dem Computer des Servers ein neues, genau wie beim ersten Mal. Es gilt sofort.</li>
+<li>Heißt es „zu viele Versuche“, warte die genannten Minuten; auch ein Neustart des Servers hebt die Sperre auf.</li>
+<li>Sagt das Verwaltungsfenster, dass sich der Fingerabdruck geändert hat, mach nicht weiter, bis du weißt, warum: Ein neues Zertifikat oder eine wiederhergestellte Sicherung ändert ihn.</li>
+</ul>
 
 <h2 id="privacidad">23. Was der Server speichert</h2>
 <ul>
@@ -721,6 +745,8 @@ a { color: #9fd0ff; }
 <li>Seit 1.8.6, bei eingeschalteten Online-Inhalten: das Prüfprotokoll der Abrechnungen jedes Spielers (die Quelle, was gemeldet, was angenommen, was gekürzt wurde, und die Auffälligkeiten), das sich nach den Tagen aus <code>auditoria_dias</code> selbst löscht; und im Konto das Buch des Privaten: die gekauften eigenen Geschäfte, die schon ausgezahlten Missionen der Geschichten, die Auffälligkeiten und das Zurückbehaltene. Laufende private Szenen werden gespeichert, damit man sie nach einem Ausfall zurückholen kann.</li>
 <li>Das Zugangspasswort, falls du eines benutzt, steht in <code>servidor.conf</code>: Gib diese Datei nicht weiter.</li>
 <li>Betreibst du einen Server, der Fremden offensteht, bist du für ihre Daten verantwortlich: Sag es deinen Leuten und lösche das Konto jedes Einzelnen, der darum bittet. Das geht mit dem Knopf Konto löschen im Reiter Konten des Verwaltungsfensters oder mit dem Befehl <code>borrarcuenta</code> und dem Namen.</li>
+<li><code>administracion.json</code>: der Prüfwert des Passworts der Fernverwaltung, aus dem sich das Passwort nicht ermitteln lässt. Er kommt nicht in die Sicherungen.</li>
+<li><code>auditoria.txt</code>: was beim Verwalten getan wird, mit Datum. Ohne Passwörter, und ohne Netzwerkadressen, außer du setzt <code>registro_ip</code> auf si.</li>
 </ul>
 
 <h2 id="contenido">24. Offline-Inhalte online spielen: das Inhaltsprofil</h2>

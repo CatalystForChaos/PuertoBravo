@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: mở cẩm nang hướng dẫn này. Control+H: giải thích về điều khiển bạn đang đứng.</li>
 <li>Alt cùng chữ cái gạch chân: đi tới điều khiển trên thẻ hoặc mở menu.</li>
 <li>Phím Menu ứng dụng, hoặc Shift+F10, trong danh sách người chơi và tài khoản: mở menu thao tác cho mục đã chọn.</li>
+<li>Control+T: kết nối với một máy chủ từ xa.</li>
 </ul>
 <h3>Phần cài đặt</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Hầu như mọi tùy chọn đều có hiệu lực ngay khi máy chủ đang chạy. Nếu bạn thay đổi điều gì cần khởi động lại máy chủ, chẳng hạn như cổng kết nối hoặc mã hóa, bảng điều khiển sẽ thông báo và đề xuất khởi động lại ngay lúc đó.</li>
 <li>Cấu hình được lưu trong tệp <code>servidor.conf</code>, một tệp văn bản có giải thích chi tiết từng tùy chọn mà bạn cũng có thể chỉnh sửa bằng Notepad.</li>
 </ul>
+<p>Trong menu Máy chủ còn có mật khẩu quản trị từ xa và nhật ký kiểm toán, cho biết ai đã thay đổi điều gì và khi nào.</p>
 <h3>Dừng và đóng máy chủ</h3>
 <ul>
 <li>Shift+F5 dừng máy chủ: máy chủ sẽ cảnh báo người chơi, lưu lại mọi dữ liệu và ngắt kết nối. Nếu đang có người trực tuyến, chương trình sẽ hỏi xác nhận trước.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>Nếu bạn đổi cổng trong <code>servidor.conf</code>, hãy đổi cả hai con số trên dòng <code>ports</code> của tệp <code>docker-compose.yml</code>.</li>
 <li>Với Docker, tất cả kết nối có thể đi tới máy chủ từ cùng một địa chỉ nội bộ. Do đó tùy chọn <code>conexiones_por_ip</code> phải được giữ ở mức 0.</li>
 </ul>
+<p>Để quản trị từ một máy khác: trong <code>datos/servidor.conf</code>, đặt <code>remota = si</code> và <code>remota_interfaz = 0.0.0.0</code>; để mật khẩu vào <code>datos/datos_servidor/clave_administracion.txt</code>; bỏ dấu thăng ở dòng của cổng 47830 trong <code>docker-compose.yml</code>, rồi chạy lại <code>docker compose up -d</code>. Tùy cách mạng của Docker được thiết lập, máy chủ có thể thấy mọi người đều có cùng một địa chỉ: khi đó <code>remota_ips</code> không có tác dụng và một lần khóa vì sai mật khẩu ảnh hưởng đến tất cả.</p>
 
 <h2 id="synology">12. Trên NAS Synology</h2>
 <h3>Với Container Manager</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>Thời gian máy chủ dừng quá mười phút được cộng thêm vào các thời hạn. Với <code>encargos_jugadores = no</code>, không đăng và không nhận thêm được nữa, và những việc đang có sẽ kết thúc theo đúng thời hạn của chúng. Số tiền nhận được tuân theo <code>lonja_tope_hora</code>.</p>
 <p>Tiền không bao giờ tự sinh ra hay được trả hai lần: việc rời khỏi danh sách và khoản thanh toán được ghi trong cùng một lần lưu, và mỗi khoản thanh toán có số riêng, được ghi chờ cho đến khi nhân vật đã nhận tiền được lưu lại. Nếu kết nối bị ngắt giữa chừng, khoản đó được gửi lại và không bị tính tiền lần nữa. Điều này đúng khi máy chủ quản lý tiền, với <code>economia = si</code>; với <code>no</code>, số tiền mỗi người mang theo do trò chơi của người đó báo, như trong mọi thứ khác.</p>
 <p>Trò chơi bản cũ hơn 1.8.9 không nhận được gì từ những thứ này, trừ những việc được giao cho chính người chơi đó: họ thấy nó như một hợp đồng của cộng đồng, đúng như trước đây, và nhận rồi trả tiền như mọi khi. Các hợp đồng đã lưu tự chuyển thành việc nhờ khi khởi động.</p>
+<h3 id="remota">Quản trị máy chủ từ một máy khác</h3>
+<p>Từ phiên bản 1.8.10, có thể điều hành một máy chủ mà không cần ngồi vào máy của nó, theo hai cách: từ Bảng điều khiển máy chủ trên bất kỳ máy Windows nào có trò chơi, và từ một trình duyệt. Cả hai làm được như nhau. Mặc định là tắt.</p>
+<p>Để bật trên máy của máy chủ:</p>
+<ol>
+<li>Đặt mật khẩu quản trị, dài ít nhất mười hai ký tự. Nó không phải mật khẩu của người chơi. Trên Windows: bảng điều khiển, menu Máy chủ, Mật khẩu quản trị từ xa. Trên Linux: <code>python3 -m servidor --clave-administracion</code>. Không cần lệnh: để một tệp <code>clave_administracion.txt</code> chứa mật khẩu vào thư mục dữ liệu; máy chủ nhận lấy rồi xóa tệp.</li>
+<li>Đặt tùy chọn <code>remota</code> thành si và <code>remota_interfaz</code> thành 0.0.0.0. Trong bảng điều khiển, chúng nằm ở Cấu hình, thẻ Quản trị từ xa, và có hiệu lực mà không cần khởi động lại. Nếu bạn sửa <code>servidor.conf</code> bằng tay, hãy khởi động lại máy chủ.</li>
+<li>Xem nhật ký: nó sẽ ghi rằng quản trị từ xa đã mở, cổng (mặc định là 47830) và mã vân tay chứng chỉ. Hãy ghi lại mã vân tay.</li>
+<li>Mở cổng đó, TCP, trong tường lửa của máy.</li>
+</ol>
+<p><strong>Từ bảng điều khiển Windows:</strong> Control+T, Thêm, rồi nhập địa chỉ và cổng của máy chủ. Lần đầu, bảng điều khiển hiện mã vân tay: hãy so với mã bạn đã ghi. Nếu một ngày nào đó mã thay đổi, bảng điều khiển dừng lại trước khi gửi mật khẩu và báo cho bạn. Mật khẩu có thể được lưu, mã hóa bằng tài khoản Windows của bạn, hoặc nhập mỗi lần. Đóng cửa sổ đó không làm dừng máy chủ.</p>
+<p><strong>Từ một trình duyệt:</strong> mở <code>https://</code>, địa chỉ, dấu hai chấm và 47830. Trình duyệt sẽ cảnh báo rằng nó không biết chứng chỉ này, vì chính máy chủ đã tạo ra nó: hãy so mã vân tay SHA-256 với mã trong nhật ký trước khi tiếp tục.</p>
+<p>Với <code>remota_permisos</code>, bạn quyết định từ bên ngoài được làm mọi việc, chỉ điều hành người chơi hay chỉ xem. Với <code>remota_ips</code>, những địa chỉ nào được chấp nhận. Sau năm lần sai mật khẩu liên tiếp, địa chỉ đó phải chờ mười lăm phút. Mọi việc đã làm được ghi trong <code>auditoria.txt</code>, ở thư mục dữ liệu.</p>
+<p>Đừng mở cổng này trên router nếu không cần. Để quản trị từ ngoài nhà, tốt hơn là dùng mạng riêng ảo hoặc đường hầm SSH. Ai có mật khẩu với quyền làm mọi việc thì làm chủ máy chủ: hãy dùng một câu dài mà bạn không dùng ở bất kỳ nơi nào khác.</p>
 
 <h2 id="versiones">17. Chơi cùng các phiên bản khác nhau của trò chơi</h2>
 <p>Những người chơi sử dụng các phiên bản trò chơi khác nhau đều có thể chơi cùng nhau trên máy chủ của bạn. Không ai bị đuổi ra ngoài chỉ vì dùng bản cũ hơn hay mới hơn: một người chơi chỉ bị từ chối do phiên bản nếu bạn chủ động yêu cầu điều đó qua tùy chọn phiên bản tối thiểu. Và từ thời điểm đó, mọi người chơi đều được đồng bộ công bằng nhất có thể.</p>
@@ -711,6 +727,14 @@ a { color: #9fd0ff; }
 <li>Tôi muốn bắt đầu lại từ đầu: dừng máy chủ và xóa hoặc di chuyển thư mục dữ liệu đi nơi khác. Thư mục mới sẽ được tạo khi khởi động lại kèm chứng chỉ mới.</li>
 <li>Để yêu cầu trợ giúp hãy lưu nhật ký: trong bảng điều khiển nhấn Control+G. Nhật ký không chứa thông tin cá nhân nào ngoại trừ tên người chơi, và địa chỉ IP nếu bạn đã bật <code>registro_ip</code>.</li>
 </ul>
+<h3>Tôi không vào được phần quản trị từ xa</h3>
+<ul>
+<li>Nhật ký của máy chủ cho biết vì sao nó không mở: thiếu mật khẩu, cổng đang bị chiếm hoặc không có chứng chỉ.</li>
+<li>Nếu nó mở ở 127.0.0.1, chỉ truy cập được từ chính máy đó: hãy đổi <code>remota_interfaz</code>.</li>
+<li>Nếu bạn quên mật khẩu, hãy đặt mật khẩu khác từ máy của máy chủ, giống như lần đầu. Nó có hiệu lực ngay.</li>
+<li>Nếu báo quá nhiều lần thử, hãy chờ số phút được nêu; khởi động lại máy chủ cũng gỡ bỏ lần khóa.</li>
+<li>Nếu bảng điều khiển báo mã vân tay đã thay đổi, đừng tiếp tục cho đến khi biết vì sao: một chứng chỉ mới hoặc một bản sao lưu được khôi phục làm nó thay đổi.</li>
+</ul>
 
 <h2 id="privacidad">23. Những gì máy chủ lưu giữ</h2>
 <ul>
@@ -723,6 +747,8 @@ a { color: #9fd0ff; }
 <li>Từ bản 1.8.6, khi nội dung trực tuyến được bật: bản kiểm toán các lần tất toán của từng người chơi (nguồn, số đã khai, số được chấp nhận, số bị cắt và các bất thường), tự xóa sau số ngày của <code>auditoria_dias</code>; và, trong tài khoản của họ, sổ cái của phần riêng tư: các cơ sở kinh doanh riêng họ đã mua, các nhiệm vụ của Chuyện của thành phố đã nhận thưởng, các bất thường của họ và số tiền bị giữ lại. Các cảnh riêng tư đang diễn ra được lưu để có thể khôi phục sau khi mất kết nối.</li>
 <li>Mật khẩu tham gia nếu bạn sử dụng được ghi trong <code>servidor.conf</code>: đừng chia sẻ tệp đó cho người khác.</li>
 <li>Nếu bạn vận hành máy chủ mở cho người lạ, bạn chịu trách nhiệm về dữ liệu của họ: hãy thông báo cho bạn bè và xóa tài khoản của bất kỳ ai yêu cầu. Thao tác thực hiện bằng nút Xóa tài khoản trên thẻ Tài khoản trong bảng điều khiển hoặc bằng lệnh <code>borrarcuenta</code> kèm tên người chơi.</li>
+<li><code>administracion.json</code>: bản tóm tắt của mật khẩu quản trị từ xa, từ đó không thể suy ra mật khẩu. Nó không nằm trong các bản sao lưu.</li>
+<li><code>auditoria.txt</code>: những việc người quản trị làm, kèm ngày giờ. Không có mật khẩu, và không có địa chỉ mạng trừ khi bạn đặt <code>registro_ip</code> thành si.</li>
 </ul>
 
 <h2 id="contenido">24. Những gì ngoại tuyến mà chơi được trực tuyến: hồ sơ nội dung</h2>

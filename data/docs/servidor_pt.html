@@ -117,6 +117,7 @@ a { color: #9fd0ff; }
 <li>F1: abra este guia. Control+H: explica o controle em que você está.</li>
 <li>Alt mais a letra sublinhada: acesse um controle na aba ou abra um menu.</li>
 <li>Tecla de aplicativos, ou Shift+F10, nas listas de jogadores e contas: ações no item selecionado.</li>
+<li>Control+T: conectar a um servidor remoto.</li>
 </ul>
 <h3>As configurações</h3>
 <ul>
@@ -126,6 +127,7 @@ a { color: #9fd0ff; }
 <li>Quase tudo é aplicado com o servidor em execução. Se você alterar algo que precisa ser reiniciado, como a porta ou a criptografia, o painel avisa e se oferece para reiniciar imediatamente.</li>
 <li>A configuração é salva em<code>servidor.conf</code>, um arquivo de texto com cada opção explicada, que você também pode alterar com o Bloco de Notas.</li>
 </ul>
+<p>No menu Servidor estão também a senha da administração remota e a auditoria, que diz quem mudou algo e quando.</p>
 <h3>Parando e fechando</h3>
 <ul>
 <li>Shift+F5 para o servidor: avisa os jogadores, salva tudo e os desconecta. Se houver pessoas, ele pergunta primeiro.</li>
@@ -257,6 +259,7 @@ a { color: #9fd0ff; }
 <li>Se você alterar a porta em<code>servidor.conf</code>, altere também os dois números no<code>ports</code>linha de<code>docker-compose.yml</code>.</li>
 <li>Com o Docker, todas as conexões podem chegar ao servidor a partir do mesmo endereço interno. É por isso que<code>conexiones_por_ip</code>opção deve permanecer em 0.</li>
 </ul>
+<p>Para administrá-lo de outro computador: em <code>datos/servidor.conf</code> coloque <code>remota = si</code> e <code>remota_interfaz = 0.0.0.0</code>; deixe a senha em <code>datos/datos_servidor/clave_administracion.txt</code>; tire o sinal # da linha da porta 47830 em <code>docker-compose.yml</code>, e repita <code>docker compose up -d</code>. Conforme estiver montada a rede do Docker, o servidor pode ver todo mundo com o mesmo endereço: então <code>remota_ips</code> não serve e um bloqueio por senhas erradas afeta todos.</p>
 
 <h2 id="synology">12. Em um Synology NAS</h2>
 <h3>Com Gerenciador de Contêineres</h3>
@@ -443,6 +446,19 @@ a { color: #9fd0ff; }
 <p>O tempo em que o servidor estiver parado por mais de dez minutos se soma aos prazos. Com <code>encargos_jugadores = no</code> não se deixam nem se aceitam mais, e as que já existem terminam com seus prazos. O que se recebe respeita <code>lonja_tope_hora</code>.</p>
 <p>O dinheiro nunca é criado nem pago duas vezes: a encomenda sai da lista e o pagamento é anotado no mesmo salvamento, e cada pagamento leva seu número, que espera anotado até chegar o personagem salvo que o recebeu. Se a conexão cair no meio, ele é enviado de novo e não se recebe outra vez. Isto vale quando o servidor cuida do dinheiro, com <code>economia = si</code>; com <code>no</code>, quem diz o que cada um leva é o seu jogo, como em todo o resto.</p>
 <p>A um jogo anterior à 1.8.9 não se envia nada disso, salvo o que se encomenda a ele: ele o vê como um contrato da comunidade, que é o que eram, e o aceita e paga como sempre. Os contratos que estiverem salvos passam sozinhos a encomendas ao iniciar.</p>
+<h3 id="remota">Administrar o servidor de outro computador</h3>
+<p>Desde a versão 1.8.10 um servidor pode ser administrado sem entrar no computador dele, de duas maneiras: pelo Painel do servidor de qualquer Windows com o jogo, e por um navegador. As duas fazem o mesmo. Vem desligado por padrão.</p>
+<p>Para ligar isso no computador do servidor:</p>
+<ol>
+<li>Defina a senha de administração, de pelo menos doze letras. Não é a senha dos jogadores. No Windows: painel, menu Servidor, Senha da administração remota. No Linux: <code>python3 -m servidor --clave-administracion</code>. Sem comandos: deixe um arquivo <code>clave_administracion.txt</code> com a senha dentro, na pasta de dados; o servidor a lê e apaga o arquivo.</li>
+<li>Coloque a opção <code>remota</code> em si e <code>remota_interfaz</code> em 0.0.0.0. No painel estão em Configurações, aba Administração remota, e valem sem reiniciar. Se você mudar <code>servidor.conf</code> à mão, reinicie o servidor.</li>
+<li>Olhe o registro: ele dirá que a administração remota está aberta, a porta (47830 por padrão) e a impressão digital do certificado. Anote a impressão digital.</li>
+<li>Abra essa porta, TCP, no firewall do computador.</li>
+</ol>
+<p><strong>Pelo painel do Windows:</strong> Control+T, Adicionar, e escreva o endereço do servidor e a porta. Na primeira vez ele mostra a impressão digital: compare com a que você anotou. Se um dia ela mudar, o painel para antes de enviar a senha e avisa você. A senha pode ser salva, criptografada com a sua conta do Windows, ou digitada a cada vez. Fechar essa janela não para o servidor.</p>
+<p><strong>Por um navegador:</strong> abra <code>https://</code>, o endereço, dois-pontos e 47830. O navegador avisará que não conhece o certificado, porque foi feito pelo próprio servidor: compare a impressão digital SHA-256 com a do registro antes de continuar.</p>
+<p>Com <code>remota_permisos</code> você decide se de fora se pode fazer tudo, só moderar ou só olhar. Com <code>remota_ips</code>, de quais endereços se admite. Depois de cinco senhas erradas seguidas, esse endereço espera quinze minutos. Tudo o que se faz fica em <code>auditoria.txt</code>, na pasta de dados.</p>
+<p>Não abra esta porta no roteador se não precisar. Para administrar de fora de casa é melhor uma rede privada virtual ou um túnel de SSH. Quem tiver a senha com permissão para tudo manda no servidor: use uma frase longa que você não use em nenhum outro lugar.</p>
 
 <h2 id="versiones">17. Jogando com diferentes versões do jogo</h2>
 <p>Pessoas com diferentes versões do jogo podem jogar juntas no seu servidor. Ninguém leva chute por estar atrasado ou adiantado: alguém só é recusado por causa da sua versão se você pedir, com a versão mínima. E a partir daí, todos ficam o mais equilibrados possível.</p>
@@ -710,6 +726,14 @@ a { color: #9fd0ff; }
 <li>Quero começar do zero: pare o servidor e exclua ou afaste a pasta de dados. Um novo é criado na inicialização, com um novo certificado.</li>
 <li>Para pedir ajuda, salve o log: no painel, Control+G. Não contém nada pessoal, exceto os nomes dos jogadores e os endereços, se você ativou<code>registro_ip</code>.</li>
 </ul>
+<h3>Não consigo entrar na administração remota</h3>
+<ul>
+<li>O registro do servidor diz por que ela não se abre: falta a senha, a porta está ocupada ou não há certificado.</li>
+<li>Se estiver aberta em 127.0.0.1, só se chega do próprio computador: mude <code>remota_interfaz</code>.</li>
+<li>Se você esqueceu a senha, defina outra no computador do servidor, como na primeira vez. Vale na hora.</li>
+<li>Se disser tentativas demais, espere os minutos indicados; reiniciar o servidor também tira o bloqueio.</li>
+<li>Se o painel disser que a impressão digital mudou, não continue até saber por quê: um certificado novo ou um backup restaurado a mudam.</li>
+</ul>
 
 <h2 id="privacidad">23. O que o servidor guarda</h2>
 <ul>
@@ -722,6 +746,8 @@ a { color: #9fd0ff; }
 <li>Desde a 1.8.6, com o conteúdo online ligado: a auditoria das liquidações de cada jogador (a fonte, o declarado, o aceito, o cortado e as anomalias), que se apaga sozinha passados os dias de <code>auditoria_dias</code>; e, na sua conta, o livro do privado: os negócios próprios que comprou, as missões das Histórias já recebidas, as suas anomalias e o retido. As cenas privadas em andamento são guardadas para poderem ser recuperadas após uma queda.</li>
 <li>A senha de entrada, se você usar uma, está escrita em<code>servidor.conf</code>: não compartilhe esse arquivo.</li>
 <li>Se você administra um servidor aberto a estranhos, você é responsável pelos dados deles: informe seu pessoal e exclua a conta de qualquer pessoa que solicitar. Isso é feito com o botão Excluir conta, na aba Contas do painel, ou com o botão<code>borrarcuenta</code>comando e o nome.</li>
+<li><code>administracion.json</code>: o resumo da senha de administração remota, do qual não se pode tirar a senha. Não vai nos backups.</li>
+<li><code>auditoria.txt</code>: o que faz quem administra, com a data. Sem senhas, e sem endereços de rede, salvo se você colocar <code>registro_ip</code> em si.</li>
 </ul>
 
 <h2 id="contenido">24. O que há sem conexão e se joga on-line: o perfil de conteúdo</h2>
