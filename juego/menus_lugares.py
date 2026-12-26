@@ -549,6 +549,7 @@ def nautica(p, l):
         return f
     ops = [Opcion(lambda mo=mo: tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=mk.precio_dicho("vehiculo", l, mo["id"], int(mo["precio"]))),
                   comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
+    ops += p.sis.aspecto_vehiculos.opcion_tienda(mo for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio"))      # cómo es cada barco por fuera
     from . import pecios
     ops.append(pecios.opcion_nautica(p))                         # el equipo de buceo con propulsor (issue 58)
     from . import astillero
@@ -617,6 +618,7 @@ def concesionario(p, l):
                   comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo))
            for mo in p.datos["vehiculos"] if mo.get("precio") and not mo.get("barco") and (not marcas or mo["id"] in marcas) and epocas.se_vende_aqui(p, mo, "vehiculo")]
     from . import motos
+    ops += p.sis.aspecto_vehiculos.opcion_tienda(mo for mo in p.datos["vehiculos"] if mo.get("precio") and not mo.get("barco") and (not marcas or mo["id"] in marcas) and epocas.se_vende_aqui(p, mo, "vehiculo"))
     casco = motos.opcion_casco(p, l, Opcion)                     # en las tiendas de motos, el casco (1.8.3)
     if casco is not None:
         ops.append(casco)

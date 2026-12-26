@@ -299,7 +299,9 @@ ESQUEMAS = {
         c("deposito", tr("Litros que caben en el depósito"), "entero", tr("Solo cuenta con la opción de combustible activada. Vacío, el juego lo pone según el motor: 45 litros un coche, "
           "14 una moto, 70 una furgoneta, 60 un deportivo y 160 un camión. Los barcos y lo que vuela no gastan. En un eléctrico, los kilovatios hora de su batería."), minimo=1, maximo=600),
         c("sin_motor", tr("No gasta combustible"), "si_no", tr("Para bicicletas, patinetes y cualquier cosa que no lleve motor de gasolina.")),
-        c("desc", tr("Descripción"), "largo")]},
+        c("desc", tr("Descripción"), "largo"),
+        c("aspecto", tr("Cómo es por fuera"), "largo", tr("La forma, el tamaño, el color habitual y los detalles, en una o dos frases y hasta trescientas letras, para quien no lo puede ver. Sin marcas de verdad. "
+          "Se oye en Mis vehículos, en las tiendas y al mirar uno aparcado, según la opción Cómo son los vehículos por fuera. Vacío, el juego no dice nada."))]},
     "carrera": {"titulo": tr("Carrera"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('mapa', '?')})", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("mapa", tr("Localidad"), "ref", ref="mapa", req=True, defecto="puerto_bravo"),

@@ -63,6 +63,7 @@ POR_DEFECTO = {
     "preguntar_cambio_protagonista": True,   # al cambiar de protagonista, preguntar antes si se guarda o no (1.8.3, menus_vida_prot.cambiar_a)
     "permitir_trucos": False,      # los trucos (1.8.2): la sección Trucos del móvil; la partida que los usa no gana logros (trucos.py)
     "trucos_amigos": False,        # dejar usar trucos en la partida que abres a tus amigos (trucos.py)
+    "vehiculos_aspecto": "aparte",  # cómo son los vehículos por fuera: aparte (cuando lo pides) | siempre (seguido) | no (solo lo que escribas tú) (aspecto_vehiculos.py)
     "coches_a_la_vista": True,     # coches aparcados con algo de valor a la vista, sin el seguro echado o con algún golpe (tactica.py)        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
     "sucesos_apagados": [],        # los sucesos callejeros que no quieres que salgan, por su id (Opciones, La calle)
     "servidores": [],
@@ -928,6 +929,7 @@ OPCIONES = {
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "calle_ausencia": ["acecho", "retirar", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
+    "vehiculos_aspecto": ["aparte", "siempre", "no"],
     "golpes_alarma": ["como_ahora", "margen", "sin_margen"],
     "golpes_botin": ["como_ahora", "alto", "muy_alto"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],

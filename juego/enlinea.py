@@ -2473,7 +2473,7 @@ class EnLinea:
                 return
             self.pagar(int(pend.get("precio", 0)))
             ficha = {"modelo": d["modelo"], "salud": float(d.get("salud") or self.modelos[d["modelo"]]["salud"]), "nombre": d.get("nombre") or self.modelos[d["modelo"]]["nombre"],
-                     "mejoras": dict(d.get("mejoras") or {}), "palmares": palmares.limpio(d.get("palmares"))}
+                     "mejoras": dict(d.get("mejoras") or {}), "palmares": palmares.limpio(d.get("palmares")), **self.sis.aspecto_vehiculos.a_la_ficha(d)}      # y tu descripción
             self.j.garajes.setdefault(casa.id, []).append(ficha)
             self.son("arranque", vol=0.6)
             self.decir(tr('Tu mecánico se lleva {nombre} al garaje de {nombre_lugar}.').format(nombre=(ficha['nombre']), nombre_lugar=(self.nombre_lugar(casa))), True)

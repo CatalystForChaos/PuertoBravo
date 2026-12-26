@@ -234,7 +234,7 @@ def movil(p, aparato="movil", enchufe=None):
         ops += antiguo_dueno.opciones_movil(p, tr("Un local que has tomado sin comprarlo. Para llevarlo, ve a él."))      # los locales que has tomado (issue 55) y su antiguo dueño (1.8.3)
         for b in j.barcos:
             e = p.lug(b.get("en"))
-            ops.append(Opcion(tr('Barco {get}, amarrado en {v}').format(get=(b.get('nombre', b['modelo'])), v=(p.nombre_lugar(e) if e else tr('puerto'))), ayuda=tr("Uno de tus barcos y el sitio donde está amarrado.")))
+            ops.append(Opcion(tr('Barco {get}, amarrado en {v}').format(get=(b.get('nombre', b['modelo'])), v=(p.nombre_lugar(e) if e else tr('puerto'))), lambda b=b: p.sis.aspecto_vehiculos.menu_barco(b), ayuda=tr("Uno de tus barcos y el sitio donde está amarrado. Intro dice cómo es por fuera, y ahí puedes escribir tu propia descripción.")))
         for t in p.imperio_resumen():                            # los negocios del crimen (imperio.py)
             ops.append(Opcion(t, ayuda=tr("Un negocio del crimen tuyo y cómo va. Para gestionarlo, ve allí.")))
         ops.append(Opcion(tr('Cuenta del banco: {banco} euros').format(banco=(j.banco)), ayuda=tr("El dinero que tienes en el banco, aparte del que llevas encima. Se ingresa y se saca en los bancos.")))
