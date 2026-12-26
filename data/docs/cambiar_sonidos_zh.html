@@ -463,13 +463,11 @@ li { margin-bottom: .3em; }
 <h3>战斗、瞄准与伤势</h3>
 <p>共39个音效。 换弹、弹着点、打击声、瞄准提示音以及有人受伤时的音效。</p>
 <ul>
-<li><code>proteccion_poner</code>: Ponerte la protección. El velcro que se despega y se pega, la tela gruesa y el clic de una hebilla: te pones o te quitas un chaleco, un casco u otra protección. 持续1.20秒。</li>
-<li><code>proteccion_rota</code>: Tu protección se rompe. Un golpe seco, una placa que se parte y trozos que caen: tu chaleco, tu casco u otra prenda ya no para nada. También, cuando le rompes el casco a un enemigo. 持续0.90秒。</li>
-<li><code>casco_rebota</code>: Un golpe contra un casco. Un toque hueco y duro que resuena un instante: le has dado a un enemigo que lleva casco, y le para una parte. 持续0.45秒。</li>
 <li><code>tono_golpe</code>: 一击将至. 一阵急促上行的风声，从敌人那边来：他要给你一记近身重击。马上蹲下躲开。 持续0.30秒。</li>
 <li><code>salpicon</code>: 一道水柱把某人淋了个透. 水龙带喷出的水柱冲在人身上四处飞溅：你把他浇了个透心凉。 持续0.90秒。</li>
 <li><code>amartillar</code>: 他们要朝你开枪了. 敌人举枪上膛的声响：半秒后就会开火。你自己切换武器时也会发出这个声音。 持续0.32秒。</li>
 <li><code>dolor</code>: 你受伤了. 你受到了伤害。 持续0.30秒。</li>
+<li><code>proteccion_rota</code>: 你的护具坏了. 一声闷响，插板断裂，碎片掉落：你的防弹背心、头盔或其他护具已经挡不住任何攻击。打坏敌人的头盔时也会响。 持续0.90秒。</li>
 <li><code>atropello_pesado</code>: 你被一个沉重的东西撞倒碾过. 一声震耳欲聋的闷响、金属轰鸣与碎玻璃声：你被卡车、公交车、有轨电车或火车狠狠撞飞了。 持续1.40秒。</li>
 <li><code>esquiva</code>: 你闪开. 衣料一擦，气流下沉：你及时蹲下，那一击从头顶过了。 持续0.38秒。</li>
 <li><code>tono_mira_blanco</code>: 准星对准目标. 一声带音符的尖锐双击：手动瞄准时，准星在敌人身上。开枪。 持续0.16秒。</li>
@@ -486,6 +484,7 @@ li { margin-bottom: .3em; }
 <li><code>tono_apuntado</code>: 已锁定敌人（超出射程）. 声音从锁定的敌人位置传来：距离太远，你的武器打不到。 持续0.04秒。</li>
 <li><code>latido</code>: 心跳声. 生命值所剩无几：赶紧治疗或找掩体躲好！ 循环播放。 持续1.00秒。</li>
 <li><code>tono_mira</code>: 手动瞄准. 一声极小的重复咔哒：手动瞄准时，准星越靠近敌人，响得越快越高。 持续0.02秒。</li>
+<li><code>casco_rebota</code>: 打中头盔. 一声空洞坚硬的撞击，余音短促：你打中了戴头盔的敌人，头盔挡下了一部分。 持续0.45秒。</li>
 <li><code>bala_silbido</code>: 打偏的子弹. 一发子弹擦着你呼啸而过。 持续0.18秒。</li>
 <li><code>golpe_aire</code>: 挥空. 挥空的一击。 持续0.15秒。</li>
 <li><code>hacha</code>: 斧头劈砍. 挥斧劈砍：破风呼啸声伴随斧刃劈入的闷响。 持续0.42秒。</li>
@@ -499,6 +498,7 @@ li { margin-bottom: .3em; }
 <li><code>dolor_npc</code>: 男人的呻吟声. 你打伤了一名男子。 持续0.28秒。</li>
 <li><code>vacuna</code>: 疫苗. 药瓶的盖子、袖子的摩擦声和短短的一针：医院在给你打疫苗。 持续1.50秒。</li>
 <li><code>a_tiro_sale</code>: 离开射程. 同一个提示音，音调下降：你的武器已经打不到他了。 持续0.16秒。</li>
+<li><code>proteccion_poner</code>: 穿上护具. 魔术贴撕开又粘上，厚布料摩擦，卡扣咔哒一声：你穿上或脱下防弹背心、头盔或其他护具。 持续1.20秒。</li>
 <li><code>recarga</code>: 装弹. 你为武器装填了弹药。 持续0.70秒。</li>
 <li><code>a_tiro_entra</code>: 进入射程. 一声短促上扬的提示音：冲你而来的人进入了你手中武器的射程。 持续0.16秒。</li>
 <li><code>hueso_roto</code>: 骨头断裂声. 一声干脆的骨裂声：刚才那记撞击把你的骨头撞断了。按 V 键可查看是哪处骨折。 持续0.45秒。</li>
@@ -555,9 +555,6 @@ li { margin-bottom: .3em; }
 <h3>街头行人与动物</h3>
 <p>共39个音效。 无词人声、其他人的脚步声以及狗的音效。</p>
 <ul>
-<li><code>gato_bufa</code>: El gato bufa. Un bufido entre dientes y un zarpazo rápido: tu gato está muy descuidado y no se deja tocar. Dale de comer y dale tiempo. 持续0.90秒。</li>
-<li><code>gato_juega</code>: El gato juega. Patitas que corren, un salto y el cascabel de un juguete que rueda: tu gato juega contigo o aprende un truco. 持续1.60秒。</li>
-<li><code>gato_ronronea</code>: El gato ronronea. Un ronroneo grave y seguido, más fuerte al soltar el aire: tu gato está a gusto con la caricia. 持续2.20秒。</li>
 <li><code>carterista_tiron</code>: 一个扒手. 一下闷撞，衣料快速一擦，几声硬币：人群里，扒手偷了你的钱。 持续0.90秒。</li>
 <li><code>paso_npc</code>: 他人的脚步声. 有人正从你附近走过。 持续0.08秒。</li>
 <li><code>murmullo</code>: 低语声. 路人与你搭话时低声嘟囔，或者两个擦肩而过的行人互相闲聊。 持续0.35秒。</li>
@@ -580,6 +577,9 @@ li { margin-bottom: .3em; }
 <li><code>ladrido</code>: 犬吠. 一只狗在叫。如果是你的狗，它在提醒你附近有敌人、闻到了什么，或者有人想闯进它看守的地方。 持续1.00秒。</li>
 <li><code>lobo_aullido</code>: 狼嚎. 一声悠长的嚎叫，升起、颤抖、落下，远在山中：是狼。在狩猎场里，声音从它所在的位置传来；在田野里，它在牲畜附近游荡。 持续2.80秒。</li>
 <li><code>cerdo</code>: 猪. 鼻子里发出三声低沉的哼哼：田野里有一头从猪圈跑出来的猪。声音来自它所在的位置。 持续1.50秒。</li>
+<li><code>gato_bufa</code>: 猫哈气. 从牙缝里发出的哈气声和一记快速的挥爪：你的猫被严重冷落，不让人碰。给它喂食，也给它时间。 持续0.90秒。</li>
+<li><code>gato_juega</code>: 猫在玩耍. 小爪子奔跑、一跃而起，玩具上的铃铛滚动作响：你的猫在和你玩，或者在学把戏。 持续1.60秒。</li>
+<li><code>gato_ronronea</code>: 猫打呼噜. 低沉而连续的呼噜声，呼气时更响：你的猫很享受你的抚摸。 持续2.20秒。</li>
 <li><code>risa</code>: 笑声. 附近人群中有人笑出了声。 持续0.85秒。</li>
 <li><code>oveja</code>: 绵羊. 颤巍巍的咩咩声，叫了两次：田野里有一只走失的绵羊。声音来自它所在的位置，可以凭耳朵找到它。 持续2.00秒。</li>
 <li><code>abejas_colmena</code>: 蜂箱. 木盖一响，蜜蜂的嗡嗡声随着巢框露出而变大：你安置了一个蜂箱，或者瓦螨侵袭了你的蜂群。 持续3.00秒。</li>
@@ -704,7 +704,7 @@ li { margin-bottom: .3em; }
 <h3>任务、工作、声望与心情</h3>
 <p>共30个音效。 任务完成、正经打工以及声望或个人状态发生变化时播放的音效。</p>
 <ul>
-<li><code>historia_paso</code>: Avanza una historia. Pasa una página y suenan dos notas suaves: has dado un paso en una de las historias que salen solas, que son aparte de las misiones. 持续1.10秒。</li>
+<li><code>historia_paso</code>: 一段故事有了进展. 翻过一页，响起两个轻柔的音符：某段自动展开的故事有了进展。这些故事和任务无关。 持续1.10秒。</li>
 <li><code>cliente_impaciente</code>: 不耐烦的顾客. 柜台前，顾客用手指敲着柜台，重重地呼了口气：开始不耐烦了。第二次时，你再走一步，顾客就会离开。 持续1.25秒。</li>
 <li><code>mision_fallo</code>: 任务失败. 你任务失败了，或者倒下了。 持续1.60秒。</li>
 <li><code>mision_ok</code>: 任务完成. 你完成了一个任务。 持续1.36秒。</li>
@@ -1000,7 +1000,6 @@ li { margin-bottom: .3em; }
 <h3>博物馆与公墓</h3>
 <p>共20个音效。 博物馆、天文馆、文物保护员工作以及林荫公墓中的各种声音。展厅、天文馆、参观团和公墓环境音必须无缝循环：结尾要与开头平滑衔接。</p>
 <ul>
-<li><code>cripta_gas</code>: El gas de una cripta. Un silbido flojo que sale de una grieta y burbujea: el aire de esa sala está viciado. Si llevas mascarilla, no te hace daño. 持续1.60秒。</li>
 <li><code>cementerio</code>: 公墓. 柏树林间的风声与远处的鸟鸣：你身处林荫公墓。 循环播放。 持续9.70秒。</li>
 <li><code>alarma_museo</code>: 博物馆警报. 金属警铃响起、停顿又再次响起：博物馆的警报被触发了。 持续3.00秒。</li>
 <li><code>grupo_visita</code>: 参观团. 许多低声交谈的声音和拖沓的脚步声：一群参观团游客正跟着你穿过博物馆。 循环播放。 持续5.80秒。</li>
@@ -1008,6 +1007,7 @@ li { margin-bottom: .3em; }
 <li><code>museo_sala</code>: 在博物馆内. 你身处博物馆内：空调微响、远处带着回声的脚步声，以及有人轻声交谈。 循环播放。 持续7.80秒。</li>
 <li><code>cripta_losa_cae</code>: 塌陷的石板. 石头断裂并掉到底部：你在地下墓穴里踩到了松动的石板。 持续1.00秒。</li>
 <li><code>flores_tumba</code>: 墓前鲜花. 包装纸沙沙作响，一束鲜花被插进了花瓶。 持续1.60秒。</li>
+<li><code>cripta_gas</code>: 墓室里的气体. 裂缝里传出微弱的嘶嘶声，还冒着泡：这个墓室的空气是污浊的。如果你带着面具，就不会受伤。 持续1.60秒。</li>
 <li><code>planetario</code>: 天文馆. 低沉的和弦缓缓呼吸般起伏，其间点缀着星光般清脆的高音：你正置身于天文馆穹顶之下。 循环播放。 持续9.70秒。</li>
 <li><code>vitrina</code>: 展示柜. 锁舌弹开的咔哒声与玻璃震动声：展柜打开或新藏品送达。 持续1.60秒。</li>
 <li><code>inauguracion</code>: 开业典礼. 剪刀剪断彩带伴随一阵掌声：新展览正式开幕。 持续3.00秒。</li>

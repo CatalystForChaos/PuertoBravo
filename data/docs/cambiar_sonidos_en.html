@@ -463,6 +463,7 @@ li { margin-bottom: .3em; }
 <h3>Combat, aim and wounds</h3>
 <p>39 sounds. Reloads, impacts, hits, the aiming tones and what you hear when someone gets hurt.</p>
 <ul>
+<li><code>casco_rebota</code>: A blow against a helmet. A hard, hollow knock that rings for an instant: you&#x27;ve hit an enemy wearing a helmet, and it stops part of the blow. It lasts 0.45 seconds.</li>
 <li><code>tono_golpe</code>: A blow is coming. A whoosh of air rising fast, from the enemy: they are about to hit you in melee. Duck now to dodge it. It lasts 0.30 seconds.</li>
 <li><code>hueso_roto</code>: A bone breaking. A dry, splintering crack: being run over has broken one of your bones. The V key says which. It lasts 0.45 seconds.</li>
 <li><code>salpicon</code>: A jet that soaks someone. The water from the hose hits someone and drips: you&#x27;ve soaked them. It lasts 0.90 seconds.</li>
@@ -486,7 +487,7 @@ li { margin-bottom: .3em; }
 <li><code>bala_silbido</code>: Missed bullet. A shot has whizzed past you. It lasts 0.18 seconds.</li>
 <li><code>sin_balas</code>: Out of bullets. You pull the trigger and the weapon is empty: reload or switch weapons. It lasts 0.04 seconds.</li>
 <li><code>a_tiro_sale</code>: Out of range. The same tone, going down: your weapon can no longer reach them. It lasts 0.16 seconds.</li>
-<li><code>proteccion_poner</code>: Ponerte la protección. El velcro que se despega y se pega, la tela gruesa y el clic de una hebilla: te pones o te quitas un chaleco, un casco u otra protección. It lasts 1.20 seconds.</li>
+<li><code>proteccion_poner</code>: Putting on your protection. Velcro coming apart and sticking together, thick fabric and the click of a buckle: you put on or take off a vest, a helmet or other protection. It lasts 1.20 seconds.</li>
 <li><code>recarga</code>: Reload. You reload your weapon. It lasts 0.70 seconds.</li>
 <li><code>tono_mira_blanco</code>: Sight on target. A high double click with a note: when aiming by hand, the sight is on the enemy. Fire. It lasts 0.16 seconds.</li>
 <li><code>tono_te_apuntan</code>: Someone aims at you. A dry click and a high squeal that rises, from the shooter: an enemy is aiming a gun at you and is about to fire. It lasts 0.32 seconds.</li>
@@ -497,11 +498,10 @@ li { margin-bottom: .3em; }
 <li><code>desarme</code>: Taking someone&#x27;s weapon. With your fists and E: the struggle, two sharp blows to the wrist and the weapon changing hands. It lasts 1.20 seconds.</li>
 <li><code>vacuna</code>: The vaccine. The cap of a vial, the brush of a sleeve and a short prick: you&#x27;re getting a vaccine at the hospital. It lasts 1.50 seconds.</li>
 <li><code>amartillar</code>: They are going to shoot you. An enemy readies their weapon: half a second later they will fire. It also sounds when you switch weapons. It lasts 0.32 seconds.</li>
-<li><code>proteccion_rota</code>: Tu protección se rompe. Un golpe seco, una placa que se parte y trozos que caen: tu chaleco, tu casco u otra prenda ya no para nada. También, cuando le rompes el casco a un enemigo. It lasts 0.90 seconds.</li>
-<li><code>casco_rebota</code>: Un golpe contra un casco. Un toque hueco y duro que resuena un instante: le has dado a un enemigo que lleva casco, y le para una parte. It lasts 0.45 seconds.</li>
 <li><code>hospital_despertar</code>: Waking up in the hospital. You have passed out and wake up in the hospital. It lasts 2.60 seconds.</li>
 <li><code>esquiva</code>: You dodge. A rustle of clothing and air moving down: you ducked in time and the blow passed over you. It lasts 0.38 seconds.</li>
 <li><code>dolor</code>: You have been hurt. You have taken damage. It lasts 0.30 seconds.</li>
+<li><code>proteccion_rota</code>: Your protection breaks. A sharp blow, a plate splitting and pieces falling: your vest, your helmet or another piece no longer stops anything. Also when you break an enemy&#x27;s helmet. It lasts 0.90 seconds.</li>
 </ul>
 <h3>Police and emergency services</h3>
 <p>45 sounds. Wanted level alerts, sirens and the police helicopter.</p>
@@ -564,9 +564,6 @@ li { margin-bottom: .3em; }
 <li><code>vaca</code>: Cow. A cow moos on the farm: you hear it while doing the day&#x27;s chores. It lasts 2.00 seconds.</li>
 <li><code>tm_cencerro</code>: Cowbells. Sheet-metal cowbells ringing with each cow&#x27;s step: in the countryside and on the farms of Tierra Mansa, the herd is walking nearby. It lasts 2.60 seconds.</li>
 <li><code>pato</code>: Duck. Short, nasal, hoarse quacks: a duck from your yard. It sounds when you buy it, when the young hatch and when you slaughter it. It lasts 1.50 seconds.</li>
-<li><code>gato_bufa</code>: El gato bufa. Un bufido entre dientes y un zarpazo rápido: tu gato está muy descuidado y no se deja tocar. Dale de comer y dale tiempo. It lasts 0.90 seconds.</li>
-<li><code>gato_juega</code>: El gato juega. Patitas que corren, un salto y el cascabel de un juguete que rueda: tu gato juega contigo o aprende un truco. It lasts 1.60 seconds.</li>
-<li><code>gato_ronronea</code>: El gato ronronea. Un ronroneo grave y seguido, más fuerte al soltar el aire: tu gato está a gusto con la caricia. It lasts 2.20 seconds.</li>
 <li><code>ganso</code>: Goose. Two loud, metallic honks heard all over the yard: a goose from your farm. It sounds when you buy it, when the young hatch and when you slaughter it. It lasts 1.50 seconds.</li>
 <li><code>tm_mono_aullador</code>: Howler monkeys. Deep, hollow roars from several monkeys in the treetops, far away: in La Espesura in Tierra Mansa, a troop of howler monkeys. It lasts 4.00 seconds.</li>
 <li><code>lobo_aullido</code>: Howling wolf. A long call that rises, wavers and falls, far off in the mountains: a wolf. In the hunting preserve, from where it is; in the countryside, it&#x27;s prowling around the livestock. It lasts 2.80 seconds.</li>
@@ -590,6 +587,9 @@ li { margin-bottom: .3em; }
 <li><code>escozor</code>: Stinging groan. Whoever you hit with the pepper spray groans and puts their hands to their face: for a few seconds they can do nothing to you. It lasts 1.00 seconds.</li>
 <li><code>evento</code>: Street event. Something is happening nearby: a robbery, some gang members or a lost briefcase. Helping is optional. It lasts 0.74 seconds.</li>
 <li><code>abejas_colmena</code>: The beehive. The thud of the wooden lid and the buzz of the bees, rising as the frames are exposed: you set up a beehive, or varroa attacks yours. It lasts 3.00 seconds.</li>
+<li><code>gato_bufa</code>: The cat hisses. A hiss through the teeth and a quick swipe: your cat is badly neglected and won&#x27;t let you touch it. Feed it and give it time. It lasts 0.90 seconds.</li>
+<li><code>gato_juega</code>: The cat plays. Little paws running, a leap and the jingle of a rolling toy: your cat is playing with you or learning a trick. It lasts 1.60 seconds.</li>
+<li><code>gato_ronronea</code>: The cat purrs. A deep, steady purr, louder on the out-breath: your cat is enjoying the petting. It lasts 2.20 seconds.</li>
 <li><code>perro_olfatea</code>: The dog sniffs. Your dog sniffs out the nearest item, or tracks a person. It lasts 0.36 seconds.</li>
 <li><code>mascota_huye</code>: The pet runs off. Little paws running on the pavement and fading away: it got scared and hid a bit further off. Listen for where it sounds again. It lasts 1.40 seconds.</li>
 <li><code>pavo</code>: Turkey. A quick gobble that gurgles and drops in pitch: a turkey from your yard. It sounds when you buy it, when the young hatch and when you slaughter it. It lasts 1.50 seconds.</li>
@@ -704,8 +704,8 @@ li { margin-bottom: .3em; }
 <h3>Missions, work, reputation and mood</h3>
 <p>30 sounds. What plays when you finish a mission, during honest work and when how people see you or how you feel changes.</p>
 <ul>
+<li><code>historia_paso</code>: A story moves forward. A page turns and two soft notes play: you&#x27;ve taken a step in one of the stories that come up by themselves, which are separate from the missions. It lasts 1.10 seconds.</li>
 <li><code>cliente_enfadado</code>: Angry customer. Behind the counter, a customer leaves angry or without buying: a low grunt going down. It lasts 0.45 seconds.</li>
-<li><code>historia_paso</code>: Avanza una historia. Pasa una página y suenan dos notas suaves: has dado un paso en una de las historias que salen solas, que son aparte de las misiones. It lasts 1.10 seconds.</li>
 <li><code>factura</code>: Bill, tax or fee. Your bills, taxes or loan payment have been charged: a receipt printer and a low note. It lasts 0.95 seconds.</li>
 <li><code>cuchillo_carnicero</code>: Butchering. Knife cuts on the board and two sharp blows of the cleaver splitting the bone: you butcher an animal from your farm. It lasts 2.00 seconds.</li>
 <li><code>fama</code>: Changes your street reputation. Changes how you are seen on the street. It lasts 0.68 seconds.</li>
@@ -1007,7 +1007,6 @@ li { margin-bottom: .3em; }
 <li><code>cementerio</code>: Cemetery. Wind among the cypresses and a distant bird: you are in Alameda Cemetery. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>vitrina</code>: Display case. The click of a lock and a vibrating glass: a display case opens or a piece arrives. It lasts 1.60 seconds.</li>
 <li><code>tierra_pala</code>: Earth on the coffin. Three shovelfuls falling on the wood, each one duller: the end of a burial. It lasts 3.60 seconds.</li>
-<li><code>cripta_gas</code>: El gas de una cripta. Un silbido flojo que sale de una grieta y burbujea: el aire de esa sala está viciado. Si llevas mascarilla, no te hace daño. It lasts 1.60 seconds.</li>
 <li><code>flores_tumba</code>: Flowers on the grave. Wrapping paper crackling and a bouquet being left in the vase. It lasts 1.60 seconds.</li>
 <li><code>grava_pasos</code>: Footsteps on gravel. The little pebbles crunching under each step: you walk along the cemetery paths. It lasts 2.40 seconds.</li>
 <li><code>higrometro</code>: Hygrometer. Two short electronic beeps and a tick: you measure the humidity and temperature of a room. It lasts 0.70 seconds.</li>
@@ -1016,6 +1015,7 @@ li { margin-bottom: .3em; }
 <li><code>inauguracion</code>: Opening. Scissors cutting the ribbon and applause: an exhibition opens. It lasts 3.00 seconds.</li>
 <li><code>planetario</code>: Planetarium. A deep chord breathing slowly, with high glints like stars: you are under the planetarium dome. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>restaurar_frotar</code>: Rubbing a piece. The brush cleaning an ancient piece: the cleaner it is, the higher it sounds. Stop in time. It lasts 1.00 seconds.</li>
+<li><code>cripta_gas</code>: The gas in a crypt. A faint hiss coming out of a crack, and bubbling: the air in that room is bad. If you have a mask, it doesn&#x27;t hurt you. It lasts 1.60 seconds.</li>
 <li><code>coche_funebre</code>: The hearse. A big engine idling, gravel under the wheels and the back door: the burial of one of yours begins. It lasts 5.30 seconds.</li>
 <li><code>pendulo</code>: The pendulum. The long whistle of the pendulum bob passing and a wooden pin falling. It lasts 3.80 seconds.</li>
 <li><code>grupo_visita</code>: Visiting group. Many voices talking softly at once and shuffling feet: a group follows you through the museum. It plays in a loop. It lasts 5.80 seconds.</li>

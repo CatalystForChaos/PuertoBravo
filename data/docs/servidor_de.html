@@ -1200,91 +1200,91 @@ a { color: #9fd0ff; }
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h3>Administración remota</h3>
-<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
-<h4>Administración remota: <code>remota</code></h4>
-<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<h3>Fernverwaltung</h3>
+<p>Diesen Server vom Windows-Verwaltungsfenster eines anderen Computers oder aus einem Browser verwalten. In der Vorgabe ausgeschaltet.</p>
+<h4>Fernverwaltung: <code>remota</code></h4>
+<p>Bei si lässt sich der Server vom Windows-Verwaltungsfenster eines anderen Computers und aus einem Browser verwalten, über einen eigenen Port. Dazu braucht es auch ein Passwort: Du setzt es im Verwaltungsfenster, mit --clave-administracion oder indem du im Datenordner eine Datei clave_administracion.txt mit dem Passwort ablegst, die der Server liest und löscht. Ohne Passwort wird sie nicht geöffnet.</p>
 <ul>
 <li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
-<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<h4>Port der Fernverwaltung: <code>remota_puerto</code></h4>
+<p>Es ist nicht der des Spiels. Öffne ihn im Router nur, wenn du wirklich von außerhalb deines Netzes verwalten willst. Bei 0 wählt das System jedes Mal einen freien, was nur für Tests taugt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 65535.</li>
 <li>Vorgabe: <code>47830</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
-<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<h4>Adresse, auf der die Fernverwaltung lauscht: <code>remota_interfaz</code></h4>
+<p>Bei 127.0.0.1, der Vorgabe, erreicht man sie nur von diesem Computer selbst. Bei 0.0.0.0 von jedem Computer, der diesen erreicht, und dann ist sie immer verschlüsselt, auch wenn das Spiel es nicht ist. Auch die Adresse einer einzelnen deiner Netzwerkverbindungen ist möglich.</p>
 <ul>
 <li>Ein Text mit höchstens 60 Buchstaben.</li>
 <li>Vorgabe: <code>127.0.0.1</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Página web de administración: <code>remota_web</code></h4>
-<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<h4>Webseite zur Verwaltung: <code>remota_web</code></h4>
+<p>Bei si geht außer dem Windows-Verwaltungsfenster auch jeder Browser: Öffne https, Doppelpunkt, zwei Schrägstriche, die Adresse und den Port der Fernverwaltung. Bei no nur das Verwaltungsfenster.</p>
 <ul>
 <li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
-<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<h4>Was von außen erlaubt ist: <code>remota_permisos</code></h4>
+<p>Was man mit dem Passwort tun darf. Geprüft wird das auf dem Server, nicht auf der Seite oder im Verwaltungsfenster.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
-<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
-<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+<li><code>todo</code>: alles, was im Verwaltungsfenster des Computers selbst möglich ist.</li>
+<li><code>moderar</code>: Spieler, Banns, Hinweise, Einladungen, Straße, Speichern und Sicherungen; keine Optionen, keine Admins, kein Löschen von Konten, keine eingetippten Befehle, kein Stoppen oder Neustarten.</li>
+<li><code>ver</code>: nur ansehen: Status, Spieler, Konten und Protokoll.</li>
 </ul></li>
 <li>Vorgabe: <code>todo</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
-<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<h4>Adressen, die verwalten dürfen: <code>remota_ips</code></h4>
+<p>Netzwerkadressen oder ganze Netze wie 192.168.1.0/24, durch Kommas getrennt. Alle anderen bekommen keine Antwort. Von diesem Computer selbst geht es immer. Leer: jeder, der das Passwort hat.</p>
 <ul>
 <li>Ein Text mit höchstens 600 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
-<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<h4>Falsche Passwörter in Folge bis zur Sperre: <code>remota_intentos</code></h4>
+<p>Wie oft das Passwort von derselben Adresse aus falsch sein darf, bevor von dort eine Zeit lang niemand mehr hineinkommt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 50.</li>
 <li>Vorgabe: <code>5</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
-<p>Cuánto dura ese bloqueo.</p>
+<h4>Minuten der Sperre: <code>remota_bloqueo_minutos</code></h4>
+<p>Wie lange diese Sperre dauert.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 1440.</li>
 <li>Vorgabe: <code>15</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
-<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<h4>Minuten ohne Aktivität, bis die Sitzung geschlossen wird: <code>remota_sesion_minutos</code></h4>
+<p>Nach dieser Zeit ohne Eingabe muss das Passwort neu eingegeben werden. Was sich von selbst aktualisiert, zählt nicht. Die Seite warnt zwei Minuten vorher und lässt dich weitermachen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 5 und 1440.</li>
 <li>Vorgabe: <code>30</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
-<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<h4>Stunden, die eine Sitzung höchstens dauert: <code>remota_sesion_horas</code></h4>
+<p>Auch wenn sie noch benutzt wird, muss danach das Passwort neu eingegeben werden.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 168.</li>
 <li>Vorgabe: <code>12</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
-<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<h4>Anfragen pro Minute von derselben Adresse: <code>remota_peticiones</code></h4>
+<p>Was darüber hinausgeht, wird nicht beantwortet. Selbst mit Verwaltungsfenster und Seite gleichzeitig kommt man nicht annähernd dorthin.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 60 und 6000.</li>
 <li>Vorgabe: <code>300</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
-<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<h4>Alle wie viele Sekunden die Anzeige aktualisiert wird: <code>remota_refresco</code></h4>
+<p>Wie oft das Verwaltungsfenster und die Seite den Server nach seinem Stand fragen. Eine höhere Zahl belastet die Verbindung weniger.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 60.</li>
 <li>Vorgabe: <code>5</code>.</li>

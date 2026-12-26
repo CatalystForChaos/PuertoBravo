@@ -1202,91 +1202,91 @@ a { color: #9fd0ff; }
 <li>Mặc định: <code>no</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h3>Administración remota</h3>
-<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
-<h4>Administración remota: <code>remota</code></h4>
-<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<h3>Quản trị từ xa</h3>
+<p>Điều hành máy chủ này từ bảng điều khiển Windows trên máy khác hoặc từ trình duyệt. Mặc định là tắt.</p>
+<h4>Quản trị từ xa: <code>remota</code></h4>
+<p>Khi bật (si), có thể điều hành máy chủ từ bảng điều khiển Windows trên máy khác và từ trình duyệt, qua một cổng riêng. Ngoài ra cần có mật khẩu: đặt từ bảng điều khiển, bằng --clave-administracion, hoặc để vào thư mục dữ liệu một tệp clave_administracion.txt chứa mật khẩu, máy chủ sẽ đọc rồi xóa tệp đó. Không có mật khẩu thì không mở.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>no</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
-<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<h4>Cổng của quản trị từ xa: <code>remota_puerto</code></h4>
+<p>Đây không phải cổng của trò chơi. Chỉ mở trên router nếu bạn thật sự muốn quản trị từ ngoài mạng của mình. Với 0, hệ thống mỗi lần chọn một cổng trống, chỉ có ích để thử nghiệm.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 65535.</li>
 <li>Mặc định: <code>47830</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
-<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<h4>Địa chỉ lắng nghe của quản trị từ xa: <code>remota_interfaz</code></h4>
+<p>Với 127.0.0.1, là mặc định, chỉ truy cập được từ chính máy này. Với 0.0.0.0, truy cập được từ mọi máy kết nối tới được máy này, và khi đó luôn được mã hóa, dù trò chơi không mã hóa. Cũng có thể dùng địa chỉ của riêng một trong các kết nối mạng của bạn.</p>
 <ul>
 <li>Một đoạn văn bản tối đa 60 ký tự.</li>
 <li>Mặc định: <code>127.0.0.1</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Página web de administración: <code>remota_web</code></h4>
-<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<h4>Trang web quản trị: <code>remota_web</code></h4>
+<p>Khi bật (si), ngoài bảng điều khiển Windows còn dùng được mọi trình duyệt, bằng cách mở https, dấu hai chấm, hai dấu gạch chéo, rồi địa chỉ và cổng của quản trị từ xa. Khi tắt (no), chỉ dùng bảng điều khiển.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
-<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<h4>Được làm gì từ bên ngoài: <code>remota_permisos</code></h4>
+<p>Những gì người vào bằng mật khẩu có thể làm. Việc kiểm tra diễn ra trên máy chủ, không phải trên trang web hay bảng điều khiển.</p>
 <ul>
 <li>Các giá trị:<ul>
-<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
-<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
-<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+<li><code>todo</code>: mọi việc làm được từ bảng điều khiển trên chính máy của máy chủ.</li>
+<li><code>moderar</code>: người chơi, lệnh cấm, thông báo, lời mời, đường phố, lưu và sao lưu; không gồm tùy chọn, quản trị viên, xóa tài khoản, lệnh nhập tay, dừng hay khởi động lại.</li>
+<li><code>ver</code>: chỉ xem: trạng thái, người chơi, tài khoản và nhật ký.</li>
 </ul></li>
 <li>Mặc định: <code>todo</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
-<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<h4>Các địa chỉ được phép quản trị: <code>remota_ips</code></h4>
+<p>Các địa chỉ mạng, hoặc cả mạng như 192.168.1.0/24, phân tách bằng dấu phẩy. Những địa chỉ khác không được trả lời. Từ chính máy này thì lúc nào cũng được. Để trống thì bất kỳ ai có mật khẩu.</p>
 <ul>
 <li>Một đoạn văn bản tối đa 600 ký tự.</li>
 <li>Mặc định: trống.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
-<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<h4>Số lần sai mật khẩu liên tiếp trước khi khóa: <code>remota_intentos</code></h4>
+<p>Được nhập sai mật khẩu bao nhiêu lần từ cùng một địa chỉ trước khi địa chỉ đó bị từ chối trong một lúc.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 50.</li>
 <li>Mặc định: <code>5</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
-<p>Cuánto dura ese bloqueo.</p>
+<h4>Số phút bị khóa: <code>remota_bloqueo_minutos</code></h4>
+<p>Lần khóa đó kéo dài bao lâu.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 1440.</li>
 <li>Mặc định: <code>15</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
-<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<h4>Số phút không làm gì trước khi đóng phiên: <code>remota_sesion_minutos</code></h4>
+<p>Sau khoảng thời gian này mà không đụng đến gì thì phải nhập lại mật khẩu. Việc tự làm mới không được tính. Trang web báo trước hai phút và cho phép tiếp tục.</p>
 <ul>
 <li>Một số nguyên từ 5 đến 1440.</li>
 <li>Mặc định: <code>30</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
-<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<h4>Số giờ tối đa của một phiên: <code>remota_sesion_horas</code></h4>
+<p>Dù đang được sử dụng, đến mức này vẫn phải nhập lại mật khẩu.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 168.</li>
 <li>Mặc định: <code>12</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
-<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<h4>Số yêu cầu mỗi phút từ cùng một địa chỉ: <code>remota_peticiones</code></h4>
+<p>Những yêu cầu vượt mức này không được xử lý. Mở cùng lúc bảng điều khiển và trang web cũng còn xa mới tới mức này.</p>
 <ul>
 <li>Một số nguyên từ 60 đến 6000.</li>
 <li>Mặc định: <code>300</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
-<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<h4>Số giây giữa hai lần cập nhật những gì đang hiện: <code>remota_refresco</code></h4>
+<p>Bao lâu bảng điều khiển và trang web hỏi tình trạng máy chủ một lần. Số càng lớn thì càng ít dùng đường truyền.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 60.</li>
 <li>Mặc định: <code>5</code>.</li>

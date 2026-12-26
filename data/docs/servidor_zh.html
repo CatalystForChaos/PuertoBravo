@@ -1175,91 +1175,91 @@ a { color: #9fd0ff; }
 <li>默认：<code>no</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h3>Administración remota</h3>
-<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
-<h4>Administración remota: <code>remota</code></h4>
-<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<h3>远程管理</h3>
+<p>从其他电脑的 Windows 面板或浏览器管理这台服务器。默认关闭。</p>
+<h4>远程管理: <code>remota</code></h4>
+<p>设为 si 时，可以通过服务器专用的端口，从其他电脑的 Windows 面板和浏览器管理它。此外还需要一个密码：可以在面板里设置，可以用 --clave-administracion 设置，也可以在数据文件夹里放一个写有密码的 clave_administracion.txt 文件，服务器读取后会把它删除。没有密码就不会开启。</p>
 <ul>
 <li>可选值为 si（是）或 no（否）。</li>
 <li>默认：<code>no</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
-<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<h4>远程管理端口: <code>remota_puerto</code></h4>
+<p>这不是游戏的端口。只有确实要从你的网络之外进行管理时，才在路由器上开放它。设为0时，系统每次自动选择一个空闲端口，这只适合测试。</p>
 <ul>
 <li>一个介于 0 和 65535 之间的整数。</li>
 <li>默认：<code>47830</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
-<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<h4>远程管理监听的地址: <code>remota_interfaz</code></h4>
+<p>设为 127.0.0.1（默认）时，只能从本机访问。设为 0.0.0.0 时，任何能连到这台电脑的电脑都可以访问，而且此时始终加密，即使游戏连接没有加密。也可以填写你某一个网络连接的地址。</p>
 <ul>
 <li>一段最多 60 个字符的文本。</li>
 <li>默认：<code>127.0.0.1</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Página web de administración: <code>remota_web</code></h4>
-<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<h4>管理网页: <code>remota_web</code></h4>
+<p>设为 si 时，除了 Windows 面板，还可以用任何浏览器访问：输入 https、冒号、两个斜杠、地址和远程管理端口。设为 no 时，只能用面板。</p>
 <ul>
 <li>可选值为 si（是）或 no（否）。</li>
 <li>默认：<code>si</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
-<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<h4>从外部可以做什么: <code>remota_permisos</code></h4>
+<p>用密码进入的人可以做什么。由服务器检查，而不是由网页或面板检查。</p>
 <ul>
 <li>可选值：<ul>
-<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
-<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
-<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+<li><code>todo</code>: 在本机面板上能做的一切.</li>
+<li><code>moderar</code>: 玩家、封禁、公告、邀请、街头、保存和备份；不能改选项、不能管理管理员、不能删除账户、不能输入指令，也不能停止或重启.</li>
+<li><code>ver</code>: 仅查看：状态、玩家、账户和日志.</li>
 </ul></li>
 <li>默认：<code>todo</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
-<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<h4>可以进行管理的地址: <code>remota_ips</code></h4>
+<p>网络地址，或像 192.168.1.0/24 这样的整个网段，用逗号分隔。不会回应其他地址。从本机始终可以访问。留空则任何有密码的人都可以。</p>
 <ul>
 <li>一段最多 600 个字符的文本。</li>
 <li>默认：空。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
-<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<h4>连续输错几次密码后封锁: <code>remota_intentos</code></h4>
+<p>同一个地址可以输错多少次密码，超过之后一段时间内不再接受来自该地址的任何人。</p>
 <ul>
 <li>一个介于 1 和 50 之间的整数。</li>
 <li>默认：<code>5</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
-<p>Cuánto dura ese bloqueo.</p>
+<h4>封锁的分钟数: <code>remota_bloqueo_minutos</code></h4>
+<p>这次封锁持续多久。</p>
 <ul>
 <li>一个介于 1 和 1440 之间的整数。</li>
 <li>默认：<code>15</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
-<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<h4>无操作多少分钟后关闭会话: <code>remota_sesion_minutos</code></h4>
+<p>超过这段时间没有操作，就要重新输入密码。自动刷新不算操作。网页会提前两分钟提醒，并允许你继续。</p>
 <ul>
 <li>一个介于 5 和 1440 之间的整数。</li>
 <li>默认：<code>30</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
-<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<h4>一次会话最多持续几小时: <code>remota_sesion_horas</code></h4>
+<p>即使正在使用，到了这个时间也要重新输入密码。</p>
 <ul>
 <li>一个介于 1 和 168 之间的整数。</li>
 <li>默认：<code>12</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
-<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<h4>同一地址每分钟的请求数: <code>remota_peticiones</code></h4>
+<p>超过这个数量的请求不予处理。即使同时打开面板和网页，也远远达不到。</p>
 <ul>
 <li>一个介于 60 和 6000 之间的整数。</li>
 <li>默认：<code>300</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
-<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
-<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<h4>每隔多少秒刷新显示的内容: <code>remota_refresco</code></h4>
+<p>面板和网页每隔多久查询一次服务器状态。数字越大，占用的网络越少。</p>
 <ul>
 <li>一个介于 1 和 60 之间的整数。</li>
 <li>默认：<code>5</code>。</li>

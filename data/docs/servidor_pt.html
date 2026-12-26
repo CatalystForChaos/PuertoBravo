@@ -1201,91 +1201,91 @@ a { color: #9fd0ff; }
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h3>Administración remota</h3>
-<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
-<h4>Administración remota: <code>remota</code></h4>
-<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<h3>Administração remota</h3>
+<p>Administrar este servidor do painel do Windows de outro computador ou de um navegador. Desligada por padrão.</p>
+<h4>Administração remota: <code>remota</code></h4>
+<p>Com si, o servidor pode ser administrado do painel do Windows de outro computador e de um navegador, por uma porta própria. É preciso também uma senha: define-se no painel, com --clave-administracion, ou deixando na pasta de dados um arquivo clave_administracion.txt com a senha dentro, que o servidor lê e apaga. Sem senha não se abre.</p>
 <ul>
 <li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
-<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<h4>Porta da administração remota: <code>remota_puerto</code></h4>
+<p>Não é a do jogo. Abra-a no roteador só se você for mesmo administrar de fora da sua rede. Com 0, o sistema escolhe uma livre a cada vez, o que só serve para testes.</p>
 <ul>
 <li>Um número inteiro entre 0 e 65535.</li>
 <li>Padrão: <code>47830</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
-<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<h4>Endereço em que a administração remota escuta: <code>remota_interfaz</code></h4>
+<p>Com 127.0.0.1, que é o padrão, só se chega deste mesmo computador. Com 0.0.0.0, de qualquer computador que alcance este, e então vai sempre criptografada, mesmo que o jogo não esteja. Também vale o endereço de uma só das suas conexões de rede.</p>
 <ul>
 <li>Um texto de até letras 60.</li>
 <li>Padrão: <code>127.0.0.1</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Página web de administración: <code>remota_web</code></h4>
-<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<h4>Página web de administração: <code>remota_web</code></h4>
+<p>Com si, além do painel do Windows vale qualquer navegador, abrindo https, dois-pontos, duas barras, o endereço e a porta da administração remota. Com no, só o painel.</p>
 <ul>
 <li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
-<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<h4>O que se pode fazer de fora: <code>remota_permisos</code></h4>
+<p>O que pode fazer quem entra com a senha. Verifica-se no servidor, não na página nem no painel.</p>
 <ul>
 <li>Valores:<ul>
-<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
-<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
-<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+<li><code>todo</code>: tudo o que se pode fazer no painel do próprio computador.</li>
+<li><code>moderar</code>: jogadores, banimentos, avisos, convites, rua, salvar e backups; nem opções, nem administradores, nem excluir contas, nem comandos digitados, nem parar ou reiniciar.</li>
+<li><code>ver</code>: só olhar: o estado, os jogadores, as contas e o registro.</li>
 </ul></li>
 <li>Padrão: <code>todo</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
-<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<h4>Endereços que podem administrar: <code>remota_ips</code></h4>
+<p>Endereços de rede, ou redes inteiras como 192.168.1.0/24, separados por vírgulas. Os outros não recebem resposta. Deste mesmo computador sempre se pode. Vazio, qualquer um que tenha a senha.</p>
 <ul>
 <li>Um texto de até letras 600.</li>
 <li>Padrão: vazio.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
-<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<h4>Erros seguidos com a senha antes de bloquear: <code>remota_intentos</code></h4>
+<p>Quantas vezes se pode errar a senha a partir de um mesmo endereço antes de não admitir ninguém dele por um tempo.</p>
 <ul>
 <li>Um número inteiro entre 1 e 50.</li>
 <li>Padrão: <code>5</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
-<p>Cuánto dura ese bloqueo.</p>
+<h4>Minutos de bloqueio: <code>remota_bloqueo_minutos</code></h4>
+<p>Quanto dura esse bloqueio.</p>
 <ul>
 <li>Um número inteiro entre 1 e 1440.</li>
 <li>Padrão: <code>15</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
-<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<h4>Minutos sem fazer nada antes de fechar a sessão: <code>remota_sesion_minutos</code></h4>
+<p>Passado este tempo sem mexer em nada, é preciso digitar a senha de novo. O que se atualiza sozinho não conta. A página avisa dois minutos antes e deixa continuar.</p>
 <ul>
 <li>Um número inteiro entre 5 e 1440.</li>
 <li>Padrão: <code>30</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
-<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<h4>Horas que dura uma sessão, no máximo: <code>remota_sesion_horas</code></h4>
+<p>Mesmo que esteja em uso, ao chegar aqui é preciso digitar a senha de novo.</p>
 <ul>
 <li>Um número inteiro entre 1 e 168.</li>
 <li>Padrão: <code>12</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
-<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<h4>Pedidos por minuto a partir de um mesmo endereço: <code>remota_peticiones</code></h4>
+<p>O que passar daqui não é atendido. Com o painel e a página abertos ao mesmo tempo não se chega nem perto.</p>
 <ul>
 <li>Um número inteiro entre 60 e 6000.</li>
 <li>Padrão: <code>300</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
-<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<h4>De quantos em quantos segundos se atualiza o que se vê: <code>remota_refresco</code></h4>
+<p>De quanto em quanto tempo o painel e a página perguntam como está o servidor. Com um número mais alto se usa menos a conexão.</p>
 <ul>
 <li>Um número inteiro entre 1 e 60.</li>
 <li>Padrão: <code>5</code>.</li>

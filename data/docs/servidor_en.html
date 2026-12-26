@@ -1202,91 +1202,91 @@ a { color: #9fd0ff; }
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h3>Administración remota</h3>
-<p>Llevar este servidor desde el panel de Windows de otro equipo o desde un navegador. Apagada de serie.</p>
-<h4>Administración remota: <code>remota</code></h4>
-<p>Con si, el servidor se puede llevar desde el panel de Windows de otro equipo y desde un navegador, por su propio puerto. Hace falta además una clave: se pone desde el panel, con --clave-administracion, o dejando en la carpeta de datos un archivo clave_administracion.txt con la clave dentro, que el servidor lee y borra. Sin clave no se abre.</p>
+<h3>Remote administration</h3>
+<p>Run this server from the Windows panel on another computer or from a browser. Off by default.</p>
+<h4>Remote administration: <code>remota</code></h4>
+<p>When on, the server can be run from the Windows panel on another computer and from a browser, through its own port. A password is also needed: set it from the panel, with --clave-administracion, or by leaving a file clave_administracion.txt with the password inside in the data folder, which the server reads and deletes. Without a password it doesn&#x27;t open.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Puerto de la administración remota: <code>remota_puerto</code></h4>
-<p>No es el del juego. Ábrelo en el router solo si de verdad vas a administrar desde fuera de tu red. Con 0, el sistema elige uno libre cada vez, cosa que solo sirve para pruebas.</p>
+<h4>Remote administration port: <code>remota_puerto</code></h4>
+<p>It isn&#x27;t the game&#x27;s port. Open it on the router only if you&#x27;re really going to administer from outside your network. With 0, the system picks a free one each time, which is only useful for testing.</p>
 <ul>
 <li>A whole number between 0 and 65535.</li>
 <li>Default: <code>47830</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Dirección en la que escucha la administración remota: <code>remota_interfaz</code></h4>
-<p>Con 127.0.0.1, que es lo de serie, solo se llega desde este mismo equipo. Con 0.0.0.0, desde cualquier equipo que alcance a este, y entonces va siempre cifrada, aunque el juego no lo esté. También vale la dirección de una sola de tus conexiones de red.</p>
+<h4>Address on which remote administration listens: <code>remota_interfaz</code></h4>
+<p>With 127.0.0.1, the default, it can only be reached from this same computer. With 0.0.0.0, from any computer that can reach this one, and then it&#x27;s always encrypted, even if the game isn&#x27;t. The address of just one of your network connections works too.</p>
 <ul>
 <li>A text of up to 60 letters.</li>
 <li>Default: <code>127.0.0.1</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Página web de administración: <code>remota_web</code></h4>
-<p>Con si, además del panel de Windows vale cualquier navegador, abriendo https, dos puntos, dos barras, la dirección y el puerto de la administración remota. Con no, solo el panel.</p>
+<h4>Administration web page: <code>remota_web</code></h4>
+<p>When on, any browser works as well as the Windows panel, by opening https, colon, slash, slash, the address and the remote administration port. When off, only the panel.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Qué se puede hacer desde fuera: <code>remota_permisos</code></h4>
-<p>Lo que puede hacer quien entra con la clave. Se comprueba en el servidor, no en la página ni en el panel.</p>
+<h4>What can be done from outside: <code>remota_permisos</code></h4>
+<p>What someone who comes in with the password can do. It&#x27;s checked on the server, not on the page or in the panel.</p>
 <ul>
 <li>Values:<ul>
-<li><code>todo</code>: todo lo que se puede hacer desde el panel del propio equipo.</li>
-<li><code>moderar</code>: jugadores, vetos, avisos, invitaciones, calle, guardar y copias; ni opciones, ni administradores, ni borrar cuentas, ni órdenes escritas, ni parar o reiniciar.</li>
-<li><code>ver</code>: solo mirar: el estado, los jugadores, las cuentas y el registro.</li>
+<li><code>todo</code>: must be addresses or networks separated by commas, such as 192.168.1.0/24.</li>
+<li><code>moderar</code>: players, bans, announcements, invitations, street, saving and backups; no options, no admins, no deleting accounts, no typed commands, no stopping or restarting.</li>
+<li><code>ver</code>: view only: the status, the players, the accounts and the log.</li>
 </ul></li>
 <li>Default: <code>todo</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Direcciones que pueden administrar: <code>remota_ips</code></h4>
-<p>Direcciones de red, o redes enteras como 192.168.1.0/24, separadas por comas. A las demás no se les contesta. Desde este mismo equipo se puede siempre. Vacío, cualquiera que tenga la clave.</p>
+<h4>Addresses that can administer: <code>remota_ips</code></h4>
+<p>Network addresses, or whole networks such as 192.168.1.0/24, separated by commas. The rest get no answer. This same computer is always allowed. Empty, anyone who has the password.</p>
 <ul>
 <li>A text of up to 600 letters.</li>
 <li>Default: empty.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Fallos seguidos con la clave antes de bloquear: <code>remota_intentos</code></h4>
-<p>Cuántas veces se puede fallar la clave desde una misma dirección antes de no admitir a nadie desde ella durante un rato.</p>
+<h4>Wrong passwords in a row before blocking: <code>remota_intentos</code></h4>
+<p>How many times the password can be wrong from one address before nobody is admitted from it for a while.</p>
 <ul>
 <li>A whole number between 1 and 50.</li>
 <li>Default: <code>5</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Minutos de bloqueo: <code>remota_bloqueo_minutos</code></h4>
-<p>Cuánto dura ese bloqueo.</p>
+<h4>Minutes blocked: <code>remota_bloqueo_minutos</code></h4>
+<p>How long that block lasts.</p>
 <ul>
 <li>A whole number between 1 and 1440.</li>
 <li>Default: <code>15</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Minutos sin hacer nada antes de cerrar la sesión: <code>remota_sesion_minutos</code></h4>
-<p>Pasado este tiempo sin tocar nada, hay que volver a poner la clave. Lo que se refresca solo no cuenta. La página avisa dos minutos antes y deja seguir.</p>
+<h4>Idle minutes before closing the session: <code>remota_sesion_minutos</code></h4>
+<p>After this long without touching anything, the password has to be entered again. What refreshes by itself doesn&#x27;t count. The page warns two minutes ahead and lets you continue.</p>
 <ul>
 <li>A whole number between 5 and 1440.</li>
 <li>Default: <code>30</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Horas que dura una sesión, como mucho: <code>remota_sesion_horas</code></h4>
-<p>Aunque se esté usando, al llegar aquí hay que volver a poner la clave.</p>
+<h4>Hours a session lasts, at most: <code>remota_sesion_horas</code></h4>
+<p>Even if it&#x27;s in use, once this is reached the password has to be entered again.</p>
 <ul>
 <li>A whole number between 1 and 168.</li>
 <li>Default: <code>12</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Peticiones por minuto desde una misma dirección: <code>remota_peticiones</code></h4>
-<p>Lo que pasa de aquí no se atiende. Con el panel y la página abiertos a la vez no se llega ni de lejos.</p>
+<h4>Requests per minute from one address: <code>remota_peticiones</code></h4>
+<p>Anything above this isn&#x27;t served. With the panel and the page open at the same time you don&#x27;t get anywhere near it.</p>
 <ul>
 <li>A whole number between 60 and 6000.</li>
 <li>Default: <code>300</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Cada cuántos segundos se pone al día lo que se ve: <code>remota_refresco</code></h4>
-<p>Cada cuánto preguntan el panel y la página cómo está el servidor. Con un número más alto se usa menos la conexión.</p>
+<h4>How many seconds between refreshes of what&#x27;s shown: <code>remota_refresco</code></h4>
+<p>How often the panel and the page ask how the server is doing. With a higher number, the connection is used less.</p>
 <ul>
 <li>A whole number between 1 and 60.</li>
 <li>Default: <code>5</code>.</li>
