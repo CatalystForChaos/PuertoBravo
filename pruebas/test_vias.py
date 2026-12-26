@@ -286,6 +286,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
             assert mapa.superficie(j.x, j.y) in ("acera", "plaza", "hierba", "arena", "muelle"), (l.id, mapa.superficie(j.x, j.y))
             # y con Intro se abre lo que toca
             p.parar_paseo()
+            p.objetos, p.personas = [], []                                    # Intro atiende antes a lo que haya en el suelo o a un testigo al lado
             robot.tecla(pygame.K_RETURN)
             menu = app.pila[-1]
             assert isinstance(menu, Menu) and menu is not p and l.nombre in menu.titulo, l.id
