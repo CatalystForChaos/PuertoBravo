@@ -103,6 +103,11 @@ class EstadoMascotasMas(Estado):
               ("vecino", "mm_vecino", {}))            # {"nombre", "desde"}: el vecino que cuida de tus animales, o vacío
 
 
+class EstadoCasaHijos(Estado):
+    """j.casa_hijos (casa_hijos.py): las casas que les has dado a tus hijos mayores."""
+    CAMPOS = (("casas", "ch_casas", {}),)             # {id de la casa: {"hijo", "nombre", "genero", "desde", "visita", "enfado", "paces", "muebles", "que"}}
+
+
 class EstadoDesgaste(Estado):
     """j.desgaste (desgaste.py): lo limpias que están tus armas y las averías de tus casas y negocios."""
     CAMPOS = (("armas", "dg_armas", {}),              # {id del arma: de 0 a 100}

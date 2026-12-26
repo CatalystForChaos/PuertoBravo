@@ -14,7 +14,7 @@ from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
 from . import locales, venta_lugares
 from . import taxi_alquilado
-from . import heridas
+from . import gato_casa, heridas
 from . import vehiculos_electricos as EL
 from .formato import euros
 
@@ -452,6 +452,9 @@ def _casa(p, l):
                                Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
             return
 
+        if p.sis.casa_hijos.menu_puerta(l, _menu_lugar):     # es de un hijo tuyo: se le visita (casa_hijos.py)
+            return
+
         if not venta_lugares.se_vende(l):                    # sin un precio válido no se vende, y menos por cero (issue 178)
             _menu_lugar(p, l, [Opcion(venta_lugares.no_en_venta_txt(l), ayuda=tr("Aquí no hay nada que comprar. Si es de un mod, a quien lo hizo le falta ponerle precio.")),
                                Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
@@ -468,6 +471,7 @@ def _casa(p, l):
                 app.decir(tr('¡{nombre} es tuya! Aquí puedes guardar la partida, descansar y dejar {get} vehículos.').format(nombre=(l.nombre), get=(l.get('garaje', 0))), True)
         p.sis.mercado_precios.visto(aid, precio)
         m = _menu_lugar(p, l, [Opcion(tr('Comprar por {precio} euros').format(precio=(precio)), comprar, ayuda=l.desc)] + __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))
+                        + p.sis.casa_hijos.opciones_compra(l, lambda: app.cerrar(m))      # para un hijo mayor
                         + [Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))], tr("Esta vivienda está en venta"))
         return
     if p.alquilada(l.id):                                    # vive un inquilino: solo se ve el contrato y se puede recuperar
@@ -878,8 +882,9 @@ def _tienda(p, l):
     ops += ([_comprar_objeto(p, "botiquin")] if hay("botiquin") else []) + ([_comprar_objeto(p, "ganzua")] if hay("ganzua") else []) \
         + ([_comprar_walkman(p)] if hay("walkman") else []) + ([_comprar_escaner(p)] if hay("escaner") else []) + [o for a, o in armas_en_venta(p, l, con_arma=True) if hay(a["id"])] \
         + ([_comprar_objeto(p, "pienso")] if p.j.perro and hay("pienso") else []) \
+        + (gato_casa.opciones_compra(p) if hay("pienso") or hay(gato_casa.COMIDA) else []) \
         + [_comprar_objeto(p, o["id"]) for o in p.datos["objetos"] if isinstance(vende, list) and o["id"] in vende
-           and o["id"] not in ("botiquin", "ganzua", "walkman", "escaner", "pienso")] \
+           and o["id"] not in ("botiquin", "ganzua", "walkman", "escaner", "pienso", gato_casa.COMIDA)] \
         + __import__("juego.portatil", fromlist=["x"]).opciones_tienda(p, l) \
         + [__import__("juego.loteria", fromlist=["x"]).opcion_en_local(p, l), Opcion(tr("Atracar la tienda"), atracar, ayuda=tr("Necesitas un arma de fuego en la mano. La policía te buscará, y la tienda te recuerda: durante unos días no te dejan entrar."))]
     m = _menu_lugar(p, l, ops)

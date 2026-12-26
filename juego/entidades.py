@@ -38,7 +38,7 @@ from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoAguaCampo,
 from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
-from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
+from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .alarma_golpes import EstadoAlarmaGolpes
 from .aspecto_vehiculos import EstadoAspecto
@@ -104,6 +104,7 @@ class Jugador:
         self.seguridad = EstadoSeguridad()   # la seguridad contratada y los almacenes ampliados (seguridad_privada.py, 1.8.5)
         self.talentos = EstadoTalentos()     # los talentos de tus habilidades (habilidades_mas.py, 1.8.5)
         self.mascotas_mas = EstadoMascotasMas()   # tu perro que espera o vigila, su salud y tu gato (mascotas_mas.py)
+        self.casa_hijos = EstadoCasaHijos()       # las casas que les has dado a tus hijos mayores (casa_hijos.py)
         self.desgaste = EstadoDesgaste()     # armas sucias y averías de tus locales (desgaste.py)
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)
         self.aspecto_vehiculos = EstadoAspecto()   # tus descripciones de los vehículos que tienes en la calle de un servidor (aspecto_vehiculos.py)

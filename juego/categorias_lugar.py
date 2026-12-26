@@ -86,7 +86,7 @@ def _pasa(p, f, l, cats):
     if f == "nuevo":
         return l.id not in j.visitados
     if f == "venta":
-        return l.tipo in ("casa", "negocio") and l.id not in j.propiedades      # lo tuyo ya no está en venta
+        return l.tipo in ("casa", "negocio") and l.id not in j.propiedades and not p.sis.casa_hijos.ocupada(l)      # lo tuyo y lo de tus hijos no está en venta
     if f == "otros":
         return not clasificado(l, cats)
     return f == "todos"

@@ -1233,7 +1233,7 @@ class VidaProtagonista:
         try:
             self.j = nuevo
             self.aplicar_personaje({"id": ident, "genero": genero_elegido} if genero_elegido else ident)
-            ocupadas = set(viejo.propiedades) | {pid for o in self.vp_otros for pid in ((o.get("jugador") or {}).get("propiedades") or [])}
+            ocupadas = set(viejo.propiedades) | {pid for o in self.vp_otros for pid in ((o.get("jugador") or {}).get("propiedades") or [])} | self.sis.casa_hijos.ocupadas()
             casa = next((self.lug(c) for c in AJ.lista("casas_iniciales") if self.lug(c) is not None and c not in ocupadas), None)
             nuevo.propiedades = [casa.id] if casa is not None else []
             sitio = casa or self.lugares.get("bar_gaviota") or next(iter(self.lugares.values()))

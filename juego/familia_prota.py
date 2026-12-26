@@ -337,7 +337,7 @@ class FamiliaProta(Subsistema):
                 que = parentesco_txt(rol, h.get("genero"))
                 nombre = h.get("nombre") or que
                 if p.fam_es_adulto(h):
-                    nuevos.append(self._de_hijo(h, rol, que))
+                    nuevos.append(dict(self._de_hijo(h, rol, que), lugar=p.sis.casa_hijos.pasa_a_pariente(h, que)))      # sigue en su casa
                     lineas.append(AJ.frase("frases_relevo_adulto", n=nombre, que=que))
                     p.fam()["hijos"].remove(h)
                     continue

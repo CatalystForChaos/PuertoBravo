@@ -74,7 +74,7 @@ def otras_casas(p, l):
     return sorted(presente, key=lambda c: (c.mapa != l.mapa, c.nombre))
 
 
-def _vives_con_pareja_fuera(p):
+def vives_con_pareja_fuera(p):
     from .mudanza import es_suya
     return bool(p.j.convive) and es_suya(p.j.convive_casa)
 
@@ -87,35 +87,28 @@ def motivo(p, l, otra=None, con_garaje=True):
     if p.mision:
         return tr("Durante una misión no se firman ventas.")
     casas = otras_casas(p, l)
-    if not casas and not _vives_con_pareja_fuera(p) and not p.truco_ultima_casa():
+    if not casas and not vives_con_pareja_fuera(p) and not p.truco_ultima_casa():
         return tr("Es la única casa que te queda para vivir. Compra otra antes, o vive en casa de tu pareja, y luego podrás venderla.")
     if p.j.convive and p.j.convive_casa == l.id and not casas:
         return tr("Vives aquí con tu pareja y no tienes otra casa adonde mudaros. Compra otra antes.")
     garaje = p.j.garajes.get(l.id) or []
     if garaje and con_garaje:
-        destino = otra if otra is not None else (casas[0] if casas else None)
-        libres = (int(destino.get("garaje", 0) or 0) - len(p.j.garajes.get(destino.id) or [])) if destino is not None else 0
-        if len(garaje) > libres:
+        if not caben(p, l, otra if otra is not None else (casas[0] if casas else None)):
             return tr("En el garaje hay {n} vehículos y en la otra casa no caben: saca antes alguno a la calle.").format(n=len(garaje))
     return ""
 
 
-def vender(p, l, otra=None):
-    """Vende la casa y te mudas a `otra` (una casa tuya, o None si vives en casa de tu pareja). Devuelve la frase."""
+def caben(p, l, otra):
+    """¿Caben en el garaje de `otra` los vehículos del de esta casa?"""
+    libres = (int(otra.get("garaje", 0) or 0) - len(p.j.garajes.get(otra.id) or [])) if otra is not None else 0
+    return len(p.j.garajes.get(l.id) or []) <= libres
+
+
+def mudarse(p, l, otra):
+    """Deja la casa `l`, que se vende o se regala (casa_hijos.py): tus cosas, quien vive contigo y tus animales se van a `otra`
+    (None si vives en casa de tu pareja). Los muebles se quedan. Devuelve las frases de lo que se muda."""
     j = p.j
-    m = motivo(p, l, otra)
-    if m:
-        return None
-    if otra is None:
-        casas = otras_casas(p, l)
-        otra = casas[0] if casas else None
     partes = []
-    euros = precio(p, l)
-    cred, deuda = hipoteca(p, l)
-    if cred is not None:
-        j.creditos.remove(cred)
-        euros -= deuda
-        partes.append(AJ.frase("frases_hipoteca", deuda=deuda))
     # la mudanza: el armario, la despensa y el garaje, a la otra casa
     if otra is not None:
         if j.almacen.get(l.id):
@@ -142,6 +135,26 @@ def vender(p, l, otra=None):
         if pers is not None:
             partes.append(AJ.frase("frases_mudanza_pareja", n=pers["nombre"], otra=p.nombre_lugar(otra)))
     partes += p.sis.mascotas.al_dejar_casa(l, otra)            # tu gato, tu perro y los que la guardan se van a la otra (mascotas_hogar.py)
+    return partes
+
+
+def vender(p, l, otra=None):
+    """Vende la casa y te mudas a `otra` (una casa tuya, o None si vives en casa de tu pareja). Devuelve la frase."""
+    j = p.j
+    m = motivo(p, l, otra)
+    if m:
+        return None
+    if otra is None:
+        casas = otras_casas(p, l)
+        otra = casas[0] if casas else None
+    partes = []
+    euros = precio(p, l)
+    cred, deuda = hipoteca(p, l)
+    if cred is not None:
+        j.creditos.remove(cred)
+        euros -= deuda
+        partes.append(AJ.frase("frases_hipoteca", deuda=deuda))
+    partes += mudarse(p, l, otra)
     j.propiedades.remove(l.id)
     if euros > 0:
         p.dar_dinero(euros)

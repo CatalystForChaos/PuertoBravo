@@ -188,9 +188,12 @@ class HistoriaMas(Subsistema):
 
     def _vida_de(self, h):
         """Si esa hija o ese hijo es otra de tus vidas (llevar_vida), su identificador de protagonista; si no, vacío."""
-        v = h.get("vida") if isinstance(h, dict) else None
+        if not isinstance(h, dict):
+            return ""
         p = self.p
-        if not v:
+        # aparte de h["vida"], que es su ficha de hijo adulto (familia_vida.vida); hay partidas con el identificador allí
+        v = h.get("otra_vida") or h.get("vida")
+        if not isinstance(v, str) or not v:
             return ""
         ids = {o.get("id") for o in getattr(p, "vp_otros", [])} | {p.vp_prot_id()}
         return v if v in ids else ""
@@ -241,7 +244,9 @@ class HistoriaMas(Subsistema):
         o, texto = p.vp_crear({"id": PROPIO, "nombre": h["nombre"], "apellido": j.apellido, "genero": "m" if h.get("genero") == "m" else "h",
                                "voz": voz}, ajustar=ajustar)
         if o is not None:
-            h["vida"] = o["id"]
+            casa = p.sis.casa_hijos.pasa_a_vida(h, o["jugador"])      # si le diste una casa, vive en ella
+            texto = " ".join(x for x in (texto, casa) if x)
+            h["otra_vida"] = o["id"]
         return o, texto
 
     def pasar_testigo(self, c):
@@ -251,6 +256,7 @@ class HistoriaMas(Subsistema):
         yo = {"nombre": f"{j.nombre} {j.apellido}".strip(), "genero": j.genero, "carino": h.get("carino", 60) if h else 60}
         if h is not None:
             p.fam()["hijos"].remove(h)
+            p.sis.casa_hijos.heredar(h.get("id"))                # la casa que le diste es ahora la tuya
             if j.pareja:                                         # la pareja de quien pasa el testigo es tu madre o tu padre
                 r = j.relaciones.get(j.pareja)
                 if isinstance(r, dict):
