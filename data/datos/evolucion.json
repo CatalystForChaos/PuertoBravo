@@ -726,6 +726,15 @@
       "aranazo_vinculo": 15,
       "aranazo_pct": 35,
       "aranazo_salud": 2,
+      "escapa_dias": 3,
+      "escapa_dias_paciente": 7,
+      "escapa_visitas": 3,
+      "escapa_visita_minutos": 30,
+      "escapa_vuelve": 50,
+      "escapa_perro_baja": 25,
+      "escapa_rompe_desde": 2,
+      "escapa_rompe_euros": 20,
+      "escapa_rompe_animo": 2,
       "traslado_precio": 15,
       "vecino_precio": 20,
       "vecino_vinculo": 2,
@@ -804,6 +813,38 @@
       ],
       "frases_gato_bufa": [
         "{gato} te bufa y se aparta. Dale de comer y dale tiempo."
+      ],
+      "frases_escapa_hambre": [
+        "{animal} lleva mucho sin comer y se va fiando menos de ti. Dale de comer."
+      ],
+      "frases_escapa_aviso": [
+        "{animal} ya no te tiene ningún cariño. Quedan {dias} días para que se escape: dale de comer y hazle caso."
+      ],
+      "frases_escapa_aviso_ultimo": [
+        "{animal} no te quita ojo a la puerta. Es el último día: si hoy no le das de comer y le haces caso, esta noche se escapa."
+      ],
+      "frases_escapa_rompe": [
+        "{animal} ha destrozado un cojín y ha repartido el relleno por todas partes.",
+        "{animal} ha tirado un jarrón y se ha quedado mirando los trozos.",
+        "{animal} ha dejado unas zapatillas tuyas hechas trizas."
+      ],
+      "frases_escapa_se_va": [
+        "{animal} se ha escapado. No está por ninguna parte. Alguien lo encontrará y l{o} llevará a la protectora."
+      ],
+      "frases_escapa_aparece": [
+        "Te llaman de la protectora: han encontrado a {animal}, san{o} y salv{o}. Ve a verl{o} y haced las paces: nadie más se l{o} llevará."
+      ],
+      "frases_escapa_visita_primera": [
+        "{animal} se queda en el fondo, de espaldas. Te sientas en el suelo sin decir nada. Al rato, gira una oreja."
+      ],
+      "frases_escapa_visita": [
+        "{animal} se acerca un poco más que ayer y te huele la mano. Luego se lo piensa y vuelve a su rincón."
+      ],
+      "frases_escapa_manana": [
+        "{animal} ya te ha visto hoy. Dale tiempo y vuelve mañana."
+      ],
+      "frases_escapa_paces": [
+        "{animal} viene derech{o} hacia ti y apoya la cabeza en tu mano. Habéis hecho las paces."
       ],
       "nombres_vecino": [
         "la señora Remedios, tu vecina",

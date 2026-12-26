@@ -100,6 +100,8 @@ class EstadoMascotasMas(Estado):
               ("perro_casa", "mm_perro_casa", ""),    # la vivienda donde espera tu perro cuando está en casa (vacío en las partidas de antes)
               ("perro_sexo", "mm_perro_sexo", ""),    # "m" si es hembra; vacío o "h", macho
               ("perros", "mm_perros", []),            # los otros perros, que guardan tus sitios (perros_guardia.py)
+              ("descuido", "mm_descuido", {}),        # {animal: días seguidos con el cariño a cero} (mascotas_escapan.py)
+              ("fugados", "mm_fugados", []),          # [{"que", "datos", "desde", "visitas", "ultima", "aparecido"}]: los que se han escapado
               ("vecino", "mm_vecino", {}))            # {"nombre", "desde"}: el vecino que cuida de tus animales, o vacío
 
 

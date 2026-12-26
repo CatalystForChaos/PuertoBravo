@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import contenido
+from . import contenido, mascotas_escapan
 from . import combustible as C
 from . import mundo as M
 from .extras2 import HABILIDADES, LOGROS
@@ -300,6 +300,9 @@ def protectora(p, l):
         def f():
             if not p.sis.mascotas.cabe_otro_perro():             # los que guardan tus sitios cuentan (perros_guardia.py)
                 app.son("error")
+                if mascotas_escapan.fuera(p, "perro", "guardian"):
+                    p.decir(tr("No te caben más perros: aquí hay uno tuyo que se escapó. Haz antes las paces con él."), True)
+                    return
                 p.decir(tr("Ya tienes todos los perros que deja la opción Cuántos perros puedes tener. En el móvil, Tus animales, te llevas contigo a uno de los que guardan."), True)
                 return
             if p.pagar(p.precio("adoptar_perro", 200)):

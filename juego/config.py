@@ -668,6 +668,7 @@ POR_DEFECTO = {
     "gato_comida": "racion",       # dar de comer a tu gato gasta una ración comprada (racion) o siempre hay en casa (siempre) (gato_casa.py)
     "gato_trucos": "normal",       # enseñarle trucos a tu gato: normal, listo (aprende enseguida) o no (gato_casa.py)
     "gato_aranazo": "normal",      # si está muy descuidado, tu gato puede arañarte (normal), solo bufa o no (gato_casa.py)
+    "mascotas_escapan": "no",      # si los descuidas mucho, tus animales se escapan a la protectora: no, normal o paciente (mascotas_escapan.py)
     "vecino_animales": True,       # un vecino de confianza cuida de tus animales (mascotas_hogar.py)
     # la vida social del foro (1.8.3, social_foro.py y sus módulos)
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
@@ -1026,6 +1027,7 @@ OPCIONES = {
     "perro_defensa": ["guardianes", "todos", "no"],
     "perro_adiestramiento": ["normal", "rapido", "lento", "sin"],
     "animales_traslado": ["preguntar", "solo"],
+    "mascotas_escapan": ["no", "normal", "paciente"],
     "gato_comida": ["racion", "siempre"],
     "gato_trucos": ["normal", "listo", "no"],
     "gato_aranazo": ["normal", "bufa", "no"],
