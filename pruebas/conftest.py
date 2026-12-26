@@ -1,3 +1,4 @@
+import gc
 import os
 import shutil
 import sys
@@ -151,11 +152,20 @@ def _datos_cargados():
 from ayudas import azar_fijo, datos_de_serie, mas_juegos, partida_tranquila  # noqa: E402,F401
 
 
+def cerrar_juego(a):
+    """Cierra el juego de una prueba. La pieza de música de fondo que se esté leyendo no se espera aquí, que son segundos en
+    cada prueba: su hilo acaba solo, y lo que quede se espera al terminar el proceso (pytest_unconfigure)."""
+    a.radio.cancelar()
+    a.ambiente.cancelado = True
+    a.mez.cerrar()
+
+
 @pytest.fixture
 def app():
     menus_partidas.CARPETA = CARPETA_PARTIDAS                   # la carpeta de partidas vive en menus_partidas (issue 102)
     shutil.rmtree(rutas.data(CARPETA_PARTIDAS), ignore_errors=True)
     from juego.app import App
+    gc.collect()               # el juego de la prueba anterior, con sus sonidos: 350 megas que si no se acumulaban prueba tras prueba
     a = App(pruebas=True)
 
     def sin_red(url):                    # en las pruebas no se descarga nada: la ronda en inglés entraba en «instalar el modelo local» y bajaba gigas
@@ -164,9 +174,7 @@ def app():
     a.cfg["confirmar_robo"] = "no"       # la F roba sin preguntar, como antes de la 1.8.5: la pregunta la prueba test_185_novatos
     a.cfg["contrato_boda"] = "no"        # las bodas de las pruebas, sin el contrato prematrimonial al azar (1.8.6): lo prueba test_187_contrato_boda
     yield a
-    a.radio.cancelar()         # los hilos que cargan la música deben parar antes de cerrar: si no, el intérprete puede caerse al salir
-    a.ambiente.cancelar()
-    a.mez.cerrar()
+    cerrar_juego(a)
     shutil.rmtree(rutas.data(CARPETA_PARTIDAS), ignore_errors=True)
 
 
