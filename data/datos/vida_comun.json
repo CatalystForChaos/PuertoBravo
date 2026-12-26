@@ -144,6 +144,10 @@
    "frases_encargo_hermano": [
     "{n} se encoge de hombros: «Vale, ya me quedo yo». En el fondo le gusta que confíes en {el}."
    ],
+   "frases_encargo_fuera": [
+    "{n} no está en casa ahora: vuelve a las {hora}. Pídeselo entonces.",
+    "{n} está fuera hasta las {hora}. Cuando vuelva, se lo pides."
+   ],
    "frases_encargo_no": [
     "{n} pone los ojos en blanco: «Hoy no, que tengo cosas»."
    ],

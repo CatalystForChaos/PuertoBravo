@@ -32,12 +32,19 @@ def _hijos(p):
     return bebe, nina, mayor
 
 
+def _dia(p, semana):
+    """Adelanta el calendario hasta ese día de la semana (0, lunes)."""
+    while encuentros.dia_semana(p, p.dia) != semana:
+        p.dia += 1
+
+
 def _opcion(robot, trozo):
     return [texto(o) for o in robot.app.pila[-1].opciones if trozo in texto(o)]
 
 
 def test_las_escenas_se_oyen_en_casa_se_cuentan_en_tu_familia_y_tienen_tope(robot):
     p, v = _casa(robot)
+    _dia(p, 5)                                                   # un sábado: están todos en casa
     bebe, nina, mayor = _hijos(p)
     for h in (bebe, nina, mayor):
         h["cuidado"] = h["carino"] = 50
@@ -51,6 +58,50 @@ def test_las_escenas_se_oyen_en_casa_se_cuentan_en_tu_familia_y_tienen_tope(robo
     assert "Alba y Hugo" in _opcion(robot, "Cómo se llevan")[0]
     elegir(robot, "Lo que ha pasado en casa")
     assert isinstance(robot.app.pila[-1], Dialogo) and "Hoy, a las" in robot.dicho()
+
+
+def test_quien_esta_en_clase_o_con_sus_amigos_no_sale_en_las_escenas_de_casa(robot):
+    p, v = _casa(robot)
+    _dia(p, 0)
+    bebe, nina, mayor = _hijos(p)
+    nina["hoy"] = {"colegio": p.dia}
+    assert [v._ausente(h, 11) for h in (bebe, nina, mayor)] == [None, 16, 15]
+    assert [v._ausente(h, 8) for h in (bebe, mayor)] == [None, None] and v._ausente(mayor, 15) is None
+    vistos = []
+    v._repartos, original = lambda e, hijos: vistos.append([h["nombre"] for h in hijos]) or [], v._repartos
+    v.escena(11)
+    assert vistos and all(x == ["Leo"] for x in vistos)
+    vistos.clear()
+    v.escena(20)                                                 # por la tarde ya han vuelto los dos
+    assert vistos and all(x == ["Leo", "Alba", "Hugo"] for x in vistos)
+    v._repartos = original
+    nina["hoy"]["recoger"] = p.dia                               # recogida a las cinco: en casa
+    assert v._ausente(nina, 17) is None
+    nina["hoy"] = {"colegio": p.dia, "sin_colegio": p.dia}       # hoy no ha ido
+    assert v._ausente(nina, 11) is None
+    mayor["insti"] = {"dia": p.dia, "estado": "va", "recogido": True}
+    assert v._ausente(mayor, 14) is None
+    mayor["permiso"] = {"dia": p.dia, "tipo": "si", "vuelta_abs": p.dia * 24 + 22}
+    assert v._ausente(mayor, 20) == 22
+    mayor["permiso"]["fin"] = True
+    assert v._ausente(mayor, 20) is None
+    p.cfg["instituto"] = "no"
+    mayor["insti"] = {}
+    assert v._ausente(mayor, 11) is None
+
+
+def test_a_quien_esta_en_clase_no_se_le_pide_que_cuide(robot):
+    p, v = _casa(robot)
+    _dia(p, 0)
+    _bebe, _nina, mayor = _hijos(p)
+    mayor["carino"] = 90
+    p.reloj = 11 * 60.0
+    dicho = v.encargar(hermano=mayor)
+    assert "Hugo" in dicho and "15:00" in dicho and "{" not in dicho
+    assert v.st.encargo.get("dia") != p.dia                      # no gasta la vez de hoy
+    p.reloj = 18 * 60.0
+    v.encargar(hermano=mayor)
+    assert v.st.encargo["dia"] == p.dia
 
 
 def test_pasan_solas_con_las_horas_y_la_opcion_manda(robot):

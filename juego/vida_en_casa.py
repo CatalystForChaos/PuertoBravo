@@ -39,6 +39,7 @@ AJ = Ajustes("vida_en_casa", {
     "frases_encargo_pareja": [tr("«Tranquil[o|a], hoy me ocupo yo», te dice {n}.")],
     "frases_encargo_seguido": [tr("{n} dice que sí, pero suspira: «Otra vez yo, ¿no?»")],
     "frases_encargo_hermano": [tr("{n} se encoge de hombros: «Vale, ya me quedo yo». En el fondo le gusta que confíes en {el}.")],
+    "frases_encargo_fuera": [tr("{n} no está en casa ahora: vuelve a las {hora}. Pídeselo entonces.")],
     "frases_encargo_no": [tr("{n} pone los ojos en blanco: «Hoy no, que tengo cosas».")],
     "frases_paz_escuchar": [tr("Te sientas entre {n} y {m} y los escuchas por turnos. Al final, uno de los dos se ríe y se acabó la pelea.")],
     "frases_paz_castigo": [tr("Un rato sin pantallas, y los dos por igual. {n} y {m} se callan, y no les hace ninguna gracia.")],
@@ -151,6 +152,11 @@ class VidaEnCasa(Subsistema):
         p = self.p
         return [h for h in p.fam_hijos() if p.fam_contigo(h) and p.fam_casa(h) is not None]
 
+    def _ausente(self, h, hora=None):
+        """La hora a la que vuelve quien está en el colegio, en el instituto o con sus amigos, o None si está en casa."""
+        p = self.p
+        return p.sis.instituto.ausente(h, p.dia, int(p.reloj // 60) % 24 if hora is None else hora)
+
     def _son(self, nombre, vol=0.6):
         if nombre and nombre in self.p.mez.sonidos:
             self.p.son(nombre, cat="interfaz", vol=vol)
@@ -217,7 +223,7 @@ class VidaEnCasa(Subsistema):
 
     def escena(self, hora, callar=False):
         """Pasa algo en casa a esta hora. Devuelve lo que se cuenta, o ""."""
-        hoy, hijos = self._hoy(), self._en_casa_hijos()
+        hoy, hijos = self._hoy(), [h for h in self._en_casa_hijos() if self._ausente(h, hora) is None]
         posibles = []
         for e in self._datos("escenas_casa", ESCENAS_SERIE):
             if e["id"] in hoy["hechas"] or not _n(e.get("desde"), 0) <= hora < _n(e.get("hasta"), 24) or (e.get("tipo") == "pelea" and self.st.pelea):
@@ -329,6 +335,9 @@ class VidaEnCasa(Subsistema):
     def encargar(self, pers=None, hermano=None):
         """Que hoy se ocupe tu pareja o un hermano mayor. Una vez al día entre todos. Devuelve lo que se dice."""
         p, st = self.p, self.st
+        vuelve = self._ausente(hermano) if hermano is not None else None
+        if vuelve is not None:                                   # está en clase o por ahí: que lo pidas luego, y no gasta el día
+            return huecos(AJ.frase("frases_encargo_fuera"), hermano, hora=f"{vuelve}:00")
         hermano_no = hermano is not None and _n(hermano.get("carino"), 50) < AJ("encargo_hermano_carino")
         if hermano_no:
             return huecos(AJ.frase("frases_encargo_no"), hermano)

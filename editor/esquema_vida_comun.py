@@ -87,6 +87,7 @@ _NUM_CASA = {
 _DOS, _QUE = "{n}, {m}", "{n}, {que}"
 _FR_CASA = {
     "frases_encargo_pareja": tr("Tu pareja se ocupa hoy"), "frases_encargo_seguido": tr("Tu pareja se ocupa, y ya cansa"), "frases_encargo_hermano": tr("Un hermano mayor se ocupa"),
+    "frases_encargo_fuera": (tr("Un hermano mayor está en clase o fuera"), "{n}, {hora}"),
     "frases_encargo_no": tr("Un hermano mayor no quiere"), "frases_paz_escuchar": (tr("Poner paz: escucharlos"), _DOS), "frases_paz_castigo": (tr("Poner paz: un castigo"), _DOS),
     "frases_paz_solos_bien": (tr("Lo arreglan solos"), _DOS), "frases_paz_solos_mal": (tr("Solos, no lo arreglan"), _DOS), "frases_sin_paz": (tr("Se acuestan sin hacer las paces"), _DOS),
     "frases_antojo_pareja": (tr("El antojo de tu pareja"), "{n}, {que}, {sitios}"), "frases_antojo_tu": (tr("Tu antojo"), "{que}, {sitios}"),
