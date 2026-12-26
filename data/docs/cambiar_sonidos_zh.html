@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. 各类文件的存放位置</h2>
 <ul>
 <li><code>data\sonidos</code>：全部音效文件，按子文件夹分类存放。</li>
-<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 966 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
+<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 974 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
 <li><code>data\radio</code>：各电台的音乐，每个电台对应一个文件。</li>
 <li><code>data\radio\mi_musica</code>：你的专属电台。将你想听的歌曲复制到这里即可。</li>
 <li><code>data\musica</code>：环境背景音乐，每种情境对应一个文件夹，内含多首曲目。</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>不同录音的原始音量各异。为避免破坏游戏平衡，加载你替换的音效时，游戏会自动将其调整到与原版一致的响度：测量你音频中最响的一段，与原版音效对比后自动升降音量，同时避免削波失真。这样脚步声就不会盖过枪声，信标音也不会小到听不见。你也可以在“选项→声音与音乐→均衡已更换音效的音量”中关闭此功能。</p>
 <p>如果某个具体音效听起来还是太响或太轻，请前往“选项→声音与音乐→调整每个音效的音量”。所有音效按文末相同的分组排列：按回车键试听，按左右方向键在30%至200%之间调节。“搜索音效”可通过名称中的关键字直接查找，无需知道它属于哪个分组。菜单会显示你已修改的音效总数及各分组数量，并支持将单个、整组或全部音效恢复为默认音量。该设置随选项保存并按文件名生效，更新游戏也不会丢失。</p>
 <h3>在游戏内试听任意音效</h3>
-<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 966 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
+<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 974 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
 
 <h2>3. 音效包</h2>
 <p>音效包是一个装有与游戏音效同名文件的文件夹。音效包放在 <code>data\sonidos</code> 下各自的子文件夹中，与 <code>por_defecto</code> 并列，可在游戏内“选项→声音与音乐→音效包”中用左右方向键切换。切换即时生效，且不会改动你在 <code>data\sonidos\por_defecto</code> 里的文件；想切回原版只需选择“默认（por defecto）”。</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>音效包内每个音效的音量同样会自动与原版均衡，规则同上。</li>
 <li>游戏自带的音效包包含与 <code>por_defecto</code> 完全一致的文件名列表，不多不少。其录音均采用公共领域许可（CC0），素材来源于 kenney.nl、opengameart.org、freesound.org 和 bigsoundbank.com。</li>
 <li>所有自带音效包中的角色扮演频道提示音（<code>chat_personaje</code>、<code>chat_fuera</code> 和 <code>chat_accion</code>）以及等待服务器提示音（<code>espera_servidor</code>）均刻意保留原版：它们属于固定音调编码，保持一致更便于辨识。</li>
-<li>游戏默认预装了 “另类”，包含966个音效, “环绕声”，包含966个音效, “写实”，包含966个音效, “复古”，包含966个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
+<li>游戏默认预装了 “另类”，包含974个音效, “环绕声”，包含974个音效, “写实”，包含974个音效, “复古”，包含974个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
 </ul>
 <h3>普通音效包与扩展音效包</h3>
 <p>在“选项”里选中音效包时，游戏会说明它属于哪一类。普通音效包带的是与游戏同名的音效。扩展音效包还额外带一批音效，只有包里有时游戏才会用到：</p>
@@ -148,13 +148,13 @@ li { margin-bottom: .3em; }
 <li>船只、直升机、火车、有轨电车与飞机：30个音效。</li>
 <li>改装、飞跃、跳伞与潜水：27个音效。</li>
 <li>武器：各种枪械的枪声：16个音效。</li>
-<li>战斗、瞄准与伤势：36个音效。</li>
+<li>战斗、瞄准与伤势：39个音效。</li>
 <li>警方与应急部门：45个音效。</li>
-<li>街头行人与动物：36个音效。</li>
+<li>街头行人与动物：39个音效。</li>
 <li>住宅、烹饪与饮食：38个音效。</li>
 <li>商店、金钱与物品：14个音效。</li>
 <li>菜单、手机与游戏提示：42个音效。</li>
-<li>任务、工作、声望与心情：29个音效。</li>
+<li>任务、工作、声望与心情：30个音效。</li>
 <li>地盘与帮派：26个音效。</li>
 <li>在线游玩与角色扮演：13个音效。</li>
 <li>桌游、卡拉OK和比赛：25个音效。</li>
@@ -163,7 +163,7 @@ li { margin-bottom: .3em; }
 <li>教堂、弥撒、节庆与婚礼：22个音效。</li>
 <li>体育场、剧院、音乐会、大学和图书馆：41个音效。</li>
 <li>矿场、农田与渡轮：45个音效。</li>
-<li>博物馆与公墓：19个音效。</li>
+<li>博物馆与公墓：20个音效。</li>
 <li>审判与监狱：11个音效。</li>
 <li>修理工的修理厂：33个音效。</li>
 <li>你的形象、电视、游戏机与手机：27个音效。</li>
@@ -461,8 +461,11 @@ li { margin-bottom: .3em; }
 <li><code>disparo_escopeta</code>: 霰弹枪射击. 有人在用霰弹枪射击：轰鸣声宽厚震耳。 持续0.70秒。</li>
 </ul>
 <h3>战斗、瞄准与伤势</h3>
-<p>共36个音效。 换弹、弹着点、打击声、瞄准提示音以及有人受伤时的音效。</p>
+<p>共39个音效。 换弹、弹着点、打击声、瞄准提示音以及有人受伤时的音效。</p>
 <ul>
+<li><code>proteccion_poner</code>: Ponerte la protección. El velcro que se despega y se pega, la tela gruesa y el clic de una hebilla: te pones o te quitas un chaleco, un casco u otra protección. 持续1.20秒。</li>
+<li><code>proteccion_rota</code>: Tu protección se rompe. Un golpe seco, una placa que se parte y trozos que caen: tu chaleco, tu casco u otra prenda ya no para nada. También, cuando le rompes el casco a un enemigo. 持续0.90秒。</li>
+<li><code>casco_rebota</code>: Un golpe contra un casco. Un toque hueco y duro que resuena un instante: le has dado a un enemigo que lleva casco, y le para una parte. 持续0.45秒。</li>
 <li><code>tono_golpe</code>: 一击将至. 一阵急促上行的风声，从敌人那边来：他要给你一记近身重击。马上蹲下躲开。 持续0.30秒。</li>
 <li><code>salpicon</code>: 一道水柱把某人淋了个透. 水龙带喷出的水柱冲在人身上四处飞溅：你把他浇了个透心凉。 持续0.90秒。</li>
 <li><code>amartillar</code>: 他们要朝你开枪了. 敌人举枪上膛的声响：半秒后就会开火。你自己切换武器时也会发出这个声音。 持续0.32秒。</li>
@@ -550,8 +553,11 @@ li { margin-bottom: .3em; }
 <li><code>reserva_placa</code>: 预备队新徽章. 盒扣一响，三个上行音：完成委托让你拿到一枚新警徽，报酬更高。 持续1.60秒。</li>
 </ul>
 <h3>街头行人与动物</h3>
-<p>共36个音效。 无词人声、其他人的脚步声以及狗的音效。</p>
+<p>共39个音效。 无词人声、其他人的脚步声以及狗的音效。</p>
 <ul>
+<li><code>gato_bufa</code>: El gato bufa. Un bufido entre dientes y un zarpazo rápido: tu gato está muy descuidado y no se deja tocar. Dale de comer y dale tiempo. 持续0.90秒。</li>
+<li><code>gato_juega</code>: El gato juega. Patitas que corren, un salto y el cascabel de un juguete que rueda: tu gato juega contigo o aprende un truco. 持续1.60秒。</li>
+<li><code>gato_ronronea</code>: El gato ronronea. Un ronroneo grave y seguido, más fuerte al soltar el aire: tu gato está a gusto con la caricia. 持续2.20秒。</li>
 <li><code>carterista_tiron</code>: 一个扒手. 一下闷撞，衣料快速一擦，几声硬币：人群里，扒手偷了你的钱。 持续0.90秒。</li>
 <li><code>paso_npc</code>: 他人的脚步声. 有人正从你附近走过。 持续0.08秒。</li>
 <li><code>murmullo</code>: 低语声. 路人与你搭话时低声嘟囔，或者两个擦肩而过的行人互相闲聊。 持续0.35秒。</li>
@@ -696,8 +702,9 @@ li { margin-bottom: .3em; }
 <li><code>informe_fallo</code>: 错误报告已生成. 拉链一合，两个音：会话日志已压缩在 data 文件夹的 informes_fallo 里，可以直接附上。 持续0.90秒。</li>
 </ul>
 <h3>任务、工作、声望与心情</h3>
-<p>共29个音效。 任务完成、正经打工以及声望或个人状态发生变化时播放的音效。</p>
+<p>共30个音效。 任务完成、正经打工以及声望或个人状态发生变化时播放的音效。</p>
 <ul>
+<li><code>historia_paso</code>: Avanza una historia. Pasa una página y suenan dos notas suaves: has dado un paso en una de las historias que salen solas, que son aparte de las misiones. 持续1.10秒。</li>
 <li><code>cliente_impaciente</code>: 不耐烦的顾客. 柜台前，顾客用手指敲着柜台，重重地呼了口气：开始不耐烦了。第二次时，你再走一步，顾客就会离开。 持续1.25秒。</li>
 <li><code>mision_fallo</code>: 任务失败. 你任务失败了，或者倒下了。 持续1.60秒。</li>
 <li><code>mision_ok</code>: 任务完成. 你完成了一个任务。 持续1.36秒。</li>
@@ -991,8 +998,9 @@ li { margin-bottom: .3em; }
 <li><code>red_cosecha</code>: 鱼塘的网. 水花翻起，水从网眼里哗哗流下，鱼儿甩着尾巴：你用网把鱼塘里的这批鱼捞了上来。 持续2.20秒。</li>
 </ul>
 <h3>博物馆与公墓</h3>
-<p>共19个音效。 博物馆、天文馆、文物保护员工作以及林荫公墓中的各种声音。展厅、天文馆、参观团和公墓环境音必须无缝循环：结尾要与开头平滑衔接。</p>
+<p>共20个音效。 博物馆、天文馆、文物保护员工作以及林荫公墓中的各种声音。展厅、天文馆、参观团和公墓环境音必须无缝循环：结尾要与开头平滑衔接。</p>
 <ul>
+<li><code>cripta_gas</code>: El gas de una cripta. Un silbido flojo que sale de una grieta y burbujea: el aire de esa sala está viciado. Si llevas mascarilla, no te hace daño. 持续1.60秒。</li>
 <li><code>cementerio</code>: 公墓. 柏树林间的风声与远处的鸟鸣：你身处林荫公墓。 循环播放。 持续9.70秒。</li>
 <li><code>alarma_museo</code>: 博物馆警报. 金属警铃响起、停顿又再次响起：博物馆的警报被触发了。 持续3.00秒。</li>
 <li><code>grupo_visita</code>: 参观团. 许多低声交谈的声音和拖沓的脚步声：一群参观团游客正跟着你穿过博物馆。 循环播放。 持续5.80秒。</li>

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 966 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 974 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 966 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 974 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 966 sonidos, «Envolvente», con 966 sonidos, «Realista», con 966 sonidos, «Retro», con 966 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 974 sonidos, «Envolvente», con 974 sonidos, «Realista», con 974 sonidos, «Retro», con 974 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Packs normales y extendidos</h3>
 <p>Al elegir un pack en Opciones, el juego dice qué clase de pack es. Un pack normal trae sonidos del juego con su mismo nombre. Un pack extendido trae además sonidos que el juego solo usa si el pack los tiene:</p>
@@ -148,13 +148,13 @@ li { margin-bottom: .3em; }
 <li>Barcos, helicópteros, tren, tranvía y avión: 30 sonidos.</li>
 <li>Tuneo, saltos, paracaídas y buceo: 27 sonidos.</li>
 <li>Armas, el disparo de cada una: 16 sonidos.</li>
-<li>Combate, puntería y heridas: 36 sonidos.</li>
+<li>Combate, puntería y heridas: 39 sonidos.</li>
 <li>Policía y emergencias: 45 sonidos.</li>
-<li>Gente de la calle y animales: 36 sonidos.</li>
+<li>Gente de la calle y animales: 39 sonidos.</li>
 <li>Casa, cocina y comida: 38 sonidos.</li>
 <li>Tiendas, dinero y objetos: 14 sonidos.</li>
 <li>Menús, móvil y avisos del juego: 42 sonidos.</li>
-<li>Misiones, trabajo, reputación y ánimo: 29 sonidos.</li>
+<li>Misiones, trabajo, reputación y ánimo: 30 sonidos.</li>
 <li>Territorios y bandas: 26 sonidos.</li>
 <li>Jugar en línea y rol: 13 sonidos.</li>
 <li>Juegos de mesa, karaoke y torneos: 25 sonidos.</li>
@@ -163,7 +163,7 @@ li { margin-bottom: .3em; }
 <li>Iglesias, misa, fiestas y bodas: 22 sonidos.</li>
 <li>Estadio, teatro, conciertos, universidad y biblioteca: 41 sonidos.</li>
 <li>La mina, el campo y el ferry: 45 sonidos.</li>
-<li>Museos y cementerio: 19 sonidos.</li>
+<li>Museos y cementerio: 20 sonidos.</li>
 <li>El juicio y la cárcel: 11 sonidos.</li>
 <li>El taller del mecánico: 33 sonidos.</li>
 <li>Tu imagen, la tele, la consola y el móvil: 27 sonidos.</li>
@@ -461,7 +461,7 @@ li { margin-bottom: .3em; }
 <li><code>lanzar</code>: Lanzamiento. Alguien lanza una granada o un cóctel molotov, o dispara una ballesta. Dura 0,30 segundos.</li>
 </ul>
 <h3>Combate, puntería y heridas</h3>
-<p>36 sonidos. Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.</p>
+<p>39 sonidos. Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.</p>
 <ul>
 <li><code>a_tiro_entra</code>: A tiro. Un tono corto que sube: alguien que va a por ti entra en el alcance del arma que llevas. Dura 0,16 segundos.</li>
 <li><code>alarma_robo</code>: Alarma del robo vigilado. Dos silbatazos y un timbre: has cogido lo que vigilaban y los vigilantes van a por ti. Dales esquinazo o acaba con ellos. Dura 2,40 segundos.</li>
@@ -486,6 +486,7 @@ li { margin-bottom: .3em; }
 <li><code>vacuna</code>: La vacuna. El tapón de un frasco, el roce de la manga y un pinchazo corto: te ponen una vacuna en el hospital. Dura 1,50 segundos.</li>
 <li><code>latido</code>: Latido. Te queda muy poca salud: cúrate o ponte a cubierto. Se reproduce en bucle. Dura 1,00 segundos.</li>
 <li><code>recoger_municion</code>: Munición recogida. Recoges munición o un arma que ha soltado un enemigo caído: un cargador que entra y el cerrojo. Dura 0,50 segundos.</li>
+<li><code>proteccion_poner</code>: Ponerte la protección. El velcro que se despega y se pega, la tela gruesa y el clic de una hebilla: te pones o te quitas un chaleco, un casco u otra protección. Dura 1,20 segundos.</li>
 <li><code>dolor_npc</code>: Quejido de un hombre. Has herido a un hombre. Dura 0,28 segundos.</li>
 <li><code>dolor_mujer</code>: Quejido de una mujer. Has herido a una mujer. Dura 0,30 segundos.</li>
 <li><code>desarme</code>: Quitarle el arma a alguien. Con los puños y la E: el forcejeo, dos golpes secos en la muñeca y el arma que cambia de manos. Dura 1,20 segundos.</li>
@@ -495,7 +496,9 @@ li { margin-bottom: .3em; }
 <li><code>tono_te_apuntan</code>: Te apuntan. Un clic seco y un chirrido agudo que sube, desde el tirador: un enemigo te está encañonando y va a disparar. Dura 0,32 segundos.</li>
 <li><code>atropello_pesado</code>: Te arrolla algo pesado. Un golpe sordo enorme, chapa que retumba y cristales: te ha arrollado un camión, un autobús, un tranvía o un tren. Dura 1,40 segundos.</li>
 <li><code>dolor</code>: Te han herido. Has recibido daño. Dura 0,30 segundos.</li>
+<li><code>proteccion_rota</code>: Tu protección se rompe. Un golpe seco, una placa que se parte y trozos que caen: tu chaleco, tu casco u otra prenda ya no para nada. También, cuando le rompes el casco a un enemigo. Dura 0,90 segundos.</li>
 <li><code>salpicon</code>: Un chorro que empapa a alguien. El agua de la manguera golpea a alguien y chorrea: lo has empapado. Dura 0,90 segundos.</li>
+<li><code>casco_rebota</code>: Un golpe contra un casco. Un toque hueco y duro que resuena un instante: le has dado a un enemigo que lleva casco, y le para una parte. Dura 0,45 segundos.</li>
 <li><code>hueso_roto</code>: Un hueso que se rompe. Un chasquido seco y astillado: el atropello te ha roto un hueso. La tecla V dice cuál. Dura 0,45 segundos.</li>
 <li><code>amartillar</code>: Van a dispararte. Un enemigo prepara el arma: medio segundo después disparará. También suena cuando cambias de arma. Dura 0,32 segundos.</li>
 <li><code>tono_golpe</code>: Viene un golpe. Un silbido de aire que sube deprisa, desde el enemigo: te va a dar un golpe cuerpo a cuerpo. Agáchate ya para esquivarlo. Dura 0,30 segundos.</li>
@@ -550,7 +553,7 @@ li { margin-bottom: .3em; }
 <li><code>caza_pista</code>: Una pista. La hoja de una libreta, un lápiz que apunta y dos notas que suben: un vecino te ha dado una pista de quien buscas por una recompensa, y la zona del GPS se estrecha. Dura 0,90 segundos.</li>
 </ul>
 <h3>Gente de la calle y animales</h3>
-<p>36 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
+<p>39 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
 <ul>
 <li><code>acecho</code>: Alguien te sigue. De noche, alguien te sigue a pie: un zumbido grave que crece. Vuelve a sonar cuando aprieta el paso y cuando te corta el paso. Dura 1,80 segundos.</li>
 <li><code>vertido</code>: Alguien tira basura. Un barco o un camión tira basura cerca del agua donde estás: el motor y las bolsas que caen. Suena desde donde ocurre. Dura 2,20 segundos.</li>
@@ -560,6 +563,9 @@ li { margin-bottom: .3em; }
 <li><code>mascota_coger</code>: Coger a la mascota. El roce de la ropa y un ronroneo tranquilo: ya la tienes en brazos. Dura 1,60 segundos.</li>
 <li><code>conejo</code>: Conejo. Unos dientes que roen deprisa y un golpe de pata en el suelo de la jaula: un conejo de tu conejar. Suena al comprarlo, cuando nacen las crías y al sacrificarlo. Dura 1,00 segundos.</li>
 <li><code>mascota_entregar</code>: Devolver la mascota. Un gemidito contento y dos notas que suben: se la has devuelto a quien la perdió. Dura 1,30 segundos.</li>
+<li><code>gato_bufa</code>: El gato bufa. Un bufido entre dientes y un zarpazo rápido: tu gato está muy descuidado y no se deja tocar. Dale de comer y dale tiempo. Dura 0,90 segundos.</li>
+<li><code>gato_juega</code>: El gato juega. Patitas que corren, un salto y el cascabel de un juguete que rueda: tu gato juega contigo o aprende un truco. Dura 1,60 segundos.</li>
+<li><code>gato_ronronea</code>: El gato ronronea. Un ronroneo grave y seguido, más fuerte al soltar el aire: tu gato está a gusto con la caricia. Dura 2,20 segundos.</li>
 <li><code>perro_olfatea</code>: El perro olfatea. Tu perro busca por el olfato el objeto más cercano, o rastrea a una persona. Dura 0,36 segundos.</li>
 <li><code>gallina</code>: Gallinas. Unos «co, co, co» nerviosos y el cacareo largo: en el campo, gallinas escapadas del gallinero. Suenan donde están. Dura 1,90 segundos.</li>
 <li><code>ganso</code>: Ganso. Dos graznidos fuertes y metálicos que se oyen en todo el corral: una oca de tu granja. Suena al comprarla, cuando nacen las crías y al sacrificarla. Dura 1,50 segundos.</li>
@@ -696,9 +702,10 @@ li { margin-bottom: .3em; }
 <li><code>pr_entrevista</code>: Una entrevista con la grabadora. El clic de la grabadora, el siseo de la cinta y una voz que contesta: entrevistas a alguien para tu crónica. Dura 2,00 segundos.</li>
 </ul>
 <h3>Misiones, trabajo, reputación y ánimo</h3>
-<p>29 sonidos. Lo que suena al acabar una misión, en el trabajo honrado y cuando cambia cómo te ven o cómo estás.</p>
+<p>30 sonidos. Lo que suena al acabar una misión, en el trabajo honrado y cuando cambia cómo te ven o cómo estás.</p>
 <ul>
 <li><code>ascenso</code>: Ascenso. Subes de rango en un oficio y cobras más, o te ascienden de puesto en tu contrato fijo. Dura 1,40 segundos.</li>
+<li><code>historia_paso</code>: Avanza una historia. Pasa una página y suenan dos notas suaves: has dado un paso en una de las historias que salen solas, que son aparte de las misiones. Dura 1,10 segundos.</li>
 <li><code>fama</code>: Cambia tu fama. Cambia cómo te ven en la calle. Dura 0,68 segundos.</li>
 <li><code>ceder_llaves</code>: Ceder un negocio. Unas llaves que pasan de mano y un aplauso corto: cedes un negocio tuyo y lo dejas como estaba, con su gente. Dura 2,20 segundos.</li>
 <li><code>cliente_contento</code>: Cliente contento. Detrás del mostrador, un cliente se va contento: dos notas de marimba que suben. Dura 0,55 segundos.</li>
@@ -991,7 +998,7 @@ li { margin-bottom: .3em; }
 <li><code>varear</code>: Varear. La vara silba entre las ramas y caen las aceitunas. Dura 1,40 segundos.</li>
 </ul>
 <h3>Museos y cementerio</h3>
-<p>19 sonidos. Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.</p>
+<p>20 sonidos. Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.</p>
 <ul>
 <li><code>alarma_museo</code>: Alarma del museo. Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo. Dura 3,00 segundos.</li>
 <li><code>audioguia</code>: Audioguía. Un clic y dos tonos suaves que suben: la audioguía empieza a explicar una pieza. Dura 0,60 segundos.</li>
@@ -999,6 +1006,7 @@ li { margin-bottom: .3em; }
 <li><code>cementerio</code>: Cementerio. El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>museo_sala</code>: Dentro de un museo. Estás dentro de un museo: el aire acondicionado, pasos lejanos con eco y alguien que habla bajito. Se reproduce en bucle. Dura 7,80 segundos.</li>
 <li><code>coche_funebre</code>: El coche fúnebre. Un motor grande al ralentí, la grava bajo las ruedas y la puerta de atrás: empieza el entierro de uno de los tuyos. Dura 5,30 segundos.</li>
+<li><code>cripta_gas</code>: El gas de una cripta. Un silbido flojo que sale de una grieta y burbujea: el aire de esa sala está viciado. Si llevas mascarilla, no te hace daño. Dura 1,60 segundos.</li>
 <li><code>pendulo</code>: El péndulo. El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae. Dura 3,80 segundos.</li>
 <li><code>flores_tumba</code>: Flores en la tumba. El papel de envolver que cruje y un ramo que se deja en el jarrón. Dura 1,60 segundos.</li>
 <li><code>restaurar_frotar</code>: Frotar una pieza. El pincel que limpia una pieza antigua: suena más agudo cuanto más limpia está. Para a tiempo. Dura 1,00 segundos.</li>

@@ -148,7 +148,8 @@ class TurnoSala(Turno):
             lista = [Opcion(lambda x=x: texto(x), (lambda x=x: apunta(x, 1)), ajuste=(lambda d, x=x: apunta(x, d)), callado=True,
                             ayuda=tr("Flecha derecha o Intro apunta uno; flecha izquierda lo quita.")) for x in self.carta]
             return lista + [
-                Opcion(tr("Qué llevas apuntado"), lambda: self.app.decir(tr("En la libreta: {lista}.").format(lista=self.libreta_txt(g)), True), callado=True),
+                Opcion(tr("Qué llevas apuntado"), lambda: self.app.decir(tr("En la libreta: {lista}.").format(lista=self.libreta_txt(g)), True), callado=True,
+                       ayuda=tr("Te lee lo que has apuntado hasta ahora.")),
                 Opcion(tr("Leerles la nota en voz alta"), leer, callado=True, ayuda=tr("Se la lees a la mesa y te dicen si está bien. Si no, te lo repiten.")),
                 Opcion(tr("Preguntar otra vez qué quieren"), otra_vez, callado=True, ayuda=tr("Te lo repiten. Con la dificultad normal o difícil, y con reloj, gasta algo de su paciencia.")),
                 Opcion(tr("Llevar la comanda a la cocina"), llevar, ayuda=tr("La cocina prepara lo que pone en la libreta. Lo que esté mal apuntado se nota al servir.")),
