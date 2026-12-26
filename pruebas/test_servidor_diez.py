@@ -1151,7 +1151,9 @@ def test_diez_se_pelean_zonas_seguras_modo_pasivo_botin_recompensa_y_atracos(tmp
         g[6].enviar({"t": "ataque", "a": g[5].id, "arma": "bate"})
         g[6].leer(("impacto", "fallo"))
         g[5].cerrar()
-        time.sleep(0.5)
+        fin = time.time() + 15
+        while srv.jugadores[g[5].id].dentro and time.time() < fin:       # hasta que el servidor note que se ha ido
+            time.sleep(0.05)
         sinc(*[c for c in g if c is not g[5]])
         assert not any(sacar(c, "sale") for c in g if c is not g[5])
         assert g[5].id in srv.jugadores and not srv.jugadores[g[5].id].dentro
