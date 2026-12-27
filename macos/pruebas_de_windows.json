@@ -1,0 +1,22 @@
+{
+ "pruebas/test_171_red_seguridad.py::test_el_proceso_de_prueba_es_el_propio_juego": "Espera «python main.py»; en el Mac, test_la_prueba_del_motor_de_voz_se_abre_con_el_port",
+ "pruebas/test_171_voces.py::test_el_buen_camino_tiene_voz_como_las_demas_historias": "Busca voces grabadas, y fuera de Windows la data de las pruebas lleva enlaces simbólicos, que juego/voces.py no sigue",
+ "pruebas/test_181_voces_cementerio.py::test_en_la_tumba_suena_su_grabacion": "Busca voces grabadas, y fuera de Windows la data de las pruebas lleva enlaces simbólicos, que juego/voces.py no sigue",
+ "pruebas/test_181_voces_cementerio.py::test_en_otro_idioma_las_suyas": "Busca voces grabadas, y fuera de Windows la data de las pruebas lleva enlaces simbólicos, que juego/voces.py no sigue",
+ "pruebas/test_183_foro_fallos.py::test_jaws_con_la_cache_estropeada_se_borra_y_se_reintenta": "JAWS por COM",
+ "pruebas/test_183_foro_fallos.py::test_la_cache_de_com_es_la_del_juego_y_borrarla_no_falla_aunque_no_exista": "La caché de COM de Windows",
+ "pruebas/test_183_foro_mejoras.py::test_idioma_de_las_voces_automatico_y_fijo_por_historia": "Busca voces grabadas, y fuera de Windows la data de las pruebas lleva enlaces simbólicos, que juego/voces.py no sigue",
+ "pruebas/test_188_lo_abierto.py::test_tras_actualizar_se_puede_reabrir_sin_quitar_el_foco": "La ventana de Windows; en el Mac la pone delante macos/sistema.py",
+ "pruebas/test_189_informe_con_lo_que_paso.py::test_la_carpeta_se_abre_con_el_informe_elegido": "El Explorador de Windows; en el Mac, test_abrir_y_mostrar_usan_las_ordenes_de_macos",
+ "pruebas/test_actualizador.py::test_comprobar_en_cada_fuente": "Una ruta con barras invertidas como nombre de archivo, que solo es una ruta en Windows",
+ "pruebas/test_actualizador.py::test_instalador": "El instalador .bat; en el Mac, test_actualizar_de_principio_a_fin",
+ "pruebas/test_ia.py::test_descarga_del_modelo_local_comprobada": "El programa del modelo para Windows; en el Mac, test_el_programa_del_modelo_se_descomprime_y_se_encuentra",
+ "pruebas/test_ia.py::test_el_modelo_local_muere_con_el_juego": "Los «jobs» de Windows; en el Mac, test_si_el_juego_se_cierra_mal_el_modelo_no_se_queda_abierto",
+ "pruebas/test_ia.py::test_menu_del_modelo_local": "El programa del modelo para Windows; en el Mac, test_el_programa_del_modelo_se_descomprime_y_se_encuentra",
+ "pruebas/test_procesador.py::test_si_no_carga_ninguna_lo_dice_y_no_se_cae": "Un cuadro de aviso de Windows",
+ "pruebas/test_registro.py::test_sesion_completa_sin_nada_personal": "Espera que el registro diga «sistema: Windows»; en el Mac, test_el_registro_no_dice_quien_juega",
+ "pruebas/test_voces.py::test_voces_de_serie_y_preferencia_del_jugador": "Busca voces grabadas, y fuera de Windows la data de las pruebas lleva enlaces simbólicos, que juego/voces.py no sigue",
+ "pruebas/test_voz_avisos.py::test_con_el_tono_normal_no_se_manda_ninguna_marca": "Las marcas de tono de la voz de Windows (SAPI)",
+ "pruebas/test_voz_avisos.py::test_con_otro_tono_la_marca_no_lleva_cierre_que_leer": "Las marcas de tono de la voz de Windows (SAPI)",
+ "pruebas/test_voz_avisos.py::test_todas_las_voces_de_windows_del_juego_son_la_que_no_lee_marcas": "Las marcas de tono de la voz de Windows (SAPI)"
+}

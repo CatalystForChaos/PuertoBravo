@@ -1,0 +1,616 @@
+{
+ "editor/accesibilidad/dialogos.py:desplegable_abierto": {
+  "huella": "04072411b47a5912",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Sin Windows contesta que no"
+ },
+ "editor/ventana.py:VentanaEditor.cafe": {
+  "huella": "b7c92a3c5920dee6",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "editor/ventana.py:VentanaEditor.carpeta": {
+  "huella": "7e011a258649d8c3",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "editor/ventana.py:VentanaEditor.carpeta_voces": {
+  "huella": "9c9ab613eaa75380",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "editor/ventana.py:VentanaEditor.guion_voces": {
+  "huella": "7c689528a30d2758",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "editor/ventana.py:VentanaEditor.manual": {
+  "huella": "a16bea2048753a7e",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "editor/ventana.py:VentanaEditor.probar": {
+  "huella": "a2ef71dd3a54e9f1",
+  "en_mac": "cambiada"
+ },
+ "juego/__init__.py:FALLOS": {
+  "huella": "d5911829172a7f0b",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizacion_cambios.py:_copiar": {
+  "huella": "efeb9083d814cb87",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizacion_cambios.py:ruta_instalada": {
+  "huella": "9d48caef87162126",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizacion_cambios.py:zona": {
+  "huella": "b4f3c7039e6e07b1",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:(al cargar)": {
+  "huella": "13541cf245a2731f",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Solo son nombres de programas de Windows"
+ },
+ "juego/actualizador.py:EJECUTABLE": {
+  "huella": "7bdd551842466f4e",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:PAGINA_DESCARGAS": {
+  "huella": "a19133ad31c900ad",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:URL_GITHUB": {
+  "huella": "d57d66e28e9b2222",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:_info": {
+  "huella": "dfe73c7724802021",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:_lanzar_servidor": {
+  "huella": "c99ecde3dd3cfa66",
+  "en_mac": "no se usa",
+  "marcas": [
+   "STARTUPINFO"
+  ],
+  "nota": "Es del instalador de Windows"
+ },
+ "juego/actualizador.py:_linea_de_windows": {
+  "huella": "ba45c9700af40b90",
+  "en_mac": "no se usa",
+  "marcas": [
+   "os.name"
+  ],
+  "nota": "Es del instalador de Windows"
+ },
+ "juego/actualizador.py:_mi_sesion": {
+  "huella": "ae30031dea3eaec0",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Sin Windows contesta que no se sabe"
+ },
+ "juego/actualizador.py:_tareas": {
+  "huella": "e89b0b046b774519",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Sin tasklist contesta que no hay ninguna"
+ },
+ "juego/actualizador.py:carpeta_programa": {
+  "huella": "c84491a18eb14e31",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:comprobar": {
+  "huella": "f5333a0504b92d83",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:copias_del_juego": {
+  "huella": "1de1ee1369cf1eee",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Sin tasklist contesta que una"
+ },
+ "juego/actualizador.py:de_windows": {
+  "huella": "454d4ff7256c8d65",
+  "en_mac": "no se usa",
+  "marcas": [
+   "«SystemRoot»"
+  ],
+  "nota": "Es del instalador de Windows"
+ },
+ "juego/actualizador.py:escribir_instalador": {
+  "huella": "15b57b52d6eae99f",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:extraer": {
+  "huella": "2c92b4a8fd32946c",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:lanzar_instalador": {
+  "huella": "70e4a718f91329f6",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:notas_en_mi_idioma": {
+  "huella": "b416c7a85addcd2b",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:problema_para_descargar": {
+  "huella": "66446e826e16229f",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:problemas_para_instalar": {
+  "huella": "0e8466eb7bf1a60c",
+  "en_mac": "cambiada"
+ },
+ "juego/actualizador.py:proceso_vivo": {
+  "huella": "c758448b8b7da9a0",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Sin tasklist contesta que no"
+ },
+ "juego/actualizador.py:programas_abiertos": {
+  "huella": "cce003019c787cf1",
+  "en_mac": "no se usa",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Es del instalador de Windows"
+ },
+ "juego/app.py:App._dibujar": {
+  "huella": "446f9ad5b2b41b7d",
+  "en_mac": "cambiada"
+ },
+ "juego/app.py:App.atender": {
+  "huella": "c54c6195e5eb1911",
+  "en_mac": "cambiada"
+ },
+ "juego/app.py:al_frente": {
+  "huella": "01d74f87b12996b9",
+  "en_mac": "cambiada"
+ },
+ "juego/asistente.py:menu_exportar_importar": {
+  "huella": "b2a0076d69c84849",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/audio.py:Mezclador._abrir": {
+  "huella": "00c75855cfe4a7e8",
+  "en_mac": "vale",
+  "marcas": [
+   "WasapiSettings"
+  ],
+  "nota": "WasapiSettings no da ajustes (macos/sonido.py)"
+ },
+ "juego/audio.py:Mezclador._abrir_extra": {
+  "huella": "3156764be53bde79",
+  "en_mac": "vale",
+  "marcas": [
+   "WasapiSettings"
+  ],
+  "nota": "WasapiSettings no da ajustes (macos/sonido.py)"
+ },
+ "juego/audio.py:Mezclador._wasapi": {
+  "huella": "64ce9af4b2e81d58",
+  "en_mac": "cambiada"
+ },
+ "juego/audio_al.py:disponible": {
+  "huella": "65b040b6eb9efe40",
+  "en_mac": "cambiada"
+ },
+ "juego/audio_al.py:ruta_dll": {
+  "huella": "582d7a57cb5eae15",
+  "en_mac": "cambiada"
+ },
+ "juego/comunidad.py:_abrir_url": {
+  "huella": "5c02fb27e50a8c17",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/cuadro_windows.py:disponible": {
+  "huella": "26ad8247b23e9083",
+  "en_mac": "cambiada"
+ },
+ "juego/cuadro_windows.py:pedir": {
+  "huella": "1c8e2610621fe8b3",
+  "en_mac": "cambiada"
+ },
+ "juego/dpapi.py:_llamar": {
+  "huella": "1071f4c20e1a3d7b",
+  "en_mac": "falta",
+  "marcas": [
+   "GetLastError",
+   "windll",
+   "wintypes"
+  ],
+  "nota": "El llavero de macOS"
+ },
+ "juego/dpapi.py:desproteger": {
+  "huella": "cb481d462100118c",
+  "en_mac": "falta",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "El llavero de macOS"
+ },
+ "juego/dpapi.py:disponible": {
+  "huella": "26ad8247b23e9083",
+  "en_mac": "falta",
+  "marcas": [
+   "sys.platform"
+  ],
+  "nota": "El llavero de macOS. Contesta que no hay protección, y el juego avisa de que guarda las claves de IA legibles"
+ },
+ "juego/dpapi.py:proteger": {
+  "huella": "a6cb216e43d91279",
+  "en_mac": "falta",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "El llavero de macOS"
+ },
+ "juego/i18n.py:cargar": {
+  "huella": "c824c2b5217c5946",
+  "en_mac": "cambiada"
+ },
+ "juego/i18n.py:idioma_del_sistema": {
+  "huella": "792f2a4249ce8c76",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Lee LANG, que pone macos/sistema.py"
+ },
+ "juego/ia.py:_archivos_locales": {
+  "huella": "3f24e6ac488e9b55",
+  "en_mac": "cambiada"
+ },
+ "juego/ia.py:_atar_al_juego": {
+  "huella": "337ca591274d47c2",
+  "en_mac": "cambiada"
+ },
+ "juego/ia.py:instalar_local": {
+  "huella": "260dba5a11119298",
+  "en_mac": "cambiada"
+ },
+ "juego/informe_fallo.py:DONDE_ENVIAR": {
+  "huella": "a2373e33e6ed5615",
+  "en_mac": "cambiada"
+ },
+ "juego/informe_fallo.py:copiar_ruta": {
+  "huella": "bd4ae9c51b094416",
+  "en_mac": "cambiada"
+ },
+ "juego/informe_fallo.py:mostrar_en_carpeta": {
+  "huella": "d92dfa5bee565b69",
+  "en_mac": "cambiada"
+ },
+ "juego/lector.py:_clases": {
+  "huella": "b662ca53169fd054",
+  "en_mac": "no se usa",
+  "marcas": [
+   "accessible_output2",
+   "accessible_output2.outputs.sapi5"
+  ],
+  "nota": "crear_salida está sustituida"
+ },
+ "juego/lector.py:borrar_cache_com": {
+  "huella": "2e47d291e2885b4b",
+  "en_mac": "no se usa",
+  "marcas": [
+   "win32com.client"
+  ],
+  "nota": "crear_salida está sustituida"
+ },
+ "juego/lector.py:com_seguro": {
+  "huella": "44b73927ad766266",
+  "en_mac": "no se usa",
+  "marcas": [
+   "win32com.client"
+  ],
+  "nota": "crear_salida está sustituida"
+ },
+ "juego/lector.py:crear_salida": {
+  "huella": "c159fd392afa7fd0",
+  "en_mac": "cambiada"
+ },
+ "juego/lector.py:preparar_cache_com": {
+  "huella": "d8e8c4c563f24d23",
+  "en_mac": "no se usa",
+  "marcas": [
+   "win32com",
+   "win32com.client"
+  ],
+  "nota": "crear_salida está sustituida"
+ },
+ "juego/menus_actualizar.py:a_mano": {
+  "huella": "6a77ba9ef5b3031b",
+  "en_mac": "cambiada"
+ },
+ "juego/menus_actualizar.py:buscar": {
+  "huella": "d4cfb8649bafb9f9",
+  "en_mac": "cambiada"
+ },
+ "juego/menus_actualizar.py:opciones": {
+  "huella": "44a2c579fd461005",
+  "en_mac": "cambiada"
+ },
+ "juego/menus_ajustes.py:abrir_manual": {
+  "huella": "bf85f72506488ca5",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/menus_ajustes.py:abrir_mi_musica": {
+  "huella": "766df0a43650d3cb",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/menus_juego.py:acerca": {
+  "huella": "520575d23af04822",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/menus_partidas.py:abrir_carpeta": {
+  "huella": "8fce84480feb951d",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/menus_registro.py:DONDE_ENVIAR": {
+  "huella": "a2373e33e6ed5615",
+  "en_mac": "cambiada"
+ },
+ "juego/menus_registro.py:opciones": {
+  "huella": "9eee4c9989875075",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "juego/musica.py:baja_prioridad": {
+  "huella": "ca09eddb98f43ae7",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Sin Windows no hace nada"
+ },
+ "juego/opciones_serie.py:marcar": {
+  "huella": "08501ca48ce8b81b",
+  "en_mac": "cambiada"
+ },
+ "juego/partidas_exportar.py:documentos": {
+  "huella": "60658deb2afec187",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Usa la carpeta Documentos del usuario"
+ },
+ "juego/portapapeles.py:copiar": {
+  "huella": "798dda6cdb0fdc18",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»"
+  ],
+  "nota": "Copia con pygame"
+ },
+ "juego/portapapeles.py:ruta_clip": {
+  "huella": "e4b37c27be58ca32",
+  "en_mac": "vale",
+  "marcas": [
+   "«.exe»",
+   "«SystemRoot»"
+  ],
+  "nota": "Sin Windows contesta que no hay"
+ },
+ "juego/procesador.py:avisar_incompatible": {
+  "huella": "e7c3d786fe9f4eef",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Lo dice de viva voz; el cuadro de Windows se salta"
+ },
+ "juego/procesador.py:instrucciones": {
+  "huella": "b53ea7becf3a02e6",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name",
+   "windll"
+  ],
+  "nota": "Contesta que no se sabe; moderno está sustituida"
+ },
+ "juego/procesador.py:memoria": {
+  "huella": "28f36de32dc1b1b4",
+  "en_mac": "cambiada"
+ },
+ "juego/procesador.py:moderno": {
+  "huella": "ede2d155ecda3687",
+  "en_mac": "cambiada"
+ },
+ "juego/registro.py:_memoria": {
+  "huella": "f60c773e54b47cd7",
+  "en_mac": "cambiada"
+ },
+ "juego/registro.py:_preparar_filtro": {
+  "huella": "419db3926484eecb",
+  "en_mac": "cambiada"
+ },
+ "juego/rutas.py:base": {
+  "huella": "3e7b686ffa3d4d6d",
+  "en_mac": "cambiada"
+ },
+ "juego/rutas_audio.py:(al cargar)": {
+  "huella": "90864e7515f39f50",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name"
+  ],
+  "nota": "Las rutas largas solo son cosa de Windows"
+ },
+ "juego/salidas.py:_caps": {
+  "huella": "4971527469596865",
+  "en_mac": "no se usa",
+  "marcas": [
+   "wintypes"
+  ],
+  "nota": "disponibles está sustituida"
+ },
+ "juego/salidas.py:_winmm": {
+  "huella": "d6b96afdad842661",
+  "en_mac": "no se usa",
+  "marcas": [
+   "WinDLL",
+   "os.name",
+   "wintypes"
+  ],
+  "nota": "disponibles y por_defecto están sustituidas"
+ },
+ "juego/salidas.py:disponibles": {
+  "huella": "367a0670970648da",
+  "en_mac": "cambiada"
+ },
+ "juego/salidas.py:por_defecto": {
+  "huella": "a2dd1c2fe6f63b8b",
+  "en_mac": "cambiada"
+ },
+ "juego/sapi.py:clase": {
+  "huella": "1fb4d14242d22211",
+  "en_mac": "cambiada"
+ },
+ "juego/voz.py:Voz.paso": {
+  "huella": "d59c183cc35efd7a",
+  "en_mac": "cambiada"
+ },
+ "juego/vozgen.py:capacidades": {
+  "huella": "01902ab4a7e4d804",
+  "en_mac": "cambiada"
+ },
+ "juego/vozgen.py:orden_prueba": {
+  "huella": "c6c91bb8c40dcc20",
+  "en_mac": "cambiada"
+ },
+ "juego/vozgen.py:prueba_en_este_proceso": {
+  "huella": "ab3b38a3461dd0b3",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "Sin Windows se salta el cuadro de error"
+ },
+ "main.py:ya_abierto": {
+  "huella": "e5c3f415698fcb66",
+  "en_mac": "cambiada"
+ },
+ "panel_servidor/__init__.py:abierto_sin_activar": {
+  "huella": "1b9893aa0165c005",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name",
+   "windll",
+   "wintypes"
+  ],
+  "nota": "Sin Windows contesta que no"
+ },
+ "panel_servidor/ventana.py:VentanaPanel._abrir": {
+  "huella": "6d10bc5ec4d8c1fb",
+  "en_mac": "vale",
+  "marcas": [
+   "startfile"
+  ],
+  "nota": "os.startfile abre con open (macos/sistema.py)"
+ },
+ "servidor/__main__.py:_otra_vez": {
+  "huella": "d3040e50dd10dc54",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name"
+  ],
+  "nota": "El servidor ya funciona en el Mac"
+ },
+ "servidor/__main__.py:_vigilar_cierre_de_consola": {
+  "huella": "34b1d4b706236be6",
+  "en_mac": "vale",
+  "marcas": [
+   "WINFUNCTYPE",
+   "os.name",
+   "windll"
+  ],
+  "nota": "El servidor ya funciona en el Mac"
+ },
+ "servidor/__main__.py:main": {
+  "huella": "104db0f59d7da3f4",
+  "en_mac": "vale",
+  "marcas": [
+   "windll"
+  ],
+  "nota": "El servidor ya funciona en el Mac"
+ },
+ "servidor/enmarcha.py:sesion_de_windows": {
+  "huella": "8503217b7d2a1777",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name",
+   "windll"
+  ],
+  "nota": "El servidor ya funciona en el Mac"
+ },
+ "servidor/idioma.py:idioma_del_sistema": {
+  "huella": "6a07fbdf615fe516",
+  "en_mac": "vale",
+  "marcas": [
+   "os.name",
+   "windll"
+  ],
+  "nota": "El servidor ya funciona en el Mac"
+ }
+}

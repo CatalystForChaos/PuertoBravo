@@ -1,0 +1,161 @@
+# Publica la aplicación del Mac: con cada cambio nuestro en la rama macos y, desde sincronizar.yml, con cada versión nueva del
+# original. Si esa versión (macos/original.json) ya está publicada, solo pasa las pruebas.
+#
+# Quien construye ejecuta código del original y no puede escribir ni tiene la clave. Quien firma y publica solo ejecuta
+# macos/publicar.py, y en su equipo solo está la carpeta macos/, donde macos/sincronizar.py no deja entrar nada del original: un
+# archivo con el nombre de una biblioteca de Python se ejecutaría en su lugar. La clave está en el entorno «publicar» del
+# repositorio, que solo deja usarla a la rama macos.
+name: Mac-App veröffentlichen
+
+on:
+  push:
+    branches: [macos]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      probado:
+        description: Las pruebas ya se han pasado con este mismo código
+        type: boolean
+        default: false
+    secrets:
+      CLAVE_DE_FIRMA:
+        description: La del entorno «publicar». GitHub pide que quien llama la pase, aunque solo exista en el entorno
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    if: github.repository != 'hxebolax/PuertoBravo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.mirar.outputs.commit }}
+      version: ${{ steps.mirar.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: /macos/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: mirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="$(python3 -c 'import macos; print(macos.version())')"
+          if gh release view "mac-v$version" > /dev/null 2>&1; then
+              echo "Version $version ist schon veröffentlicht."
+              version=
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  probar:
+    needs: mirar
+    if: ${{ !inputs.probado }}
+    uses: ./.github/workflows/mac.yml
+    permissions:
+      contents: read
+
+  construir:
+    needs: [mirar, probar]
+    if: ${{ !cancelled() && needs.mirar.outputs.version != '' && contains(fromJSON('["success", "skipped"]'), needs.probar.result) }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.mirar.outputs.commit }}
+          filter: blob:none
+          sparse-checkout: |
+            data/docs
+            data/idiomas
+            editor
+            herramientas
+            juego
+            macos
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: macos/bibliotecas/libopenal.dylib
+          key: openal-${{ runner.arch }}-${{ hashFiles('macos/compilar_openal.sh') }}
+      - name: Preparar
+        run: macos/preparar.sh
+      - name: Construir la aplicación y comprobar que funciona
+        run: .venv/bin/python macos/compilar.py --comprobar
+      - name: Preparar lo que se publica
+        run: .venv/bin/python macos/publicar.py preparar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: publicar
+          path: dist/publicar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  publicar:
+    needs: [mirar, construir]
+    if: ${{ !cancelled() && needs.construir.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment: publicar
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.mirar.outputs.commit }}
+          sparse-checkout: /macos/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: publicar
+          path: dist/publicar
+      - name: Firmar
+        env:
+          CLAVE_DE_FIRMA: ${{ secrets.CLAVE_DE_FIRMA }}
+        run: python3 macos/publicar.py firmar dist/publicar
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.mirar.outputs.version }}
+          COMMIT: ${{ needs.mirar.outputs.commit }}
+        run: |
+          gh release create "mac-v$VERSION" dist/publicar/*.zip dist/publicar/version.json \
+              --target "$COMMIT" --latest --title "Puerto Bravo $VERSION, Mac" --notes-file dist/publicar/notas.md
+
+  avisar:
+    needs: [mirar, probar, construir, publicar]
+    if: ${{ always() && github.repository != 'hxebolax/PuertoBravo' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITULO: Mac-App konnte nicht veröffentlicht werden
+      MAL: ${{ contains(needs.*.result, 'failure') }}
+      PUBLICADA: ${{ needs.publicar.result == 'success' }}
+      VERSION: ${{ needs.mirar.outputs.version }}
+    steps:
+      - run: |
+          numero="$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')"
+          texto="Version ${VERSION:-unbekannt} ist nicht erschienen. Wer schon spielt, behält die bisherige. Welcher Schritt gescheitert ist, steht hier: $ENLACE"
+          if [ "$MAL" = true ] && [ -n "$numero" ]; then
+              gh issue edit "$numero" --body "$texto"
+          elif [ "$MAL" = true ]; then
+              gh issue create --title "$TITULO" --body "$texto"
+          elif [ "$PUBLICADA" = true ] && [ -n "$numero" ]; then
+              gh issue close "$numero" --comment "Erledigt: Version $VERSION ist veröffentlicht. $ENLACE"
+          fi

@@ -1,0 +1,5 @@
+# Lo que el port del Mac necesita además de requirements.txt.
+pyobjc-core==13.1
+pyobjc-framework-Cocoa==13.1
+pyobjc-framework-AVFoundation==13.1
+cmake==4.5.2

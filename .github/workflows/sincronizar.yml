@@ -1,0 +1,115 @@
+# Dos veces al día mira si hay versión nueva del juego original (hxebolax/PuertoBravo) y, si las pruebas pasan en un Mac, la une
+# con el port y publica la aplicación. Si algo choca o falla, no cambia nada y lo cuenta en una incidencia. Qué hace cada paso:
+# macos/sincronizar.py y publicar.yml.
+#
+# El código del original se ejecuta en «probar», que no puede escribir en el repositorio. Quien escribe es «unir», que no
+# ejecuta nada del original: repite la misma unión y la sube.
+name: Übernahme aus dem Original
+
+on:
+  schedule:
+    - cron: "23 4,16 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sincronizar
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    if: github.repository != 'hxebolax/PuertoBravo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.mirar.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: macos
+          persist-credentials: false
+      - id: mirar
+        run: python3 macos/sincronizar.py --mirar >> "$GITHUB_OUTPUT"
+
+  probar:
+    needs: mirar
+    if: needs.mirar.outputs.commit != ''
+    uses: ./.github/workflows/mac.yml
+    permissions:
+      contents: read
+    with:
+      original: ${{ needs.mirar.outputs.commit }}
+
+  unir:
+    needs: [mirar, probar]
+    if: always() && needs.mirar.outputs.commit != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      ORIGINAL: ${{ needs.mirar.outputs.commit }}
+      PROBADO: ${{ needs.probar.result }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITULO: Übernahme aus dem Original braucht Hilfe
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Unir y subir
+        id: unir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          informe="$RUNNER_TEMP/informe.md"
+          codigo=0
+          python3 macos/sincronizar.py --commit "$ORIGINAL" --informe "$informe" || codigo=$?
+          subido=no
+          if [ "$codigo" -ne 0 ]; then
+              echo "No se une."
+          elif [ "$PROBADO" != success ]; then
+              printf '\nNoch nicht übernommen: Die Zusammenführung geht, aber die Prüfung auf dem Mac ist fehlgeschlagen. Details: %s\n' "$ENLACE" >> "$informe"
+          elif git push origin "HEAD:$GITHUB_REF_NAME"; then
+              subido=si
+          else
+              printf '\nNoch nicht übernommen: GitHub hat das Hochladen abgelehnt. Das passiert, wenn das Original Dateien in .github/workflows geändert hat. Dann einmal von Hand übernehmen: macos/sincronizar.py ausführen und hochladen. Details: %s\n' "$ENLACE" >> "$informe"
+          fi
+          echo "subido=$subido" >> "$GITHUB_OUTPUT"
+      - name: Avisar
+        if: always()
+        env:
+          SUBIDO: ${{ steps.unir.outputs.subido }}
+        run: |
+          informe="$RUNNER_TEMP/informe.md"
+          [ -f "$informe" ] || printf 'Die Übernahme ist mit einem Fehler abgebrochen. Details: %s\n' "$ENLACE" > "$informe"
+          numero="$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')"
+          if [ "$SUBIDO" = si ] && ! grep -q '^## ' "$informe"; then
+              if [ -n "$numero" ]; then
+                  gh issue close "$numero" --comment "Erledigt: Die neueste Fassung des Originals ist übernommen. $ENLACE"
+              fi
+          elif [ -n "$numero" ]; then
+              gh issue edit "$numero" --body-file "$informe"
+          else
+              gh issue create --title "$TITULO" --body-file "$informe"
+          fi
+
+  # También cuando no hay nada nuevo: si la última vez no se pudo publicar, se vuelve a intentar. Lo ya publicado no se repite.
+  publicar:
+    needs: [mirar, unir]
+    if: ${{ !cancelled() && needs.mirar.result == 'success' }}
+    uses: ./.github/workflows/publicar.yml
+    permissions:
+      contents: write
+      issues: write
+    with:
+      probado: true
+    secrets:
+      CLAVE_DE_FIRMA: ${{ secrets.CLAVE_DE_FIRMA }}

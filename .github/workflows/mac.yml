@@ -1,0 +1,63 @@
+# Las pruebas del port en un Mac con chip de Apple: las del port (pruebas/test_macos.py) y las rápidas del original con el port
+# puesto. Las llama publicar.yml con cada cambio nuestro y sincronizar.yml con una versión nueva del original ya unida.
+name: Mac
+
+on:
+  pull_request:
+    branches: [macos]
+  workflow_call:
+    inputs:
+      original:
+        description: Commit del juego original que se une antes de probar
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    if: github.repository != 'hxebolax/PuertoBravo'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      PUERTOBRAVO_IDIOMA: es
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ inputs.original && '0' || '1' }}
+          filter: ${{ inputs.original && 'blob:none' || '' }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Unir lo nuevo del original
+        if: inputs.original
+        env:
+          ORIGINAL: ${{ inputs.original }}
+        run: |
+          git config user.name pruebas
+          git config user.email pruebas@example.com
+          python3 macos/sincronizar.py --commit "$ORIGINAL"
+
+      - uses: actions/cache@v6
+        with:
+          path: macos/bibliotecas/libopenal.dylib
+          key: openal-${{ runner.arch }}-${{ hashFiles('macos/compilar_openal.sh') }}
+
+      - name: Preparar
+        run: macos/preparar.sh pruebas
+
+      - name: Errores de sintaxis y nombres sin definir (ruff)
+        run: .venv/bin/python -m ruff check --select E9,F63,F7,F82 .
+
+      - name: El port
+        run: .venv/bin/python -m pytest pruebas/test_macos.py -q
+
+      - name: Las pruebas rápidas del original, con el port puesto
+        env:
+          PYTEST_ADDOPTS: -p macos.plugin_pruebas
+        run: .venv/bin/python herramientas/probar_rapido.py -n 3 -- -m "unit and not red and not slow"
