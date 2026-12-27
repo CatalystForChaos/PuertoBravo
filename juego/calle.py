@@ -751,7 +751,7 @@ class Calle:
 
     # ------------------------------------------------------------------ 8. helicóptero de la policía
     def heli_activo(self):
-        return bool(self.cfg["helicoptero_policia"]) and not self.cfg["sin_policia"] and PM.actua_en(self.mundo, "helicoptero") \
+        return bool(self.cfg["helicoptero_policia"]) and not self.cfg["sin_policia"] and (PM.actua_en(self.mundo, "helicoptero") or self.sis.huida_agua.heli()) \
             and not self.sv_policia_comun() and "helicoptero" in self.modelos
 
     def heli_te_tiene(self):
@@ -768,6 +768,8 @@ class Calle:
         j = self.j
         if j.veh:
             return False
+        if self.nadando:
+            return self.buceando                                 # en el agua, sumergirse
         return any(self.mundo.superficie(j.x + dx, j.y + dy) == "pared" for dx, dy in ((1.2, 0), (-1.2, 0), (0, 1.2), (0, -1.2)))
 
     def entrar_bajo_techo(self, l):
@@ -821,7 +823,7 @@ class Calle:
     def _helicoptero(self, dt):
         j = self.j
         h = self.heli
-        nivel = aj("helicoptero_nivel")
+        nivel = 1 if self.sis.huida_agua.heli() else aj("helicoptero_nivel")      # huyendo a nado, antes (huida_agua.py)
         if h is None:
             if not self.heli_activo() or j.estrellas < nivel or self.transicion:
                 self.t_heli = None
@@ -879,7 +881,7 @@ class Calle:
                 if h["t_tic"] <= 0:                              # mientras no te ve, el latido de «te buscan y no te ven», más agudo
                     h["t_tic"] = 1.0
                     self.son("buscando", vol=0.5, cat="interfaz", tono=1.3)
-                if not h["pista"] and h["t_oculto"] > 1.0:      # se explica una vez por helicóptero
+                if not h["pista"] and h["t_oculto"] > 1.0 and not self.nadando:      # se explica una vez por helicóptero
                     h["pista"] = True
                     self.decir(tr("Pegad[o|a] a la fachada, el helicóptero no te ve. Aguanta así unos segundos."))
                 if h["t_oculto"] >= aj("helicoptero_pierde"):

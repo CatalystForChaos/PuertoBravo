@@ -6,9 +6,16 @@ tarea o todo seguido, y cada una lleva sus minutos; o se paga a una empresa de l
 quita un poco de ánimo al entrar, una vez al día, y con «realista» se nota también con quien vive contigo; tenerla en
 orden sube un poco el ánimo, una vez al día.
 
+Quien vive contigo también limpia (opción «limpieza_convive»: no, normal o mucho): depende de lo ordenada que sea esa persona,
+de si es fin de semana y de cómo os llevéis; si lo suyo no es limpiar, a veces paga a la empresa. Los hijos mayores echan
+una mano, y una vez al día se le puede pedir.
+
 Las tareas (tiendas_casa.json, tareas_casa), los números y las frases (casa_limpia), en los datos y en el editor. Lo que
 se guarda, en j.tiendas_casa (estado_tiendas_casa.py).
 """
+import random
+import zlib
+
 from .i18n import tr
 from .ajustes import Ajustes, quien_es
 from .formato import euros
@@ -18,13 +25,19 @@ from .subsistemas import Subsistema, registrar
 AJ = Ajustes("casa_limpia", {
     "suave": 0.5, "realista": 1.0, "se_nota": 25, "sucia": 60, "limpio_hasta": 10, "animo_sucia": 1, "animo_limpia": 2,
     "pareja_sucia": 1, "pareja_limpia": 1, "servicio_minimo": 25, "servicio_por_punto": 0.15, "servicio_horas": 2,
+    "convive_orden": 0.5, "convive_afinidad": 0.4, "convive_finde": 20, "convive_mucho": 1.6, "convive_tareas": 3, "convive_empresa_pct": 40, "hijo_pct": 30,
 }, {
     "frases_sucia": [tr("La casa está hecha un desastre. Da pereza hasta entrar."), tr("Huele a cerrado y hay cosas por el suelo: la casa pide una limpieza.")],
     "frases_ordenada": [tr("La casa reluce. Da gusto estar aquí.")],
     "frases_servicio": [tr("Vienen dos personas con sus cubos y sus trapos, y en un rato la casa parece otra. Pagas {euros}.")],
     "frases_pareja": [tr("{n} se queja de cómo está la casa: «Esto no puede seguir así».")],
+    "frases_convive": [tr("{n} ha estado limpiando: {tareas}.")],
+    "frases_convive_empresa": [tr("{n} ha llamado a una empresa de limpieza, y paga la cuenta. La casa está como nueva.")],
+    "frases_hijo": [tr("{n} echa una mano en casa: {tareas}.")],
+    "frases_pedir_si": [tr("«Vale, ya me pongo yo», dice {n}. Se ocupa de esto: {tareas}.")],
+    "frases_pedir_no": [tr("«Hoy no tengo el cuerpo para eso», dice {n}. Otro día será.")],
     "frases_pareja_limpia": [tr("{n} se da cuenta de que has limpiado y te lo agradece.")],
-}, cero=("animo_sucia", "animo_limpia", "pareja_sucia", "pareja_limpia", "servicio_minimo", "servicio_por_punto", "servicio_horas"))
+}, cero=("animo_sucia", "animo_limpia", "pareja_sucia", "pareja_limpia", "servicio_minimo", "servicio_por_punto", "servicio_horas", "convive_orden", "convive_afinidad", "convive_finde", "convive_empresa_pct", "hijo_pct"))
 
 TAREAS = [
     {"id": "barrer", "nombre": tr("Barrer el suelo"), "por_dia": 14, "minutos": 20, "sonido": "barrer_casa", "frase": tr("Barres de una punta a otra, también debajo del sofá.")},
@@ -89,11 +102,61 @@ class CasaLimpia(Subsistema):
             for t in self.tareas():
                 if usada or t.get("cerrada"):
                     casa[t["id"]] = round(min(100.0, self.suciedad(cid, t) + _num(t, "por_dia", 10) * f), 2)
+        self._limpian(vivida if vivida in self.mias() else "")
         if self.modo() == "realista" and vivida in self.mias() and self.media(vivida) >= AJ("sucia") and AJ("pareja_sucia"):
             pers = self.p.conviviente()
             if pers is not None:
                 self.p.sumar_afinidad(self.j.convive, -AJ.entero("pareja_sucia"))
                 self.p.decir(quien_es(AJ.frase("frases_pareja", n=pers["nombre"])))
+
+    # ------------------------------------------------------------------ quien vive contigo
+    def orden(self, pers):
+        """Lo ordenada que es esa persona, de 0 a 100: siempre lo mismo para cada una."""
+        return random.Random(zlib.crc32(("orden:" + str(pers.get("id") or pers.get("nombre"))).encode("utf-8"))).randint(10, 100)
+
+    def ganas(self, pers):
+        """Lo que le apetece limpiar hoy, por ciento: su manera de ser, si es fin de semana y cómo os lleváis."""
+        modo = self.p.cfg["limpieza_convive"]
+        if modo == "no":
+            return 0.0
+        n = self.orden(pers) * AJ("convive_orden") + self.p.relacion(self.j.convive)["afinidad"] * AJ("convive_afinidad")
+        n += AJ("convive_finde") if (self.p.dia - 1) % 7 >= 5 else 0.0
+        return max(0.0, min(100.0, n * (AJ("convive_mucho") if modo == "mucho" else 1.0)))
+
+    def _sucias(self, cid, cuantas):
+        return sorted((t for t in self.tareas() if self.suciedad(cid, t) >= AJ("se_nota")), key=lambda t: -self.suciedad(cid, t))[:cuantas]
+
+    def _hacen(self, cid, tareas):
+        for t in tareas:
+            self._casa(cid)[t["id"]] = 0.0
+        return ", ".join(t["nombre"][:1].lower() + t["nombre"][1:] for t in tareas)
+
+    def _limpian(self, cid):
+        """Al acabar el día, en la casa donde vives con alguien o con tus hijos."""
+        p = self.p
+        if p.cfg["limpieza_convive"] == "no":
+            return
+        pers = p.conviviente() if cid else None
+        if pers is not None and self._sucias(cid, 1):
+            ganas = self.ganas(pers)
+            if random.random() * 100 < ganas:
+                p.decir(quien_es(AJ.frase("frases_convive", n=pers["nombre"], tareas=self._hacen(cid, self._sucias(cid, AJ.entero("convive_tareas"))))))
+            elif self.media(cid) >= AJ("sucia") and random.random() * 100 < AJ("convive_empresa_pct"):
+                self._hacen(cid, self.tareas())
+                p.decir(quien_es(AJ.frase("frases_convive_empresa", n=pers["nombre"])))
+        casa = cid or next((c for c in self.mias() if int(self.j.tiendas_casa.casa_usada.get(c, -99)) >= p.dia - 1), "")
+        for h in p.fam_hijos() if casa else []:
+            if p.fam_etapa(h)["id"] == "adolescente" and p.fam_contigo(h) and self._sucias(casa, 1) and random.random() * 100 < AJ("hijo_pct"):
+                p.decir(quien_es(AJ.frase("frases_hijo", n=h["nombre"], tareas=self._hacen(casa, self._sucias(casa, 1)))))
+
+    def pedir(self, l, pers):
+        """Le pides que limpie, una vez al día. Devuelve la frase."""
+        self._una_vez("pedir")
+        if random.random() * 100 >= min(95.0, self.ganas(pers) + AJ("convive_finde")):
+            return quien_es(AJ.frase("frases_pedir_no", n=pers["nombre"]))
+        tareas = self._sucias(l.id, AJ.entero("convive_tareas"))
+        self._suena(tareas[0])
+        return quien_es(AJ.frase("frases_pedir_si", n=pers["nombre"], tareas=self._hacen(l.id, tareas)))
 
     def _una_vez(self, clave):
         """¿Es la primera vez hoy? Lo del ánimo y lo de la pareja solo cuentan una vez al día."""
@@ -181,6 +244,11 @@ class CasaLimpia(Subsistema):
                 app.decir(txt, True)
             return f
 
+        def pedir(pers):
+            txt = self.pedir(l, pers)
+            m.refrescar(False)
+            app.decir(txt, True)
+
         def servicio():
             txt = self.servicio(l)
             if txt:
@@ -198,6 +266,10 @@ class CasaLimpia(Subsistema):
                                     ayuda=tr("Haces seguidas las tareas que hacen falta.")))
                 lista.append(Opcion(tr("Llamar a una empresa de limpieza: {e}").format(e=euros(self.precio_servicio(l.id))), servicio, callado=True,
                                     ayuda=tr("Lo dejan todo limpio sin que muevas un dedo. Cuanto más haya que limpiar, más cuesta.")))
+            pers = self.p.conviviente() if l.id == self.j.convive_casa and self.p.cfg["limpieza_convive"] != "no" else None
+            if pers is not None and self._sucias(l.id, 1) and self.j.tiendas_casa.casa_dias.get("pedir") != self.p.dia:
+                lista.append(Opcion(tr("Pedirle a {n} que limpie").format(n=pers["nombre"]), lambda: pedir(pers), callado=True,
+                                    ayuda=tr("Una vez al día. Según cómo sea y cómo os llevéis, se pone con lo más sucio o te dice que hoy no.")))
             return lista
         m = Menu(app, lambda: tr("Limpiar la casa. En general, {e}").format(e=self.estado_txt(self.media(l.id))), ops)
         app.abrir(m)
@@ -209,4 +281,8 @@ def opciones(si_no, lista_p, D):
                     tr("Con no, que es lo de serie, tus casas están siempre limpias. Con suave o realista se ensucian con los días, y en el menú de la casa sale Limpiar la casa: "
                        "barrer, fregar, el polvo, la cocina, el baño y la basura, cada cosa con sus minutos, o pagar a una empresa. Una casa hecha un desastre quita algo de ánimo "
                        "al entrar, y dejarla en orden lo sube. Con realista se ensucia el doble de deprisa, y quien vive contigo se queja. Solo sin conexión: en un servidor "
-                       "en línea las casas no se ensucian."))]
+                       "en línea las casas no se ensucian.")),
+            lista_p("limpieza_convive", tr("Que limpien también quienes viven contigo"), {"no": tr("no"), "normal": tr("según cada cual"), "mucho": tr("casi siempre")},
+                    tr("Con según cada cual, que es lo de serie, quien vive contigo limpia unos días sí y otros no: depende de lo ordenada que sea esa persona, de si es fin de semana y de cómo os llevéis. Si la casa "
+                       "está hecha un desastre, puede pagar a una empresa. Los hijos adolescentes también ayudan, y en Limpiar la casa puedes pedirlo una vez al día. Con casi siempre, limpian mucho más a menudo. "
+                       "Con no, te toca todo a ti."), depende=D("limpiar_casa", cuando=lambda c: c["limpiar_casa"] != "no"))]

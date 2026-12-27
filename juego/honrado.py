@@ -1681,7 +1681,7 @@ class Honrado:
         def elegir(o):
             def f():
                 self.app.cerrar(m)
-                self.hon_buena_resolver(b, o)
+                self.sis.sucesos_entorno.decidir_buena(b, o)     # devolver algo en persona, con el GPS, o resolverlo aquí
             return f
         self.app.son("notificacion")
         m = Menu(self.app, str(b["texto"]), [Opcion(str(o["texto"]), elegir(o), ayuda=o.get("ayuda")) for o in b["opciones"]]

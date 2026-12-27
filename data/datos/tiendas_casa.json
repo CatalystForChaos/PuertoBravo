@@ -120,6 +120,121 @@
       ],
       "frases_pareja_limpia": [
         "{n} se da cuenta de que has limpiado y te lo agradece."
+      ],
+      "convive_orden": 0.5,
+      "convive_afinidad": 0.4,
+      "convive_finde": 20,
+      "convive_mucho": 1.6,
+      "convive_tareas": 3,
+      "convive_empresa_pct": 40,
+      "hijo_pct": 30,
+      "frases_convive": [
+        "{n} ha estado limpiando: {tareas}."
+      ],
+      "frases_convive_empresa": [
+        "{n} ha llamado a una empresa de limpieza, y paga la cuenta. La casa está como nueva."
+      ],
+      "frases_hijo": [
+        "{n} echa una mano en casa: {tareas}."
+      ],
+      "frases_pedir_si": [
+        "«Vale, ya me pongo yo», dice {n}. Se ocupa de esto: {tareas}."
+      ],
+      "frases_pedir_no": [
+        "«Hoy no tengo el cuerpo para eso», dice {n}. Otro día será."
+      ]
+    }
+  ],
+  "patio_casa": [
+    {
+      "id": "general",
+      "precio": 400,
+      "bancales": 2,
+      "bancales_max": 4,
+      "bancal_precio": 80,
+      "cosecha_pct": 25,
+      "sembrar_horas": 0.25,
+      "cuidar_horas": 0.5,
+      "coger_horas": 0.25,
+      "agua_dia": 20,
+      "agua_verano": 30,
+      "lluvia": 40,
+      "hierba_dia": 8,
+      "dano_seca": 10,
+      "dano_hierba": 5,
+      "dano_fuera": 10,
+      "mejora": 5,
+      "pasada_dias": 5,
+      "dano_pasada": 15,
+      "gallinero_precio": 120,
+      "gallina_precio": 15,
+      "gallinas_max": 6,
+      "huevos_dia": 1,
+      "huevos_max": 36,
+      "huevos_unidad": 6,
+      "saco_precio": 12,
+      "saco_raciones": 40,
+      "flores_precio": 25,
+      "descanso_horas": 0.5,
+      "animo_patio": 3,
+      "animo_flores": 2,
+      "desmontar_pct": 40,
+      "sonidos_gallinas": [
+        "gallina"
+      ],
+      "frases_preparar": [
+        "Limpias el patio, pones tierra buena y levantas {n} bancales con tablas. Ya tienes dónde plantar."
+      ],
+      "frases_bancal": [
+        "Haces sitio para un bancal más. Ya son {n}."
+      ],
+      "frases_sembrar": [
+        "Siembras {cultivo} en el bancal {n}. En unos {dias} días estarán para coger, si los cuidas."
+      ],
+      "frases_cuidar": [
+        "Riegas los bancales y arrancas las malas hierbas. Huele a tierra mojada."
+      ],
+      "frases_coger": [
+        "Coges {cultivo} del patio y lo echas a la bolsa de la compra: {n}."
+      ],
+      "frases_quedan": [
+        "No te cabe todo: en el bancal quedan {n}."
+      ],
+      "frases_lista": [
+        "En el patio de {casa} hay {cultivo} para coger."
+      ],
+      "frases_perdida": [
+        "En el patio de {casa} se ha secado un bancal: {cultivo}."
+      ],
+      "frases_gallinero": [
+        "Montas un gallinero pequeño, con su palo para dormir y su nido de paja."
+      ],
+      "frases_gallina": [
+        "Sueltas una gallina en el patio y se pone a escarbar. Ya son {n}."
+      ],
+      "frases_saco": [
+        "Llenas el comedero. Hay grano para unos {dias} días."
+      ],
+      "frases_sin_grano": [
+        "Las gallinas de {casa} se han quedado sin grano: no pondrán hasta que les eches de comer."
+      ],
+      "frases_huevos": [
+        "Metes la mano en el nido y sacas los huevos, todavía calientes: {n} para la bolsa de la compra."
+      ],
+      "frases_vecino": [
+        "Un vecino se lleva las gallinas, contento. Te da {euros} por ellas."
+      ],
+      "frases_flores": [
+        "Plantas flores a lo largo de la pared. El patio parece otro."
+      ],
+      "frases_descanso": [
+        "Te sientas un rato en el patio, al fresco, sin hacer nada."
+      ],
+      "frases_descanso_flores": [
+        "Te sientas un rato en el patio, entre las flores. Huele de maravilla."
+      ],
+      "frases_desmontar": [
+        "Quitas los bancales y dejas el patio como estaba. Por las tablas y lo demás te dan {euros}."
       ]
     }
   ],

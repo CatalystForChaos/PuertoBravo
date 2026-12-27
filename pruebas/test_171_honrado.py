@@ -1159,6 +1159,7 @@ def test_hipoteca_para_una_casa_y_para_un_negocio(robot):
 # ====================================================================== 7. hacer el bien, y las tentaciones
 def test_cada_situacion_de_la_calle_con_cada_salida_bien_y_mal(robot, monkeypatch):
     p = _empezar(robot)
+    robot.app.cfg["devolver_perdido"] = "al_momento"      # en persona, en test_calle_1556.py
     j = p.j
     for b in p.hon_buenas():
         for k, o in enumerate(b["opciones"]):
@@ -1922,6 +1923,7 @@ def test_todo_se_hace_con_el_mando(robot, monkeypatch):
     assert any(c["tipo"] == "personal" for c in j.creditos)
     md.al_juego()
     # una situación de la calle y un asunto pendiente
+    robot.app.cfg["devolver_perdido"] = "al_momento"      # en persona, en test_calle_1556.py
     b = p.hon_buenas()[0]
     p.hon_buena(b)
     md.pulsar("a")

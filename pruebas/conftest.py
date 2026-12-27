@@ -284,5 +284,7 @@ def pytest_unconfigure(config):
     Si se cierra con uno dentro de una biblioteca nativa, el proceso acaba con un error de acceso a memoria
     (código 3221225477) aunque todas las pruebas hayan pasado: le pasaba a test_187_radio_recuerda en la CI."""
     for hilo in threading.enumerate():
+        if hilo.name.startswith("asyncio_"):           # los del servidor esperan trabajo sin fin: esperarles era un minuto por cada uno
+            continue
         if hilo is not threading.main_thread() and hilo.is_alive():
             hilo.join(timeout=60)                      # con el equipo cargado, una pieza puede tardar más de diez segundos

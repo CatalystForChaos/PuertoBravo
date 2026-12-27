@@ -1446,6 +1446,56 @@
    "prueba": "pruebas/test_232_infiltrado_abogado_casino.py"
   },
   {
+   "id": "persecucion_agua",
+   "nombre": "Que la policía te siga a nado",
+   "modulo": "huida_agua",
+   "motivo": "en un servidor con policía común, las patrullas y las lanchas las lleva el servidor. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.10",
+   "entrada": "Al tirarte al agua con la policía detrás, con la opción Que te persigan por el agua",
+   "prueba": "pruebas/test_calle_1556.py"
+  },
+  {
+   "id": "asaltos_locales",
+   "nombre": "Los asaltos a casas y comercios",
+   "modulo": "asaltos",
+   "motivo": "los sucesos de la calle y su premio salen en la partida de cada cual, y en un servidor el dinero lo arbitra él. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.10",
+   "entrada": "Salen solos entre los sucesos callejeros, con la opción Asaltos a casas y comercios",
+   "prueba": "pruebas/test_calle_1556.py"
+  },
+  {
+   "id": "mascaras",
+   "nombre": "Pasamontañas y máscaras",
+   "modulo": "mascaras",
+   "motivo": "los testigos, los rumores y lo que piensa de ti cada barrio son de tu partida. Se juega en ella, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.10",
+   "entrada": "En las tiendas de ropa y el almacén de contrabando, y en el móvil, Encargos y oficios, Disfraces y uniformes",
+   "prueba": "pruebas/test_calle_1556.py"
+  },
+  {
+   "id": "captura_bandas",
+   "nombre": "Que una banda te secuestre",
+   "modulo": "captura",
+   "motivo": "el cautiverio adelanta el reloj, que en un servidor es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.10",
+   "entrada": "Sale solo si una banda te odia; lo que te quitan, en el móvil, La calle y la policía",
+   "prueba": "pruebas/test_calle_1556.py"
+  },
+  {
+   "id": "patio_casa",
+   "nombre": "El patio de tus casas",
+   "modulo": "patio_casa",
+   "motivo": "plantar, regar y coger pasan su rato, y en un servidor el reloj es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.10",
+   "entrada": "En el menú de una casa tuya, con la opción El patio de tus casas",
+   "prueba": "pruebas/test_patio_casa.py"
+  },
+  {
    "id": "casa_limpia",
    "nombre": "Limpiar la casa",
    "modulo": "casa_limpia",

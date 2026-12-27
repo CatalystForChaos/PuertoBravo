@@ -723,6 +723,16 @@ POR_DEFECTO = {
     "ropa_arreglos": True,         # zurcir en casa y los arreglos de costura de la ropa gastada (ropa_usada.py)
     "cesta_ropa": "flechas",       # varias prendas y pagar una vez: flechas (Intro compra al momento; flecha derecha, a la cesta) | siempre | no (cesta_ropa.py)
     "puerta_sucio": "no",          # no dejarte entrar en algunos sitios con mala pinta: no | suave | realista (puerta_sucio.py)
+    "patio_casa": "normal",        # el patio de tus casas: no | facil | normal (patio_casa.py)
+    "limpieza_convive": "normal",  # que limpien también quienes viven contigo: no | normal | mucho (casa_limpia.py)
+    "persecucion_agua": "normal",  # que la policía te siga si te tiras al agua: no | suave | normal (huida_agua.py)
+    "asaltos_locales": "normales", # los asaltos a casas y comercios: nunca | pocos | normales | muchos (asaltos.py)
+    "mascaras": "normal",          # taparse la cara al delinquir: no | facil | normal (mascaras.py)
+    "captura_bandas": "normal",    # que te secuestre una banda que te odia: no | rara | normal | a_menudo (captura.py)
+    "captura_trato": "normal",     # y cómo te tratan: suave | normal | duro (captura.py)
+    "animales_sueltos": "espaciado",     # lo que suena un animal extraviado: espaciado | solo_cerca | seguido (sucesos_entorno.py)
+    "devolver_perdido": "en_persona",    # devolver un móvil o una cartera: en_persona | al_momento (sucesos_entorno.py)
+    "anuncio_radio": "normal",     # la publicidad de tus negocios en tu emisora: no | normal | fuerte (negocios_mas.py)
     "limpiar_casa": "no",          # tus casas se ensucian y se limpian: no | suave | realista (casa_limpia.py)
     "peinarse": "suave",           # el pelo revuelto al dormir (suave) y también con la lluvia, el casco o el mar (realista), o no (peinado.py)
     "envejecer": "despacio",       # cumplir años: no, despacio o normal (vida_sigue.py)
@@ -973,6 +983,16 @@ OPCIONES = {
     "turnos_reloj": ["con_tiempo", "mucho", "sin_prisa"],
     "cocina_pasos": ["no", "sencillo", "completo"],
     "limpiar_casa": ["no", "suave", "realista"],
+    "patio_casa": ["no", "facil", "normal"],
+    "limpieza_convive": ["no", "normal", "mucho"],
+    "persecucion_agua": ["no", "suave", "normal"],
+    "asaltos_locales": ["nunca", "pocos", "normales", "muchos"],
+    "mascaras": ["no", "facil", "normal"],
+    "captura_bandas": ["no", "rara", "normal", "a_menudo"],
+    "captura_trato": ["suave", "normal", "duro"],
+    "animales_sueltos": ["espaciado", "solo_cerca", "seguido"],
+    "devolver_perdido": ["en_persona", "al_momento"],
+    "anuncio_radio": ["no", "normal", "fuerte"],
     "puerta_sucio": ["no", "suave", "realista"],
     "cesta_ropa": ["flechas", "siempre", "no"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],

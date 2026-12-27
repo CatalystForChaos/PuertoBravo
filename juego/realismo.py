@@ -266,10 +266,12 @@ class Realismo:
             self.t_exceso = 0.0
             return
         sin_carne = self.j.carne_puntos <= 0 or self.sis.carnes.sin_carne(v)      # y el de moto, si lo pide la opción (carnes.py, 1.8.6)
+        if sin_carne and abs(v.vel) > 2:
+            self.sis.carnes.avisar(v)
         if (sin_carne and abs(v.vel) > 2 and self.t - getattr(self, "t_sin_carne", -99) > 60 and self._policia_mirando(60)
                 and not ventanillas.oculto(self)):                # con las lunas tintadas y las ventanillas subidas, no te ve la cara
             self.t_sin_carne = self.t
-            self.delito(2, tr("Un agente te reconoce: conduces sin carné."), siempre=True)
+            self.delito(2, self.sis.carnes.frase_delito(v), siempre=True)
             return
         limite = aj("limite_ciudad") * (1.0 + aj("margen_velocidad") / 100.0) / 3.6
         if abs(v.vel) <= limite:
@@ -302,7 +304,7 @@ class Realismo:
         j = self.j
         tope = int(aj("puntos_carne"))
         if j.carne_puntos >= tope:
-            self.decir(tr("Tienes todos los puntos del carné."), True)
+            self.decir(tr("Tienes todos los puntos del carné.") + ("" if self.sis.carnes.tiene("moto") else tr(" Son los del carné de coche. El de moto es aparte, y se saca aquí mismo.")), True)
             return False
         if not self.pagar(int(aj("precio_carne"))):
             return False

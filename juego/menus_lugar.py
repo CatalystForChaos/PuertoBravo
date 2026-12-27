@@ -608,7 +608,7 @@ def _casa(p, l):
                                 ayuda=tr("Eliges de la carta, pagas el pedido y el envío, y al rato llaman al timbre. Quita el hambre y la sed de la vida realista y da algo de salud. "
                                       "Mientras estás en este menú el tiempo no corre: sal a la puerta y espera cerca.")))
         from . import menus_cocina
-        lista += menus_cocina.opcion_casa(p, l) + p.sis.casa_limpia.opciones_casa(l)      # la cocina y limpiar la casa (casa_limpia.py)
+        lista += menus_cocina.opcion_casa(p, l) + p.sis.casa_limpia.opciones_casa(l) + p.sis.patio_casa.opciones_casa(l)      # la cocina, limpiar la casa y su patio
         puestos = len(sistemas.muebles_de(j, l))
         cuantos = sum(1 for mu in sistemas.MUEBLES if mu[1] != "garaje" or int(l.get("garaje", 0)))
         if not ajena:                                            # su casa la amuebla tu pareja: se le regala (mudanza.py)

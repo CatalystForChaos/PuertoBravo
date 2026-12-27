@@ -2287,7 +2287,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                     self.decir(tr('{nombre} pasa corriendo, muerto de miedo, y no se para.').format(nombre=(p.nombre)), True)
                 else:
                     self.son("murmullo", xy=(p.x, p.y))
-                    self.decir(f"{p.nombre}: {random.choice(gente.lista('frases'))}", True)
+                    self.decir(f"{p.nombre}: {gente.frase_calle(self.reloj)}", True)
                 return
         self.decir(tr("Aquí no hay nada con lo que interactuar. Pulsa Tabulador para explorar con el radar."), True)
 
@@ -2298,6 +2298,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         if o.tipo == "mision" and getattr(o, "rehen", False):    # tu familiar, en el rescate: le desatas (familia_peligro.py)
             self.fp_liberar(o)
             return
+        if o.tipo == "animal_suelto":                            # un animal extraviado, a tu lado (sucesos_entorno.py)
+            return self.sis.sucesos_entorno.coger()
         if o.tipo == "golpes_oficios":                           # un punto del golpe, una puerta de servicio, un escombro, un recado... (golpes_oficios.py)
             self.go_recoger(o)
             return
@@ -2805,7 +2807,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                         extra = __import__("juego.nochevieja", fromlist=["x"]).anuncio_txt(self, nuevo) or extra     # en Nochevieja, la plaza (1.8.4, foro)
                     self.decir(nuevo.nombre + "." + extra)
         # objetos: bucle localizador y recogida automática del dinero
-        for o in list(self.objetos):
+        for o in self.objetos_sonando():
             d = o.dist(x, y)
             suena = self.botin_sonido(o)                         # el botín, con su timbre y su filtro (orientacion.py, 1.8.3)
             if d < 50 and o.canal is None and suena:

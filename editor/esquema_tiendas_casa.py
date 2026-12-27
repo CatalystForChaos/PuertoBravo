@@ -1,8 +1,8 @@
 """Esquema del editor para las tiendas y la casa (tiendas_casa.json): la cesta de las tiendas de ropa (cesta_ropa.py), el
-calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), los sitios que
+calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), su patio (patio_casa.py), los sitios que
 no te dejan entrar con mala pinta (puerta_sucio.py) y la comida por la ventanilla del coche (ventanilla_comida.py)."""
 from juego.i18n import tr
-from juego import casa_limpia, cesta_ropa, cocina_pasos, puerta_sucio, ropa_usada, ventanilla_comida
+from juego import casa_limpia, cesta_ropa, cocina_pasos, patio_casa, puerta_sucio, ropa_usada, ventanilla_comida
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -36,6 +36,39 @@ _NUM = {
         "margen_punto": (tr("Margen para sacarlo perfecto tras el aviso"), _SEG, 0.2, 60),
         "se_quema": (tr("Cuánto tarda en quemarse tras el aviso"), _SEG, 0.2, 120),
     },
+    "patio_casa": {
+        "precio": (tr("Preparar el patio"), tr("En euros."), 0, 1000000),
+        "bancales": (tr("Bancales que trae al prepararlo"), "", 1, 20),
+        "bancales_max": (tr("Bancales que caben, como mucho"), "", 1, 20),
+        "bancal_precio": (tr("Hacer un bancal más"), tr("En euros."), 0, 1000000),
+        "cosecha_pct": (tr("Lo que da un bancal del patio, por ciento de uno de la granja"), _PCT, 0, 100),
+        "sembrar_horas": (tr("Horas que lleva plantar"), "", 0, 24),
+        "cuidar_horas": (tr("Horas que lleva regar y escardar"), "", 0, 24),
+        "coger_horas": (tr("Horas que lleva coger un bancal"), "", 0, 24),
+        "agua_dia": (tr("Agua que pierde la tierra cada día"), _PCT, 0.1, 100),
+        "agua_verano": (tr("Agua que pierde en verano"), _PCT, 0.1, 100),
+        "lluvia": (tr("Agua que suma un día de lluvia"), _PCT, 0, 100),
+        "hierba_dia": (tr("Malas hierbas que crecen cada día"), _PCT, 0, 100),
+        "dano_seca": (tr("Salud que pierde con la tierra seca"), _PCT, 0, 100),
+        "dano_hierba": (tr("Salud que pierde con muchas hierbas"), _PCT, 0, 100),
+        "dano_fuera": (tr("Salud que pierde fuera de su estación"), _PCT, 0, 100),
+        "mejora": (tr("Salud que gana un día bueno"), _PCT, 0, 100),
+        "pasada_dias": (tr("Días que aguanta sin coger"), "", 1, 60),
+        "dano_pasada": (tr("Salud que pierde cada día pasado de fecha"), _PCT, 0, 100),
+        "gallinero_precio": (tr("Montar el gallinero"), tr("En euros."), 0, 1000000),
+        "gallina_precio": (tr("Comprar una gallina"), tr("En euros."), 0, 100000),
+        "gallinas_max": (tr("Gallinas que caben"), "", 1, 100),
+        "huevos_dia": (tr("Huevos que pone cada gallina al día"), "", 1, 10),
+        "huevos_max": (tr("Huevos que caben en el nido"), "", 1, 1000),
+        "huevos_unidad": (tr("Huevos de cada unidad de la despensa"), "", 1, 24),
+        "saco_precio": (tr("Un saco de grano"), tr("En euros."), 0, 100000),
+        "saco_raciones": (tr("Raciones que trae un saco"), "", 1, 1000),
+        "flores_precio": (tr("Plantar flores"), tr("En euros."), 0, 100000),
+        "descanso_horas": (tr("Horas que lleva sentarse un rato"), "", 0, 24),
+        "animo_patio": (tr("Ánimo que da sentarse"), "", 0, 100),
+        "animo_flores": (tr("Ánimo de más con flores"), "", 0, 100),
+        "desmontar_pct": (tr("Lo que te dan al desmontarlo, por ciento de lo que costó"), _PCT, 0, 100),
+    },
     "casa_limpia": {
         "suave": (tr("Por cuánto se multiplica la suciedad en suave"), "", 0.01, 10),
         "realista": (tr("Por cuánto se multiplica la suciedad en realista"), "", 0.01, 10),
@@ -49,6 +82,13 @@ _NUM = {
         "servicio_minimo": (tr("Lo que cobra la empresa de limpieza por venir"), tr("En euros."), 0, 100000),
         "servicio_por_punto": (tr("Lo que cobra de más por cada punto de suciedad de cada tarea"), tr("En euros."), 0, 1000),
         "servicio_horas": (tr("Horas que tarda la empresa"), "", 0, 24),
+        "convive_orden": (tr("Quien vive contigo: cuánto cuenta lo ordenada que sea"), tr("Se multiplica por su orden, de 10 a 100."), 0, 2),
+        "convive_afinidad": (tr("Cuánto cuenta cómo os lleváis"), tr("Se multiplica por la afinidad, de 0 a 100."), 0, 2),
+        "convive_finde": (tr("Lo que suma el fin de semana o pedírselo"), _PCT, 0, 100),
+        "convive_mucho": (tr("Por cuánto se multiplica con casi siempre"), "", 1, 10),
+        "convive_tareas": (tr("Tareas que hace de una vez"), "", 1, 20),
+        "convive_empresa_pct": (tr("Probabilidad de que llame a una empresa si está hecha un desastre"), _PCT, 0, 100),
+        "hijo_pct": (tr("Probabilidad de que ayude un hijo adolescente"), _PCT, 0, 100),
     },
     "ventanilla_comida": {
         "aguanta_dias": (tr("Días que aguanta lo que pides"), tr("Con cero, caduca esa misma noche."), 0, 30),
@@ -68,10 +108,32 @@ _FRASES = {
     "cocina_pasos": {
         "frases_bien": (tr("Un paso bien hecho"), ""), "frases_mal": (tr("Un paso mal hecho"), ""), "frases_dejar": (tr("Dejar la receta a medias"), ""),
     },
+    "patio_casa": {
+        "frases_preparar": (tr("Al preparar el patio"), "{n}"),
+        "frases_bancal": (tr("Un bancal más"), "{n}"),
+        "frases_sembrar": (tr("Al plantar"), "{cultivo}, {n} y {dias}"),
+        "frases_cuidar": (tr("Al regar y escardar"), ""),
+        "frases_coger": (tr("Al coger un bancal"), "{cultivo} y {n}"),
+        "frases_quedan": (tr("Si no cabe todo en la bolsa"), "{n}"),
+        "frases_lista": (tr("Aviso: hay algo para coger"), "{casa} y {cultivo}"),
+        "frases_perdida": (tr("Aviso: se ha secado un bancal"), "{casa} y {cultivo}"),
+        "frases_gallinero": (tr("Al montar el gallinero"), ""),
+        "frases_gallina": (tr("Al comprar una gallina"), "{n}"),
+        "frases_saco": (tr("Al echar grano"), "{dias}"),
+        "frases_sin_grano": (tr("Aviso: las gallinas no tienen grano"), "{casa}"),
+        "frases_huevos": (tr("Al coger los huevos"), "{n}"),
+        "frases_vecino": (tr("Un vecino se lleva las gallinas"), "{euros}"),
+        "frases_flores": (tr("Al plantar flores"), ""),
+        "frases_descanso": (tr("Al sentarte un rato"), ""),
+        "frases_descanso_flores": (tr("Al sentarte entre las flores"), ""),
+        "frases_desmontar": (tr("Al desmontar el patio"), "{euros}"),
+    },
     "casa_limpia": {
         "frases_sucia": (tr("Entrar en una casa hecha un desastre"), ""), "frases_ordenada": (tr("Dejar la casa en orden"), ""),
         "frases_servicio": (tr("Viene la empresa de limpieza"), "{euros}"), "frases_pareja": (tr("Se queja quien vive contigo"), "{n}"),
         "frases_pareja_limpia": (tr("Te lo agradece quien vive contigo"), "{n}"),
+        "frases_convive": (tr("Limpia quien vive contigo"), "{n} y {tareas}"), "frases_convive_empresa": (tr("Llama a una empresa y la paga"), "{n}"),
+        "frases_hijo": (tr("Ayuda un hijo"), "{n} y {tareas}"), "frases_pedir_si": (tr("Se lo pides y lo hace"), "{n} y {tareas}"), "frases_pedir_no": (tr("Se lo pides y dice que no"), "{n}"),
     },
     "puerta_sucio": {
         "frases_olor": (tr("No entras por el olor"), ""), "frases_mancha": (tr("No entras por una mancha"), "{mancha}"), "frases_gastada": (tr("No entras por la ropa gastada"), ""),
@@ -86,6 +148,7 @@ _LISTAS = {
     "pasos_no": (tr("Pasos de las recetas sin fuego"), "textos", tr("Uno por línea: cortar y sazonar."), None),
     "pasos_freir": (tr("Pasos de lo de sartén"), "textos", _PASOS_TXT, None),
     "pasos_hervir": (tr("Pasos de lo de olla"), "textos", _PASOS_TXT, None),
+    "sonidos_gallinas": (tr("Cómo suenan las gallinas"), "refs", "", "sonido"),
     "sonidos_sal": (tr("Cómo suena echar sal"), "refs", "", "sonido"),
     "sonidos_punto": (tr("Cómo suena cuando está en su punto"), "refs", "", "sonido"),
     "sonidos_abrir": (tr("Cómo suena abrirse la ventanilla"), "refs", "", "sonido"),
@@ -130,6 +193,7 @@ _MODULOS = (("cesta_ropa", cesta_ropa.AJ, tr("La cesta de las tiendas de ropa: f
             ("calzado_gasto", ropa_usada.AJC, tr("El calzado que se gasta y lo inservible")),
             ("cocina_pasos", cocina_pasos.AJ, tr("Cocinar por pasos: números, pasos y frases")),
             ("casa_limpia", casa_limpia.AJ, tr("Limpiar la casa: números y frases")),
+            ("patio_casa", patio_casa.AJ, tr("El patio de tus casas: números y frases")),
             ("puerta_sucio", puerta_sucio.AJ, tr("Los sitios que no te dejan entrar con mala pinta")),
             ("ventanilla_comida", ventanilla_comida.AJ, tr("La comida desde el coche: números y frases")))
 

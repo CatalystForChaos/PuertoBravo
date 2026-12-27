@@ -375,14 +375,14 @@ class Extras2:
                 return
             malos = [p for p in ev.get("personas", []) if p.tipo == "enemigo"]
             if ev.get("clase", ev["tipo"]) in ("atraco", "banda") and malos and all(p.muerto or noqueo.fuera_de_combate(p) for p in malos):
-                self._fin_evento(s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
+                self._fin_evento(self.sis.asaltos.al_ganar(s) or s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
             elif ev.get("clase", ev["tipo"]) in ("objeto", "maletin") and ev["objeto"] not in self.objetos:
                 self.j.stats["eventos"] = self.j.stats.get("eventos", 0) + 1
                 if ev["objeto"].tipo == SUCESO_OBJETO:            # lo que se encuentra va a lo que llevas encima
                     self.dar_objeto_de_suceso(ev["objeto"])
                 self._fin_evento()
             elif ev["t"] <= 0:
-                self._fin_evento(s.get("pierdes") or tr("Ya no hay nada que hacer: el suceso ha terminado."))
+                self._fin_evento(self.sis.asaltos.texto(s, s.get("pierdes") or tr("Ya no hay nada que hacer: el suceso ha terminado.")))
             return
         if self.mision or self.trabajo or self.guerra or j.estrellas or self.transicion or not self.cfg["sucesos"]:
             return
@@ -403,7 +403,7 @@ class Extras2:
             if self.sis.sucesos_entorno.saltar(s) or not self.sis.sucesos_entorno.empezar(s):
                 self.t_evento = 30
             return
-        pos = self._punto_cercano(45, 80)
+        pos = self.sis.asaltos.sitio(s) if s.get("en_lugar") else self._punto_cercano(45, 80)      # a la puerta de una casa o de un comercio (asaltos.py)
         if pos is None:
             self.t_evento = 20
             return
@@ -417,7 +417,7 @@ class Extras2:
             self.parar_paseo(tr("Dejas de caminar solo: pasa algo cerca."))      # no sigues de largo (foro 1023); con su opción (foro 1054)
         self.sis.sucesos_volante.al_suceso(tipo)                 # y en un vehículo, el piloto se para o frenas, con su opción (sucesos_volante.py)
         lo, hi = _rango(s.get("premio"), 150, 400)
-        aviso = str(s.get("aviso") or s.get("nombre") or "")
+        aviso = self.sis.asaltos.texto(s, str(s.get("aviso") or s.get("nombre") or ""))
         if tipo == "objeto":
             o = self.objeto_de_suceso(s, x, y)                   # el objeto de verdad («objeto_id»), o dinero (issue 176)
             o.valor = random.randint(lo, hi)

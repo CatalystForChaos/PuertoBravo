@@ -15,6 +15,7 @@ mod que deja una lista vacía): entonces se usa esto.
 """
 from .i18n import tr
 import random
+import re
 
 SECCIONES = ("gente", "caracteres", "bandas", "tipos_enemigo", "policia_niveles", "cajas_locales")
 LISTAS = ("nombres_h", "nombres_m", "apellidos", "frases", "apodos", "perros", "bandas_propias", "rivales_carrera", "nombres_servidor",
@@ -27,7 +28,7 @@ HABLAS = ("amable", "hablador", "seco", "timido", "chulo")      # los caracteres
 
 _SERIE = {
     "nombres_h": [tr("Antonio"), tr("Manolo"), tr("Paco"), tr("Javi"), tr("Luis"), tr("Rafa")], "nombres_m": [tr("Carmen"), tr("Lola"), tr("Pilar"), tr("Marta"), tr("Lucía"), tr("Rosa")],
-    "apellidos": [tr("Mora"), tr("Salas"), tr("Cano"), tr("Vidal")], "frases": [tr("Buenos días."), tr("Perdona, llevo prisa."), tr("Qué calor hace hoy.")],
+    "apellidos": [tr("Mora"), tr("Salas"), tr("Cano"), tr("Vidal")], "frases": [tr("6-14|Buenos días."), tr("14-21|Buenas tardes."), tr("21-6|Buenas noches."), tr("Perdona, llevo prisa.")],
     "apodos": [tr("el Chato"), tr("la Culebra"), tr("el Rubio"), tr("la Tuerta")], "perros": [tr("Canela"), tr("Trufa"), tr("Rayo"), tr("Luna")],
     "bandas_propias": [tr("Los del Puerto"), tr("La Cuadrilla")], "rivales_carrera": [tr("el coche rojo"), tr("el coche negro"), tr("la furgoneta blanca"), tr("el deportivo amarillo")],
     "nombres_servidor": [],
@@ -149,6 +150,27 @@ def lista(cual):
     """Una de las listas de la gente de la calle: nombres_h, nombres_m, apellidos, frases, apodos, perros, bandas_propias,
     rivales_carrera, nombres_servidor, frases_servidor_ y una clase, o las frases ya escritas del chat y del rol. Nunca viene vacía, salvo las del servidor (SIN_SERIE)."""
     return G.get(cual) or list(_SERIE.get(cual, []))
+
+
+def saludos_de_la_hora(frases, hora):
+    """Los saludos que valen a esta hora. Uno que solo valga a unas horas las lleva delante, desde y hasta: «9-13|A la salida de
+    misa...». De noche también: «21-2|...». Sin horas, vale siempre."""
+    out = []
+    for f in frases:
+        m = re.match(r"\s*(\d{1,2})\s*-\s*(\d{1,2})\s*\|\s*", f)
+        if m:
+            a, b = int(m.group(1)) % 24, int(m.group(2)) % 24
+            if a != b and not (a <= hora < b if a < b else hora >= a or hora < b):
+                continue
+            f = f[m.end():]
+        out.append(f)
+    return out
+
+
+def frase_calle(minutos, rng=random):
+    """Lo que te dice alguien de la calle al pulsar Intro a su lado, según la hora: «minutos» son los del reloj del juego."""
+    frases = lista("frases")
+    return rng.choice(saludos_de_la_hora(frases, int(minutos) // 60 % 24) or saludos_de_la_hora(frases, 12) or [""])
 
 
 def nombres(genero):

@@ -10,7 +10,7 @@ from .i18n import tr
 from . import botin_companeros, suenos
 from .formato import euros
 from . import coaliciones, robo_vehiculos
-from . import vehiculos_electricos
+from . import vehiculos_electricos, venta_casa
 import random
 
 import pygame
@@ -549,13 +549,23 @@ def menu_muebles(p, lugar, Menu, Opcion):
             m.refrescar(False)
         return f
 
+    def quitar(mueble):
+        def hacer():
+            texto = venta_casa.quitar_mueble(p, lugar, mueble)
+            m.refrescar(False)
+            if texto:
+                app.decir(texto, True)
+        return lambda: venta_casa.confirmar_quitar(p, tr("¿Quitas esto de la casa? {mueble}. Te dan {euros}").format(
+            mueble=tr(mueble[2]), euros=euros(venta_casa.lo_que_dan(p, mueble[3], "muebles_pct"))), hacer)
+
     def ops():
         lista = []
         for mu in MUEBLES:
             if mu[1] == "garaje" and not int(lugar.get("garaje", 0)):
                 continue
             if mu[0] in tengo:
-                lista.append(Opcion(tr('{v}: ya lo tienes. {v2}').format(v=tr(mu[2]), v2=tr(mu[5])), ayuda=tr("Ya está puesto en esta casa. No hace falta comprarlo otra vez.")))
+                lista.append(Opcion(tr('{v}: ya lo tienes. {v2}').format(v=tr(mu[2]), v2=tr(mu[5])), quitar(mu),
+                                    ayuda=tr("Ya está puesto en esta casa. Con Intro lo quitas y te dan una parte de lo que costó; antes te pide que lo confirmes.")))
             else:
                 lista.append(Opcion(tr('{v}: {v2} euros').format(v=tr(mu[2]), v2=(mu[3])), comprar(mu), ayuda=tr(mu[5])))
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))

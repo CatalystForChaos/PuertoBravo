@@ -974,7 +974,9 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "criptas": "normal", "ring_calle": "normal",               # y las criptas del cementerio y las peleas clandestinas (1.8.9, PR 236 y 237)
              "nombres_peatones": "no", "nombres_lista": [], "conocidos_calle": "normal",      # y los nombres de los peatones y cruzarte con quien conoces (issue 304)
              "cielo_ambiente": "normal", "cielo_avisos": "primera",      # y los aparatos que cruzan el cielo (foro)
-             "policia_moto": True, "golpes_alarma": "como_ahora", "golpes_botin": "como_ahora"}      # y la policía en moto (PR 314), la alarma y el botín
+             "policia_moto": True, "golpes_alarma": "como_ahora", "golpes_botin": "como_ahora",      # y la policía en moto (PR 314), la alarma y el botín
+             "persecucion_agua": "normal", "asaltos_locales": "normales", "mascaras": "normal", "captura_bandas": "normal", "captura_trato": "normal",
+             "animales_sueltos": "espaciado", "devolver_perdido": "en_persona"}      # y lo del foro 1556: el mar, los asaltos, la cara tapada, el secuestro y lo perdido
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

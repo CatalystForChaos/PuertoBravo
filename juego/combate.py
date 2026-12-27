@@ -799,6 +799,8 @@ class Combate:
                 return
             if self.sup_testigo_calla(x, y):                     # con el disfraz de policía, de lejos te toman por agente (suplantacion.py, 1.8.4)
                 return
+            if not (self.vg_te_ve(x, y) or self._agente_cerca(x, y, 80 * vista)) and self.sis.mascaras.te_tapa(bruto):
+                return                                           # con la cara tapada, el vecino no sabe decir quién era (mascaras.py)
             if self.tm_corre(bruto, texto, tope, x, y):          # quien lo ha visto corre a denunciarte, o no denuncia (testigos.py)
                 return
             self.pe_apuntar("delito_visto", texto=texto or "")   # lo han visto: mañana sale en el periódico, con tu descripción (periodico.py)
@@ -826,6 +828,9 @@ class Combate:
             self._motivo_busqueda = texto                        # por qué te buscan: de agente, se dice al acabar el turno (agente.py, 1.8.4, foro)
         self.sv_delito(puntos)                                   # en un servidor, la cuenta la lleva él
         self.jus_apuntar(texto, puntos)                          # por si te detienen estos días, va a la causa (justicia.py)
+
+    def _agente_cerca(self, x, y, metros):
+        return any(p.tipo == "policia" and not p.muerto and p.dist(x, y) < metros for p in self.personas) or any(self.es_patrulla(v) and v.dist(x, y) < metros for v in self.vehiculos)
 
     def poner_busqueda(self, nivel):
         if self.cfg["sin_policia"] or self.truco_sin_busqueda():
@@ -895,12 +900,13 @@ class Combate:
             self.t_evasion = 0.0
         else:
             if getattr(self, "patrulla_enviada", True):
-                self.t_evasion += dt                              # solo cuenta cuando ya hay alguien buscándote
+                self.t_evasion += dt * self.sis.huida_agua.ritmo()                              # solo cuenta cuando ya hay alguien buscándote
             self.t_buscando -= dt
             if self.t_buscando <= 0:
                 self.t_buscando = 1.0
                 self.son("buscando", vol=0.6, cat="interfaz")
             if self.t_evasion >= tactica.despiste_total(self, n):
+                self.sis.huida_agua.al_perderte()
                 self.limpiar_busqueda()
                 return
         self.t_policia -= dt
@@ -1254,6 +1260,7 @@ class Combate:
         self.transicion = True
         j = self.j
         self.sv_al_morir()
+        self.sis.captura.al_caer()                               # si te tenía una banda, ya no (captura.py)
         self.sis.arsenal_red.al_caer("muerte")                  # el arma del armero de tu banda de jugadores vuelve al armero
         self.guerra_retirada(tr("Caes en mitad de la pelea."))       # si había una guerra de barrio en marcha, se acaba
         j.stats["muertes"] += 1

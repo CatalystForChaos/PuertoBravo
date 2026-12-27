@@ -335,9 +335,9 @@ class Ventanillas(Subsistema):
         c["t"] -= dt
         if bajadas(v) and _kmh(v) < 2:
             self.control = None
-            if getattr(p.j, "carne_puntos", 1) <= 0 and p.normas_activas():
+            if (getattr(p.j, "carne_puntos", 1) <= 0 or p.sis.carnes.sin_carne(v)) and p.normas_activas():
                 p.decir(AJ.frase("frases_control_sin_carne"), True)
-                p.delito(2, tr("Un agente te reconoce: conduces sin carné."), siempre=True)
+                p.delito(2, p.sis.carnes.frase_delito(v), siempre=True)
             else:
                 p.son("menu_ok", cat="interfaz", vol=0.4)
                 p.decir(AJ.frase("frases_control_ok"), True)

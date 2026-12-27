@@ -56,7 +56,8 @@ from .cuentas import Cuenta
 from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .estado_reglas import EstadoAccionesLugar, EstadoSucesosFases
-from .estado_tiendas_casa import EstadoTiendasCasa
+from .estado_calle_cielo import EstadoCaptura, EstadoMascaras
+from .estado_tiendas_casa import EstadoPatioCasa, EstadoTiendasCasa
 from .estado_proteccion import EstadoProteccion
 from .subsistemas import Estado
 
@@ -109,7 +110,10 @@ class Jugador:
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)
         self.aspecto_vehiculos = EstadoAspecto()   # tus descripciones de los vehículos que tienes en la calle de un servidor (aspecto_vehiculos.py)
         self.alarma_golpes = EstadoAlarmaGolpes()  # la policía que aún no sabe de tu atraco y lo que cuesta despistarla (alarma_golpes.py)
+        self.patio_casa = EstadoPatioCasa()       # el patio de cada casa tuya (patio_casa.py)
         self.tiendas_casa = EstadoTiendasCasa()   # el calzado que se gasta y lo sucias que están tus casas (estado_tiendas_casa.py)
+        self.mascaras = EstadoMascaras()          # con qué te tapas la cara (mascaras.py)
+        self.captura = EstadoCaptura()            # si te tiene una banda, y lo que te quitó (captura.py)
         self.plazos_fijos = EstadoPlazosFijos()   # tus plazos fijos del banco (plazos_fijos.py, issue 258)
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
