@@ -258799,6 +258799,7 @@
 "juego/agroindustria.py"
 ],
 "{lower} nivel {n}": [
+"juego/astillero.py",
 "juego/tuneo.py"
 ],
 "{lower} nivel {n}, con {c} de {t} cargas": [

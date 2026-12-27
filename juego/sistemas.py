@@ -189,8 +189,10 @@ def poner(v, mejoras):
 
 
 def resumen(v):
-    from . import tuneo
+    """Las mejoras que lleva: las del taller (v.mejoras) y, en un barco, las del astillero (v.mejoras_barco)."""
+    from . import astillero, tuneo
     partes = [tuneo.resumen_mejora(v, k, n) for k, n in getattr(v, "mejoras", {}).items() if n and k in MEJORAS]
+    partes += astillero.resumen_partes(v)
     return tr("Mejoras: ") + ", ".join(partes) if partes else tr("Sin mejoras")
 
 
