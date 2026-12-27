@@ -1,5 +1,6 @@
 # Publica la aplicación del Mac: con cada cambio nuestro en la rama macos y, desde sincronizar.yml, con cada versión nueva del
-# original. Si esa versión (macos/original.json) ya está publicada, solo pasa las pruebas. Nunca se publica un commit sin probar.
+# original. Si esa versión (macos/original.json) ya está publicada, solo pasa las pruebas. Nunca se publica nada sin probar: prueba y
+# construye el mismo Mac (mac.yml), y solo se publica la aplicación que ha salido del mismo árbol de git.
 #
 # Quien construye ejecuta código del original y no puede escribir ni tiene la clave. Quien firma y publica solo ejecuta
 # macos/publicar.py, y en su equipo solo está la carpeta macos/, donde macos/sincronizar.py no deja entrar nada del original: un
@@ -11,12 +12,25 @@ on:
   push:
     branches: [macos]
   workflow_dispatch:
+    inputs:
+      intento:
+        description: Lo pone el propio flujo cuando vuelve a empezar. A mano, déjalo como está
+        type: string
+        default: "1"
   workflow_call:
     inputs:
-      pruebas:
-        description: «hechas» si se acaban de pasar con este mismo código; «si_falta» para pasarlas solo si hay algo que publicar
+      arbol:
+        description: El árbol de git que ya se ha probado y construido en esta misma ejecución, si lo hay
         type: string
-        default: siempre
+        default: ""
+      solo_si_falta:
+        description: Si no hay nada que publicar, tampoco pasa las pruebas
+        type: boolean
+        default: false
+      intento:
+        description: Cuántas veces se ha empezado ya, con esta, por no haber un Mac libre
+        type: string
+        default: "1"
     secrets:
       CLAVE_DE_FIRMA:
         description: La del entorno «publicar». GitHub pide que quien llama la pase, aunque solo exista en el entorno
@@ -36,6 +50,7 @@ jobs:
       contents: read
     outputs:
       commit: ${{ steps.mirar.outputs.commit }}
+      arbol: ${{ steps.mirar.outputs.arbol }}
       version: ${{ steps.mirar.outputs.version }}
     steps:
       - uses: actions/checkout@v7
@@ -56,57 +71,21 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "arbol=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
 
   probar:
     needs: mirar
-    if: ${{ inputs.pruebas != 'hechas' && (inputs.pruebas != 'si_falta' || needs.mirar.outputs.version != '') }}
+    if: ${{ inputs.arbol != needs.mirar.outputs.arbol && (!inputs.solo_si_falta || needs.mirar.outputs.version != '') }}
     uses: ./.github/workflows/mac.yml
     permissions:
       contents: read
     with:
       commit: ${{ needs.mirar.outputs.commit }}
-
-  construir:
-    needs: [mirar, probar]
-    if: ${{ !cancelled() && needs.mirar.outputs.version != '' && contains(fromJSON('["success", "skipped"]'), needs.probar.result) }}
-    runs-on: macos-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.mirar.outputs.commit }}
-          filter: blob:none
-          sparse-checkout: |
-            data/docs
-            data/idiomas
-            editor
-            herramientas
-            juego
-            macos
-          persist-credentials: false
-      - uses: actions/cache@v6
-        with:
-          path: macos/bibliotecas/libopenal.dylib
-          key: openal-${{ runner.arch }}-${{ hashFiles('macos/compilar_openal.sh') }}
-      - name: Preparar
-        run: macos/preparar.sh
-      - name: Construir la aplicación y comprobar que funciona
-        run: .venv/bin/python macos/compilar.py --comprobar
-      - name: Preparar lo que se publica
-        run: .venv/bin/python macos/publicar.py preparar
-      - uses: actions/upload-artifact@v7
-        with:
-          name: publicar
-          path: dist/publicar
-          compression-level: 0
-          retention-days: 1
-          if-no-files-found: error
+      construir: ${{ needs.mirar.outputs.version != '' }}
 
   publicar:
-    needs: [mirar, construir]
-    if: ${{ !cancelled() && needs.construir.result == 'success' }}
+    needs: [mirar, probar]
+    if: ${{ !cancelled() && needs.mirar.outputs.version != '' && (needs.probar.result == 'success' || inputs.arbol == needs.mirar.outputs.arbol) }}
     runs-on: ubuntu-latest
     environment: publicar
     permissions:
@@ -120,7 +99,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          name: publicar
+          name: aplicacion-${{ needs.mirar.outputs.arbol }}
           path: dist/publicar
       - name: Firmar
         env:
@@ -137,7 +116,7 @@ jobs:
               --target "$COMMIT" --latest --title "Puerto Bravo $VERSION, Mac" --notes-file dist/publicar/notas.md
 
   avisar:
-    needs: [mirar, probar, construir, publicar]
+    needs: [mirar, probar, publicar]
     if: ${{ always() && github.repository != 'hxebolax/PuertoBravo' }}
     runs-on: ubuntu-latest
     permissions:
@@ -152,10 +131,12 @@ jobs:
       MAL: ${{ contains(needs.*.result, 'failure') }}
       PUBLICADA: ${{ needs.publicar.result == 'success' }}
       VERSION: ${{ needs.mirar.outputs.version }}
+      INTENTO: ${{ inputs.intento || '1' }}
+      INTENTOS: "24"
     steps:
       # GitHub no tiene bastantes Mac y cancela, sin haberlo empezado, el trabajo que en un cuarto de hora no consigue uno:
       # https://github.com/orgs/community/discussions/211885. No es un fallo nuestro: se lanza otra vez el mismo flujo, el de aquí o
-      # el que haya llamado a este, y solo se cuenta si pasa doce veces seguidas.
+      # el que haya llamado a este, durante unas seis horas. Después se cuenta en una incidencia, y sigue la próxima vez que toque.
       - run: |
           numero="$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')"
           sin_mac="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "cancelled") | .id' |
@@ -164,11 +145,11 @@ jobs:
           texto=
           if [ "$MAL" = true ]; then
               texto="Version ${VERSION:-unbekannt} ist nicht erschienen. Wer schon spielt, behält die bisherige. Welcher Schritt gescheitert ist, steht hier: $ENLACE"
-          elif [ "$sin_mac" -gt 0 ] && [ "$(gh run list --workflow "$flujo" --status completed --limit 11 --json conclusion --jq 'length == 11 and all(.[]; .conclusion != "success")')" = true ]; then
-              texto="GitHub hatte zwölfmal hintereinander keinen freien Mac. Am Port liegt das nicht. Zum nächsten Termin geht es von selbst weiter. $ENLACE"
+          elif [ "$sin_mac" -gt 0 ] && [ "$INTENTO" -ge "$INTENTOS" ]; then
+              texto="GitHub hatte $INTENTO-mal hintereinander keinen freien Mac. Am Port liegt das nicht. Zum nächsten Termin geht es von selbst weiter. $ENLACE"
           elif [ "$sin_mac" -gt 0 ]; then
-              echo "Kein freier Mac. $flujo startet noch einmal."
-              gh workflow run "$flujo" --ref "$GITHUB_REF_NAME"
+              echo "Kein freier Mac beim Versuch $INTENTO von $INTENTOS. $flujo startet noch einmal."
+              gh workflow run "$flujo" --ref "$GITHUB_REF_NAME" --raw-field intento="$((INTENTO + 1))"
           elif [ "$PUBLICADA" = true ] && [ -n "$numero" ]; then
               gh issue close "$numero" --comment "Erledigt: Version $VERSION ist veröffentlicht. $ENLACE"
           fi

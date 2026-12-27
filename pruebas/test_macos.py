@@ -767,6 +767,22 @@ def test_lo_nuevo_se_une_solo_y_queda_apuntado(copia, capsys, tmp_path):
     assert "Version 1.1" in hoja.read_text(encoding="utf-8") and git("status", "--porcelain") == "" and "1.1" in git("log", "-1", "--format=%s")
 
 
+def test_dos_uniones_de_la_misma_version_dan_lo_mismo(copia, tmp_path, monkeypatch):
+    """Una se prueba y se construye en un Mac, y otra se sube desde otro equipo: solo se publica si el árbol es el mismo (publicar.yml)."""
+    publicar, nuestra, original, git = copia
+    otra = tmp_path / "otra"
+    subprocess.run(["git", "clone", "-q", str(nuestra), str(otra)], check=True)
+    publicar({"juego/__init__.py": 'VERSION = "1.1"\n', "juego/y.py": "b = 1\n", "CLAUDE.md": "original, otra vez\n"}, "v1.1")
+    assert sincronizar.main(["--original", original]) == 0
+    monkeypatch.setattr(sincronizar, "RAIZ", str(otra))
+    monkeypatch.setattr(sincronizar, "FICHA", str(otra / "macos" / "original.json"))
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "otro")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2030-01-01T00:00:00Z")
+    assert sincronizar.main(["--original", original]) == 0
+    assert git("rev-parse", "HEAD^{tree}") == git("-C", str(otra), "rev-parse", "HEAD^{tree}")
+    assert git("rev-parse", "HEAD") != git("-C", str(otra), "rev-parse", "HEAD")
+
+
 def test_con_conflictos_todo_se_queda_como_estaba(copia, tmp_path):
     publicar, nuestra, original, git = copia
     (nuestra / "juego" / "x.py").write_text("a = 2\n")

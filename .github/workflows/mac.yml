@@ -1,5 +1,8 @@
 # Las pruebas del port en un Mac con chip de Apple: las del port (pruebas/test_macos.py) y las rápidas del original con el port
 # puesto. Las llama publicar.yml con cada cambio nuestro y sincronizar.yml con una versión nueva del original ya unida.
+#
+# Si hay algo que publicar, el mismo Mac construye también la aplicación: GitHub tiene pocos, y conseguir dos seguidos es mucho más
+# difícil que uno. Se guarda con el nombre del árbol de git del que sale, y publicar.yml solo publica la de su mismo árbol.
 name: Mac
 
 on:
@@ -15,6 +18,14 @@ on:
         description: Commit del juego original que se une antes de probar
         type: string
         default: ""
+      construir:
+        description: Construye también la aplicación y la deja lista para firmar
+        type: boolean
+        default: false
+    outputs:
+      arbol:
+        description: El árbol de git de lo que se ha probado y construido
+        value: ${{ jobs.pruebas.outputs.arbol }}
 
 permissions:
   contents: read
@@ -24,6 +35,8 @@ jobs:
     if: github.repository != 'hxebolax/PuertoBravo'
     runs-on: macos-latest
     timeout-minutes: 60
+    outputs:
+      arbol: ${{ steps.arbol.outputs.arbol }}
     env:
       PUERTOBRAVO_IDIOMA: es
       PYTHONUTF8: "1"
@@ -48,21 +61,51 @@ jobs:
           git config user.email pruebas@example.com
           python3 macos/sincronizar.py --commit "$ORIGINAL"
 
+      - id: arbol
+        run: echo "arbol=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v6
         with:
           path: macos/bibliotecas/libopenal.dylib
           key: openal-${{ runner.arch }}-${{ hashFiles('macos/compilar_openal.sh') }}
 
       - name: Preparar
+        id: preparar
         run: macos/preparar.sh pruebas
 
+      # Antes que las pruebas, para que nada de lo que dejen acabe en la aplicación.
+      - name: Construir la aplicación y comprobar que funciona
+        if: inputs.construir
+        run: .venv/bin/python macos/compilar.py --comprobar
+
+      - name: Preparar lo que se publica
+        if: inputs.construir
+        run: |
+          .venv/bin/python macos/publicar.py preparar
+          rm -r build/mac dist/mac
+
+      # Unos días, para poder repetir solo la firma si es lo que falla: «gh run rerun <número> --failed» no pide otro Mac.
+      - uses: actions/upload-artifact@v7
+        if: inputs.construir
+        with:
+          name: aplicacion-${{ steps.arbol.outputs.arbol }}
+          path: dist/publicar
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+          overwrite: true
+
+      # Lo que sigue se pasa aunque falle algo de lo anterior: no siempre hay otro Mac para ver el resto.
       - name: Errores de sintaxis y nombres sin definir (ruff)
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
         run: .venv/bin/python -m ruff check --select E9,F63,F7,F82 .
 
       - name: El port
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
         run: .venv/bin/python -m pytest pruebas/test_macos.py -q
 
       - name: Las pruebas rápidas del original, con el port puesto
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
         env:
           PYTEST_ADDOPTS: -p macos.plugin_pruebas
         run: .venv/bin/python herramientas/probar_rapido.py -n 3 -- -m "unit and not red and not slow"

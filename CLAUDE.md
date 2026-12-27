@@ -136,8 +136,10 @@ confirmado antes en git:
 - `publicar.yml` publica solo cada versión que aún no lo esté: al subir algo a `macos` y tras unir una del original. **Para publicar
   un cambio nuestro** hay que subir en uno `revision` en `macos/original.json` (1.8.10 pasa a 1.8.10.1) y contarlo en
   `macos/novedades.json`, con esa versión como clave y los textos en `es`, `en` y `de`. Sin eso solo se pasan las pruebas.
-- Si GitHub no tiene un Mac libre, cancela el trabajo sin empezarlo. No es un fallo: el flujo se lanza otra vez él solo, y abre una
-  incidencia si pasa doce veces seguidas.
+- Un solo Mac prueba y construye (`mac.yml`), porque GitHub tiene pocos libres. La aplicación queda guardada con el nombre del árbol de
+  git del que sale, y solo se publica si ese árbol es el de la rama.
+- Si no hay un Mac libre, GitHub cancela el trabajo sin empezarlo. No es un fallo: el flujo se lanza otra vez él solo, durante unas seis
+  horas. Si ni así, abre una incidencia y vuelve a empezar la próxima vez que toque.
 - Los textos que dice el port y no están en el juego van en `tr()` y, traducidos, en `macos/textos.py`.
 
 ### Al trabajar

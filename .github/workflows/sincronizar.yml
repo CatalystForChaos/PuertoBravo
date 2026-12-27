@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "23 4,16 * * *"
   workflow_dispatch:
+    inputs:
+      intento:
+        description: Lo pone el propio flujo cuando vuelve a empezar. A mano, déjalo como está
+        type: string
+        default: "1"
 
 permissions: {}
 
@@ -41,6 +46,7 @@ jobs:
       contents: read
     with:
       original: ${{ needs.mirar.outputs.commit }}
+      construir: true
 
   # Sin un Mac libre, «probar» no acaba ni bien ni mal: entonces no se une ni se avisa, y publicar.yml vuelve a lanzar este flujo.
   unir:
@@ -50,8 +56,6 @@ jobs:
     permissions:
       contents: write
       issues: write
-    outputs:
-      subido: ${{ steps.unir.outputs.subido }}
     env:
       ORIGINAL: ${{ needs.mirar.outputs.commit }}
       PROBADO: ${{ needs.probar.result }}
@@ -104,9 +108,10 @@ jobs:
               gh issue create --title "$TITULO" --body-file "$informe"
           fi
 
-  # También cuando no hay nada nuevo: si la última vez no se pudo publicar, se vuelve a intentar. Lo ya publicado no se repite.
+  # También cuando no hay nada nuevo: si la última vez no se pudo publicar, se vuelve a intentar. Lo ya publicado no se repite. Lo que
+  # se acaba de unir ya está probado y construido, y se publica sin pedir otro Mac si es, byte a byte, lo mismo que se ha subido.
   publicar:
-    needs: [mirar, unir]
+    needs: [mirar, probar, unir]
     if: ${{ !cancelled() && needs.mirar.result == 'success' }}
     uses: ./.github/workflows/publicar.yml
     permissions:
@@ -115,6 +120,8 @@ jobs:
       contents: write
       issues: write
     with:
-      pruebas: ${{ needs.unir.outputs.subido == 'si' && 'hechas' || 'si_falta' }}
+      arbol: ${{ needs.probar.result == 'success' && needs.probar.outputs.arbol || '' }}
+      solo_si_falta: true
+      intento: ${{ inputs.intento || '1' }}
     secrets:
       CLAVE_DE_FIRMA: ${{ secrets.CLAVE_DE_FIRMA }}
