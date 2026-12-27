@@ -145,7 +145,8 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       TITULO: Mac-App konnte nicht veröffentlicht werden
-      MAL: ${{ contains(needs.*.result, 'failure') }}
+      # GitHub cancela un trabajo si en un cuarto de hora no encuentra un Mac libre: eso también es no haber publicado.
+      MAL: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
       PUBLICADA: ${{ needs.publicar.result == 'success' }}
       VERSION: ${{ needs.mirar.outputs.version }}
     steps:
