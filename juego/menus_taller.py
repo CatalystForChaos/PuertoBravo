@@ -20,7 +20,7 @@ import pygame
 from . import talleres as T
 from . import taller_red as TR
 from . import mecanico_mas as MM, taller_pistas as TP
-from . import gestion_locales, sistemas, tuneo
+from . import gestion_locales, realismo as R, sistemas, tuneo
 from .talleres import AJ, euros, paso_txt
 from .menus import Menu, Opcion
 from .taller_restaurar import chatarras_hoy, precio_chatarra, precio_restaurado, menu_restaurar, vender_restaurado, quedar_restaurado  # noqa: F401
@@ -1507,8 +1507,8 @@ def _coste_reparar(p, v):
 
 
 def opciones_vehiculo(p, l, v):
-    """Lo que añade tu taller al menú cuando vienes con un vehículo: repararlo tú, montarle tú una mejora y, de noche, el
-    desguace clandestino."""
+    """Lo que añade tu taller al menú cuando vienes con un vehículo: repararlo tú, pasarle tú la revisión, montarle tú una
+    mejora y, de noche, el desguace clandestino."""
     if not T.activo(p) or not T.es_mio(p, l) or v is None:
         return []
     ops = []
@@ -1519,8 +1519,13 @@ def opciones_vehiculo(p, l, v):
         coste = int(_coste_reparar(p, v) * AJ("propio_piezas_pct") / 100.0)
         ops.append(Opcion(tr("Repararlo tú mismo en tu taller: {euros} de piezas").format(euros=euros(coste)), lambda: reparar_tu_vehiculo(p, l, v, coste), callado=True,
                           ayuda=tr("Lo pones a punto tú, paso a paso: solo pagas las piezas, mucho menos que en un taller ajeno.")))
+    if p.averias_activas() and not v.modelo.get("vuela"):           # la de los talleres del mapa (menus_lugar), hecha por ti
+        coste_rev = int(R.aj("precio_revision") * AJ("propio_piezas_pct") / 100.0)
+        ops.append(Opcion(tr("Pasar tú la revisión: {euros} de piezas. Lleva {km} kilómetros").format(euros=euros(coste_rev), km=int(getattr(v, "km", 0)))
+                          + (tr(". Le toca") if getattr(v, "revision_debida", False) else ""), lambda: revision_tu_vehiculo(p, l, v, coste_rev), callado=True,
+                          ayuda=tr("Aceite, frenos y ruedas, paso a paso: solo pagas las piezas. Arregla también un pinchazo y el motor que hace ruidos raros o falla.")))
     if not v.tag and not v.modelo.get("vuela"):
-        ops.append(Opcion(tr("Montar tú una mejora: nitro, turbo, escape, ruedas antibalas o doble fondo"), lambda: menu_montar_mejora(p, l, v),
+        ops.append(Opcion(tr("Montar tú una mejora: las mismas que en cualquier taller"), lambda: menu_montar_mejora(p, l, v),
                           ayuda=tr("Las mejoras del taller de tuneo, montadas por ti: pagas solo las piezas.")))
     if p.tal_es_noche() and not v.tag and not p.es_mio(v) and not getattr(v, "alquilado", False):
         ops += opciones_clandestino(p, l, v)
@@ -1539,6 +1544,21 @@ def reparar_tu_vehiculo(p, l, v, coste):
                 v.pinchada = v.reventada = False
             p.tal_practicar(AJ("practica_buena") / 2)
             return tr("{coche} queda como nuevo, reparado por ti.").format(coche=v.nombre)
+        return tr("Lo dejas a medias. Las piezas ya las habías pagado.")
+    return trabajo_suelto(p, l, a, fin, coche=v.nombre.lower())
+
+
+def revision_tu_vehiculo(p, l, v, coste):
+    """La revisión de los talleres (realismo.pasar_revision), pasada por ti en tu taller: el trabajo «revision_propia»."""
+    a = T.averia("revision_propia") or T.averia("puesta_punto") or T.AVERIAS[0]
+    if not p.pagar_sin_fiar(coste):
+        return None
+
+    def fin(t):
+        if t.hechos:
+            p.pasar_revision(v)
+            p.tal_practicar(AJ("practica_buena") / 2)
+            return tr("Revisión pasada por ti: aceite, frenos y ruedas. {coche} queda como debe.").format(coche=v.nombre)
         return tr("Lo dejas a medias. Las piezas ya las habías pagado.")
     return trabajo_suelto(p, l, a, fin, coche=v.nombre.lower())
 

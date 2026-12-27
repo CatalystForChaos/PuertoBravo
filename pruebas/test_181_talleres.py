@@ -644,3 +644,27 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_con_su_grupo():
     for h in T.HERRAMIENTAS:
         assert h["sonido"] in S, h["id"]
     assert {"radio_taller", "taller_ambiente"} <= sintesis.BUCLES
+
+
+def test_en_tu_taller_pasas_tu_la_revision_de_tu_vehiculo(robot):
+    """Neumáticos Hierro y los talleres que llevas tú no ofrecían «Pasar la revisión»: solo los talleres del mapa."""
+    from juego import realismo as R
+    p = _partida(robot, averias=True)
+    l, v = _coche_en_mi_taller(robot, p)
+    v.km, v.revision_debida, v.motor_roto = 80.0, True, True
+    ops = [o for o in MT.opciones_vehiculo(p, l, v) if str(o.texto).startswith("Pasar tú la revisión")]
+    coste = int(R.aj("precio_revision") * T.AJ("propio_piezas_pct") / 100.0)
+    assert ops and f"{coste} euros de piezas" in ops[0].texto.replace("\xa0", " ") and "Le toca" in ops[0].texto
+    dinero = p.j.dinero
+    ops[0].accion()
+    assert p.j.dinero == dinero - coste
+    a = _montar_lo_abierto(robot)
+    assert a["id"] == "revision_propia"
+    assert not v.revision_debida and not getattr(v, "motor_roto", False) and v.km_revision == 80.0
+
+
+def test_sin_averias_no_hay_revision_que_pasar(robot):
+    p = _partida(robot, averias=False)
+    l, v = _coche_en_mi_taller(robot, p)
+    assert not any(str(o.texto).startswith("Pasar tú la revisión") for o in MT.opciones_vehiculo(p, l, v))
+    assert any(str(o.texto).startswith("Montar tú una mejora: las mismas que en cualquier taller") for o in MT.opciones_vehiculo(p, l, v))
