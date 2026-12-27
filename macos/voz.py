@@ -203,9 +203,11 @@ def clase():
 
 @envuelve("juego.voz", "Voz.paso")
 def paso(original, self):
-    """Con VoiceOver encendido o apagado a media partida, habla quien toca, salvo si se ha elegido siempre la voz del sistema."""
+    """Con VoiceOver encendido o apagado a media partida, habla quien toca, salvo si se ha elegido siempre la voz del sistema. Un
+    lector que no es de aquí, como los de mentira de las pruebas del original, se queda."""
     ahora = time.monotonic()
-    if not self.muda and ahora - getattr(self, "_mirado_voiceover", -1e9) > MIRAR_CADA:
+    nuestra = isinstance(self.salida, (VoiceOver, VozSistema, type(None)))
+    if nuestra and not self.muda and ahora - getattr(self, "_mirado_voiceover", -1e9) > MIRAR_CADA:
         self._mirado_voiceover = ahora
         cfg = getattr(self, "cfg", None)
         activo = voiceover_activo()

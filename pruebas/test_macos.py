@@ -225,6 +225,17 @@ def test_al_encender_o_apagar_voiceover_cambia_quien_habla(monkeypatch):
     assert v.sapi                                                # quien ha elegido siempre la voz del sistema se queda con ella
 
 
+@pytest.mark.parametrize("encendido", [True, False])
+def test_un_lector_que_no_es_del_port_se_queda(encendido, monkeypatch):
+    """Como los de mentira de las pruebas del original, que no pueden salir de otra manera en un Mac con VoiceOver apagado."""
+    monkeypatch.setattr(voz, "voiceover_activo", lambda: encendido)
+    v = Voz(muda=True)
+    v.muda, v.salida = False, types.SimpleNamespace()
+    ajeno = v.salida
+    v.paso()
+    assert v.salida is ajeno and not v.sapi
+
+
 def test_los_subtitulos_van_al_braille_y_lo_anunciado_no_se_repite(monkeypatch):
     mostrado = []
     monkeypatch.setattr(voz, "mostrar", mostrado.append)
