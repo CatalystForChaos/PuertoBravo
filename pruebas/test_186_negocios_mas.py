@@ -1,9 +1,12 @@
 """Issue 135 (1.8.6): los negocios nuevos, cada uno con lo suyo, y las tragaperras distintas en cada sitio."""
 import random
 
+import pytest
+
 from juego import config, menus_lugar, mundo as M, negocios_mas as NM, tragaperras as TG
 from juego.licitaciones import cobrar_multa
 from juego.enlinea import huella_datos
+from pruebas.ayudas.menus import cambiar_opcion
 from pruebas.test_180_locales import _empezar
 
 NUEVOS = ("pb_lavado", "pb_taxis", "pb_gruas", "pb_cine", "pb_golf", "pb_restaurante", "pb_recreativo", "pb_marina", "pb_helados", "pb_emisora",
@@ -369,3 +372,77 @@ def test_en_un_negocio_precintado_no_se_hace_nada(robot):
     for _ in range(40):
         p.sis.negocios_mas._al_dia(p.dia)
     assert (p.j.dinero, p.j.banco, e["produce"]) != antes
+
+
+# ====================================================================== la publicidad de tus negocios en tu emisora
+def _emisora_y_bar(robot):
+    p, em = _mio(robot, "pb_emisora")
+    bar = p.lug("bar_puerto")
+    p.j.propiedades.append(bar.id)
+    return p, em, bar
+
+
+def _txt(o):
+    return o.texto() if callable(o.texto) else str(o.texto)
+
+
+def _anunciar_desde_el_menu(robot, p, em, l):
+    nm = p.sis.negocios_mas
+    op = next(o for o in nm.opciones_negocio(em, lambda: None) if _txt(o).startswith("Anunciar tus negocios en la radio"))
+    op.accion()
+    m = robot.app.pila[-1]
+    o = next(x for x in m.opciones if _txt(x).startswith(l.nombre + ":"))
+    o.accion()
+    robot.app.cerrar(m)
+
+
+def test_tu_emisora_anuncia_tus_otros_negocios_y_dan_algo_mas(robot):
+    p, em, bar = _emisora_y_bar(robot)
+    nm = p.sis.negocios_mas
+    assert nm.factor(bar) == 1.0
+    dinero, rep = p.j.dinero, p.hon_emp(bar)["rep"]
+    _anunciar_desde_el_menu(robot, p, em, bar)
+    assert p.j.dinero == dinero - NM.AJ.entero("anuncio_precio") and "cuña" in robot.dicho()
+    assert nm.anunciado(bar) is em and abs(nm.factor(bar) - (1 + NM.AJ("anuncio_ingreso_pct") / 100.0)) < 1e-9
+    dia, noches = p.dia, 0
+    for d in range(1, NM.AJ.entero("anuncio_dias") + 3):
+        p.dia = dia + d                                             # como en Partida.dia_nuevo: primero se cobra y luego llega el aviso del día
+        noches += nm.factor(bar) > 1.0
+        nm._al_dia_publicidad(p.dia)
+    assert noches == NM.AJ.entero("anuncio_dias")                   # paga todas las noches que dice
+    assert p.hon_emp(bar)["rep"] == min(100.0, rep + noches * NM.AJ("anuncio_rep_dia"))
+    assert nm.anunciado(bar) is None and nm.factor(bar) == 1.0 and "Se acaba la campaña" in robot.dicho()
+
+
+def test_la_emisora_tiene_un_tope_de_campanas_y_si_la_vendes_se_cortan(robot):
+    p, em, bar = _emisora_y_bar(robot)
+    nm = p.sis.negocios_mas
+    otros = [x for x in p.lugares.values() if x.tipo == "negocio" and x.id not in (em.id, bar.id)][:NM.AJ.entero("anuncio_max")]
+    casa = next(x for x in p.lugares.values() if x.tipo == "casa")
+    p.j.propiedades.append(casa.id)                                 # una casa tuya no es un negocio: no se anuncia
+    m = nm.menu_anunciar(em)
+    assert not any(_txt(o).startswith(casa.nombre + ":") for o in m.opciones) and any(_txt(o).startswith(bar.nombre + ":") for o in m.opciones)
+    robot.app.cerrar(m)
+    for x in otros:
+        p.j.propiedades.append(x.id)
+        nm.anunciar(em, x)
+    nm.anunciar(em, bar)
+    assert nm.anunciado(bar) is None and "No cabe más publicidad" in robot.dicho()
+    p.j.propiedades.remove(em.id)                                   # vendes la emisora
+    assert all(nm.anunciado(x) is None and nm.factor(x) == 1.0 for x in otros)
+    p.dia += 1
+    nm._al_dia_publicidad(p.dia)
+    p.j.propiedades.append(em.id)                                   # la vuelves a comprar: aquellas campañas no vuelven
+    assert all(nm.anunciado(x) is None for x in otros)
+
+
+def test_la_publicidad_se_quita_y_se_pone_fuerte_en_opciones(robot):
+    p, em, bar = _emisora_y_bar(robot)
+    nm = p.sis.negocios_mas
+    _anunciar_desde_el_menu(robot, p, em, bar)
+    normal = nm.factor(bar) - 1
+    cambiar_opcion(robot, "anuncio_radio", deshacer=False)
+    assert p.cfg["anuncio_radio"] == "fuerte" and nm.factor(bar) - 1 == pytest.approx(2 * normal)
+    cambiar_opcion(robot, "anuncio_radio", deshacer=False)
+    assert p.cfg["anuncio_radio"] == "no"
+    assert nm.factor(bar) == 1.0 and not any("Anunciar tus negocios" in _txt(o) for o in nm.opciones_negocio(em, lambda: None))

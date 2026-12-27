@@ -2621,6 +2621,11 @@
       "grua_denuncia_pct": 20,
       "grua_denuncia_multa": 1500,
       "grua_sospecha": 4,
+      "anuncio_dias": 7,
+      "anuncio_precio": 50,
+      "anuncio_ingreso_pct": 5,
+      "anuncio_rep_dia": 1,
+      "anuncio_max": 3,
       "frases_redada": [
         "La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}."
       ],
@@ -2644,6 +2649,12 @@
       ],
       "frases_grua_denuncia": [
         "El dueño del {coche} ha denunciado que se lo robaron, y la policía ha encontrado los restos en {local}: multa de {euros}."
+      ],
+      "frases_anuncio_radio": [
+        "Grabas la cuña de {negocio} en {emisora}: sonará {dias} días. Más gente lo conoce y se nota en la caja."
+      ],
+      "frases_anuncio_fin": [
+        "Se acaba la campaña de {negocio} en {emisora}."
       ]
     }
   ],
@@ -3037,6 +3048,7 @@
     {
       "id": "emisora",
       "nombre": "Emisora de radio",
+      "anuncia": true,
       "desc": "Tu propia emisora: oyentes, anunciantes y el poder de hablar de quien quieras.",
       "servicios": [
         {
