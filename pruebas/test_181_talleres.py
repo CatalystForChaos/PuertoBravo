@@ -644,3 +644,30 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_con_su_grupo():
     for h in T.HERRAMIENTAS:
         assert h["sonido"] in S, h["id"]
     assert {"radio_taller", "taller_ambiente"} <= sintesis.BUCLES
+
+
+def test_en_tu_taller_recargas_tu_el_nitro(robot):
+    """Las mejoras ya se montaban en tu taller, pero el nitro gastado solo se recargaba en un taller ajeno."""
+    from juego import sistemas, tuneo
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    MT.menu_montar_mejora(p, l, v)
+    assert not any(_txt_op(o).startswith("Recargar tú el nitro") for o in robot.app.pila[-1].opciones)       # sin nitro, nada que recargar
+    robot.app.cerrar(robot.app.pila[-1])
+    sistemas.poner(v, {"nitro": 2, "nitro_usado": 3})
+    total = tuneo.cargas_totales(v)
+    assert tuneo.cargas(v) == total - 3
+    m = MT.menu_montar_mejora(p, l, v)
+    textos = [_txt_op(o) for o in m.opciones]
+    i = next(k for k, t in enumerate(textos) if t.startswith("Recargar tú el nitro"))
+    assert textos[i - 1].startswith("Nitro") and f"{total - 3} de {total} cargas" in textos[i]
+    dinero = p.j.dinero
+    m.opciones[i].accion()
+    precio = int(tuneo.AJ.entero("nitro_recarga") * T.AJ("mejora_piezas_pct") / 100.0)
+    assert tuneo.cargas(v) == total and p.j.dinero == dinero - 3 * precio and "Nitro recargado" in robot.dicho()
+    m.opciones[i].accion()
+    assert p.j.dinero == dinero - 3 * precio and "lleno" in robot.dicho()
+
+
+def _txt_op(o):
+    return o.texto() if callable(o.texto) else str(o.texto)
