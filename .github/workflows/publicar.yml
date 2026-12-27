@@ -1,5 +1,5 @@
 # Publica la aplicación del Mac: con cada cambio nuestro en la rama macos y, desde sincronizar.yml, con cada versión nueva del
-# original. Si esa versión (macos/original.json) ya está publicada, solo pasa las pruebas.
+# original. Si esa versión (macos/original.json) ya está publicada, solo pasa las pruebas. Nunca se publica un commit sin probar.
 #
 # Quien construye ejecuta código del original y no puede escribir ni tiene la clave. Quien firma y publica solo ejecuta
 # macos/publicar.py, y en su equipo solo está la carpeta macos/, donde macos/sincronizar.py no deja entrar nada del original: un
@@ -13,10 +13,10 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
-      probado:
-        description: Las pruebas ya se han pasado con este mismo código
-        type: boolean
-        default: false
+      pruebas:
+        description: «hechas» si se acaban de pasar con este mismo código; «si_falta» para pasarlas solo si hay algo que publicar
+        type: string
+        default: siempre
     secrets:
       CLAVE_DE_FIRMA:
         description: La del entorno «publicar». GitHub pide que quien llama la pase, aunque solo exista en el entorno
@@ -59,10 +59,12 @@ jobs:
 
   probar:
     needs: mirar
-    if: ${{ !inputs.probado }}
+    if: ${{ inputs.pruebas != 'hechas' && (inputs.pruebas != 'si_falta' || needs.mirar.outputs.version != '') }}
     uses: ./.github/workflows/mac.yml
     permissions:
       contents: read
+    with:
+      commit: ${{ needs.mirar.outputs.commit }}
 
   construir:
     needs: [mirar, probar]
@@ -139,24 +141,39 @@ jobs:
     if: ${{ always() && github.repository != 'hxebolax/PuertoBravo' }}
     runs-on: ubuntu-latest
     permissions:
+      actions: write
+      checks: read
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       TITULO: Mac-App konnte nicht veröffentlicht werden
-      # GitHub cancela un trabajo si en un cuarto de hora no encuentra un Mac libre: eso también es no haber publicado.
-      MAL: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+      MAL: ${{ contains(needs.*.result, 'failure') }}
       PUBLICADA: ${{ needs.publicar.result == 'success' }}
       VERSION: ${{ needs.mirar.outputs.version }}
     steps:
+      # GitHub no tiene bastantes Mac y cancela, sin haberlo empezado, el trabajo que en un cuarto de hora no consigue uno:
+      # https://github.com/orgs/community/discussions/211885. No es un fallo nuestro: se lanza otra vez el mismo flujo, el de aquí o
+      # el que haya llamado a este, y solo se cuenta si pasa doce veces seguidas.
       - run: |
           numero="$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')"
-          texto="Version ${VERSION:-unbekannt} ist nicht erschienen. Wer schon spielt, behält die bisherige. Welcher Schritt gescheitert ist, steht hier: $ENLACE"
-          if [ "$MAL" = true ] && [ -n "$numero" ]; then
-              gh issue edit "$numero" --body "$texto"
-          elif [ "$MAL" = true ]; then
-              gh issue create --title "$TITULO" --body "$texto"
+          sin_mac="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "cancelled") | .id' |
+              while read -r trabajo; do gh api "repos/$GH_REPO/check-runs/$trabajo/annotations" --jq '.[].message'; done | grep -c 'not acquired by Runner' || true)"
+          flujo="$(basename "${GITHUB_WORKFLOW_REF%%@*}")"
+          texto=
+          if [ "$MAL" = true ]; then
+              texto="Version ${VERSION:-unbekannt} ist nicht erschienen. Wer schon spielt, behält die bisherige. Welcher Schritt gescheitert ist, steht hier: $ENLACE"
+          elif [ "$sin_mac" -gt 0 ] && [ "$(gh run list --workflow "$flujo" --status completed --limit 11 --json conclusion --jq 'length == 11 and all(.[]; .conclusion != "success")')" = true ]; then
+              texto="GitHub hatte zwölfmal hintereinander keinen freien Mac. Am Port liegt das nicht. Zum nächsten Termin geht es von selbst weiter. $ENLACE"
+          elif [ "$sin_mac" -gt 0 ]; then
+              echo "Kein freier Mac. $flujo startet noch einmal."
+              gh workflow run "$flujo" --ref "$GITHUB_REF_NAME"
           elif [ "$PUBLICADA" = true ] && [ -n "$numero" ]; then
               gh issue close "$numero" --comment "Erledigt: Version $VERSION ist veröffentlicht. $ENLACE"
+          fi
+          if [ -n "$texto" ] && [ -n "$numero" ]; then
+              gh issue edit "$numero" --body "$texto"
+          elif [ -n "$texto" ]; then
+              gh issue create --title "$TITULO" --body "$texto"
           fi

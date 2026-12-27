@@ -7,6 +7,10 @@ on:
     branches: [macos]
   workflow_call:
     inputs:
+      commit:
+        description: Commit nuestro que se prueba. Sin él, el que ha lanzado el flujo
+        type: string
+        default: ""
       original:
         description: Commit del juego original que se une antes de probar
         type: string
@@ -26,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.commit }}
           fetch-depth: ${{ inputs.original && '0' || '1' }}
           filter: ${{ inputs.original && 'blob:none' || '' }}
           persist-credentials: false

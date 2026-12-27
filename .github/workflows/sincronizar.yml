@@ -42,13 +42,16 @@ jobs:
     with:
       original: ${{ needs.mirar.outputs.commit }}
 
+  # Sin un Mac libre, «probar» no acaba ni bien ni mal: entonces no se une ni se avisa, y publicar.yml vuelve a lanzar este flujo.
   unir:
     needs: [mirar, probar]
-    if: always() && needs.mirar.outputs.commit != ''
+    if: always() && needs.mirar.outputs.commit != '' && contains(fromJSON('["success", "failure"]'), needs.probar.result)
     runs-on: ubuntu-latest
     permissions:
       contents: write
       issues: write
+    outputs:
+      subido: ${{ steps.unir.outputs.subido }}
     env:
       ORIGINAL: ${{ needs.mirar.outputs.commit }}
       PROBADO: ${{ needs.probar.result }}
@@ -107,9 +110,11 @@ jobs:
     if: ${{ !cancelled() && needs.mirar.result == 'success' }}
     uses: ./.github/workflows/publicar.yml
     permissions:
+      actions: write
+      checks: read
       contents: write
       issues: write
     with:
-      probado: true
+      pruebas: ${{ needs.unir.outputs.subido == 'si' && 'hechas' || 'si_falta' }}
     secrets:
       CLAVE_DE_FIRMA: ${{ secrets.CLAVE_DE_FIRMA }}
