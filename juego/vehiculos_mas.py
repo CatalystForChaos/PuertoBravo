@@ -156,6 +156,9 @@ class VehiculosMas(Subsistema):
     def _al_tiempo(self, minutos, dt=0.0, azar=_AZAR):
         p, j = self.p, self.j
         v = j.veh
+        g = getattr(p, "gps", None)
+        if g:                                                    # al llegar, el GPS quita el destino: se recuerda para aparcar en su acera
+            self._dest_reciente = (tuple(g["dest"]), g.get("nombre"), g.get("mapa"))
         if not dt or v is None or getattr(p, "en_servidor", False):
             self._xy = None
             return
@@ -212,8 +215,9 @@ class VehiculosMas(Subsistema):
 
     def aparcar(self):
         """Mayúsculas F al volante (partida.py): deja el vehículo pegado al bordillo. Con un destino en el GPS a menos de
-        aparcar_metros, en la acera de ese sitio, delante de él; si no, en el bordillo más cercano. Si el hueco está
-        ocupado, el siguiente libre a lo largo de la calle. Sigues dentro."""
+        aparcar_metros, en la acera de ese sitio, delante de él (también si el GPS ya lo ha quitado al llegar: el último
+        destino se recuerda); si no, en el bordillo más cercano. Si el hueco está ocupado, el siguiente libre a lo largo de
+        la calle. Sigues dentro."""
         p, v = self.p, self.j.veh
         if v is None:
             return False
@@ -225,9 +229,10 @@ class VehiculosMas(Subsistema):
             p.app.son("error")
             return p.decir(AJ.frase("frases_aparcar_rapido"), True) or True
         g, lugar = p.gps, None
-        if g and g.get("mapa") == m.id and math.hypot(g["dest"][0] - v.x, g["dest"][1] - v.y) <= AJ("aparcar_metros"):
-            x, y, d = m.plaza_en(*g["dest"])
-            lugar = g.get("nombre")
+        dest = (tuple(g["dest"]), g.get("nombre"), g.get("mapa")) if g else getattr(self, "_dest_reciente", None)
+        if dest and dest[2] == m.id and math.hypot(dest[0][0] - v.x, dest[0][1] - v.y) <= AJ("aparcar_metros"):
+            x, y, d = m.plaza_en(*dest[0])
+            lugar = dest[1]
         else:
             x, y, d = m.plaza_en(v.x, v.y)
         hueco = self._hueco(x, y, d)

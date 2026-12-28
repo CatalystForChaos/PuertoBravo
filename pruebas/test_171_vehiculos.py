@@ -706,3 +706,17 @@ def test_si_la_plaza_esta_ocupada_aparca_en_el_siguiente_hueco(robot):
     robot.tecla(pygame.K_f, pygame.KMOD_LSHIFT)
     robot.frames(1)
     assert v.dist(otro.x, otro.y) >= 4.0 and p.j.veh is v and "Aparcas pegado a la acera" in robot.dicho()
+
+
+def test_al_llegar_el_gps_quita_el_destino_y_aun_asi_aparca_en_su_acera(robot):
+    """Al llegar, el GPS dice «Has llegado» y quita el destino: Mayúsculas F tiene que seguir sabiendo adónde ibas."""
+    p = robot.nueva_partida()
+    l = p.lug("nave")
+    v = _al_volante_en_mitad_de_la_calle(robot, p, l)
+    p.gps_a_lugar(l, callar=True)
+    robot.frames(2)
+    p.gps = None                                                   # como al llegar
+    robot.tecla(pygame.K_f, pygame.KMOD_LSHIFT)
+    robot.frames(1)
+    x, y, d = p.mundo.plaza_junto_a(l)
+    assert math.hypot(v.x - x, v.y - y) < 1.0 and f"Aparcas pegado a la acera de {l.nombre}" in robot.dicho()
