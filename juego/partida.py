@@ -1203,7 +1203,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             if mayus and self.en_servidor and not self.j.veh:    # en un servidor: sacar a otro jugador de su vehículo
                 if not self.sv_asaltar_cerca():
                     self.decir(tr("No hay ningún jugador al volante a tu lado."), True)
-            else:
+            elif not (mayus and self.j.veh and self.sis.vehiculos_mas.aparcar()):     # Mayúsculas F al volante: aparcar (vehiculos_mas.py)
                 self.entrar_salir()
         elif k in (pygame.K_RETURN, pygame.K_KP_ENTER):
             self.interactuar()

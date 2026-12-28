@@ -14163,6 +14163,15 @@
 "Aparcar aquí es una lotería. Y nunca toca.": [
 "juego/respuestas_datos1.py"
 ],
+"Aparcar pegado a la acera": [
+"juego/mando.py"
+],
+"Aparcas pegado a la acera de {lugar}.": [
+"juego/vehiculos_mas.py"
+],
+"Aparcas pegado a la acera.": [
+"juego/vehiculos_mas.py"
+],
 "Aparece": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -15090,6 +15099,9 @@
 ],
 "Aquí no hay a dónde llevar al cliente: lleva el taxi a la ciudad para trabajar.": [
 "juego/trabajos.py"
+],
+"Aquí no hay acera donde aparcar.": [
+"juego/vehiculos_mas.py"
 ],
 "Aquí no hay adónde llevarlo.": [
 "juego/poder.py"
@@ -132640,6 +132652,9 @@
 "Metros a una estación que hacen del borde un andén": [
 "editor/esquema_accesibilidad.py"
 ],
+"Metros al destino del GPS para aparcar en su acera con Mayúsculas F": [
+"editor/esquema_evolucion.py"
+],
 "Metros al este": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -133013,6 +133028,9 @@
 ],
 "Metros entre las dos casas. Con cero, se quejan aunque vivan lejos.": [
 "editor/esquema_inquilinos.py"
+],
+"Metros entre plaza y plaza al buscar un hueco libre": [
+"editor/esquema_evolucion.py"
 ],
 "Metros entre tu vehículo y el suyo para que el golpe sea una embestida tuya": [
 "editor/esquema_social_foro.py"
@@ -141324,6 +141342,9 @@
 ],
 "No hay ningún golpe grande en marcha.": [
 "servidor/golpes_grandes.py"
+],
+"No hay ningún hueco libre junto a la acera.": [
+"juego/vehiculos_mas.py"
 ],
 "No hay ningún inspector al que sobornar.": [
 "juego/campo_crimen.py"
@@ -150242,6 +150263,9 @@
 "Para presentarte y para la prueba hay que ir allí.": [
 "juego/banda_ajena_menus.py"
 ],
+"Para primero: en marcha no se aparca.": [
+"juego/vehiculos_mas.py"
+],
 "Para que Los Vigías te escuchen, primero tienes que seguirles el ritmo.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -151321,6 +151345,9 @@
 ],
 "Parado": [
 "panel_servidor/motor.py"
+],
+"Parado o casi: con un destino del GPS cerca, en la acera de ese sitio, delante; si no, en el bordillo más cercano. Sigues dentro: bajas con la F.": [
+"juego/mando.py"
 ],
 "Parador de Monteferro": [
 "data/datos/mapas/monteferro.json",
@@ -219255,6 +219282,9 @@
 "Velocidad máxima en la tierra": [
 "editor/esquema_carretera.py"
 ],
+"Velocidad máxima para aparcar, en metros por segundo": [
+"editor/esquema_evolucion.py"
+],
 "Velocidad máxima para enganchar": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -227314,6 +227344,9 @@
 ],
 "aparcado a tu lado": [
 "juego/misvehiculos.py"
+],
+"aparcar pegado a la acera, en la del destino del GPS si está cerca": [
+"juego/mando.py"
 ],
 "aparte, sin alargar lo demás": [
 "juego/aspecto_vehiculos.py"
