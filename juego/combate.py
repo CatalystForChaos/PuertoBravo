@@ -722,7 +722,7 @@ class Combate:
             for u in (0.75, 0.5, 0.25):
                 if antes > u >= ahora > 0:
                     self.decir(tr('{nombre} al {int} por ciento.').format(nombre=(v.nombre), int=(int(u * 100))), canal="combate", prioridad="secundario")
-        if v.salud <= 0:
+        if v.salud <= 0 and not self.mt_chatarra(v):            # una bici no arde: queda hecha chatarra (motos.py)
             v.salud = 0
             v.ardiendo = 0.4 if v.tag == "objetivo" else 7.0 if v is self.j.veh else 4.5
             v.fuego = self.son("fuego", bucle=True, xy=(v.x, v.y), ref=8, maxd=90)

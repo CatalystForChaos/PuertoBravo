@@ -16,6 +16,7 @@ _G_OPC = tr("Según la opción")
 _G_RES = tr("La respiración")
 _G_CAI = tr("La caída")
 _G_CAS = tr("El casco")
+_G_CHO = tr("Los choques con otros vehículos")
 _G_PUE = tr("Las puertas")
 
 # clave: (etiqueta, grupo, ayuda, mínimo, máximo)
@@ -57,17 +58,32 @@ _NUM_CAIDA = {
     "realista_lesion": (tr("Lesiones con las caídas realistas"), _G_OPC, tr("Multiplica la probabilidad de lesionarte."), 0.1, 10),
     "casco_pct": (tr("Daño que quita el casco, por ciento"), _G_CAS, "", 0, 100),
     "casco_lesion_pct": (tr("Lesiones que evita el casco, por ciento"), _G_CAS, "", 0, 100),
+    "peso_min": (tr("Lo menos que se lleva del golpe el vehículo que pesa más"), _G_CHO,
+                 tr("Al chocar, el golpe se reparte según la masa de cada clase: 1 si pesan igual. Un camión contra un coche se lleva esto."), 0, 1),
+    "peso_max": (tr("Lo más que se lleva del golpe el vehículo que pesa menos"), _G_CHO, tr("Un coche contra un camión se lleva esto; 1 es como si pesaran igual."), 1, 5),
+    "otros_vel": (tr("Velocidad desde la que tiras a quien va en moto o en bici"), _G_CHO, tr("En metros por segundo, al darle con tu vehículo."), 0.5, 100),
+    "otros_dano_base": (tr("Daño a quien tiras de la moto"), _G_CHO, tr("Lo que le quita siempre; es un atropello."), 0, 200),
+    "otros_dano_ms": (tr("Daño de más a quien tiras, por cada metro por segundo"), _G_CHO, "", 0, 50),
+    "denuncia_pct": (tr("Probabilidad de que te denuncie quien tiras, por ciento"), _G_CHO, tr("Si sobrevive: la denuncia llega a la policía al rato, aunque nadie lo haya visto."), 0, 100),
+    "suave_dano": (tr("Daño a ti y a tu vehículo con los choques suaves"), _G_OPC, tr("Opciones, Choques entre vehículos: suave. 1 es el normal."), 0, 1),
+    "tranvia_dano": (tr("Cuántas veces el golpe se lleva tu vehículo contra el tranvía"), _G_CHO, tr("Solo con los choques realistas; con los demás, como mucho 16 de daño."), 0, 20),
+    "tren_dano": (tr("Vida que quita el tren por cada vez que pesa más que tu vehículo"), _G_CHO,
+                  tr("Solo con los choques realistas. En partes de su vida: con 0,075, a un camión, que pesa diez veces menos, le quita tres cuartos."), 0, 1),
+    "tren_dano_max": (tr("Lo más que quita el tren, en vidas de tu vehículo"), _G_CHO, tr("Más de 1 lo destroza aunque lleve blindaje."), 0, 5),
+    "tren_cuerpo": (tr("Daño que te hace el tren dentro de tu vehículo"), _G_CHO, tr("Lo más; en un camión, algo menos. En moto o en bici te arrolla como a pie."), 0, 200),
 }
 _FRASES_CAIDA = {
     "frases_caida": (tr("Te caes"), "{vehiculo} o {Vehiculo}"), "frases_casco": (tr("Con casco"), ""), "frases_sin_casco": (tr("Sin casco"), ""),
     "frases_tumbada": (tr("El vehículo queda en el suelo"), "{vehiculo} o {Vehiculo}"), "frases_levantar": (tr("Lo levantas"), "{vehiculo}"),
     "frases_ponerse_casco": (tr("Te pones el casco"), ""), "frases_aviso_casco": (tr("Vas sin casco"), ""),
+    "frases_tiras": (tr("Tiras a alguien de la moto"), "{vehiculo}, {quien} y {o}"), "frases_chatarra": (tr("La bici queda en chatarra"), "{vehiculo}"),
 }
 _LISTAS_CAIDA = {
     "clases": (tr("Clases de masa que te tiran al suelo"), tr("Las de Clases de masa de los vehículos: moto y bici.")),
     "excluidos": (tr("Vehículos que no te tiran"), tr("Identificadores de vehículos, uno por línea: el buggy tiene jaula.")),
     "modelos_nuevos": (tr("Motos que solo salen por la calle con su opción"), tr("Identificadores, uno por línea: Opciones, Las motos nuevas también por la calle.")),
     "objeto_casco": (tr("Objeto que hace de casco"), tr("El identificador del objeto: casco_moto.")),
+    "sin_fuego": (tr("Clases de masa que no arden al destrozarse"), tr("Quedan hechas chatarra en vez de arder y explotar: la bici.")),
 }
 _NUM_PUERTAS = {
     "retraso_primero": (tr("Segundos hasta la primera puerta"), _G_PUE, tr("Después de la tuya."), 0, 10),
