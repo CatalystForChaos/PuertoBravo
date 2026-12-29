@@ -7,10 +7,10 @@ Proposed terms for the Arabic translation of Puerto Bravo. Modern Standard Arabi
 ## Criterios / Rules
 
 1. **Se escribe para oírlo.** Frases cortas, con lo importante al principio. Vocales breves (tashkil) solo donde una palabra se puede leer de dos maneras. / **Written to be heard.** Short sentences, the important word first. Short vowels only where a word could be read two ways.
-2. **Hombre y mujer.** En árabe cambian con el género de quien juega el imperativo y el presente («اضغط», «اضغطي»), también donde el español no lleva marca. Se usan formas que valen para los dos: el nombre de la acción en los menús («حفظ اللعبة»), el pasado y «لديك». Donde no se pueda, la marca de siempre: `[محبوس|محبوسة]`. / **Man and woman.** In Arabic the imperative and the present change with the player's gender, even where Spanish has no marker. The wording uses forms that work for both; where that is impossible, the usual `[masculine|feminine]` marker.
+2. **Hombre y mujer.** En árabe cambian con el género de quien juega el imperativo y el presente («اضغط», «اضغطي»), también donde el español no lleva marca. Cada texto tiene una sola redacción que vale para los dos, como en inglés: el nombre de la acción en los menús («حفظ اللعبة»), el pasado y «لديك». Así cada frase se graba una sola vez. La marca `[masculino|femenino]` queda solo para donde no haya otra salida. / **Man and woman.** In Arabic the imperative and the present change with the player's gender, even where Spanish has no marker. Each text has one wording that works for both, as in English, so each line is recorded once. The `[masculine|feminine]` marker is kept only for cases with no other way out.
 3. **Números.** El nombre contado cambia con la cantidad (una forma para el dos, otra del tres al diez, otra desde el once) y el juego tiene una sola frase para «{n} ...». Por eso el número va detrás de dos puntos («عدد الطلقات {v}»), salvo con unidades que no cambian al hablar, como «يورو». / **Numbers.** The counted noun changes with the amount and the game has one sentence for "{n} ...", so the number goes after its label, except with units that do not change in speech, such as the euro.
 4. **Nada pegado a un hueco.** Las preposiciones de una letra («ل», «ب») se escriben unidas a la palabra siguiente; delante de un hueco se usa una palabra suelta. / **Nothing attached to a gap.** One-letter prepositions join the next word; before a gap a separate word is used.
-5. **Nombres propios.** Los que significan algo se traducen (calles, bandas, apodos, locales); los demás se escriben con letras árabes. Las marcas y los archivos (GitHub, Mastodon, LICENSE) se quedan en letras latinas, salvo Windows, «ويندوز». **Dani** se queda en letras latinas porque el juego busca esa palabra para poner el nombre que se elige. / **Proper names.** Those that mean something are translated (streets, gangs, nicknames, businesses); the others are written in Arabic letters. Brands and file names stay in Latin letters, except Windows, «ويندوز». **Dani** stays in Latin letters because the game looks for that word to insert the chosen name.
+5. **Nombres propios.** Como en la versión inglesa: el nombre se queda como suena en español, escrito con letras árabes, y solo se traduce la palabra general (بار، صيدلية، شارع، جادة، حي). Si la versión inglesa traduce un nombre (el Abuelo, Museo del Mar), el árabe también. La Rusa se escribe junto, «لاروسا», porque «لا» suelto significa «no». Las marcas y los archivos (GitHub, Mastodon, LICENSE) se quedan en letras latinas, salvo Windows, «ويندوز». **Dani** se queda en letras latinas porque el juego busca esa palabra para poner el nombre que se elige. / **Proper names.** As in the English version: the name keeps its Spanish sound, written in Arabic letters, and only the general word is translated (bar, pharmacy, street, avenue, district). If the English version translates a name (the Old Man, Sea Museum), Arabic does too. La Rusa is written as one word, «لاروسا», because «لا» on its own means "no". Brands and file names stay in Latin letters, except Windows, «ويندوز». **Dani** stays in Latin letters because the game looks for that word to insert the chosen name.
 6. **Teclas.** Escritas como se pronuncian en árabe; las letras y F1 a F12, en letras latinas. / **Keys.** Written as they are pronounced in Arabic; letters and F1 to F12 stay in Latin letters.
 7. **Puntuación árabe**: «،», «؛», «؟». Cifras 0-9, como las escribe el juego. / Arabic punctuation; digits 0-9, as the game writes them.
 
@@ -223,22 +223,43 @@ Proposed terms for the Arabic translation of Puerto Bravo. Modern Standard Arabi
 | mando | gamepad | يد التحكم |
 | menú de acciones | actions menu | قائمة الإجراءات |
 
-## Nombres propios: cómo quedarían / Proper names: how they would look
+## Nombres propios / Proper names
 
 | Español | English | العربية |
 |---|---|---|
 | Puerto Bravo | Puerto Bravo | بويرتو برافو |
 | Monteferro | Monteferro | مونتيفيرو |
 | San Lucero | San Lucero | سان لوسيرو |
+| Villaseca | Villaseca | فياسيكا |
 | Cala Brava | Cala Brava | كالا برافا |
 | Isla Tortuga | Isla Tortuga | جزيرة تورتوغا |
+| Mar de Poniente | Mar de Poniente | بحر بونينتي |
+| El Puerto (barrio) | El Puerto | إل بويرتو |
+| La Colina (barrio) | La Colina | لا كولينا |
+| Las Torres (barrio) | Las Torres | لاس توريس |
+| Playa Dorada (barrio) | Playa Dorada | بلايا دورادا |
+| Polígono Hierro | Polígono Hierro | منطقة إييرو الصناعية |
+| Calle Mayor | Calle Mayor | شارع مايور |
+| Avenida del Faro | Avenida del Faro | جادة ديل فارو |
+| Bar La Gaviota | La Gaviota Bar | بار لا غافيوتا |
+| Farmacia Luna | Luna Pharmacy | صيدلية لونا |
+| Pizzería Vesubio | Vesubio Pizzeria | بيتزا فيسوبيو |
+| Gimnasio El Yunque | El Yunque Gym | نادي إل يونكي الرياضي |
+| Almacén Siete | Almacén Siete Gun Shop | مستودع سييتي |
+| Autos Platino | Autos Platino | معرض أوتوس بلاتينو |
+| Centella (coche) | Centella | سيارة سينتييا |
+| El Faro (periódico) | El Faro | جريدة إل فارو |
+| El Muelle (red social) | El Muelle | إل مويي |
+| Los Calaveras | Los Calaveras | لوس كالافيراس |
+| Los Tiburones | Los Tiburones | لوس تيبورونيس |
+| Los Lagartos | Los Lagartos | لوس لاغارتوس |
+| Los Barrenos | Los Barrenos | لوس بارينوس |
+| Los Cuervos | Los Cuervos | لوس كويرفوس |
+| Encarna | Encarna | إنكارنا |
+| El Chispas | El Chispas | إل تشيسباس |
+| La Rusa | La Rusa | لاروسا |
 | Belmonte | Belmonte | بيلمونتي |
+| Varela | Varela | فاريلا |
 | Lucía | Lucía | لوسيا |
-| El Puerto (barrio) | El Puerto | الميناء |
-| La Colina (barrio) | La Colina | التلة |
-| Avenida del Faro | Avenida del Faro | جادة المنارة |
-| Bar La Gaviota | La Gaviota Bar | بار النورس |
-| Los Calaveras | Los Calaveras | الجماجم |
-| Los Tiburones | Los Tiburones | القروش |
 | el Abuelo (apodo) | the Old Man | العجوز |
 | Dani | Dani | Dani |
