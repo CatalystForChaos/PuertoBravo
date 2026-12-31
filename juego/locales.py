@@ -137,7 +137,7 @@ def clase_de(p, l):
         if l.id in (c.get("lugares") or []):
             return c
     for c in clases(p):
-        if l.id not in (c.get("excepto") or []) and l.tipo in (c.get("tipos_lugar") or []):
+        if l.id not in (c.get("excepto") or []) and (l.get("como") or l.tipo) in (c.get("tipos_lugar") or []):      # «como»: una gasolinera construida
             return c
     return None
 

@@ -346,7 +346,7 @@ class Compra:
 
     def tipo_tienda(self, l):
         """La clase de tienda que es un lugar (qué pasillos tiene y cómo de cara es), o None si allí no se vende comida para casa."""
-        if l is None or l.tipo != "tienda":
+        if l is None or (l.tipo != "tienda" and l.get("como") != "tienda"):      # o una gasolinera construida (constructor.py)
             return None
         tipos = tipos_tienda(self)
         nombre = l.nombre.lower()

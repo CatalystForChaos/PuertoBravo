@@ -812,8 +812,7 @@ def _dict_lugar(p, par, pr):
         d["_plano"] = h.get("plano")                             # sus salas, para recorrerlo por dentro (sistemas.Local)
     else:
         d["garaje"] = garaje_de(h.get("plano") or {"plantas": []})
-    if ed.get("surtidor"):
-        d["surtidor"] = True
+    d.update({k: ed[k] for k in ("surtidor", "como", "surtido", "vende", "cajero") if ed.get(k)})      # una gasolinera: tienda con surtidor y stock
     return d
 
 
