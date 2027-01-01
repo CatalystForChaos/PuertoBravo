@@ -255,4 +255,3 @@ class EmpresaOficio(Subsistema):
         m = Menu(p.app, lambda: str((self.mias().get(ident) or {}).get("nombre", "")), ops)
         p.app.abrir(m)
         return m
-

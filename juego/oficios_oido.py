@@ -364,5 +364,3 @@ def opciones(si_no, lista_p, D_):
               tr("Con sí, que es lo de serie, con el título y experiencia puedes montar tu empresa de electricidad, de cerrajería o tu consulta veterinaria: encargos por la ciudad, gente a tu "
                  "cargo y un nombre que cuidar. Con no, no sale. Solo sin conexión."), depende=con),
     ]
-
-
