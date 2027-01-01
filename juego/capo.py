@@ -343,6 +343,7 @@ class Capo:
         if not partes and not portatil and not baul:
             return ""
         j.stats["robos_en_casa"] = j.stats.get("robos_en_casa", 0) + 1
+        self.sis.aviso_112.robado(self.nombre_lugar(self.lug(casa_id)))      # el 112 toma nota si llamas
         if not partes and portatil:
             return (AJ.frase("frases_robo_casa", casa=self.nombre_lugar(self.lug(casa_id)), que=tr("tu portátil")) + (" " + baul if baul else "")).strip()
         if not partes:

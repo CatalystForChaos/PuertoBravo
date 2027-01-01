@@ -1626,7 +1626,8 @@ ESQUEMAS = {
         c("rendicion_salud", tr("Tanto por ciento de salud con el que un sospechoso se rinde"), "entero", tr("Vale también para los objetivos de los contratos a los que solo hay que asustar."), minimo=1, maximo=95, defecto=45, grupo=tr("Avisos")),
         c("alto_prob", tr("De cada cien veces que das el alto, cuántas obedecen"), "entero", minimo=0, maximo=100, defecto=45, grupo=tr("Avisos")),
         c("alto_arma", tr("Y cuántas más si empuñas un arma de fuego"), "entero", minimo=0, maximo=100, defecto=20, grupo=tr("Avisos")),
-        c("pelea_alto_prob", tr("De cada cien peleas, cuántas se acaban con dar el alto"), "entero", minimo=0, maximo=100, defecto=60, grupo=tr("Avisos")),
+        c("pelea_alto_prob", tr("De cada cien peleas, cuántas se acaban con dar el alto"), "entero", minimo=0, maximo=100, defecto=60, grupo=tr("Avisos")), c("pelea_queda_entrega", tr("Si a uno de la pelea se lo llevan, de cada cien veces, cuántas se entrega el otro"), "entero", minimo=0, maximo=100, defecto=45, grupo=tr("Avisos")),
+        c("pelea_queda_huye", tr("Y cuántas echa a correr (el resto, te planta cara)"), "entero", minimo=0, maximo=100, defecto=35, grupo=tr("Avisos")),
         c("temerario_obedece", tr("De cada cien conductores temerarios, cuántos paran con la sirena"), "entero", minimo=0, maximo=100, defecto=70, grupo=tr("Tráfico")),
         c("temerario_segundos", tr("Segundos detrás de él con la sirena para que pare"), "entero", minimo=1, maximo=60, defecto=3, grupo=tr("Tráfico")),
         c("persecucion_salud", tr("Tanto por ciento de estado del vehículo con el que se rinde"), "entero", minimo=1, maximo=95, defecto=55, grupo=tr("Tráfico")),
@@ -1666,8 +1667,10 @@ ESQUEMAS = {
         c("frases_abatido", tr("Ha caído"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_escapa", tr("Se escapa"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_pelea_calma", tr("La pelea se acaba por las buenas"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
-        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
-        c("refuerzos_max", tr("Veces que se pueden pedir refuerzos en un aviso"), "entero", tr("Con la opción «De servicio, pedir refuerzos por la emisora»."), minimo=1, maximo=10, defecto=2, grupo=tr("Refuerzos")),
+        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_pelea_calma_uno", tr("La pelea se acaba por las buenas, cuando queda uno"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
+        c("frases_pelea_bronca_uno", tr("El que queda se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_pelea_separados", tr("Se llevan a uno y se acaba la pelea"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
+        c("refuerzos_max", tr("Veces que se pueden pedir refuerzos en un aviso"), "entero", tr("Con la opción «De servicio, pedir refuerzos por la emisora»."), minimo=1, maximo=10, defecto=2, grupo=tr("Refuerzos")), c("choque_leve_vel", tr("De servicio, a cuánto tiene que ir el golpe contra otra patrulla para que cuente como falta"), "real", tr("En metros por segundo: 8 son unos 29 kilómetros por hora. En una persecución, acudiendo con la sirena o llevando detenidos no cuenta nunca."), minimo=0, maximo=100, defecto=8, grupo=tr("Avisos")),
+        c("choque_aviso_cada", tr("Segundos entre una frase y otra de esos golpes que no cuentan"), "entero", minimo=0, maximo=3600, defecto=30, grupo=tr("Avisos")),
         c("refuerzos_llegada", tr("Segundos que tardan en llegar los refuerzos"), "entero", minimo=1, maximo=120, defecto=10, grupo=tr("Refuerzos")),
         c("refuerzos_agentes", tr("Agentes que se bajan de cada patrulla de refuerzo"), "entero", minimo=1, maximo=6, defecto=2, grupo=tr("Refuerzos")),
         c("refuerzos_vel", tr("Velocidad de los agentes de refuerzo, en metros por segundo"), "decimal", tr("Quien huye corre a unos 4,6."), minimo=1, maximo=15, defecto=6.2, grupo=tr("Refuerzos")),
@@ -1677,7 +1680,7 @@ ESQUEMAS = {
         c("frases_refuerzos_pedidos", tr("La central manda refuerzos"), "textos", tr("Una por línea, con {segundos}."), grupo=tr("Refuerzos")),
         c("frases_refuerzos_no", tr("Ya no quedan refuerzos para el aviso"), "textos", tr("Una por línea, con {n}, las veces que se pueden pedir."), grupo=tr("Refuerzos")),
         c("frases_refuerzos_llegan", tr("Llegan los refuerzos"), "textos", tr("Una por línea, con {n}, los agentes, y {situar}, dónde están."), grupo=tr("Refuerzos")),
-        c("frases_refuerzos_detienen", tr("Un agente de refuerzo detiene a un sospechoso"), "textos", tr("Una por línea, con {agente} y {nombre}."), grupo=tr("Refuerzos")),
+        c("frases_refuerzos_detienen", tr("Un agente de refuerzo detiene a un sospechoso"), "textos", tr("Una por línea, con {agente} y {nombre}."), grupo=tr("Refuerzos")), c("frases_choque_leve", tr("Un roce con otra patrulla que no cuenta"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_choque_urgente", tr("Un golpe con otra patrulla en plena urgencia"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("aturdido_rinde", tr("De cada cien sospechosos rociados o aturdidos, cuántos se rinden"), "entero", tr("De servicio, con el espray o la pistola aturdidora."), minimo=0, maximo=100, defecto=90, grupo=tr("Avisos")),
         c("frases_aturdido_rinde", tr("Un sospechoso aturdido se rinde"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Frases con sospechosos")),
         c("traslado_plazas", tr("Detenidos que caben en el asiento de atrás"), "entero", tr("Con la opción «De agente, los detenidos: los llevas tú»."), minimo=1, maximo=8, defecto=3, grupo=tr("Traslado de los detenidos")),
@@ -1945,6 +1948,8 @@ from . import esquema_proteccion  # noqa: E402  (los chalecos, los cascos y las 
 esquema_proteccion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_calle_cielo  # noqa: E402  (los avisos a medias, el helicóptero que dispara, el cielo, los nombres de los peatones y cruzarte con quien conoces)
 esquema_calle_cielo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_comisaria  # noqa: E402  (del coche patrulla a la celda y los turnos en el mostrador)
+esquema_comisaria.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)

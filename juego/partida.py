@@ -1454,7 +1454,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         elif k == pygame.K_h:
             self.son("grito", vol=0.5)
             self.sv_ruido("grito")
-            if self.dar_alto() or self.caza_alto():              # de servicio como policía, la H da el alto; y a quien buscas por una recompensa
+            if self.sis.calabozo.alto() or self.dar_alto() or self.caza_alto():              # de servicio como policía, la H da el alto; y a quien buscas por una recompensa
                 return
             for p in self.personas:
                 if p.tipo == "civil" and not p.muerto and p.dist(j.x, j.y) < 15:

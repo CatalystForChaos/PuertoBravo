@@ -168,9 +168,12 @@ class Motos:
             self.mt_casco_puesto = False
             self.son("casco_moto", vol=0.45, tono=0.85)          # te lo quitas
 
-    def mt_caida(self, v, imp):
+    def mt_caida(self, v, imp, vehiculo=False):
         """Un choque en tu vehículo a imp metros por segundo. Si es de los que tiran al suelo y vas rápido, sales despedid[o|a].
-        Devuelve True si te has caído (el daño al cuerpo ya está hecho)."""
+        vehiculo: el choque es contra otro vehículo, y con «Choques entre vehículos» en suave nadie se cae por eso (contra
+        una pared, sí). Devuelve True si te has caído (el daño al cuerpo ya está hecho)."""
+        if vehiculo and self.cfg["choques"] == "suave":
+            return False
         j = self.j
         nivel = self.cfg["caidas_moto"]
         f_dano = AJ(nivel + "_dano") if nivel in ("leve", "realista") else 1.0
@@ -305,7 +308,7 @@ class Motos:
             return False
         fg = self._golpe(v)
         self.danar_vehiculo(v, imp * 0.6 * AJ("tranvia_dano") * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
-        if v.muerto or self.mt_caida(v, imp):
+        if v.muerto or self.mt_caida(v, imp, vehiculo=True):
             return True
         mt, mv = float(vehiculos_calle.clase("tranvia")["masa"]), float(vehiculos_calle.clase_de(v.modelo)["masa"])
         pj = min(AJ("peso_max"), 2.0 * mt / max(1.0, mt + mv))

@@ -373,6 +373,8 @@ class Extras2:
             if ev.get("clase") in sucesos_entorno.CLASES:        # un animal extraviado o una llamada de auxilio (sucesos_entorno.py)
                 self.sis.sucesos_entorno.paso(ev, dt)
                 return
+            if self.sis.aviso_112.paso(ev):                      # lo ha resuelto la patrulla que mandó el 112 (aviso_112.py)
+                return
             malos = [p for p in ev.get("personas", []) if p.tipo == "enemigo"]
             if ev.get("clase", ev["tipo"]) in ("atraco", "banda") and malos and all(p.muerto or noqueo.fuera_de_combate(p) for p in malos):
                 self._fin_evento(self.sis.asaltos.al_ganar(s) or s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
@@ -382,6 +384,8 @@ class Extras2:
                     self.dar_objeto_de_suceso(ev["objeto"])
                 self._fin_evento()
             elif ev["t"] <= 0:
+                if malos:
+                    self.sis.aviso_112.acabado()                 # aún se puede dar parte
                 self._fin_evento(self.sis.asaltos.texto(s, s.get("pierdes") or tr("Ya no hay nada que hacer: el suceso ha terminado.")))
             return
         if self.mision or self.trabajo or self.guerra or j.estrellas or self.transicion or not self.cfg["sucesos"]:
@@ -449,7 +453,7 @@ class Extras2:
         self.evento = {"tipo": s.get("id", tipo), "clase": tipo, "t": float(s.get("duracion", 110)), "personas": personas, "premio": random.randint(lo, hi) * n, "suceso": s}
         if tipo == "atraco":
             self.son("grito", xy=(x, y), ref=10, maxd=120)
-        self.decir(aviso.replace("{situar}", self.situar(x, y, str(s.get("situar") or tr("Ocurre")))))
+        self.decir(aviso.replace("{situar}", self.situar(x, y, str(s.get("situar") or tr("Ocurre")))) + self.sis.aviso_112.pista())
 
     # ------------------------------------------------------ encargos repetibles
     def _empezar_repetible(self, m):

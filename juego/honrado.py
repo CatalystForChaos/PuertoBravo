@@ -385,9 +385,7 @@ class Honrado:
             return
         h["control_dia"] = self.dia
         if random.random() * 100 < AJ("control_prob") * self.hon_f():
-            self.reloj += AJ("control_minutos")
-            self.son("emisora", cat="interfaz", vol=0.5)
-            self.decir(AJ.frase("frases_control"))
+            self.sis.cara_tapada.control_rutina(AJ("control_minutos"), AJ.frase("frases_control"))      # con la cara tapada, antes te la piden
 
     # ------------------------------------------------------------------ antecedentes penales
     def hon_antecedentes(self):
