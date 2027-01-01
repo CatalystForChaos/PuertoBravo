@@ -954,6 +954,7 @@ def menu_miembro(p, f, al_cambiar=None):
            *__import__("juego.menus_banda", fromlist=["x"]).opciones_miembro(p, f, Opcion, hecho),
            *p.sis.arsenal.opciones_miembro(f, Opcion, hecho),        # su arma principal y su secundaria (arsenal_banda.py, 1.8.5)
            *p.sis.banda_viva.opciones_ficha(f, lambda t: (app.decir(t, True), mm.refrescar(False))),       # su historia, su familia... (issue 139)
+           *p.sis.pareja_dia.opciones_banda(f, lambda t: (app.decir(t, True), mm.refrescar(False))),       # si es tu pareja, lo vuestro
            *p.sis.banda_romance.opciones_ficha(f, lambda t: (app.decir(t, True), mm.refrescar(False))),
            *p.sis.banda_chofer.opciones_ficha(f, lambda t: t and app.decir(t, True)),
            Opcion(lambda: tr('Tarea: {tarea_txt}. Intro para cambiarla').format(tarea_txt=(p.tarea_txt(f))), lambda: menu_tarea(p, f, lambda: mm.refrescar(False)),

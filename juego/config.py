@@ -453,6 +453,11 @@ POR_DEFECTO = {
     "pareja_banda": "si",          # proponerle a tu pareja entrar en tu banda: si | sin_enfados | no (pareja_banda.py)
     "fin_cita": "elegir",          # al acabar una cita: elegir | avisar | no (fin_cita.py)
     "vida_en_casa": "normal",      # tu pareja y los hermanos en casa: normal | poca | mucha | no (vida_en_casa.py)
+    "pareja_dia": "normal",        # los mensajes de tu pareja según lo que habéis vivido hoy: normal | pocos | muchos | no (pareja_dia.py)
+    "pareja_charla": "completa",   # hablar de lo vuestro con tu pareja en el menú de la banda: completa | sencilla | no (pareja_dia.py)
+    "armas_casa": "segun_arma",    # entrar armado en casa: segun_arma | suave | estricta | no (armas_en_casa.py)
+    "cocinar_comer": "preguntar",  # el plato que cocinas: preguntar | comer | guardar (cocina_raciones.py)
+    "cocinar_pareja": True,        # quien vive contigo come de lo que cocinas si está en casa (cocina_raciones.py)
     "embarazo_mimos": "si",        # antojos y cuidados del embarazo: si | sin_prisa | no (vida_en_casa.py)
     "pareja_invita": "a_veces",    # tu pareja te invita a salir: a_veces | a_menudo | no (vida_en_casa.py)
     "carcel_fuera": "suave",       # tu pareja, tu banda y tus barrios mientras estás en la cárcel: suave | congelada | dura (prision_fuera.py)
@@ -699,6 +704,7 @@ POR_DEFECTO = {
     # la vida social del foro (1.8.3, social_foro.py y sus módulos)
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
     "llevar_confianza": "normal",  # la confianza que hace falta para pedírselo: normal, baja o alta (llevar_conocido.py)
+    "llevar_espera": "normal",     # te esperan en el coche cuando te bajas: normal | mucho | no, se despiden (llevar_conocido.py)
     "llevar_charla": "normal",     # la charla por el camino: normal, poca, mucha o no (llevar_conocido.py)
     "agresion_conocidos": "todo",  # si atacas a alguien de tu vida social (su coche, con esa persona dentro): todo | sin_muertes | no (agresion_social.py, foro)
     "prestar_coche": True,         # tu pareja te presta su coche, y a veces te pide el tuyo (coche_pareja.py)
@@ -1136,6 +1142,7 @@ OPCIONES = {
     "perro_rastreo": ["normal", "fino", "no"],
     "llevar_conocidos": ["amigos", "pareja", "conocidos", "no"],
     "llevar_confianza": ["normal", "baja", "alta"],
+    "llevar_espera": ["normal", "mucho", "no"],
     "llevar_charla": ["normal", "poca", "mucha", "no"],
     "agresion_conocidos": ["todo", "sin_muertes", "no"],
     "prestar_coche_plazo": ["normal", "corto", "largo"],
@@ -1350,6 +1357,10 @@ OPCIONES = {
     "pareja_banda": ["si", "sin_enfados", "no"],                  # tu pareja en tu banda (pareja_banda.py)
     "fin_cita": ["elegir", "avisar", "no"],                       # al acabar una cita (fin_cita.py)
     "vida_en_casa": ["normal", "poca", "mucha", "no"],            # la vida en casa con tus hijos (vida_en_casa.py)
+    "pareja_dia": ["normal", "pocos", "muchos", "no"],            # los mensajes de tu pareja según el día (pareja_dia.py)
+    "pareja_charla": ["completa", "sencilla", "no"],              # hablar de lo vuestro en el menú de la banda (pareja_dia.py)
+    "armas_casa": ["segun_arma", "suave", "estricta", "no"],      # entrar armado en casa (armas_en_casa.py)
+    "cocinar_comer": ["preguntar", "comer", "guardar"],           # el plato que cocinas (cocina_raciones.py)
     "embarazo_mimos": ["si", "sin_prisa", "no"],                  # antojos y cuidados del embarazo (vida_en_casa.py)
     "pareja_invita": ["a_veces", "a_menudo", "no"],               # tu pareja te invita a salir (vida_en_casa.py)
     "carcel_fuera": ["suave", "congelada", "dura"],               # lo tuyo mientras estás en la cárcel (prision_fuera.py)

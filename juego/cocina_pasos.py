@@ -46,6 +46,7 @@ class CocinaPasos:
     """La receta, paso a paso. Se maneja con Intro, el espacio y las flechas; F1 repite qué hay que hacer."""
     pausa_mundo = True
     cerrado_al_final = True
+    comer = None                                                 # si se come o se guarda todo (cocina_raciones.py)
 
     def __init__(self, p, casa, receta, rng=None):
         self.p, self.app, self.casa, self.r = p, p.app, casa, receta
@@ -142,7 +143,7 @@ class CocinaPasos:
             return
         self.hecho = True
         resumen = tr("Pasos bien hechos: {a} de {b}. ").format(a=len(self.pasos) - self.fallos, b=len(self.pasos)) if self.con_tiempo else ""
-        txt = self.p.cocinar(self.casa, self.r, self.rng, mano=self.mano())
+        txt = self.p.cocinar(self.casa, self.r, self.rng, mano=self.mano(), comer=self.comer)
         if txt:
             self.texto = " ".join(x for x in (delante, resumen.strip(), txt) if x)      # y cómo ha ido el último paso
             self.app.son("plato_servido")

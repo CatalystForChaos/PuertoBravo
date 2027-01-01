@@ -1428,8 +1428,8 @@ def opciones(app, abrir=True, construir=False):
                     {"amigos": tr("tu pareja y tus amistades"), "pareja": tr("solo tu pareja"), "conocidos": tr("cualquier conocido de tu vida social"), "no": tr("nadie")},
                     tr("En la ficha de una persona de Vida social le pides que te lleve a donde elijas, o al destino de tu GPS: en su coche (si estáis juntos, lo tiene aparcado "
                        "al lado; si no, viene a buscarte y toca el claxon) o en el tuyo (le das las llaves; tu coche tiene que estar cerca). Subes de pasajero con la F, "
-                       "conduce el piloto del GPS y te da conversación por el camino. En el móvil o en su ficha le pides que pare o que te lleve a otro sitio; al bajarte se "
-                       "despide. Puede decirte que no, según vuestra relación, la hora (de madrugada, cuesta más) y si te busca la policía. A quien no conoces no se le pide. "
+                       "conduce el piloto del GPS y te da conversación por el camino. En el móvil o en su ficha le pides que pare o que te lleve a otro sitio; al bajarte te "
+                       "espera un rato. Puede decirte que no, según vuestra relación, la hora (de madrugada, cuesta más) y si te busca la policía. A quien no conoces no se le pide. "
                        "Con tu pareja y tus amistades, que es lo de serie, se lo puedes pedir a tu pareja y a quien tenga bastante confianza contigo; con solo tu pareja, "
                        "solo a ella; con cualquier conocido, también a quien tenga poca; con nadie, no se puede. Hace falta la vida sentimental. En un servidor en línea no existe."),
                     depende=SENTIMENTAL),

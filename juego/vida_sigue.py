@@ -907,6 +907,7 @@ class VidaSigue:
             j.relaciones.pop(pid, None)
             j.pareja = ""
             if j.convive == pid:
+                self.fam()["casa"] = j.convive_casa              # sus hijos siguen en la casa de siempre, aunque tenga otras
                 j.convive, j.convive_casa, j.convive_desde = "", "", 0
             for lista in (j.ocultos_social, j.conocidos):
                 while pid in lista:

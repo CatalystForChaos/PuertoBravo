@@ -299,6 +299,10 @@ SECCIONES_AMPLIAR = ("ajuste_ampliaciones", "ampliaciones_negocio", "ajuste_cabi
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
                         "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_amistades", "planes_amigos", "ajuste_padrinos", "ceremonias",
                         "ajuste_pareja_altibajos", "climas_pareja", "temperamentos_pareja", "sucesos_pareja", "ajuste_pareja_banda", "oficios_riesgo_pareja")
+# El día con tu pareja y las armas en casa (pareja_dia.json): los mensajes según lo vivido, las charlas de pareja en la banda
+# (pareja_dia.py) y lo que pasa si entras armado (armas_en_casa.py)
+SECCIONES_PAREJA_DIA = ("ajuste_pareja_dia", "mensajes_pareja_dia", "temas_charla_pareja", "charlas_pareja", "respuestas_charla_pareja",
+                        "ajuste_armas_casa", "reacciones_arma_hijos")
 # El móvil y sus avisos (avisos_movil.json): los movimientos de tu dinero (dinero_movimientos.py), los niveles de los avisos
 # (avisar.py) lo que espera respuesta (por_contestar.py) y los perfiles de juego (perfil_juego.py)
 SECCIONES_AVISOS_MOVIL = ("ajuste_movimientos", "conceptos_dinero", "ajuste_avisos_movil", "clases_aviso", "ajuste_por_contestar", "perfiles_juego")
@@ -610,6 +614,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "cocina_negocios.json", SECCIONES_COCINA)      # unos datos antiguos, sin el archivo: ningún plato lleva ingredientes
     _secciones(d, "negocios_ampliar.json", SECCIONES_AMPLIAR)      # unos datos antiguos, sin el archivo: los números de serie, sin ampliaciones ni pasos de cabina
     _secciones(d, "relaciones.json", SECCIONES_RELACIONES)      # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
+    _secciones(d, "pareja_dia.json", SECCIONES_PAREJA_DIA)      # unos datos antiguos, sin el archivo: los números de serie, sin mensajes ni charlas
     try:
         vco = _leer_json(os.path.join(rutas.DATOS, "vida_comun.json"))
     except (OSError, ValueError):
@@ -660,7 +665,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS + SECCIONES_PAREJA_DIA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO

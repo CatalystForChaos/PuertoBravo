@@ -56,6 +56,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
            "ninera_fija", "nietos", "abuelos_cuidan", "herencia_eleccion",      # quien cuida de tus hijos, tus nietos y con qué te quedas al heredar
+           "armas_en_casa", "pareja_dia",      # entrar armado en casa; lo que has vivido hoy con tu pareja, sus mensajes y vuestras charlas
            "casa_hijos",      # la casa que les das a tus hijos mayores
            "vacaciones",      # las vacaciones pagadas de tu contrato fijo
            "cursos", "cursos_hijos", "cursos_adultos",      # el colegio y el instituto por cursos, de tus hijos y tuyo

@@ -23,7 +23,7 @@ from .estado_estilos import EstadoEstilos
 from .estado_cursos_vacaciones import EstadoCursos, EstadoVacaciones, EstadoViajesFamilia
 from .estado_familia_mas import EstadoAbuelos, EstadoNietos, EstadoNineraFija
 from .estado_vida_comun import EstadoPrisionFuera, EstadoVidaEnCasa
-from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
+from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaDia, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_ganaderia import EstadoApicultura, EstadoGanaderia, EstadoRiesgosCampo
 from .estado_campo_vida import EstadoCampoVida
@@ -220,6 +220,7 @@ class Jugador:
         self.adicciones = EstadoAdicciones()  # las adicciones de la gente de tu vida social: señales, apoyo, terapia (adicciones_pareja.py)
         self.complices = EstadoComplices()  # lo que has hecho con tu gente al margen de la ley (pareja_complice.py)
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
+        self.pareja_dia = EstadoParejaDia()    # lo que has vivido cada día con tu pareja, vuestros recuerdos y las charlas (pareja_dia.py)
         self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
         self.prision_fuera = EstadoPrisionFuera()  # cómo estaba lo tuyo al entrar en la cárcel (prision_fuera.py)
         self.vida_en_casa = EstadoVidaEnCasa()    # lo que pasa en casa con tus hijos, los antojos y las invitaciones de tu pareja (vida_en_casa.py)
