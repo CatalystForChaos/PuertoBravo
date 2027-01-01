@@ -1114,7 +1114,7 @@ def sobornar_funcionario(p, pid, rng=random):
         p.decir(motivo, True)
         return False
     n = coste_soborno(p, pr)
-    if not p.pagar(n):
+    if not p.sis.pagos.pagar_soborno(n):
         return False
     if rng.random() * 100 < AJ("soborno_riesgo"):
         pr["licencia"] = "denegada"
@@ -1709,7 +1709,7 @@ def sobornar_inspector(p, pid, rng=random):
     if pr is None or not (pr.get("precinto") or pr.get("derribo")):
         return False
     n = coste_soborno_inspector(p, pr)
-    if not p.pagar(n):
+    if not p.sis.pagos.pagar_soborno(n):
         return False
     nombre = (parcela(pid) or {}).get("nombre", pid)
     if rng.random() * 100 < AJ("soborno_inspector_riesgo"):
