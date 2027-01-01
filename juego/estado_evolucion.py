@@ -24,12 +24,12 @@ class EstadoArsenal(Estado):
 
 class EstadoNumerosArmas(Estado):
     """j.numeros_armas (numeros_armas.py): las armas de los números del 1 al 9, o vacío si son las de serie."""
-    CAMPOS = (("orden", "numeros_armas", []),)
+    CAMPOS = (("orden", "num_arma_orden", []),)
 
 
 class EstadoBolsasCompra(Estado):
     """j.bolsas_compra (bolsas_compra.py): las bolsas de tela que tienes para la compra."""
-    CAMPOS = (("bolsas", "bolsas_compra", 0),)
+    CAMPOS = (("bolsas", "bolsas_tela", 0),)
 
 
 class EstadoTallerArmas(Estado):

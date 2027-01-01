@@ -3,6 +3,7 @@
 
 Quien llama da sus bloques con una función que los hace de nuevo cada vez: [(título, ayuda, [Opcion...])]. Grupos.opciones()
 los convierte en las entradas del menú, y Grupos.refrescar() pone al día los menús que estén abiertos tras comprar algo."""
+from . import epocas
 from .i18n import tr
 from .menus import Menu, Opcion
 
@@ -48,7 +49,6 @@ class Grupos:
 
 def en_venta(p, a, tipo="armeria"):
     """¿Se vende esa arma ahora en las armerías? Con su precio, su local, su opción y su época."""
-    from . import epocas
     from .menus_lugar import se_vende_en
     return a.get("precio", 0) > 0 and se_vende_en(a, tipo) and not (a.get("opcion") and p.cfg.v.get(a["opcion"], True) in (False, "no")) and epocas.se_vende_aqui(p, a, "arma")
 
