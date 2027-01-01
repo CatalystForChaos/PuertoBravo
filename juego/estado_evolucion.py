@@ -55,7 +55,16 @@ class EstadoIntereses(Estado):
 
 class EstadoPlazosFijos(Estado):
     """j.plazos_fijos (plazos_fijos.py): tus plazos fijos del banco."""
-    CAMPOS = (("lista", "pf_lista", []),)             # [{"capital", "anos", "pago", "tasa", "inicio", "cobrado", "vencido"}]
+    CAMPOS = (("lista", "pf_lista", []),)             # [{"capital", "anos", "pago", "tasa", "inicio", "cobrado", "vencido",
+                                                      #   "acumulado" (euros que ha dado), "al_dia" (hasta qué día), "pagados" (periodos), "riesgo"}]
+
+
+class EstadoRiesgoBanco(Estado):
+    """j.riesgo_banco (riesgo_banco.py): los problemas del banco, si los tiene."""
+    CAMPOS = (("fase", "rb_fase", ""),                # "", rumores, retenido o quiebra
+              ("hasta", "rb_hasta", 0),               # el día en que pasa a lo siguiente
+              ("descanso", "rb_descanso", 0),         # hasta qué día no puede volver a empezar
+              ("titular", "rb_titular", ""))          # lo que cuentan ahora las noticias
 
 
 class EstadoApagones(Estado):

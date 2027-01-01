@@ -38,7 +38,7 @@ from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoAguaCampo,
 from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
-from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
+from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoRiesgoBanco, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .alarma_golpes import EstadoAlarmaGolpes
 from .aspecto_vehiculos import EstadoAspecto
@@ -115,6 +115,7 @@ class Jugador:
         self.mascaras = EstadoMascaras()          # con qué te tapas la cara (mascaras.py)
         self.captura = EstadoCaptura()            # si te tiene una banda, y lo que te quitó (captura.py)
         self.plazos_fijos = EstadoPlazosFijos()   # tus plazos fijos del banco (plazos_fijos.py, issue 258)
+        self.riesgo_banco = EstadoRiesgoBanco()   # los problemas del banco: rumores, plazos congelados o quiebra (riesgo_banco.py)
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)

@@ -258,6 +258,7 @@ POR_DEFECTO = {
     "intereses_banco": "realistas",      # los intereses del banco: realistas | generosos | no (1.8.5, banco_intereses.py)
     "aviso_intereses": True,             # decir en el parte de la noche lo que te da el banco (banco_intereses.py, issue 163)
     "plazos_fijos": "realistas",         # los plazos fijos del banco: realistas | generosos | no (plazos_fijos.py, issue 258)
+    "riesgo_banco": "raro",              # que el banco pueda tener problemas con tus plazos fijos: raro | a_veces | no (riesgo_banco.py)
     "aviso_a_tiro": True,          # un tono al entrar y salir del alcance de tu arma quien va a por ti (1.8.5, avisos_juego.py)
     "voz_tras_sonido": True,       # en los avisos importantes, la voz espera a que acabe el sonido (avisos_juego.py)
     "parte_noche": "agrupado",     # lo de medianoche: agrupado | resumen | uno_a_uno (avisos_juego.py)
@@ -1175,6 +1176,7 @@ OPCIONES = {
     "ascensos_espera": ["paciencia", "quejas", "se_van"],
     "intereses_banco": ["realistas", "generosos", "no"],
     "plazos_fijos": ["realistas", "generosos", "no"],
+    "riesgo_banco": ["raro", "a_veces", "no"],
     "prestigio_tope": ["sin_tope", "cien"],
     "prestigio_olvido": ["no", "lento", "normal", "rapido"],
     "cronicas_origen": ["causas", "azar"],

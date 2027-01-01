@@ -47,7 +47,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "maquinaria_campo", "servicios_rurales", "emergencias_campo",      # la maquinaria de la granja; el voluntariado y las emergencias del pueblo
            "sucesos_fases", "acciones_lugar",      # lo que dura varios días, y las acciones de los sitios escritas en los datos
            "farmacia_clinica",      # el botiquín y las medicinas, encima de la salud
-           "peinado", "ropa_usada", "plazos_fijos",      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla
+           "peinado", "ropa_usada", "plazos_fijos", "riesgo_banco",      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla
            "dinero_movimientos",      # los últimos movimientos de tu dinero
            "avisar", "por_contestar", "donde_tengo",      # los niveles de los avisos del móvil, lo que espera tu respuesta y dónde tienes cada cosa
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor

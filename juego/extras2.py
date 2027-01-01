@@ -277,6 +277,7 @@ class Extras2:
             botas = tr("Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.")
             ops = [o for o in ops if o != botas] + agua          # la queja de siempre la dice ya la zona, si está sucia
         ops += self.trucos_noticias()                            # lo que ha pasado en tu partida, con el truco de las noticias (trucos.py)
+        ops += self.sis.riesgo_banco.titulares()                 # los rumores sobre el banco (riesgo_banco.py)
         ops += self.po_noticias() * 2                           # la campaña, el recuento, el pleno y los escándalos (politica.py)
         ops += __import__("juego.constructor", fromlist=["x"]).noticias(self) * 2      # tus obras en la prensa: el permiso del alcalde, los derribos (issue 91)
         return random.choice(ops)
