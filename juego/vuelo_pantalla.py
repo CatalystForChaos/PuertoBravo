@@ -17,6 +17,7 @@ import pygame
 from . import mundo as M
 from . import vuelo as V
 from .menus import Menu, Opcion
+from .rutas_localidades import permite
 
 AJ = V.AJ
 LADOS = {True: "derecha", False: "izquierda"}
@@ -557,7 +558,8 @@ class Crucero:
     def _forzoso(self):
         """Te quedas sin altura lejos de un campo: te posas donde puedes, y apareces en la localidad más cercana."""
         p, v = self.p, self.v
-        cerca = min((m for m in p.mapas.values() if m.tipo not in ("mar", "recinto") and not getattr(m, "epoca", None)), key=lambda m: V.distancia(self.pos, V.punto_aire(m.id)))
+        medio = V.medio_aereo(self.a)
+        cerca = min((m for m in p.mapas.values() if m.tipo not in ("mar", "recinto") and not getattr(m, "epoca", None) and permite(p, self.origen.id, m.id, medio)), key=lambda m: V.distancia(self.pos, V.punto_aire(m.id)))
         self.hecho = True
         self._callar()
         self.app.cerrar(self)
@@ -668,7 +670,7 @@ def _destinos_desde(c):
     out = []
     pista = c.a["pista"]
     for m in p.mapas.values():
-        if m.tipo in ("mar", "recinto"):
+        if m.tipo in ("mar", "recinto") or not permite(p, c.origen.id, m.id, V.medio_aereo(c.a)):
             continue
         campos = [l for l in m.lugares.values() if l.tipo in V.CAMPOS]
         if not campos:

@@ -41,6 +41,7 @@ from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, Esta
 from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .alarma_golpes import EstadoAlarmaGolpes
+from .localidades_mods import EstadoLocalidades
 from .aspecto_vehiculos import EstadoAspecto
 from .estado_acuicultura import EstadoAcuicultura
 from .estado_conservera import EstadoConservera
@@ -118,6 +119,7 @@ class Jugador:
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)
+        self.localidades = EstadoLocalidades()  # las localidades de los mods que has descubierto (localidades_mods.py)
         self.deterioro = EstadoDeterioro()  # el último nivel de deterioro que se te ha dicho (estado_deterioro.py, issue 122)
         self.adultos_ciudad = EstadoAdultosCiudad()   # despedidas y noches para adultos (adultos_ciudad.py, issue 141)
         self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)

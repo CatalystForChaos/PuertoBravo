@@ -3,11 +3,12 @@ from .i18n import tr
 import math
 import random
 
-from . import contenido, mascotas_escapan
+from . import contenido, mascotas_escapan, vuelo
 from . import combustible as C
 from . import mundo as M
 from .extras2 import HABILIDADES, LOGROS
 from .menus import Menu, Opcion
+from .rutas_localidades import permite
 from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import ayuda_teclas, mando_funciones          # Teclas y mando: el mando por categorías y por funciones (1.8.5)
 
@@ -37,7 +38,9 @@ def helipuerto(p, l):
         app.decir(tr("El piloto no despega con la policía buscándote."), True)
         return
     from . import epocas                                         # el helicóptero no vuela a otra época (1.8.4)
-    destinos = [h for h in p.lugares.values() if h.tipo in ("helipuerto", "aeropuerto") and h.id != l.id and h.mapa != p.mundo.id and epocas.de_aqui(p, h)]
+    medio = vuelo.medio_aereo(vuelo.aeronave(j.veh.modelo)) if volando else "helicoptero"
+    destinos = [h for h in p.lugares.values() if h.tipo in ("helipuerto", "aeropuerto") and h.id != l.id and h.mapa != p.mundo.id and epocas.de_aqui(p, h)
+                and permite(p, p.mundo.id, h.mapa, medio)]
     if not volando:
         con_heli = {h.mapa for h in destinos if h.tipo == "helipuerto"}
         # de pasajero, el helicóptero va a los helipuertos y, donde no hay, a la pista del aeródromo del pueblo

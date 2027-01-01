@@ -6,7 +6,7 @@ import time
 
 import pygame
 
-from . import genero, gente, inicio_personaje, registro, sistemas, teclado
+from . import genero, gente, inicio_personaje, localidades_mods, registro, rutas_localidades, sistemas, teclado
 from . import mundo as M
 from .combate import Combate
 from .conduccion import Conduccion
@@ -174,6 +174,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.mapas = app.mapas
         __import__("juego.mudanza", fromlist=["x"]).limpiar_mapas(self.mapas)     # la casa de la pareja de otra partida, fuera (mudanza.py)
         __import__("juego.constructor", fromlist=["x"]).limpiar_mapas(self.mapas)  # las parcelas y edificios de otra partida, fuera (constructor.py, issue 91)
+        localidades_mods.limpiar_mapas(self.mapas, self.cfg["adultos"])      # lo que escondió otra partida, a la vista (localidades_mods.py)
         self.lugares = {l.id: l for m in self.mapas.values() for l in m.lugares.values()}
         M.Lugar.cambiado = self.barrio_cambiado                 # los lugares que nombran a la banda del barrio preguntan si sigue mandando
         self.mundo = inicio_personaje.mundo_inicio(self, personaje) or app.mundo
@@ -306,6 +307,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.cargar_dict(guardado)
         else:
             inicio_personaje.colocar(self, personaje)
+        self.sis.localidades.poner()     # las localidades ocultas de los mods y las conexiones que no dejan (localidades_mods.py)
         self.azar_iniciar()
         self._crear_casetes()
         self._hilo = False
@@ -759,71 +761,18 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.mud_colocar()                                       # si vives en casa de tu pareja, su casa vuelve a estar en el mapa (mudanza.py)
         __import__("juego.constructor", fromlist=["x"]).colocar(self, forzar=True)     # tus parcelas, tus obras y tus edificios, en el mapa (constructor.py, issue 91)
 
+    # cuántas localidades se cruzan, a cuántos kilómetros están y por dónde se empieza el viaje (rutas_localidades.py)
     def saltos_por_tierra(self, origen, destino):
-        """Cuántas localidades hay que cruzar por carretera para ir de una a otra: 1 si son vecinas. None si hay mar por medio."""
-        def vecinos(mid):
-            m = self.mapas.get(mid)
-            if m is None or m.tipo == "mar":
-                return set()
-            return {l.get("a_mapa") for l in m.lugares.values() if l.tipo == "salida" and not l.get("a_pie") and l.get("a_mapa") in self.mapas and self.mapas[l.get("a_mapa")].tipo != "mar"}
-        if origen == destino:
-            return None
-        nivel, vistos, n = {origen}, {origen}, 0
-        while nivel:
-            n += 1
-            sig = set()
-            for mid in nivel:
-                for v in vecinos(mid):
-                    if v == destino:
-                        return n
-                    if v not in vistos:
-                        vistos.add(v)
-                        sig.add(v)
-            nivel = sig
-        return None
+        return rutas_localidades.saltos_por_tierra(self, origen, destino)
 
     def km_por_tierra(self, origen):
-        """Los kilómetros de carretera desde una localidad hasta cada una a la que se llega sin cruzar el mar, siguiendo las
-        salidas como el viaje: {mapa: km}, con la de origen a 0. Una salida sin «km» cuenta 20, como en el viaje."""
-        import heapq
-        dist, cola = {origen: 0.0}, [(0.0, origen)]
-        while cola:
-            d, mid = heapq.heappop(cola)
-            m = self.mapas.get(mid)
-            if d > dist.get(mid, d) or m is None or m.tipo == "mar":
-                continue
-            for l in m.lugares.values():
-                dest = l.get("a_mapa") if l.tipo == "salida" and not l.get("a_pie") else None
-                if dest not in self.mapas or self.mapas[dest].tipo == "mar":
-                    continue
-                try:
-                    km = max(0.1, float(l.get("km", 20)))
-                except (TypeError, ValueError):
-                    km = 20.0
-                if d + km < dist.get(dest, float("inf")):
-                    dist[dest] = d + km
-                    heapq.heappush(cola, (d + km, dest))
-        return dist
+        return rutas_localidades.km_por_tierra(self, origen)
 
     def medio_por_rail(self, origen, destino):
-        """Cómo se va por raíl de una localidad a otra: «tranvia» si son vecinas por carretera, «tren» si se llega por tierra
-        aunque sea dando un rodeo, y None si hay mar por medio."""
-        def vecinos(mid):
-            m = self.mapas.get(mid)
-            if m is None or m.tipo == "mar":
-                return set()
-            return {l.get("a_mapa") for l in m.lugares.values() if l.tipo == "salida" and not l.get("a_pie") and l.get("a_mapa") in self.mapas and self.mapas[l.get("a_mapa")].tipo != "mar"}
-        if destino in vecinos(origen):
-            return "tranvia"
-        vistos, cola = {origen}, [origen]
-        while cola:
-            for v in vecinos(cola.pop()):
-                if v == destino:
-                    return "tren"
-                if v not in vistos:
-                    vistos.add(v)
-                    cola.append(v)
-        return None
+        return rutas_localidades.medio_por_rail(self, origen, destino)
+
+    def conexion_hacia(self, mapa_dest):
+        return rutas_localidades.conexion_hacia(self, mapa_dest)
 
     def resumen_historia(self):
         """Por dónde vas en la historia, en dos o tres frases."""
@@ -853,49 +802,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.objetos.append(o)
 
     # --------------------------------------------------------- cambio de mapa
-    def conexion_hacia(self, mapa_dest):
-        """Lugar del mapa actual por el que se empieza el viaje hacia otro mapa."""
-        origen = self.mundo.id
-        if mapa_dest == origen:
-            return None
-        en_coche = self.j.veh is not None and self.mundo.tipo != "mar"
-        volando = self.j.veh is not None and bool(self.j.veh.modelo.get("vuela"))
-        preferido = "helipuerto" if volando else "salida" if en_coche else "estacion"
-
-        def aristas(mid):
-            m = self.mapas[mid]
-            out = []
-            for l in m.lugares.values():
-                if l.get("a_mapa") in self.mapas:
-                    out.append((l, l.get("a_mapa")))
-                elif l.tipo == "estacion" or (l.tipo == "helipuerto" and volando):
-                    for otro in self.mapas.values():
-                        if otro.id != mid and any(x.tipo == l.tipo for x in otro.lugares.values()):
-                            out.append((l, otro.id))
-            # al volante se prefieren las carreteras; a pie, el autobús; volando, los helipuertos
-            out.sort(key=lambda e: (e[0].tipo != preferido, e[0].tipo == "embarcadero"))
-            return out
-
-        def buscar(solo=None):
-            visto = {origen}
-            cola = [(origen, None)]
-            while cola:
-                mid, primero = cola.pop(0)
-                for l, dest in aristas(mid):
-                    if dest in visto or (solo and l.tipo != solo):
-                        continue
-                    p = primero or l
-                    if dest == mapa_dest:
-                        return p
-                    visto.add(dest)
-                    cola.append((dest, p))
-            return None
-        # Al volante se va por carretera siempre que se pueda llegar así, aunque haya que cruzar más localidades: el
-        # autobús parecía más corto, pero obliga a dejar el vehículo (y con el camión del trabajo, a perder la carga).
-        return (buscar("salida") if en_coche and not volando else None) or buscar()
-
     def cambiar_mapa(self, mapa_id, x, y, rumbo=None, texto=None):
         j = self.j
+        self.sis.localidades.antes_de_viajar(mapa_id)
         cerrada = self.sis.mundo_abierto.cerrada(mapa_id)            # el mundo que se abre poco a poco (mundo_abierto.py, 1.8.5)
         if not self.mapa_jugable(mapa_id) or cerrada:                # o una expansión que solo se juega sin conexión (enlinea.py)
             self.app.son("error")
@@ -956,6 +865,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         antes_mapa = self.mundo.id
         self.mundo = self.mapas[mapa_id]
         j.mapa = mapa_id
+        self.sis.localidades.poner()                             # los muelles y las salidas que valen desde aquí (localidades_mods.py)
         if busqueda:
             self.pol_al_llegar(busqueda)
         if v:

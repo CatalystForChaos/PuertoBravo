@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import ambito, campos_mods, categorias_lugar, choques_mods, ficha_mod, formato, policia_mapa, registro, reparto, rutas, salida_agua, tipos_lugar, venta_lugares
+from . import ambito, campos_mods, categorias_lugar, choques_mods, conexiones_localidades, ficha_mod, formato, policia_mapa, registro, reparto, rutas, salida_agua, tipos_lugar, venta_lugares
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -255,6 +255,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
                        "coche_funebre", "sepulturero", "tareas_cementerio", "carpinteria", "maderas_ataud", "pasos_carpinteria", "piezas_carpinteria",
                        "funeraria_propia",      # el trabajo en la funeraria (issue 168)      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
+                       "localidades_mods",      # lo que se dice al descubrir una localidad de un mod (localidades_mods.py)
                        "moneda",      # cómo se dice el dinero, en cada localidad o época (formato.py, issue 186)
                        "venta_lugares")      # lo que les hace falta a los lugares de compra para venderse (venta_lugares.py, issue 178)
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
@@ -488,6 +489,7 @@ def cargar_datos(con_mods=True, traducir=True):
     d["misiones"] = mis["misiones"]
     d["capitulos"] = mis["capitulos"]
     d["errores_mods"] = []
+    d["mapas_de_mod"] = {}                                     # {localidad nueva: el mod que la trae}
     d["solo_sin_conexion"] = {}                                  # lo de los mods que solo se juegan sin conexión: no va al servidor ni a la huella
     d["requiere_capacidades"] = {}                               # y lo que de eso se juega en un servidor con esas capacidades
     d["ciudad"].setdefault("id", "puerto_bravo")
@@ -715,6 +717,7 @@ def cargar_datos(con_mods=True, traducir=True):
                     choques.lugar(nuevo.get("id"), l.get("id") if isinstance(l, dict) else None)
                 if pos is None:
                     d["mapas"].append(nuevo)
+                    d["mapas_de_mod"][str(nuevo.get("id"))] = nombre      # para las conexiones «solo con las del mismo mod» (conexiones_localidades.py)
                 elif "avenidas" not in nuevo and "islas" not in nuevo:
                     d["mapas"][pos] = mezclar_mapa(d["mapas"][pos], nuevo)      # solo trae cambios: se mezclan
                 else:
@@ -861,7 +864,7 @@ def configurar_modulos(d):
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado, turnos_base      # noqa: F401  (apuntan sus ajustes al cargarse)
     turnos_base.configurar(d)                                  # la carta y la clientela de los turnos de cocinero y de camarero
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
-    from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
+    from . import localidades_mods, mundo_abierto, novatos, calle_ausencia       # noqa: F401  (localidades_mods y calle_ausencia apuntan sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
     from . import casa_hijos, gato_casa
     gato_casa.configurar(d)                                    # los juegos y los trucos del gato
@@ -1133,6 +1136,7 @@ def crear_mapas(datos):
     for c in datos["mapas"]:
         try:
             m = Mar(c) if c.get("tipo") == "mar" else Mundo(c)
+            m.de_mod = datos.get("mapas_de_mod", {}).get(m.id)
             mapas[m.id] = m
         except (KeyError, ValueError, TypeError, IndexError) as e:
             datos["errores_mods"].append(tr('mapa {get}: {e}').format(get=(c.get('id', '?')), e=(e)))
@@ -1153,10 +1157,14 @@ def ambiente_general(c):
 
 
 class Mundo:
+    ocultos = frozenset()        # los lugares que no están ahora: llevan a una localidad oculta o a una con la que no se conecta (localidades_mods.py)
+    de_mod = None                # el mod que trae esta localidad; None, las del juego
+
     def __init__(self, c):
         if "ciudad" in c and "avenidas" not in c:
             c = c["ciudad"]
         self.id = c.get("id", "puerto_bravo")
+        self.reglas = conexiones_localidades.Reglas(c)      # hasta cuándo está oculta y con qué localidades conecta
         self.tipo = c.get("tipo", "ciudad")
         self.trafico = int(c.get("trafico", 7))
         self.peatones = int(c.get("peatones", 7))
@@ -1379,8 +1387,8 @@ class Mundo:
         return (i * B + (ACERA - 1.0) * (1 if x >= i * B else -1), y)
 
     def filtrar(self, adultos):
-        """Oculta o muestra los lugares marcados como contenido para adultos."""
-        self.lugares = {k: l for k, l in self.lugares_todos.items() if adultos or not l.get("adultos")}
+        """Oculta o muestra los lugares marcados como contenido para adultos, y los que no están ahora (`ocultos`)."""
+        self.lugares = {k: l for k, l in self.lugares_todos.items() if k not in self.ocultos and (adultos or not l.get("adultos"))}
 
     # --------------------------------------------------------------- geometría
     def _idx(self, v, n):
@@ -1595,6 +1603,7 @@ class Mar(Mundo):
 
     def __init__(self, c):
         self.id = c["id"]
+        self.reglas = conexiones_localidades.SIN_REGLAS      # un mar no es una localidad: ni se oculta ni elige conexiones
         self.tipo = "mar"
         self.trafico = int(c.get("trafico", 4))
         self.peatones = 0

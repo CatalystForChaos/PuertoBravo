@@ -527,6 +527,8 @@ POR_DEFECTO = {
     "bolsa_ritmo": "normal",       # cuánto se mueve la bolsa: normal | tranquila | loca (mercado_vivo.py)
     "negocios_vida": True,         # plantilla con nombres, especialidad y nivel de barrio (negocios_vida.py)
     "mundo_se_abre": False,        # algunas localidades se abren al cumplir algo (1.8.5, mundo_abierto.py)
+    "localidades_ocultas": "mod",  # las localidades que un mod esconde hasta acabar una misión: mod | vista (localidades_mods.py)
+    "conexiones_mods": "mod",      # con qué localidades conecta la de un mod y por qué medios: mod | todas (localidades_mods.py)
     "autoguardado_minutos": "no",  # guardar sola cada tanto: no | 10 | 20 | 30 (mundo_abierto.py)
     "mientras_no_estabas": False,  # al volver tras días, tus negocios han dado algo (mundo_abierto.py)
     "llaves_puerta": "si",         # subirte sin robar al vehículo de la puerta de tu negocio, o de un servicio en el que trabajas: si | negocios | no (vehiculo_puerta.py)
@@ -964,6 +966,8 @@ OPCIONES = {
     "golpes_condenas": ["normales", "blandas", "duras"],
     "vehiculos_aspecto": ["aparte", "siempre", "no"],
     "golpes_alarma": ["como_ahora", "margen", "sin_margen"],
+    "localidades_ocultas": ["mod", "vista"],
+    "conexiones_mods": ["mod", "todas"],
     "golpes_botin": ["como_ahora", "alto", "muy_alto"],
     "disfraz_policia": ["normal", "suave", "atentos", "no"],
     "placa_policia": ["normal", "creible", "dudosa", "no"],
