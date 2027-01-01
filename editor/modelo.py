@@ -13,7 +13,7 @@ from juego import rutas
 from juego import venta_lugares
 from juego.mundo_abierto import FORMATO_MODS
 
-from . import comprobar_ambito, comprobar_misiones, comprobar_reglas
+from . import comprobar_ambito, comprobar_localidades, comprobar_misiones, comprobar_reglas
 from .esquema import ESQUEMAS, SECCIONES
 from .esquema_ambito import todos_los_campos
 
@@ -284,6 +284,9 @@ class Catalogo:
         if ref == "servicio_imagen":                             # lo que se hace en una peluquería o un estudio de tatuajes (issue 60)
             from .esquema_vida_protagonista import SERVICIOS
             return list(SERVICIOS)
+        if ref == "medio_viaje":                                 # cómo se viaja de una localidad a otra (conexiones_localidades.py)
+            from .esquema_localidades import MEDIOS
+            return list(MEDIOS)
         if ref == "sitio_noche":
             from .esquema_noches import SITIOS
             return list(SITIOS)
@@ -437,6 +440,9 @@ def renombrar_referencias_mapa(mod, viejo, nuevo):
         cambiar(c, ("mapa",))
     for a in sec.get("mapa_aire", []):
         cambiar(a, ("mapa", "id", "destino"))
+    for m in sec.get("mapas", []):
+        for x in m.get("conexiones") or []:
+            cambiar(x, ("mapa",))
     return n
 
 
@@ -713,6 +719,7 @@ def comprobar(mod, cat):
         if isinstance(pe.get("edad"), (int, float)) and pe["edad"] < 18:
             errores.append(tr('Personas, «{get}»: tiene que ser una persona adulta, de 18 años o más.').format(get=(pe.get('id', ''))))
     comprobar_misiones.comprobar(mod, cat, avisos)              # las que se exigen en círculo y los requisitos que no existen (PR 292)
+    comprobar_localidades.comprobar(mod, cat, empaquetar, errores, avisos)      # a cuáles no se llega nunca, y las conexiones sin camino
     comprobar_reglas.comprobar(mod, cat, errores, avisos)       # las reglas, los sucesos por fases y las acciones de los sitios
     comprobar_ambito.campos_sin_uso(mod, SECCIONES, avisos)     # lo que el juego no lee (issue 176)
     comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)

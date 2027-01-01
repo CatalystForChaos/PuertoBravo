@@ -3,7 +3,7 @@ no cabe más.
 
 Cada módulo da las suyas con opciones(si_no, lista_p, D), como los del campo (opciones_campo.py), y se apunta en la lista
 de su sección. Salen al final de ella, en el orden en que se leen aquí."""
-from . import oficios_oido, acciones_lugar, alarma_golpes, ampliar_negocios, asaltos, aspecto_vehiculos, ataudes_distancia, cabina_pintura, cuenta_negocio, encargos_taller, gasolinera_propia, genero_piezas, pagar_de, avisar, aviso_pendientes, avisos_voz, calabozo, captura, turno_comisaria, cara_tapada, carretera_entorno, casa_limpia, cesta_ropa, cielo_ambiente, coche_pareja, cocina_pasos, dinero_movimientos, distancias, encargos_red, ferrocarril_sucesos, fijar_filtro, fin_cita, gente_conocida, helicoptero_ataque, huida_agua, mascaras, negocios_mas, nombres_gente, patio_casa, perfil_juego, policia_mapa, por_contestar, prision_fuera, puerta_sucio, recuperar_regalo, sucesos_fases, turnos_hosteleria, vehiculo_puerta, ventanilla_comida, vida_en_casa
+from . import oficios_oido, acciones_lugar, alarma_golpes, ampliar_negocios, asaltos, aspecto_vehiculos, ataudes_distancia, cabina_pintura, cuenta_negocio, encargos_taller, gasolinera_propia, genero_piezas, pagar_de, avisar, aviso_pendientes, avisos_voz, calabozo, captura, turno_comisaria, cara_tapada, carretera_entorno, casa_limpia, cesta_ropa, cielo_ambiente, coche_pareja, cocina_pasos, dinero_movimientos, distancias, encargos_red, ferrocarril_sucesos, fijar_filtro, fin_cita, gente_conocida, helicoptero_ataque, huida_agua, localidades_mods, mascaras, negocios_mas, nombres_gente, patio_casa, perfil_juego, policia_mapa, por_contestar, prision_fuera, puerta_sucio, recuperar_regalo, sucesos_fases, turnos_hosteleria, vehiculo_puerta, ventanilla_comida, vida_en_casa
 from .i18n import tr
 
 
@@ -19,6 +19,7 @@ def _por_seccion():
                                                  cuenta_negocio, ampliar_negocios, pagar_de, gasolinera_propia, encargos_taller, cabina_pintura, genero_piezas, ataudes_distancia),
         tr("El móvil y el portátil"): (avisar, por_contestar),
         tr("Jugar en línea"): (encargos_red,),
+        tr("Partidas guardadas"): (localidades_mods,),
     }
 
 

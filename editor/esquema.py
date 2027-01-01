@@ -1989,6 +1989,8 @@ from . import esquema_turnos  # noqa: E402  (los turnos de cocinero y de camarer
 esquema_turnos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_oficios_oido  # noqa: E402  (los oficios que se trabajan de oído y la empresa propia)
 esquema_oficios_oido.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_localidades  # noqa: E402  (las localidades ocultas hasta una misión y con cuáles conecta cada una)
+esquema_localidades.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)

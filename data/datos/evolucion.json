@@ -1332,6 +1332,17 @@
       "desc": "Da bastante más, pero a veces hay jaleo de madrugada y multa."
     }
   ],
+  "localidades_mods": [
+    {
+      "id": "general",
+      "frases_descubierta": [
+        "Has descubierto {mapa}: ya puedes ir. {como}"
+      ],
+      "frases_libre": [
+        "Desde {mapa} no hay otra forma de volver a {base}: mientras estés aquí, puedes viajar a cualquier parte."
+      ]
+    }
+  ],
   "mundo_abierto": [
     {
       "id": "general",
