@@ -1,7 +1,7 @@
 """Entrar en un lugar: casas, tiendas, armerías, surtidores, comida, hospital, comisaría, talleres, desguaces, negocios, bares y casino.
 
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
-from . import contenido
+from . import cocina_negocios, contenido
 from .i18n import tr
 import random
 from . import mundo as M
@@ -355,8 +355,27 @@ def _que_quita(p, c):
 
 def opciones_carta(p, l, factor=1.0):
     """Las opciones del menú para pedir lo de la carta del local."""
-    return [Opcion(lambda c=c: tr('{nombre}: {int} euros').format(nombre=(c['nombre']), int=(int(c['precio'] * factor))), _comprar_comida(p, c, factor),
-                   ayuda=_que_quita(p, c)) for c in (carta_de(p, l) or [])]
+    cn = p.sis.cocina_negocios
+    return [Opcion(lambda c=c: tr('{nombre}: {int} euros').format(nombre=(c['nombre']), int=(int(c['precio'] * factor))) + (tr(". Hoy no queda") if cn.falta_para(l, c.get("id")) else ""),
+                   _pedir_plato(p, l, c, factor), ayuda=_que_quita(p, c)) for c in (carta_de(p, l) or [])]
+
+
+def _pedir_plato(p, l, c, factor):
+    """En un negocio tuyo, lo que pides sale de su cocina, y lo que no se puede hacer no se sirve (cocina_negocios.py)."""
+    comprar = _comprar_comida(p, c, factor)
+
+    def f():
+        cn = p.sis.cocina_negocios
+        falta = cn.falta_para(l, c.get("id"))
+        if falta:
+            p.app.son("error")
+            return p.app.decir(tr("No se puede servir: en tu cocina falta {lista}.").format(lista=cocina_negocios.junta(falta)), True)
+        antes = p.j.dinero + p.j.banco
+        comprar()
+        if p.j.dinero + p.j.banco < antes:
+            cn.servido_a_ti(l, c.get("id"))
+        return None
+    return f
 
 
 def opcion_pedir_carta(p, l):

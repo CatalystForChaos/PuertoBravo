@@ -43,6 +43,7 @@ from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegoc
 from .alarma_golpes import EstadoAlarmaGolpes
 from .aspecto_vehiculos import EstadoAspecto
 from .estado_acuicultura import EstadoAcuicultura
+from .estado_cocina_negocios import EstadoCocinaNegocios, EstadoEncargosComida
 from .estado_conservera import EstadoConservera
 from .estado_litoral import EstadoLitoral
 from .estado_bosque import EstadoBosque
@@ -140,6 +141,8 @@ class Jugador:
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
+        self.cocina_negocios = EstadoCocinaNegocios()  # el género por ingredientes de tus negocios de comida (cocina_negocios.py)
+        self.encargos_comida = EstadoEncargosComida()  # las raciones que te piden otros (encargos_comida.py)
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
         self.litoral = EstadoLitoral()                # el permiso de marisqueo, lo sacado del litoral y las eras de la salina (litoral.py)

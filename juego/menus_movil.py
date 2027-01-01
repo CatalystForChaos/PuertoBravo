@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import antiguo_dueno, decisiones_pendientes, gato_casa, menus_campo, menus_clasificaciones, menus_gestion_locales, perfil_juego, vida_honrada
+from . import antiguo_dueno, decisiones_pendientes, gato_casa, menus_campo, menus_clasificaciones, menus_cocina_negocios, menus_gestion_locales, perfil_juego, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -355,6 +355,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *decisiones_pendientes.opciones_movil(p),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
                  *menus_gestion_locales.opciones_movil(p),              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
+                 *menus_cocina_negocios.opciones_movil(p), *p.sis.encargos_comida.opciones_movil(Opcion),      # las cocinas de tus negocios y los encargos de comida
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.desgaste.opciones_movil(Opcion),                # las casas y negocios con una avería por arreglar (desgaste.py)
                  *p.sis.llamar_encargado.opciones_movil(Opcion),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)

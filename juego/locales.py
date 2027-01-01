@@ -160,7 +160,7 @@ def mostrador_local(p, l):
         return None
     if c.get("mostrador"):
         return dependiente.mostrador(p, c["mostrador"])
-    return dependiente.mostrador_de(p, l)
+    return dependiente.mostrador_de(p, l) or p.sis.cocina_negocios.mostrador(l)      # un restaurante tuyo: su carta (cocina_negocios.py)
 
 
 def estado(p, l):
@@ -793,7 +793,8 @@ def secciones_genero(p, l, e=None):
     mo = mostrador_local(p, l)
     if not mo:
         return []
-    return [(s, arts) for s, arts in dependiente.catalogo(p, l, mo) if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
+    secs = p.sis.cocina_negocios.con_coste(l, dependiente.catalogo(p, l, mo))      # la cocina cuesta lo que sus ingredientes
+    return [(s, arts) for s, arts in secs if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
 
 
 def _positivo(x, k):
@@ -1530,7 +1531,7 @@ def opciones_negocio(p, l, refrescar):
     if not p.en_servidor and (clase_de(p, l) or {}).get("concesionario"):
         return [Opcion(tr("La exposición: comprar coches, traer robados, el margen y atender"), lambda: menu_concesionario(p, l),
                        ayuda=tr("Todo lo del concesionario, y atenderlo en persona."))]
-    if p.en_servidor or clase_de(p, l) is None or mostrador_local(p, l) is None:
+    if p.en_servidor or (clase_de(p, l) is None and not p.sis.cocina_negocios.lleva(l)) or mostrador_local(p, l) is None:
         return []
     from . import talleres
     if (clase_de(p, l) or {}).get("id") == "taller" and talleres.activo(p):     # un taller comprado (issue 72, menus_taller.py)

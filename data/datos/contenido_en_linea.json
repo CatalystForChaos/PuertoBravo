@@ -1244,6 +1244,26 @@
  ],
  "nunca_en_linea": [
   {
+   "id": "cocina_negocios",
+   "nombre": "El género por ingredientes de tus bares y restaurantes",
+   "modulo": "cocina_negocios",
+   "motivo": "en un servidor lo que da cada negocio lo lleva el servidor, con los estantes de siempre. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En un negocio de comida tuyo, con la opción La cocina, y en el móvil, en Las cocinas de tus negocios",
+   "prueba": "pruebas/test_cocina_negocios.py"
+  },
+  {
+   "id": "encargos_comida",
+   "nombre": "Los encargos de comida",
+   "modulo": "encargos_comida",
+   "motivo": "cocinar pasa su rato, y en un servidor el reloj es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En el móvil, en Encargos de comida, cuando alguien te llama",
+   "prueba": "pruebas/test_encargos_comida.py"
+  },
+  {
    "id": "constructor",
    "nombre": "El modo constructor",
    "motivo": "construir cambia el mapa de todos; en un servidor no se puede.",

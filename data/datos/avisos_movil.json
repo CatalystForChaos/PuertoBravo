@@ -739,6 +739,8 @@
         "agua_riego: no",
         "desastres_campo: no",
         "despensa_campo: no",
+        "cocina_negocios: no",
+        "encargos_comida: no",
         "ganaderia: no",
         "retirada_veterinaria: no",
         "maquinaria_campo: no",
