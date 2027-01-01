@@ -32,7 +32,7 @@ TECLAS = {
         (tr("Mayúsculas F6"), tr("cambia el filtro del radar hacia atrás, al anterior")),
         ("L", tr("lista de lugares de la ciudad para marcar un destino. Dentro de un grupo, Tabulador cambia el orden: alfabético, o de más cerca a más lejos. "
               "Con los horarios de los locales, F2 dice el horario del lugar y si ahora está abierto; F1 lo dice también, tras la descripción")),
-        ("G", tr("repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste")),
+        ("G", tr("repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste. Si el GPS espera al acabar un desvío, sigue")),
         (tr("Mayúsculas G"), tr("quita el destino del GPS. Si estabas en un desvío, el GPS vuelve a lo que llevabas; otra pulsación quita también eso")),
         (tr("Control G"), tr("recupera el último destino o desvío que quitaste con Mayúsculas G, sin tener que buscarlo otra vez. Si ahora vas a otro sitio, entra como desvío")),
         ("M", tr("abre el móvil: misiones, lugares, explorador de mapa, marcadores, servicios, habilidades, logros, propiedades y estadísticas. En Vida, reputación y consecuencias "
@@ -94,7 +94,7 @@ TECLAS = {
                                  "De servicio como policía, también la emisora: pedir refuerzos durante un aviso")),
         (tr("En caída libre"), tr("con el paracaídas, tras saltar de un aparato o desde lo alto de un sitio de salto: la S, Intro o Espacio lo abren; si no, se abre solo, más abajo, con una toma dura. "
                            "Abierto, izquierda y derecha giran, flecha arriba avanza más y flecha abajo frena: frenar al llegar al suelo es tomar tierra con suavidad. La W dice la altura y dónde está la diana, que marca el GPS")),
-        ("U", tr("caminar solo: con un destino marcado en el GPS, el personaje sigue la ruta él solo hasta llegar. Mantén Mayúsculas para que corra. Cualquier flecha, o la U otra vez, lo detiene")),
+        ("U", tr("caminar solo: con un destino marcado en el GPS, el personaje sigue la ruta él solo hasta llegar, rodea los edificios que corten el paso y espera en el bordillo si viene alguien. Mantén Mayúsculas para que corra. Cualquier flecha, o la U otra vez, lo detiene")),
         (tr("Mayúsculas I"), tr("junto a un coche aparcado, mirar por la ventanilla: el modelo, el color, cómo está, si tiene alarma, si la puerta tiene el seguro puesto y si se ve algo de valor dentro. "
                              "Lo que se ve te lo llevas si robas el coche; pulsándola otra vez enseguida, rompes la ventanilla y coges solo eso. Si no hay nada que coger, la segunda vez oyes cómo es por fuera; y junto a una moto, una bicicleta, un barco o una aeronave, a la primera")),
     ],

@@ -415,6 +415,11 @@ POR_DEFECTO = {
     "firme": True,                 # por tierra, arena o hierba se va más despacio (vehiculos_mas.py)
     "suciedad_coche": True,        # la suciedad del vehículo y el lavado (vehiculos_mas.py)
     "localizador_corte": True,     # el localizador de los coches robados corta el motor (vehiculos_mas.py)
+    "rodear_a_pie": "rodear",      # caminando solo con la U, un obstáculo: rodear | parar, como antes (rodeos.py)
+    "rodear_parados": "siempre",   # la conducción asistida adelanta al que está parado: siempre | piloto | no
+    "cruzar_aviso": "avisar",      # a pie, al bajar a la calzada si viene alguien: avisar | parar | no
+    "gps_tras_desvio": "seguir",   # al acabar un desvío, el GPS: seguir | pausa | esperar a la G
+    "viaje_gps": "preguntar",      # a otra localidad: preguntar | carretera | transporte | como_antes (viaje_gps.py)
     "aparcar_acera": "maniobra",   # Mayúsculas F al volante aparca junto a la acera: maniobra (unos segundos) | momento | no (aparcado.py)
     "registro_maletero": True,     # la policía mira el maletero al pararte (vehiculos_mas.py)
     "fondear": True,               # el ancla y la marea (vehiculos_mas.py)
@@ -962,6 +967,11 @@ OPCIONES = {
     "policia_golpes": ["detener", "como_antes"],
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "calle_ausencia": ["acecho", "retirar", "no"],
+    "rodear_a_pie": ["rodear", "parar"],
+    "rodear_parados": ["siempre", "piloto", "no"],
+    "cruzar_aviso": ["avisar", "parar", "no"],
+    "gps_tras_desvio": ["seguir", "pausa", "esperar"],
+    "viaje_gps": ["preguntar", "carretera", "transporte", "como_antes"],
     "aparcar_acera": ["maniobra", "momento", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
     "vehiculos_aspecto": ["aparte", "siempre", "no"],

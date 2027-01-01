@@ -249,7 +249,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "ninera", "instituto", "aficiones_material", "ropa_hijos", "prendas_hijos", "clientela", "afluencia", "tratos_hampa", "afluencia_negocios", "eventos_negocio", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
                        "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "farmacia_clinica", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "ring_calle", "luchas_ring", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "acuicultura", "especies_acuicultura", "conservera", "recetas_conservera", "bosque", "especies_bosque", "silvicultura", "productos_silvicultura", "recetas_silvicultura", "litoral", "productos_litoral", "recetas_litoral", "maquinaria_campo", "maquinas_campo", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
-                       "calle_ausencia",
+                       "calle_ausencia", "rodeos",      # lo que se va mientras no estás; rodear y cruzar (rodeos.py)
                        "ganaderia", "especies_ganaderia", "enfermedades_ganado", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen", "sabotajes_campo", "delitos_campo", "servicios_rurales", "ajuste_servicios_rurales", "emergencias_campo", "ajuste_emergencias_campo",      # la ganadería, la vida rural y lo malo del campo
                        "prestigio_vivo", "cronicas_causas", "enfermedades_cronicas",      # el prestigio que pasa de 100 y se olvida; las crónicas y sus causas
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
@@ -861,7 +861,7 @@ def configurar_modulos(d):
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado, turnos_base      # noqa: F401  (apuntan sus ajustes al cargarse)
     turnos_base.configurar(d)                                  # la carta y la clientela de los turnos de cocinero y de camarero
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
-    from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
+    from . import mundo_abierto, novatos, calle_ausencia, rodeos       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
     from . import casa_hijos, gato_casa
     gato_casa.configurar(d)                                    # los juegos y los trucos del gato

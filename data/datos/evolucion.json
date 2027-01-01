@@ -15595,5 +15595,47 @@
         "Con un remolque detrás no cabes en el hueco."
       ]
     }
+  ],
+  "rodeos": [
+    {
+      "id": "general",
+      "atasco_pie": 0.6,
+      "sin_avanzar": 4,
+      "malla": 1.5,
+      "celdas_max": 5000,
+      "intentos": 3,
+      "intentos_segundos": 40,
+      "parado_segundos": 1.5,
+      "ver_metros": 28,
+      "pasar_metros": 8,
+      "frente_margen": 8,
+      "cerca_segundos": 4.5,
+      "lejos_margen": 0.8,
+      "bordillo_max": 20,
+      "aviso_metros": 1.8,
+      "aviso_cada": 4,
+      "gps_pausa": 20,
+      "frases_rodeo_pie": [
+        "Hay un obstáculo: lo rodeas."
+      ],
+      "frases_rodeo_coche": [
+        "Adelantas por la izquierda: {vehiculo}, sin moverse."
+      ],
+      "frases_rodeo_piloto": [
+        "{quien} adelanta por la izquierda: {vehiculo}, sin moverse."
+      ],
+      "frases_cruzar": [
+        "Viene un vehículo {lado}: espera antes de cruzar."
+      ],
+      "frases_cruzar_parar": [
+        "Viene un vehículo {lado}: te paras en el bordillo. Corriendo cruzas igual."
+      ],
+      "frases_gps_espera": [
+        "El GPS espera. Con la G sigue hacia {nombre}."
+      ],
+      "frases_gps_pausa": [
+        "En un momento, el GPS sigue hacia {nombre}."
+      ]
+    }
   ]
 }

@@ -42,7 +42,7 @@ from .agente import Agente
 from .persecucion import Persecucion
 from .recompensas import Recompensas
 from .alquiler import Alquiler
-from . import desguace
+from . import desguace, viaje_gps
 from .mochila import Mochila
 from .bolsa import Bolsa
 from .capo import Capo
@@ -855,44 +855,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
     # --------------------------------------------------------- cambio de mapa
     def conexion_hacia(self, mapa_dest):
         """Lugar del mapa actual por el que se empieza el viaje hacia otro mapa."""
-        origen = self.mundo.id
-        if mapa_dest == origen:
-            return None
-        en_coche = self.j.veh is not None and self.mundo.tipo != "mar"
-        volando = self.j.veh is not None and bool(self.j.veh.modelo.get("vuela"))
-        preferido = "helipuerto" if volando else "salida" if en_coche else "estacion"
-
-        def aristas(mid):
-            m = self.mapas[mid]
-            out = []
-            for l in m.lugares.values():
-                if l.get("a_mapa") in self.mapas:
-                    out.append((l, l.get("a_mapa")))
-                elif l.tipo == "estacion" or (l.tipo == "helipuerto" and volando):
-                    for otro in self.mapas.values():
-                        if otro.id != mid and any(x.tipo == l.tipo for x in otro.lugares.values()):
-                            out.append((l, otro.id))
-            # al volante se prefieren las carreteras; a pie, el autobús; volando, los helipuertos
-            out.sort(key=lambda e: (e[0].tipo != preferido, e[0].tipo == "embarcadero"))
-            return out
-
-        def buscar(solo=None):
-            visto = {origen}
-            cola = [(origen, None)]
-            while cola:
-                mid, primero = cola.pop(0)
-                for l, dest in aristas(mid):
-                    if dest in visto or (solo and l.tipo != solo):
-                        continue
-                    p = primero or l
-                    if dest == mapa_dest:
-                        return p
-                    visto.add(dest)
-                    cola.append((dest, p))
-            return None
-        # Al volante se va por carretera siempre que se pueda llegar así, aunque haya que cruzar más localidades: el
-        # autobús parecía más corto, pero obliga a dejar el vehículo (y con el camión del trabajo, a perder la carga).
-        return (buscar("salida") if en_coche and not volando else None) or buscar()
+        return self.sis.viaje_gps.conexion(mapa_dest)            # la carretera, el autobús, el tren... (viaje_gps.py)
 
     def cambiar_mapa(self, mapa_id, x, y, rumbo=None, texto=None):
         j = self.j
@@ -913,9 +876,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.mis_al_cambiar_mapa(u)                             # y los que son tuyos, todos: cada uno donde lo dejaste
         self.chofer_al_cambiar_mapa()
         self.ultimo_veh = None
-        gps_final = self.gps.get("final") if self.gps else None
-        gps_marca = self.gps.get("final_marca") if self.gps else None      # ibas a un marcador de esa localidad (marcadores.py)
-        gps_auto = self.gps.get("auto") if self.gps else False
+        gps_final, gps_marca, gps_auto = viaje_gps.final_de(self.gps)      # a dónde ibas, y si era un marcador de esa localidad (marcadores.py)
         for o in self.vehiculos:
             if o is not v:
                 o.callar()
@@ -1095,6 +1056,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 self.recuperar_gps()
             elif mayus:
                 self.quitar_gps_jugador()
+            elif self.sis.rodeos.reanudar():                     # esperaba tras un desvío: sigue
+                pass
             elif not self.gps and self.mision and self.gps_mision(hablar=False):
                 self.app.son("notificacion")
                 self.repetir_gps()
@@ -1637,18 +1600,20 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             como = tr("Al subir a él") if isinstance(obj, Vehiculo) else tr("Al llegar a su lado") if isinstance(obj, Persona) else tr("Al llegar")
             self.decir(tr('Desvío a {nom}. {como}, el GPS vuelve a {nombre}. Con Mayúsculas G cancelas el desvío y vuelves a lo que llevabas.').format(nom=(nom), como=(como), nombre=(antes['nombre'])))
 
-    def _volver_del_desvio(self, texto=""):
-        """Se acabó el desvío: el GPS vuelve al destino que esperaba debajo, y lo dice. False si no había ninguno."""
+    def _volver_del_desvio(self, texto="", sigue=False):
+        """Se acabó el desvío: el GPS vuelve al destino que esperaba debajo, y lo dice. False si no había ninguno.
+        Con la opción «gps_tras_desvio» puede esperar antes de seguir (rodeos.py); con sigue, no: lo has dejado tú."""
         antes = (self.gps or {}).get("anterior")
         if antes is None:
             return False
         if self.piloto_completo() and self._llegado_a(self.gps):
             self.pausar_piloto(antes["nombre"])                   # llegado al desvío: el piloto no se va solo a lo de antes (issue 62)
+        sigue = sigue or bool(self.gps.get("encadena"))           # primero tu coche y luego la carretera: es el mismo viaje (viaje_gps.py)
         self.gps = antes
         antes["clave"] = None
         self.t_gps = 0.0
         self.app.son("notificacion")
-        self.decir(tr('{texto} El GPS vuelve a {nombre}.').format(texto=(texto), nombre=(antes['nombre'])).strip(), canal="gps")
+        self.decir(f"{texto} {self.sis.rodeos.tras_desvio(antes, sigue)}".strip(), canal="gps")
         self._recalcular_gps()
         return True
 
@@ -1769,18 +1734,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         if lugar is None:
             return
         if lugar.mapa != self.mundo.id:
-            con = self.conexion_hacia(lugar.mapa)
-            destino = self.mapas[lugar.mapa].nombre
-            if con is None:
-                self.decir(tr('{nombre} está en {destino}, pero no encuentro cómo llegar desde aquí.').format(nombre=(lugar.nombre), destino=(destino)))
-                return
-            como = {"salida": tr("Coge la carretera en un vehículo"), "estacion": tr("Toma el autobús"), "embarcadero": tr("Zarpa en barco"),
-                    "muelle": tr("Atraca"), "helipuerto": tr("Vuela")}.get(con.tipo, tr("Ve"))
-            g = self.fijar_gps(con.x, con.y, con.nombre, auto=auto, callar=True, radio=6 if con.tipo != "salida" else None, desvio=desvio)
-            g["final"] = lugar.id
-            if not callar:
-                self.app.son("notificacion")
-            self.decir(tr('{nombre} está en {destino}. {como}: te guío hasta {nombre2}.').format(nombre=(lugar.nombre), destino=(destino), como=(como), nombre2=(con.nombre)))
+            self.sis.viaje_gps.marcar(lugar, auto, callar, desvio)      # pregunta cómo ir y encadena las localidades (viaje_gps.py)
             return
         self.fijar_gps(lugar.x, lugar.y, lugar.nombre, auto=auto, callar=callar, desvio=desvio)
 
@@ -1940,7 +1894,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
 
     def _gps(self, dt):
         g = self.gps
-        if not g:
+        if not g or (g.get("espera") and self.sis.rodeos.gps_callado(g)):      # o espera tras un desvío
             return
         self.t_gps -= dt
         if self.t_gps <= 0:
@@ -2016,6 +1970,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.app.son("error")
             self.decir(tr("Para caminar solo, marca antes un destino en el GPS con la tecla L."), True)
         else:
+            self.sis.rodeos.reanudar(callar=True)
             self.paseo_auto = True
             self.t_paseo_atasco = 0.0
             self.app.son("menu_ok")
@@ -2070,36 +2025,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         antes de cruzar, como haría cualquiera. Solo se espera en la acera, nunca en la calzada ni en la vía."""
         m = self.mundo
         if m.tipo == "mar" or m.superficie(nx, ny) != "calzada" or not self.paseo_puede_esperar():
-            self.paseo_vistos = {}
+            self.sis.rodeos.olvidar_trafico()
             return False
-        # Lo que de verdad viene llega en unos segundos y pasa. Se mira lo que el vehículo avanza de verdad, no solo la
-        # velocidad que dice llevar: uno atascado contra algo, parado con el motor en marcha o pegado a ti no viene, y el
-        # paseo no se queda en el bordillo para siempre esperándolo.
-        vistos, ahora = getattr(self, "paseo_vistos", None) or {}, self.t
-        self.paseo_vistos = nuevos = {}
-        for v in self.vehiculos:
-            if v is self.j.veh or abs(getattr(v, "vel", 0.0)) < 1.0:
-                continue
-            rx, ry = nx - v.x, ny - v.y
-            alcance = max(60.0, abs(v.vel) * 5.0)                  # uno muy rápido (una moto deportiva) llega desde más lejos
-            if rx * rx + ry * ry > alcance * alcance:
-                continue
-            x0, y0, t0, real = vistos.get(id(v)) or (v.x, v.y, ahora, abs(v.vel))
-            if ahora - t0 >= 0.5:                                # cada medio segundo, cuánto ha avanzado de verdad
-                x0, y0, t0, real = v.x, v.y, ahora, math.hypot(v.x - x0, v.y - y0) / (ahora - t0)
-            nuevos[id(v)] = (x0, y0, t0, real)
-            vel = min(abs(v.vel), real)
-            if vel < 0.5:
-                continue
-            r = math.radians(v.rumbo)
-            hx, hy = math.sin(r), math.cos(r)
-            if v.vel < 0:
-                hx, hy = -hx, -hy
-            delante = rx * hx + ry * hy                          # cuánto le falta para llegar a la altura del paso
-            lado = abs(rx * hy - ry * hx)                         # a qué distancia pasa del paso
-            if -3 < delante and lado < 5 and delante / vel < 4.5:
-                return True
-        return False
+        return self.sis.rodeos.bordillo(nx, ny)                  # mira los dos carriles y lo que avanzan de verdad (rodeos.py)
 
     def caminar(self, dt):
         j = self.j
@@ -2136,6 +2064,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                         lado = self.paseo_esquina = ((bx, by), sx, sy)
                     bx += 7.5 * lado[1]
                     by += 7.5 * lado[2]
+                bx, by = self.sis.rodeos.objetivo(bx, by, dt)      # si está rodeando algo, el punto del rodeo (rodeos.py)
                 ddx, ddy = bx - j.x, by - j.y
                 n = math.hypot(ddx, ddy)
                 if n > 0.3:
@@ -2167,6 +2096,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 self.paseo_esperando_tren = True
                 self.decir(tr("Viene el tren: esperas a que pase antes de cruzar la vía."), True)
             self.t_paseo_atasco = 0.0
+            self.sis.rodeos.espera()
             return
         self.paseo_esperando_tren = False
         if solo and self.paseo_espera_trafico(nx, ny):           # y en el bordillo, deja pasar al que viene por la calzada
@@ -2174,8 +2104,11 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 self.paseo_esperando_coche = True
                 self.decir(tr("Viene un vehículo: esperas en el bordillo a que pase."))
             self.t_paseo_atasco = 0.0
+            self.sis.rodeos.espera()
             return
         self.paseo_esperando_coche = False
+        if not solo and self.sis.rodeos.retiene(nx, ny):         # andando tú, con la opción: no bajas a la calzada si viene alguien
+            return
         if self.borde_paso(nx, ny):                              # el borde del muelle, la vía y el andén (orientacion.py, 1.8.3)
             return
 
@@ -2201,7 +2134,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                     break
         if solo:
             self.t_paseo_atasco = self.t_paseo_atasco + dt if movido < paso * 0.5 else 0.0
-            if self.t_paseo_atasco > 2.5:
+            if self.sis.rodeos.rodear(self.t_paseo_atasco):      # busca por dónde seguir (rodeos.py)
+                self.t_paseo_atasco = 0.0
+            elif self.t_paseo_atasco > 2.5:
                 self.parar_paseo(tr("Hay un obstáculo y no puedo seguir solo. Sigue tú con las flechas."))
         coche = self.vc_bloquea(nx, ny, ox, oy) if movido < paso * 0.5 else None
         if coche is not None:

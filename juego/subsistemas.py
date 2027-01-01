@@ -61,6 +61,8 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios",      # la calle, la policía y el cielo
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
            "aparcado",      # aparcar junto a la acera con su maniobra
+           "rodeos",      # rodear lo que estorba, cruzar sin que te atropellen y el GPS tras un desvío
+           "viaje_gps",      # cómo te lleva el GPS a otra localidad
            "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 

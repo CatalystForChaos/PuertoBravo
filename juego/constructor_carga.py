@@ -59,19 +59,17 @@ def vaciar(v):
 
 
 def txt(v):
-    from .constructor import materiales_txt
-    return materiales_txt(lleva(v))
+    return C.materiales_txt(lleva(v))
 
 
 def kilos(v):
     c = lleva(v)
     if not c:
         return 0.0
-    from .constructor import material                            # aquí dentro: constructor.py importa este módulo
     total = 0.0
     for m, n in c.items():
         try:
-            kg = float((material(m) or {}).get("kg", KG_SIN_DECIR))
+            kg = float((C.material(m) or {}).get("kg", KG_SIN_DECIR))
         except (TypeError, ValueError):
             kg = KG_SIN_DECIR
         total += n * (kg if math.isfinite(kg) and kg >= 0 else KG_SIN_DECIR)
@@ -91,13 +89,11 @@ def heredar(estado, v):
 
 def tope_kilos(modelo):
     """Los kilos de material que puede llevar ese modelo por la carretera sin ir con sobrepeso."""
-    from . import constructor as C
     return next((C._num(x.get("carga"), 0) for x in C.CARGA if x.get("id") == (modelo or {}).get("id")), 0) * C.AJ("carga_kg_hueco")
 
 
 def devolver_material(p):
     """En un almacén: lo cargado vuelve a la tienda por parte de lo que vale. Lo robado no lo quieren, y se queda en el vehículo."""
-    from . import constructor as C
     v = C.vehiculo_carga(p)[0]
     todo, robadas = lleva(v), int(getattr(v, "carga_robada", 0) or 0)
     if not todo or robadas:
@@ -114,7 +110,6 @@ def devolver_material(p):
 
 def dejar_material(p, v):
     """Tirar lo cargado donde estás: el vehículo queda libre, pero se pierde, y a los vecinos no les gusta."""
-    from . import constructor as C
     todo = vaciar(v)[0]
     if not todo:
         return ""
@@ -143,3 +138,6 @@ def vaciar_ficha(d):
     """Lo que no vuelve con un vehículo que ha explotado, aunque el seguro lo devuelva."""
     d.pop("materiales", None)
     d.pop("materiales_robados", None)
+
+
+from . import constructor as C  # noqa: E402  al final: constructor.py importa este módulo en su cabecera
