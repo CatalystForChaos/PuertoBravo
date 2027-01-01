@@ -1335,6 +1335,12 @@ ESQUEMAS = {
         c("ya_juntos_horas", tr("Horas por delante en que una quedada se da por hecha si ya estás con esa persona"), "entero",
           tr("Si se viene contigo, tenéis una cita o pasáis la noche juntos antes de la hora, su quedada de las próximas horas queda cumplida, sin plantón. Las más lejanas siguen en pie. Con cero, cualquiera."),
           minimo=0, maximo=168, defecto=18, grupo=tr("Quedar")),
+        c("casa_noche", tr("Hora de la noche desde la que está en casa quien vive contigo"), "entero",
+          tr("Salvo que vaya contigo, esté trabajando o hayáis quedado."), minimo=1, maximo=23, defecto=19, grupo=tr("Horarios")),
+        c("casa_manana", tr("Hora de la mañana hasta la que está en casa quien vive contigo"), "entero", minimo=0, maximo=23, defecto=9, grupo=tr("Horarios")),
+        c("casa_dia_pct", tr("Probabilidad de que esté en casa durante el día, por ciento"), "entero",
+          tr("Se decide cada tres horas. El resto del día está en su sitio de trabajo o a lo suyo."), minimo=0, maximo=100, defecto=35, grupo=tr("Horarios")),
+        c("metros_banda", tr("Metros a los que la pareja que está en tu banda cuenta como que va contigo"), "entero", minimo=5, maximo=500, defecto=40, grupo=tr("Horarios")),
         c("conocido_precio", tr("Lo que pagas al tomar algo con un conocido"), "entero", minimo=0, maximo=1000, defecto=8, grupo=tr("Quedar")),
         c("conocido_animo", tr("Ánimo que da quedar con un conocido"), "entero", minimo=0, maximo=50, defecto=5, grupo=tr("Quedar")),
         c("conocido_amistad", tr("Amistad que suma cada quedada con un conocido, de 100"), "entero", minimo=0, maximo=100, defecto=10, grupo=tr("Quedar")),
@@ -1929,6 +1935,8 @@ from . import esquema_almacenes  # noqa: E402  (la gestión de stock: almacenes,
 esquema_almacenes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo con tu pareja, tus conocidos y los padrinos de tus ceremonias)
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_pareja_dia  # noqa: E402  (los mensajes y las charlas de tu pareja según lo vivido, y entrar armado en casa)
+esquema_pareja_dia.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402
 esquema_avisos_movil.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final de una cita y la vida en casa)

@@ -641,7 +641,7 @@ def _casa(p, l):
         app.abrir(sistemas.Interior(p, l, {"descansar": descansar, "garaje": lambda: app.decir(
             tr('Garaje: {len} de {get} plazas ocupadas').format(len=(len(garaje)), get=(l.get('garaje', 0))) + ("." if not garaje else ": " + ", ".join(d.get("nombre", d["modelo"]) for d in garaje) + ".") +
             tr(" Para sacar un vehículo, usa el menú de la casa."), True)}))
-    m = _menu_lugar(p, l, ops, " ".join(x for x in (aviso, p.saludo_de_casa(l), p.sis.casa_limpia.al_llegar(l)) if x) or None)
+    m = _menu_lugar(p, l, ops, " ".join(x for x in (aviso, p.saludo_de_casa(l), p.sis.armas_casa.hijos_al_entrar(l), p.sis.casa_limpia.al_llegar(l)) if x) or None)
 
 
 SIN_SILENCIADOR = ("escopeta", "escopeta_combate", "ametralladora", "minigun", "lanzacohetes", "ballesta")

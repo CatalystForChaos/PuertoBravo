@@ -9,7 +9,7 @@
 from .i18n import tr
 from . import botin_companeros, suenos
 from .formato import euros
-from . import coaliciones, robo_vehiculos
+from . import coaliciones, llevar_conocido, robo_vehiculos
 from . import vehiculos_electricos, venta_casa
 import random
 
@@ -1404,6 +1404,9 @@ def visita_con_acompanante(p, lugar):
             from . import noches
             p.decir(noches.AJ.frase("frases_llegais_noche", n=a["nombre"], donde=lugar.nombre))
         return
+    if lugar.id != a["lugar"] and lugar.id not in a.setdefault("vistos", []):
+        a["vistos"].append(lugar.id)
+        llevar_conocido.alargar_paseo(p)      # de un sitio a otro, tu pareja no mira la hora
     if p.sis.fin_cita.llegais(lugar):                            # la acompañabas a su sitio al acabar la cita (fin_cita.py)
         return
     if a.get("plan"):                                            # una cita en persona: el plan pasa al llegar a un sitio que sirve (encuentros.py)

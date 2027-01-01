@@ -301,7 +301,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "suenos_eroticos", "suenos_humedos", "drogas_voluntad", "marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas", "marli_reloj",
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "charla_antecedentes", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "periodismo", "furgon_blindado", "estilos_juego", "estilos_intensidad",
-        "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio", "carcel_fuera", "fin_cita", "vida_en_casa", "embarazo_mimos", "pareja_invita",
+        "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio", "carcel_fuera", "fin_cita", "vida_en_casa", "pareja_dia", "pareja_charla", "armas_casa", "cocinar_comer", "cocinar_pareja", "embarazo_mimos", "pareja_invita",
         "conservera", "bosque", "maquinaria_campo", "criptas", "ring_calle", "silvicultura", "litoral", "acuicultura_cuidados",
         "criptas_salas", "criptas_trampas", "criptas_restaurar", "criptas_equipo", "criptas_permiso", "criptas_compania",
         "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
@@ -315,7 +315,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "vida_universidad", "vida_biblioteca", "vida_museos", "vida_iglesias",
         "bomberos_manguera", "tener_hijos", "boda_iglesia_casados", "hijos_noches", "salidas_hijos", "hijos_adultos", "lecciones_clase", "combates_gimnasio",
         "citas_vuelven", "mascotas_perdidas", "perro_defensa", "perro_adiestramiento", "animales_traslado", "perros_max", "perros_guardan", "perro_rastreo", "vecino_animales", "confesion_misa",
-        "llevar_conocidos", "llevar_confianza", "llevar_charla", "agresion_conocidos", "prestar_coche", "prestar_coche_plazo", "prestar_coche_enfado", "prestar_coche_pide",
+        "llevar_conocidos", "llevar_confianza", "llevar_charla", "llevar_espera", "agresion_conocidos", "prestar_coche", "prestar_coche_plazo", "prestar_coche_enfado", "prestar_coche_pide",
         "prestar_coche_cuales", "prestar_coche_reclamar", "regalo_recuperar",
         "suenos_gente", "suenos_orgullo", "suenos_nuevos", "suenos_plazo", "dormir_calle", "dormir_calle_riesgo", "dormir_calle_donde", "contactos_carcel", "contactos_carcel_favores",
         "golpe_reconocimiento", "disfraces", "duelos_navaja", "oficio_detective", "sitios_abandonados", "fraude_seguro", "recados_vecinos",

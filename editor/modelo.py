@@ -29,7 +29,7 @@ SECCION_DE_REF = {
     "pieza_museo": "piezas_museo", "herramienta_taller": "herramientas_taller", "pieza_taller": "piezas_taller",
     "categoria_truco": "categorias_trucos", "categoria_lugar": "categorias_lugar", "sala_espectaculo": "salas_espectaculo", "personaje": "personajes",
     "suceso_fases": "sucesos_fases", "entorno_naturaleza": "entornos_naturaleza", "entorno_suceso": "entornos_suceso",
-    "plano_constructor": "planos_constructor", "constructora": "constructoras", "sueno": "suenos", "peinado": "peinados", "barba": "barbas",
+    "plano_constructor": "planos_constructor", "constructora": "constructoras", "sueno": "suenos", "tema_charla_pareja": "temas_charla_pareja", "peinado": "peinados", "barba": "barbas",
     "tatuaje": "tatuajes", "zona_tatuaje": "zonas_tatuaje",
 }
 ADULTOS = ("personas", "sustancias", "actividades", "regalos")      # las secciones que en los datos del juego van dentro de «adultos»
