@@ -360,11 +360,11 @@ def movil(p, aparato="movil", enchufe=None):
                  *decisiones_pendientes.opciones_movil(p),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
                  *movil_apartados.negocios(p, menus_gestion_locales.opciones_movil(p)),              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
-                 *menus_cocina_negocios.opciones_movil(p), *p.sis.encargos_comida.opciones_movil(Opcion),      # las cocinas de tus negocios y los encargos de comida
+                 *movil_apartados.negocios(p, menus_cocina_negocios.opciones_movil(p)), *movil_apartados.mias(p.sis.encargos_comida.opciones_movil(Opcion)),      # las cocinas de tus negocios y los encargos de comida
                  *movil_apartados.negocios(p, p.sis.clientela.opciones_movil(Opcion)),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *movil_apartados.mias(p.sis.desgaste.opciones_movil(Opcion)),                # las casas y negocios con una avería por arreglar (desgaste.py)
                  *movil_apartados.negocios(p, p.sis.llamar_encargado.opciones_movil(Opcion)),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)
-                 *p.sis.ataudes_distancia.opciones_movil(Opcion),       # encargar ataúdes y flores para tu funeraria (ataudes_distancia.py)
+                 *movil_apartados.negocios(p, p.sis.ataudes_distancia.opciones_movil(Opcion)),       # encargar ataúdes y flores para tu funeraria (ataudes_distancia.py)
                  *p.sis.mercado_precios.opciones_movil(Opcion),         # el mercado: precios, lo que da cada cosa y seguirlos (mercado_precios.py)
                  *movil_apartados.negocios(p, p.sis.banda_negocios.opciones_movil(Opcion)),
                  *movil_apartados.mias(p.sis.banda_viva.opciones_movil(Opcion)),
