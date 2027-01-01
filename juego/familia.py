@@ -609,9 +609,7 @@ class Familia:
         return tr(e["nombre_f"] if h.get("genero") == "m" else e["nombre"])      # «adulta» parece un identificador: se traduce aquí
 
     def fam_edad_txt(self, h):
-        a = self.fam_anios(h)
-        if self.fam_etapa(h)["id"] == ETAPAS[-1]["id"]:
-            return self.fam_etapa_nombre(h)
+        a = self.vs_anios_hijo(h) if self.fam_etapa(h)["id"] == ETAPAS[-1]["id"] else self.fam_anios(h)
         if a == 0:
             return tr("{etapa}, de meses").format(etapa=self.fam_etapa_nombre(h))
         return tr("{etapa}, de {a} años").format(etapa=self.fam_etapa_nombre(h), a=a) if a != 1 else tr("{etapa}, de un año").format(etapa=self.fam_etapa_nombre(h))
