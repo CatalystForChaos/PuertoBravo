@@ -508,15 +508,18 @@ class Mezclador:
         if not c.protegido and c.cat != "interfaz" and c.grupo != "dialogo":
             ahora = time.monotonic()
             oido = min(1., max(0., self.oido_hasta - ahora) / 2.) if self.tinnitus else 0.
+            # El motor y la rodadura del vehículo que llevas: van contigo, así que ni la voz, ni una baliza, ni un tiro los
+            # bajan. Cada indicación del GPS o del autobús los bajaba un poco y volvían a subir, y parecía un fallo del motor.
+            tu_motor = c.bucle and xy is None and c.grupo == "vehiculos"
             if c.propio:
                 oido *= .5                                   # con el pitido de oídos, lo tuyo se oye menos, pero se oye
             c.filtro = max(c.filtro, oido * .88)
             g *= 1. - .28 * oido
-            if c.grupo in ("ambiente", "vehiculos", "musica"):
+            if c.grupo in ("ambiente", "vehiculos", "musica") and not tu_motor:
                 g *= 1. - min(1., max(0., self.combate_hasta - ahora)) * (.45 if c.grupo == "ambiente" else .23)
-            if c.grupo in ("vehiculos", "combate", "ambiente") and not c.propio:
+            if c.grupo in ("vehiculos", "combate", "ambiente") and not c.propio and not tu_motor:
                 g *= 1. - .3 * min(1., max(0., self.aviso_hasta - ahora) / .25)
-            if c.grupo == "vehiculos":
+            if c.grupo == "vehiculos" and not tu_motor:
                 g *= .7 + .3 * self.duck
         if self.cabina and xy and not c.protegido and c.cat != "interfaz" and c.grupo not in ("dialogo", "musica")                 and math.dist(self.oyente[:2], xy) > 4.:           # la calle, desde dentro del coche con las ventanillas subidas
             c.filtro = max(c.filtro, .8 * self.cabina)

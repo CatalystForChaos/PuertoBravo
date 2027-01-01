@@ -658,6 +658,7 @@ def _al_volante_en_mitad_de_la_calle(robot, p, l, metros=20.0):
     x, y = (ax + metros, ay) if t == "H" else (ax, ay + metros)
     v = p.crear_vehiculo("sedan", x, y, 1 if t == "H" else 0, None)
     p.hacer_mio(v, callar=True)
+    p.cfg["aparcar_acera"] = "momento"                             # sin la maniobra de unos segundos (test_1811_caminos.py)
     p._subir(v, False, callar=True)
     v.vel = 0.0
     return v

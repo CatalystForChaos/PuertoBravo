@@ -742,6 +742,7 @@ class Conduccion:
         elif k == pygame.K_y and mayus:
             self.cambiar_estilo_piloto()
         elif k == pygame.K_y and getattr(self, "piloto_en_pausa", False) and self.cfg["piloto_gps"]:
+            self.sis.rodeos.reanudar(callar=True)
             self.piloto_en_pausa = False                         # el piloto esperaba tras llegar: sigue hacia el destino nuevo (issue 62)
             self.decir(tr('El piloto sigue hacia {nombre}.').format(nombre=(self.gps or {}).get("nombre", tr("el destino"))) if self.gps
                        else tr("Piloto del GPS activado. Marca un destino en el GPS y el coche irá solo."), True)
@@ -1023,6 +1024,8 @@ class Conduccion:
         t = self.app.teclas
         if self.chofer_conduce():                       # conduce tu chófer: los pedales y el volante son suyos
             t = frozenset()
+        if self.sis.aparcado.paso(v, dt, t):                     # la maniobra de aparcar junto a la acera (aparcado.py)
+            return
         if self.truco_pilotar(v, dt, t):                         # el piloto del GPS para barcos y aviones (trucos_mundo.py)
             return
         mo = v.modelo
@@ -1079,13 +1082,14 @@ class Conduccion:
         v.vel = min(v.vel, self.velocidad_maxima(v))
         x0, y0 = v.x, v.y
         if self.modo_asistido():
-            lat = -6.0 if pygame.K_a in t else 2.2 if pygame.K_d in t else 0.0
+            lat = -6.0 if pygame.K_a in t else 2.2 if pygame.K_d in t else self.sis.rodeos.lateral(v, dt, t)      # adelanta solo al que está parado
             if (self.cfg["frenada_auto"] or self.piloto_completo()) and v.vel > 0 and not temerario:
                 self._frenada_auto(v, dt, freno)
             self._aviso_cruce(v)
             if not self.piloto_completo():
                 self._aviso_semaforo(v)
-            self._mover_via(v, dt, lat, self._decidir_jugador)
+            if not self.sis.aparcado.quieto(v, t):
+                self._mover_via(v, dt, lat, self._decidir_jugador)
             if self.mundo.via_cercana(v.x, v.y)[2] > M.ACERA + 2:
                 self.libre_temp = True
         else:

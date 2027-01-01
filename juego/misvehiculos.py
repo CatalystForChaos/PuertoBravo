@@ -19,7 +19,7 @@ import math
 import random
 
 from . import mundo as M
-from . import astillero, furgon_blindado, registro, vehiculo_ajustado
+from . import astillero, constructor_carga, furgon_blindado, registro, vehiculo_ajustado
 from .menus import EntradaTexto, Menu, Opcion
 
 AJUSTES = {"tope_calle": 6, "chofer_espera_min": 25, "chofer_espera_max": 75, "chofer_busqueda_max": 2,
@@ -254,6 +254,7 @@ class MisVehiculos:
         ficha.pop("pinchada", None)
         ficha.pop("pinchos", None)
         furgon_blindado.vaciar_ficha(ficha)                      # sus sacas se han quedado en el suelo
+        constructor_carga.vaciar_ficha(ficha)                    # y los materiales de obra, destrozados
         mejoras = any((ficha.get("mejoras") or {}).values())
         if mejoras and not AJUSTES["seguro_mejoras"]:
             ficha["mejoras"] = {}                                # la póliza no cubre lo del taller: vuelve de serie

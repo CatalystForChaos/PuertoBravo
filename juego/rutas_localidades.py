@@ -108,30 +108,29 @@ def _aristas(p, mid, desde, volando, preferido, todo):
     return out
 
 
-def conexion_hacia(p, mapa_dest):
-    """Lugar del mapa actual por el que se empieza el viaje hacia otro mapa."""
+def primer_paso(p, mapa_dest, sin_carretera=False):
+    """Lugar del mapa actual por el que se empieza el viaje hacia otro mapa, con los menos transbordos: al volante se
+    prefieren las carreteras; a pie, el autobús; volando, los helipuertos. Con sin_carretera, solo en transporte público.
+    Cómo se va, a elección del jugador, lo decide viaje_gps.conexion."""
     origen = p.mundo.id
     if mapa_dest == origen:
         return None
-    en_coche = p.j.veh is not None and p.mundo.tipo != "mar"
+    en_coche = p.j.veh is not None and p.mundo.tipo != "mar" and not sin_carretera
     volando = p.j.veh is not None and bool(p.j.veh.modelo.get("vuela"))
     preferido = "helipuerto" if volando else "salida" if en_coche else "estacion"
 
-    def buscar(solo=None, todo=False):
+    def buscar(todo=False):
         visto = {(origen, None)}
         cola = [(origen, None, None)]                            # (localidad, de dónde se zarpó si es el mar, primer lugar)
         while cola:
             mid, desde, primero = cola.pop(0)
             for l, dest in _aristas(p, mid, desde, volando, preferido, todo):
                 nodo = (dest, mid if p.mapas[dest].tipo == "mar" else None)
-                if nodo in visto or dest == origen or (solo and l.tipo != solo):
+                if nodo in visto or dest == origen or (sin_carretera and l.tipo == "salida"):
                     continue
                 if dest == mapa_dest:
                     return primero or l
                 visto.add(nodo)
                 cola.append((*nodo, primero or l))
         return None
-    # Al volante se va por carretera siempre que se pueda llegar así, aunque haya que cruzar más localidades: el
-    # autobús parecía más corto, pero obliga a dejar el vehículo (y con el camión del trabajo, a perder la carga).
-    # Si solo se llega en tren, en avión o en helicóptero, por ahí.
-    return (buscar("salida") if en_coche and not volando else None) or buscar() or buscar(todo=True)
+    return buscar() or buscar(todo=True)                         # si solo se llega en tren, en avión o en helicóptero, por ahí

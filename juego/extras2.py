@@ -186,9 +186,13 @@ class Extras2:
     def nivel(self, hab):
         return min(10, int((self.j.hab.get(hab, 0.0) / 60.0) ** 0.5))
 
+    def xp_real(self, n):
+        """La experiencia que de verdad ganas con n: con los modificadores y el ritmo de Opciones (1.8.5)."""
+        return n * (1.0 + 0.25 * sum(1 for k in ("mod_enemigos", "mod_policia", "mod_dinero") if self.cfg[k])) * self.sis.habilidades.ritmo()
+
     def ganar_xp(self, hab, n):
         antes = self.nivel(hab)
-        n *= (1.0 + 0.25 * sum(1 for k in ("mod_enemigos", "mod_policia", "mod_dinero") if self.cfg[k])) * self.sis.habilidades.ritmo()      # y el ritmo de Opciones (1.8.5)
+        n = self.xp_real(n)
         self.j.hab[hab] = self.j.hab.get(hab, 0.0) + n
         ahora = self.nivel(hab)
         if ahora > antes:

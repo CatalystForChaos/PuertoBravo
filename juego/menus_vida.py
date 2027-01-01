@@ -265,8 +265,8 @@ def empleo(p, l):
 
 def academia(p, l):
     cursos = [h for h in (l.get("cursos") or list(HAB_NOMBRE)) if h in HAB_NOMBRE]
-    ops = [Opcion((lambda h=h: tr('Curso de {v}: {precio} euros y cuatro horas. Tu nivel es {nivel} de 10').format(v=(HAB_NOMBRE[h]), precio=(p.precio('curso', 250)), nivel=(p.nivel(h)))), (lambda h=h: p.curso(h)),
-                  ayuda=tr("Sube la habilidad mucho más deprisa que la práctica. Un curso al día.")) for h in cursos]
+    ops = [Opcion((lambda h=h: tr('Curso de {v}: {precio} euros y cuatro horas. Tu nivel es {nivel} de 10').format(v=(HAB_NOMBRE[h]), precio=(p.precio('curso', 250)), nivel=(p.nivel(h))) + ". " + p.sis.habilidades.falta_txt(h, curso=True)), (lambda h=h: p.curso(h)),
+                  ayuda=tr("Sube la habilidad mucho más deprisa que la práctica. Un curso al día. Cada nivel pide más experiencia que el anterior, y un curso da {x} puntos.").format(x=p.sis.habilidades.xp_curso())) for h in cursos]
     if p.normas_activas():
         from . import realismo as R
         ops.append(Opcion(lambda: tr('Curso de recuperación de puntos del carné: {int} euros y cuatro horas.').format(int=(int(R.aj('precio_carne')))) + p.carne_txt(), p.recuperar_carne,
