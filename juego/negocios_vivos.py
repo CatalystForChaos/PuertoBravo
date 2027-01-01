@@ -146,11 +146,14 @@ class NegociosVivos(Subsistema):
             if limpia < AJ("sucio"):
                 nota -= AJ("nota_sucio")
             if azar.random() * 100 < AJ("inspeccion_pct"):
+                cocina = p.sis.cocina_negocios.inspeccion(l)      # el género caducado de su cocina (cocina_negocios.py)
+                if cocina is not None:
+                    nota -= cocina
                 if limpia < AJ("sucio"):
                     p.j.banco -= AJ.entero("inspeccion_multa")
                     nota -= AJ("inspeccion_nota")
                     self._aviso(AJ.frase("frases_inspeccion_mal", rng=azar, local=l.nombre, euros=euros(AJ.entero("inspeccion_multa"))))
-                else:
+                elif cocina is None:
                     self._aviso(AJ.frase("frases_inspeccion_bien", rng=azar, local=l.nombre))
             if azar.random() * 100 < AJ("critico_pct"):
                 if nota >= 3.5:

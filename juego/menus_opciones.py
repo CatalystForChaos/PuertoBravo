@@ -23,7 +23,7 @@ from . import opciones_serie as serie      # si cada opción es nueva, está cam
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, descarga_obra, coaliciones, asociacion_bandas, banda_ajena_menus, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, cocina_negocios, encargos_comida, gestion_locales, casino_juegos, naturaleza, casa_encargo, descarga_obra, coaliciones, asociacion_bandas, banda_ajena_menus, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, agresion_social, amistades, conocidos_mas, menus_capo, menus_familia, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente, peinado, plazos_fijos, ropa_usada      # cómo es la gente (issue 213); peinarse y la ropa gastada; los plazos fijos del banco (issue 258)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
@@ -1180,7 +1180,7 @@ def opciones(app, abrir=True, construir=False):
             *vida_honrada.opciones(lista_p, si_no, D),      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
             negocios_mas.opcion(si_no),         # los negocios nuevos (1.8.6, issue 135)
             *clientela.opciones(lista_p, depende=D("clientela_negocios", cuando=lambda c: c["clientela_negocios"] != "no")),      # clientes, repartidores y llamadas (1.8.6, issue 134)
-            *gestion_locales.opciones(si_no, D),         # gestión de stock y almacenes, tu mensajería, limpieza automática y producción
+            *cocina_negocios.opciones(lista_p, D), *encargos_comida.opciones(lista_p), *gestion_locales.opciones(si_no, D),         # gestión de stock y almacenes, tu mensajería, limpieza automática y producción
             *afluencia.opciones(lista_p, si_no, D),      # cuánta gente entra en tus negocios y los eventos
             *dependiente.opciones(lista_p),              # la paciencia de los clientes cuando atiendes tú detrás del mostrador
             *llamar_encargado.opciones(si_no),           # llamar a tus encargados desde el móvil

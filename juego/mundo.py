@@ -287,6 +287,8 @@ SECCIONES_ESTILOS = ("ajuste_estilos", "estilos")
 # La gestión de stock de tus negocios (almacenes.json; almacenes_locales.py, gestion_locales.py, lotes_almacenes.py y
 # produccion_legal.py): los números de los almacenes, las políticas y los repartos, y las plantas que producen
 SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
+# Las cocinas de tus negocios de comida y los encargos de comida (cocina_negocios.json; cocina_negocios.py y encargos_comida.py)
+SECCIONES_COCINA = ("ajuste_cocina_negocios", "ingredientes_cocina", "platos_cocina", "proveedores_cocina", "ajuste_encargos_comida", "clientes_encargo")
 # Las relaciones que se tuercen o se estrechan (relaciones.json; adicciones_pareja.py, pareja_complice.py, conocidos_mas.py y
 # padrinos.py): las adicciones, el lado malo con tu pareja, más formas de tratar a tus conocidos y los padrinos de tus ceremonias
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
@@ -589,6 +591,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "naturaleza.json", SECCIONES_NATURALEZA)      # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
     _secciones(d, "reglas_mundo.json", SECCIONES_REGLAS_MUNDO)      # unos datos antiguos, sin el archivo: ni sucesos por fases ni acciones de los sitios
     _secciones(d, "almacenes.json", SECCIONES_ALMACENES)      # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
+    _secciones(d, "cocina_negocios.json", SECCIONES_COCINA)      # unos datos antiguos, sin el archivo: ningún plato lleva ingredientes
     _secciones(d, "relaciones.json", SECCIONES_RELACIONES)      # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
     try:
         vco = _leer_json(os.path.join(rutas.DATOS, "vida_comun.json"))
@@ -640,7 +643,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -877,6 +880,7 @@ def configurar_modulos(d):
     from . import casa_hijos, gato_casa
     gato_casa.configurar(d)                                    # los juegos y los trucos del gato
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, dinero_movimientos, avisar, perfil_juego, por_contestar, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva, vida_en_casa      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import cocina_negocios, encargos_comida             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, acuicultura, conservera, bosque, silvicultura, litoral, maquinaria_campo, criptas, ring_calle, ciudad_mas, vida_mas, mundo_vida, ganaderia, ganado_aprovecha, apicultura, riesgos_campo, campo_vida, campo_conflictos, campo_crimen, servicios_rurales, emergencias_campo, farmacia_clinica, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     from . import prestigio_vivo, enfermedades_cronicas, grada, tambor_grada, partido_parado        # noqa: F401  (prestigio_vivo y los de la grada apuntan sus ajustes al cargarse)
@@ -936,6 +940,7 @@ def configurar_modulos(d):
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
     litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
+    cocina_negocios.configurar(d)                              # los ingredientes, los platos y los proveedores de tus cocinas
     despensa_campo.configurar(d)                               # qué producto de la granja entra en la cesta de casa
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     silvicultura.configurar(d)                                 # los aprovechamientos del bosque y sus recetas

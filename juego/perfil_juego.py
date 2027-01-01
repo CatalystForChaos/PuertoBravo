@@ -25,7 +25,7 @@ _APAGAR = {
     # el campo
     "granja": False, "acuicultura": "no", "conservera": "no", "litoral": "no", "bosque": "no", "silvicultura": "no", "agronomia": False, "sanidad_cultivos": "no",
     "ayuda_cultivos": False, "huerto": False, "frutales": False, "agroindustria": False, "registro_productos": False, "certificacion_campo": False,
-    "merma_campo": "no", "agua_riego": False, "desastres_campo": "no", "despensa_campo": "no", "ganaderia": False, "retirada_veterinaria": False,
+    "merma_campo": "no", "agua_riego": False, "desastres_campo": "no", "despensa_campo": "no", "cocina_negocios": "no", "encargos_comida": "no", "ganaderia": False, "retirada_veterinaria": False,
     "maquinaria_campo": "no", "ganado_aprovechar": False, "apicultura": "no", "riesgos_campo": "no", "campo_vida": False, "casa_rural": "no",
     "servicios_rurales": False, "emergencias_campo": "no", "campo_conflictos": "no", "campo_crimen": "no", "encargos_caza": False, "sucesos_campo": "nunca",
     # las necesidades y el cuerpo

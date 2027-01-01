@@ -2353,6 +2353,7 @@
     {"id": "tienda", "nombre": "tienda de comida", "tipos_lugar": ["tienda"], "ingresos": 260, "precio": 12000, "excepto": ["armeria_puerto", "ferreteria"]},
     {"id": "ropa", "nombre": "tienda de ropa", "tipos_lugar": ["ropa"], "mostrador": "ropa", "ingresos": 320, "precio": 16000},
     {"id": "bar", "nombre": "bar", "tipos_lugar": ["bar", "taberna"], "lugares": ["bar_puerto", "vs_bodega"], "mostrador": "bar", "ingresos": 280, "precio": 12000, "excepto": ["bar_gaviota"]},
+    {"id": "comida", "nombre": "local de comida", "tipos_lugar": ["comida", "pizzeria"], "ingresos": 300, "precio": 15000},
     {"id": "club", "nombre": "club", "tipos_lugar": ["club"], "lugares": ["club_neon", "sl_discoteca"], "mostrador": "club", "ingresos": 700, "precio": 40000},
     {"id": "taller", "nombre": "taller", "tipos_lugar": ["taller"], "lugares": ["taller_poligono"], "mostrador": "taller", "ingresos": 400, "precio": 20000},
     {"id": "concesionario", "nombre": "concesionario", "tipos_lugar": ["concesionario"], "concesionario": true, "ingresos": 650, "precio": 50000},

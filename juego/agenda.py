@@ -276,7 +276,12 @@ def _fiestas(p, out):
 
 
 _FALLIDAS = set()                    # las categorías que ya han fallado: se registran una vez por sesión
-FUENTES = (_quedadas, _iglesia, _estadio, _espectaculos, _trabajo_y_estudios, _justicia, _campo_y_encargos, _dinero, _fiestas)
+def _encargos_comida(p, out):
+    for uid, minuto, texto, lugar in p.sis.encargos_comida.agenda():
+        out.append(_entrada("encargo_comida:" + uid, minuto, texto, lugar))
+
+
+FUENTES = (_encargos_comida, _quedadas, _iglesia, _estadio, _espectaculos, _trabajo_y_estudios, _justicia, _campo_y_encargos, _dinero, _fiestas)
 
 
 class Agenda:

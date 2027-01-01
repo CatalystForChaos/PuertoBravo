@@ -512,6 +512,9 @@ POR_DEFECTO = {
     "reparto_negocios": "repartidor",   # el género que encargas: repartidor | al_momento
     "llamadas_plantilla": "todas",      # llamadas de tu plantilla: todas | urgentes | no
     "clientela_repone": "pregunta",     # cuando se acaba el género: pregunta | solo (repone tu encargado) | nadie
+    "cocina_negocios": "sencillo",      # el género de tus bares y restaurantes por ingredientes: sencillo | completo | no (cocina_negocios.py)
+    "cocina_avisos": "todos",           # los avisos de tus cocinas: todos | platos (solo cuando deja de servirse uno) | no
+    "encargos_comida": "normal",        # los encargos de comida que te hacen: normal | pocos | no (encargos_comida.py)
     "gestion_stock": True,              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
     "mensajeria_propia": True,          # tu mensajería lleva el género de tus almacenes y cobra el flete (almacenes_locales.py)
     "taller_piezas_solas": True,        # el encargado de tu taller pide también las piezas de la estantería (gestion_locales.py)
@@ -1222,6 +1225,9 @@ OPCIONES = {
     "reparto_negocios": ["repartidor", "al_momento"],
     "llamadas_plantilla": ["todas", "urgentes", "no"],
     "clientela_repone": ["pregunta", "solo", "nadie"],
+    "cocina_negocios": ["no", "sencillo", "completo"],
+    "cocina_avisos": ["todos", "platos", "no"],
+    "encargos_comida": ["normal", "pocos", "no"],
     "clientela_escala": ["realista", "antes"],
     "paciencia_clientes": ["normal", "poca", "mucha", "sin_prisa"],
     "infiltrado_comisaria": ["normal", "desconfiada", "confiada", "no"],

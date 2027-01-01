@@ -13,7 +13,7 @@ o no. Solo sin conexión. Subsistema p.sis.oficios; lo de cada oficio, en j.ofic
 """
 import random
 
-from . import contenido
+from . import contenido, menus_cocina_negocios
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -273,6 +273,7 @@ def extras(p, l):
             + p.sis.peinado.opciones_lugar(l) + p.sis.ropa_usada.opciones_lugar(l)      # peinarte en el hotel y el gimnasio; donar o arreglar ropa (peinado.py, ropa_usada.py)
             + p.sis.clientela.opciones_lugar(l)                  # la avería del local que dejaste para otro día (clientela.py)
             + p.sis.campo_conflictos.opciones_lugar(l)           # denunciar el robo de tu ganado en el cuartel (campo_conflictos.py)
+            + menus_cocina_negocios.opciones_lugar(p, l) + p.sis.encargos_comida.opciones_lugar(l)      # la cocina de tu negocio, y entregar o cocinar un encargo de comida
             + p.sis.despensa_campo.opciones_lugar(l)            # vender lo de tu granja a bares, mesones y restaurantes (despensa_campo.py)
             + p.sis.servicios_rurales.opciones_lugar(l)      # el voluntariado del pueblo, en la cooperativa (servicios_rurales.py)
             + p.sis.campo_crimen.opciones_lugar(l)      # los golpes del campo por tu cuenta, en la cooperativa (campo_crimen.py)

@@ -225,7 +225,8 @@ class Clientela(Subsistema):
         r = st.rival.get(l.id)
         if r and int(r) >= self.p.dia:
             f *= 1 - AJ("rival_resta") / 100.0
-        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r) * self.p.sis.estilos.factor("negocios"))      # la nota, el espionaje y la guerra de precios; y tu estilo (estilos.py)
+        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r) * self.p.sis.estilos.factor("negocios")      # la nota, el espionaje y la guerra de precios; y tu estilo (estilos.py)
+                   * self.p.sis.cocina_negocios.factor(l))      # la calidad de lo que se sirve y la carta que has dejado (cocina_negocios.py)
 
     def factor_taller(self, l, e, mecanicos):
         """Tus mecánicos contratados gastan piezas de tu estantería: sin piezas, arreglan menos (talleres.dia_talleres)."""
@@ -317,22 +318,24 @@ class Clientela(Subsistema):
                 if random.random() * 100 >= AJ("compra_pct"):
                     continue
                 s = random.choice(secs)
-                if int(g.get(s["id"], 0)) > 0:
-                    g[s["id"]] = int(g[s["id"]]) - 1
+                falta = p.sis.cocina_negocios.vender(l, e, s, d)      # un plato de la cocina gasta sus ingredientes (cocina_negocios.py)
+                if falta == "" or (falta is None and int(g.get(s["id"], 0)) > 0):
+                    if falta is None:
+                        g[s["id"]] = int(g[s["id"]]) - 1
                     d["v"] += 1
                     if random.random() * 100 < AJ("elogio_pct"):
                         d["e"] += 1
-                    if int(g[s["id"]]) == 0:
+                    if falta is None and int(g[s["id"]]) == 0:
                         self._agotado(l, e, s)
                 else:
                     d["p"] += 1
-                    if s["nombre"] not in d["agot"]:
-                        d["agot"].append(s["nombre"])
+                    if (falta or s["nombre"]) not in d["agot"]:
+                        d["agot"].append(falta or s["nombre"])
                     if random.random() * 100 < AJ("queja_pct"):
                         d["q"] += 1
                     if getattr(p, "_local", None) is l and self.modo() == "viva" and random.random() < 0.3:
                         p.son("cliente_enfadado", cat="ambiente", vol=0.3)
-                        p.decir(AJ.frase("frases_sin_genero", seccion=s["nombre"].lower()))
+                        p.decir(AJ.frase("frases_sin_genero", seccion=(falta or s["nombre"]).lower()))
             self._suceso(l, hora)
 
     # ------------------------------------------------------------------ el género que se acaba
@@ -395,6 +398,11 @@ class Clientela(Subsistema):
         """Un reparto desde el almacén de la localidad (almacenes_locales.py): ya pagado, llega a esa hora."""
         self.j.clientela.repartos.append({"local": l.id, "llenar": {}, "sumar": dict(sumar), "llega": int(llega), "empresa": empresa,
                                           "vehiculo": vehiculo, "origen": origen})
+
+    def reparto_cocina(self, l, cosas, urgente=False, coste=0):
+        """Un pedido de ingredientes para la cocina de un negocio (cocina_negocios.py), ya pagado: lo trae el repartidor."""
+        self._pedir(l, {}, urgente=urgente, callado=True, coste=coste)
+        self.j.clientela.repartos[-1]["cocina"] = [list(x) for x in cosas]
 
     def repartos(self):
         """Todos los repartos de camino, a cualquier negocio tuyo."""
@@ -487,6 +495,8 @@ class Clientela(Subsistema):
                 g[k] = int(g.get(k, 0)) + entra
                 if int(v) > entra:
                     sobra[k] = int(v) - entra
+            if r.get("cocina"):
+                p.sis.cocina_negocios.llega(l, e, r["cocina"])     # los ingredientes de su cocina (cocina_negocios.py)
             if sobra and r.get("origen"):
                 p.sis.almacenes.devolver(r, sobra)                 # lo que no cabe en los estantes vuelve al almacén (almacenes_locales.py)
             if getattr(p, "_local", None) is l:
