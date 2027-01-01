@@ -42,7 +42,7 @@ TECLAS = {
                              "Gasta batería y se carga en casa o en un sitio con enchufe. Al volante con el vehículo en marcha o corriendo, no; andando, te paras. Se compra en algunas tiendas y bazares")),
         (tr("Intro"), tr("interactuar: entrar en un lugar, empezar una misión, recoger un objeto o hablar. Junto a quien te ha atacado y está KO, cegado o rendido, le reduces contra el suelo y llamas al 112; otra vez, le sueltas")),
         ("F", tr("subir a un vehículo o bajarte. También a un tranvía parado en su parada o al tren parado en la estación, para llevártelo")),
-        (tr("Mayúsculas F"), tr("en un servidor, sacar a otro jugador de su vehículo y quedártelo: tiene que ir despacio y estar a tu lado")),
+        (tr("Mayúsculas F"), tr("en un servidor, sacar a otro jugador de su vehículo y quedártelo: tiene que ir despacio y estar a tu lado. Sentado en el vehículo de otro jugador, los asientos: quién va en cada uno y cambiarte de sitio con el vehículo parado")),
         ("Q", tr("fija al enemigo más cercano; púlsala otra vez para pasar al siguiente. Mayúsculas Q fija a cualquiera")),
         (tr("Alt Q"), tr("cambia a quién fija la Q: a todos los enemigos, solo a las bandas, solo a la policía o solo a los peatones. Mayúsculas Q sigue fijando a cualquiera")),
         (tr("Inicio"), tr("cómo va el enemigo fijado: entero, tocado, malherido, a punto de caer o huyendo, y a cuántos metros está")),

@@ -176,6 +176,7 @@ POR_DEFECTO = {
     "choques": "normal",           # choques entre vehículos: normal, realista (según el peso; quien va en moto se cae) o suave (motos.py)
     "motos_calle": True,           # las motos nuevas de la 1.8.3 también por la calle, en el tráfico y aparcadas (motos.py)
     "puertas_pasajeros": True,     # las puertas de los que suben o bajan contigo, cada una desde su asiento (pasajeros.py)
+    "asiento_en_linea": "preguntar",   # en línea, al subir al vehículo de otra persona: preguntar | primero | delante | detras (asientos.py)
     "puerta_autobus": True,        # la puerta neumática de los autobuses en las paradas y al subir y bajar (vehiculos_electricos.py, issue 169)
     "electricos_calle": True,      # el taxi, el turismo y el autobús eléctricos también por la calle (vehiculos_electricos.py)
     "carga_en_casa": True,         # con el combustible, los eléctricos se cargan durmiendo con ellos en el garaje de casa
@@ -902,6 +903,7 @@ OPCIONES = {
     "botin_suena": ["todo", "dinero", "armas", "no"],
     "volante_carril": ["no", "motor", "tono"],
     "copiloto": ["normal", "poco", "mucho", "no"],
+    "asiento_en_linea": ["preguntar", "primero", "delante", "detras"],
     "avisos_amenaza": ["todo", "todo_voz", "golpes", "no"],
     "caos_reacciones": ["variadas", "huyen", "valientes"],
     "caos_consecuencias": ["normal", "suave", "dura"],

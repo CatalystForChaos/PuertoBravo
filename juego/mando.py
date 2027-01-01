@@ -282,7 +282,9 @@ MENU_ACCIONES = [
     (tr("Hablar y dar órdenes a quien va contigo a pie, o cómo va vestido el jugador de al lado"), K.K_j, S, "pie", None,
      tr("Con tu banda y tus guardaespaldas, órdenes: cubrirte, disparar, no disparar, esperar o venir contigo, o la policía; con quien te acompaña, la conversación de siempre. "
         "Jugando con amigos o en un servidor y sin nadie tuyo cerca, dice la ropa del jugador más cercano y su ficha si la ha escrito."), False),
-    (tr("Sacar a otro jugador de su vehículo"), K.K_f, S, "pie", "servidor", tr("En un servidor: tiene que ir despacio y estar a tu lado."), False),
+    (tr("Asientos del vehículo en el que vas: quién va en cada uno y cambiarte de sitio"), K.K_f, S, "pie", "en_asiento",
+     tr("Dentro del vehículo de otro jugador, con amigos o en un servidor. Para cambiarte, tiene que estar parado."), False),
+    (tr("Sacar a otro jugador de su vehículo"), K.K_f, S, "pie", "servidor_a_pie", tr("En un servidor: tiene que ir despacio y estar a tu lado."), False),
     (tr("Atracar al peatón que tienes al lado, o desarmar a quien te ataca"), K.K_e, 0, "pie", None,
      tr("Con un arma en la mano, atracas al peatón de al lado. Con los puños, intentas quitarle el arma a quien te ataca, si está cerca."), False),
     (tr("Ponerte a cubierto, o salir"), K.K_x, S, "pie", None, tr("Tras una pared o un vehículo parado. A cubierto te alcanzan mucho menos; si te mueves, sales."), False),
@@ -378,6 +380,10 @@ def _condicion(p, cual):
         return not p.de_servicio()
     if cual == "servidor":
         return bool(getattr(p, "en_servidor", False))
+    if cual == "servidor_a_pie":
+        return bool(getattr(p, "en_servidor", False)) and getattr(p, "pasajero", None) is None
+    if cual == "en_asiento":
+        return getattr(p, "pasajero", None) is not None
     if cual == "online":
         return bool(p.online_activo())
     if cual == "adultos":

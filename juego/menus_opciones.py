@@ -11,7 +11,7 @@ from . import taller_restaurar      # el encargado vende los coches restaurados
 from . import tratos_hampa, criptas, ring_calle      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía; las criptas y el ring clandestino
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
-from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
+from . import alcaldia_red, asientos      # la alcaldía de un servidor en línea (issue 171) y los asientos del vehículo de otro
 from . import decisiones_pendientes, menus_cocina
 from . import vehiculos_electricos
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
@@ -537,7 +537,7 @@ def opciones(app, abrir=True, construir=False):
                   tr("Con sí, que es lo de serie, cuando alguien sube o baja de tu vehículo se oye su puerta, desde su asiento y un momento después de la tuya, uno detrás de otro: los de tu banda, "
                      "tus guardaespaldas, tu perro, el chófer cuando se baja y te deja el coche, los clientes del taxi, los heridos de la ambulancia, los viajeros del autobús, "
                      "y tus amigos o los jugadores que suben contigo en línea. En una moto, una bici o un quad no hay puerta: suena el subir y el bajar. "
-                     "Con no, solo suenan tu puerta y la de quien te acompaña de la vida social, como antes.")),
+                     "Con no, solo suenan tu puerta y la de quien te acompaña de la vida social, como antes.")), *asientos.opciones(lista_p),
             si_no("combustible", tr("Combustible: los vehículos gastan y hay que repostar"),
                   tr("Cada coche, moto o camión tiene su depósito y gasta al rodar, más cuanto más deprisa. Avisa al entrar en reserva; con el depósito vacío, el motor se para. "
                   "Se reposta en las gasolineras sin bajarte del vehículo, con un bidón comprado en ellas o llamando a la asistencia en carretera desde el móvil, en Servicios. "
