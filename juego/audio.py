@@ -9,6 +9,7 @@ La salida (1.7.4): la de Windows por defecto, siguiéndola si cambia, o la que e
 vuelve a abrir sola donde toque (salidas.py). Y, si se pide, una segunda salida con lo mismo, para grabar o retransmitir.
 """
 import collections
+import functools
 import math
 import random
 import threading
@@ -23,17 +24,30 @@ ITD_MAX = 28.0      # muestras de retardo máximo entre oídos
 PAD = 32
 
 
+# Cuántas muestras a cada lado pesan en el filtro de apagar: más allá no llega ni a una millonésima.
+LADO_APAGAR = 128
+
+
+@functools.lru_cache(maxsize=None)
+def _filtro_apagar(corte):
+    """El pasa bajos 1 / (1 + (f / corte)²) como lista corta de pesos, con el centro en medio."""
+    n = 2048
+    g = 1.0 / (1.0 + (np.fft.rfftfreq(n, 1.0 / SR) / corte) ** 2)
+    return np.roll(np.fft.irfft(g, n), LADO_APAGAR)[:2 * LADO_APAGAR + 1].astype(np.float32)
+
+
 def apagar(x, corte=900.0):
-    """Versión apagada de un sonido (pasa bajos por FFT)."""
-    n = len(x)
-    if n < 8:
+    """Versión apagada de un sonido (pasa bajos). El final enlaza con el principio, para que los bucles no den un chasquido.
+
+    Se hace la primera vez que suena cada sonido, con el juego en marcha: por eso se suman unas pocas muestras vecinas en vez
+    de transformar el sonido entero, que da lo mismo y tardaría muchas veces más."""
+    if len(x) < 8:
         return x.copy()
-    X = np.fft.rfft(x, axis=0)
-    f = np.fft.rfftfreq(n, 1.0 / SR)
-    g = 1.0 / (1.0 + (f / corte) ** 2)
-    if x.ndim == 2:
-        g = g[:, None]
-    return np.fft.irfft(X * g, n, axis=0).astype(np.float32)
+    pesos = _filtro_apagar(corte)
+    con_bordes = np.pad(x.astype(np.float32, copy=False), [(LADO_APAGAR, LADO_APAGAR)] + [(0, 0)] * (x.ndim - 1), mode="wrap")
+    if x.ndim == 1:
+        return np.convolve(con_bordes, pesos, "valid")
+    return np.stack([np.convolve(con_bordes[:, i], pesos, "valid") for i in range(x.shape[1])], axis=1)
 
 
 # Los sonidos que son señales de ayuda para orientarse: llevan su propio volumen, aparte del de su categoría.
