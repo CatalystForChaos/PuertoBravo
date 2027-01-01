@@ -138845,6 +138845,9 @@
 "Necesitan atención": [
 "juego/menus_gestion_locales.py"
 ],
+"Necesitan atención: {n}": [
+"juego/desgaste.py"
+],
 "Necesitan reiniciar el servidor: {lista}.": [
 "juego/ajustes_servidor.py"
 ],
@@ -141198,6 +141201,9 @@
 ],
 "No hay ninguna adopción esperando. Para otra, hay que empezar los papeles de nuevo.": [
 "juego/menus_familia.py"
+],
+"No hay ninguna avería por arreglar en tus casas y negocios.": [
+"juego/desgaste.py"
 ],
 "No hay ninguna banda a la que robar": [
 "juego/banda_encargos.py"
@@ -176766,6 +176772,9 @@
 "Se arrancan en rocas batidas por el mar: a veces un golpe de mar te tira y pierdes lo de ese día.": [
 "juego/litoral.py"
 ],
+"Se arregla allí, desde el menú del sitio. Intro lo marca en el GPS. Mientras no se arregle, en casa no descansas igual y un negocio da algo menos.": [
+"juego/desgaste.py"
+],
 "Se arregla con un soborno pequeño": [
 "editor/esquema_carretera.py"
 ],
@@ -198779,6 +198788,9 @@
 "juego/banda_ajena_datos.py",
 "data/datos/banda_ajena.json"
 ],
+"Todo está en orden": [
+"juego/desgaste.py"
+],
 "Todo está en regla. Lo demás son rumores interesados.": [
 "data/datos/vida_civica.json",
 "data/datos/vida_civica.json"
@@ -203556,6 +203568,9 @@
 ],
 "Tus casas": [
 "juego/menus_mente_vida.py"
+],
+"Tus casas y negocios con una avería por arreglar: la gotera, la caldera, la luz... Se arreglan yendo allí.": [
+"juego/desgaste.py"
 ],
 "Tus casas y tu despensa": [
 "data/datos/avisos_movil.json",
@@ -258893,6 +258908,12 @@
 "{lugar}. {quien} te ve venir y cierra la puerta con llave. Vuelve dentro de {dias}, a ver si se le ha pasado.": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"{lugar}: {a}. Arreglarlo, gratis con tu seguro de hogar": [
+"juego/desgaste.py"
+],
+"{lugar}: {a}. Arreglarlo, {e} euros": [
+"juego/desgaste.py"
 ],
 "{lugar}: {modelo}, un {pct} por ciento más; hasta unos {euros} euros": [
 "juego/tactica.py"
