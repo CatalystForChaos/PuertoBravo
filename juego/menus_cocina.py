@@ -5,7 +5,7 @@ import random
 
 import pygame
 
-from . import cocina_pasos, compra as C
+from . import cocina_pasos, cocina_raciones, compra as C
 from .compra import AJ, _cuantos, _junta
 from .menus import Menu, Opcion
 
@@ -265,6 +265,12 @@ def menu_sitio(p, casa, sitio):
 def menu_recetas(p, casa):
     app = p.app
 
+    def empezar(r, comer):
+        app.cerrar(m)
+        pantalla = (Cocinando if cocina_pasos.modo(p) == "no" else cocina_pasos.CocinaPasos)(p, casa, r)
+        pantalla.comer = comer
+        app.abrir(pantalla)
+
     def hacer(r):
         def f():
             faltan = p.receta_falta(casa, r)
@@ -272,8 +278,7 @@ def menu_recetas(p, casa):
                 app.son("error")
                 app.decir(tr('Para {lower} te falta {_junta}.').format(lower=(r['nombre'].lower()), _junta=(_junta(faltan))), True)
                 return
-            app.cerrar(m)
-            app.abrir((Cocinando if cocina_pasos.modo(p) == "no" else cocina_pasos.CocinaPasos)(p, casa, r))
+            cocina_raciones.al_empezar(p, casa, r, lambda comer: empezar(r, comer))
         return f
 
     def ops():
@@ -292,6 +297,7 @@ class Cocinando:
     es tiempo del juego, que pasa al terminar."""
     pausa_mundo = True
     cerrado_al_final = True
+    comer = None                                                 # si se come o se guarda todo (cocina_raciones.py)
 
     def __init__(self, p, casa, receta, rng=None):
         self.p, self.app, self.casa, self.r = p, p.app, casa, receta
@@ -322,7 +328,7 @@ class Cocinando:
         self.t += dt
         if self.t >= self.dura:
             self.hecho = True
-            self.texto = self.p.cocinar(self.casa, self.r, self.rng)
+            self.texto = self.p.cocinar(self.casa, self.r, self.rng, comer=self.comer)
             if self.texto:
                 self.app.son("plato_servido")
             self.app.cerrar(self)

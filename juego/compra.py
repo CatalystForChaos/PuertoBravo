@@ -18,7 +18,7 @@ import random
 
 import pygame
 
-from . import sistemas
+from . import cocina_raciones, sistemas
 from .ajustes import Ajustes
 from .formato import euros
 from .menus import Menu, Opcion
@@ -672,10 +672,11 @@ class Compra:
         plato = dict(r)
         return (tr('Lleva {_junta}. {int} minutos, {v}. Salen {_cuantos}, que aguantan {_cuantos2} en la nevera. Cada ración {efecto_txt}. {v2}').format(_junta=(_junta(nombres)), int=(int(_num(r, 'minutos', 20))), v=(FUEGOS.get(r.get('fuego'), FUEGOS['hervir'])[0]), _cuantos=(_cuantos(int(_num(r, 'raciones', 1)), 'ración', 'raciones')), _cuantos2=(_cuantos(int(_num(r, 'caduca', 2)), 'día', 'días')), efecto_txt=(efecto_txt(plato)), v2=(r.get('desc') or ''))).strip()
 
-    def cocinar(self, casa, r, rng=random, mano=None):
+    def cocinar(self, casa, r, rng=random, mano=None, comer=None):
         """Cocina una receta en una casa tuya: gasta los ingredientes, pasa el tiempo, decide cómo sale, te sirve una ración
         y guarda las demás en la nevera. Devuelve la frase con lo que ha pasado, o None si falta algo (y lo dice). Con
-        `mano` (1 de categoría, 0 normal, -1 quemado), cómo sale lo deciden tus pasos (cocina_pasos.py) y no el azar."""
+        `mano` (1 de categoría, 0 normal, -1 quemado), cómo sale lo deciden tus pasos (cocina_pasos.py) y no el azar. `comer`
+        es lo que has elegido: comer o guardarlo todo (cocina_raciones.py); sin decirlo, lo de Opciones."""
         j = self.j
         faltan = self.receta_falta(casa, r)
         if faltan:
@@ -714,8 +715,9 @@ class Compra:
             j.stats["platos_especiales"] = j.stats.get("platos_especiales", 0) + 1
         partes = [f"{r['nombre']}: {_cuantos(raciones, 'ración', 'raciones')}. " + AJ.frase("frases_especial" if calidad > 0 else "frases_quemado" if calidad < 0 else "frases_normal", rng)]
         # quien vive contigo come de lo que cocinas: una vez al día cuenta para la relación
-        pers = self.conviviente() if casa.id == j.convive_casa else None
-        if pers is not None and self.pareja_en_casa() and raciones > 1:
+        comer = cocina_raciones.se_come(self, comer)
+        pers = cocina_raciones.quien_come(self, casa) if comer else None
+        if pers is not None and raciones > 1:
             raciones -= 1
             partes.append(AJ.frase("frases_pareja", rng, n=pers["nombre"]))
             if j.convive_hoy.get("cocinado") != self.dia and calidad >= 0:
@@ -725,7 +727,9 @@ class Compra:
         # una ración para ti, si te apetece
         temporal = [dict(plato, n=1)]
         info = self.lote_info(temporal[0])
-        if not self._sin_ganas(info):
+        if not comer:
+            partes.append(tr("Lo guardas todo para después."))
+        elif not self._sin_ganas(info):
             comido = self.comer_lote(temporal, temporal[0], servido=True)
             raciones -= 1
             if comido:
