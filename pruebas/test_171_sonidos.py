@@ -550,7 +550,7 @@ def test_cambiados_y_restablecer_uno_un_grupo_o_todos(robot):
         assert app.pila[-1] is principal and app.cfg["vol_sonidos"] == {"claxon": 1.2, "sirena": 0.8, "esposas": 0.8}
         textos = [o.texto for o in principal.opciones]
         assert "Sonidos cambiados: 3" in textos and "Vehículos y conducción: 44 sonidos, cambiados: 1" in textos and "Policía y emergencias: 45 sonidos, cambiados: 2" in textos
-        assert "Ambientes y clima: 45 sonidos" in textos and "Restablecer todos. Tienes 3 sonidos ajustados" in textos
+        assert "Ambientes y clima: 37 sonidos" in textos and "Restablecer todos. Tienes 3 sonidos ajustados" in textos
         # restablecer un grupo entero no toca los demás
         _ir(app, "Policía y emergencias")
         robot.tecla(pygame.K_RETURN)
@@ -616,7 +616,7 @@ def test_una_configuracion_antigua_conserva_sus_volumenes(app, tmp_path):
         textos = [o.texto for o in principal.opciones]
         assert "Sonidos cambiados: 6" in textos
         for linea in ("Vehículos y conducción: 44 sonidos, cambiados: 1", "Sonidos de los lugares: 40 sonidos, cambiados: 1", "Menús, móvil y avisos del juego: 42 sonidos, cambiados: 2",
-                      "Misiones, trabajo, reputación y ánimo: 30 sonidos, cambiados: 1", "Ambientes y clima: 45 sonidos, cambiados: 1"):
+                      "Misiones, trabajo, reputación y ánimo: 30 sonidos, cambiados: 1", "Ambientes y clima: 37 sonidos, cambiados: 1"):
             assert linea in textos, linea
         _ir(app, "Sonidos de los lugares")
         principal.opciones[principal.i].accion()

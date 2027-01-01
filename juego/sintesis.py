@@ -37,8 +37,9 @@ from .sintesis_viaje_casa import _sonidos_viaje_casa  # noqa: F401
 from .sintesis_proteccion import _sonidos_proteccion  # noqa: F401
 from .sintesis_gato import _sonidos_gato  # noqa: F401
 from .sintesis_interiores import _sonidos_interiores  # noqa: F401
+from .sintesis_oidos import _sonidos_oidos  # noqa: F401
 
-VERSION_CACHE = 83
+VERSION_CACHE = 84
 
 
 def _noqueado():
@@ -1086,6 +1087,7 @@ def generar(semilla=7):
     S.update(_sonidos_proteccion())                             # ponerse la protección, la que se rompe y el casco
     S.update(_sonidos_gato())                                   # tu gato: ronronea, bufa y juega
     S.update(_sonidos_interiores())                             # el tren por dentro, el que pasa y el parado, y el ambiente de dentro de cada sitio
+    S.update(_sonidos_oidos())                                  # los temblores, el tambor de la grada, los oficios de oído, el mar y los hijos
     return S
 
 
@@ -1099,6 +1101,7 @@ BUCLES |= {"tiempo_niebla", "tiempo_levante", "tiempo_calor", "tiempo_temporal",
            "fiesta_hogueras", "fiesta_barcos", "fiesta_carnaval", "fiesta_feria", "fiesta_verbena"}
 BUCLES |= {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas", "avion_cielo"}      # la carretera, el taller y el cielo
 BUCLES |= {"tren_pasa", "tren_ralenti"}                              # el tren visto desde la calle (transporte.py)
+BUCLES |= {"temblor", "estadio_silencio", "circuito_zumbido"}         # la tierra que tiembla, el estadio callado y el cuadro eléctrico (sintesis_oidos.py)
 
 
 def es_bucle(nombre):

@@ -59,6 +59,12 @@ GRUPOS = [
      "el fraude al seguro, los recados, los rituales del oficio y las carreras ilegales. Lo que suena en un sitio del mapa (la cámara, la puerta de servicio, el cuadro de la luz, "
      "el perro, los escombros, las obras, el sitio abandonado y la abuela) se repite en bucle: deja un silencio al final. El acero, la parada y el hueco del duelo se oyen por un lado: que sean muy cortos y nítidos."), "golpes_oficios"),
     (tr("Ambientes y clima"), tr("Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor."), "ambientes"),
+    (tr("El tambor de la grada"), tr("Lo que suena al tocar el tambor en el estadio. Se toca a ritmo: el golpe tiene que empezar en el primer instante, sin silencio delante. "
+     "Tu tambor, la grada que marca el ritmo y el aviso de que te toca deben distinguirse sin dudar."), "tambor"),
+    (tr("Oficios de oído"), tr("El cuadro eléctrico, la cerradura, la consulta del veterinario y la cabina del locutor: el sonido es la pista. "
+     "El juego cambia el tono de algunos para decir que algo va mal. El zumbido del circuito se repite sin corte: el final debe empalmar con el principio."), "oido"),
+    (tr("El mal tiempo y los temblores"), tr("La niebla, el levante, el calor, el temporal, la gota fría, el apagón y los temblores de tierra. "
+     "El tiempo y el temblor se repiten sin corte: el final debe empalmar con el principio."), "clima"),
     (tr("Dentro de los sitios"), tr("El fondo que suena en bucle mientras estás dentro de una estación, un bar, una comisaría, una tienda o una casa. Van en estéreo en los packs. Deben dejar oír los menús y las voces."), "interiores"),
     (tr("Relaciones, solo con el contenido para adultos"), tr("Relaciones sentimentales."), "relaciones"),
     (tr("Sustancias y trapicheo, solo con el contenido para adultos"), tr("Cada sustancia tiene su sonido al tomarla, para reconocerla sin mirar."), "sustancias"),
@@ -288,6 +294,8 @@ SONIDOS = {
         ("turbulencia", tr("Turbulencia"), tr("El aparato se zarandea: hay turbulencias, o estás atravesando una tormenta.")),
         ("alarma_cabina", tr("Alarma de cabina"), tr("Pilotando, cuatro pitidos apremiantes: queda muy poco combustible, hay un obstáculo o tráfico delante, o el motor se ha parado. Conduciendo un tren o un tranvía, vas por encima del límite de velocidad.")),
         ("aterrizaje", tr("Aterrizaje"), tr("El aparato toca tierra: un golpe, el chirrido de las ruedas y la rodadura que se apaga.")),
+        ("radiobaliza_mar", tr("Radiobaliza de la costa"), tr("Dos pitidos de radio, uno grave y otro agudo, que llegan desde donde queda la costa cuando estás en alta mar: síguelos y vuelves.")),
+        ("bulto_flota", tr("Un bulto flotando"), tr("Una caja que cabecea en el agua: golpes huecos de madera contra las olas. Suena donde está, para ir hacia ella.")),
     ],
     "tuneo": [
         ("nitro", tr("Nitro"), tr("La botella de nitro se abre: un golpe de gas a presión y el rugido del motor que sube.")),
@@ -805,6 +813,7 @@ SONIDOS = {
         ("po_favor", tr("Un favor que se cobra"), tr("Un sello de goma sobre el papel y dos notas que suben: gastas un favor que te deben.")),
         ("po_mazo", tr("El mazo del pleno"), tr("Dos golpes de madera en una sala con eco: el pleno del ayuntamiento vota una ordenanza.")),
         ("po_recuento", tr("El recuento de las elecciones"), tr("El murmullo de la sala, el roce de las papeletas y tres notas que suben: empieza la campaña o se sabe quién gana las elecciones.")),
+        ("estadio_silencio", tr("El estadio callado"), tr("El estadio entero guarda silencio por un jugador lesionado: solo viento, alguna tos y voces sueltas muy lejos.")),
     ],
     "oficios": [
         ("jaula_mina", tr("La jaula de la mina"), tr("Bajas o subes por el pozo de la mina: el cable que chirría, la reja, el traqueteo y el viento del pozo.")),
@@ -993,6 +1002,8 @@ SONIDOS = {
         ("fp_soltado", tr("Le sueltan"), tr("Una furgoneta que frena y se va, y unos pasos inseguros: se acabó el plazo y han soltado a tu familiar, sin daño.")),
         ("fp_voz", tr("Una voz al teléfono"), tr("Un murmullo corto y distorsionado, como por un aparato que cambia la voz: habla quien tiene a tu familiar. Lo que dice lo lee tu lector.")),
         ("fp_denuncia", tr("Denuncia en comisaría"), tr("Un sello sobre papel y una máquina de escribir: denuncias las amenazas, o llamas a la policía por el secuestro.")),
+        ("manualidades", tr("Hacer manualidades"), tr("Haces manualidades con tus hijos: tijeras que cortan cartulina y papel que se pega.")),
+        ("cabana_salon", tr("Montar una cabaña con cojines"), tr("Montáis una cabaña en el salón: cojines que caen y una sábana que se extiende.")),
     ],
     "mente": [
         ("voz_calle", tr("La voz de la calle"), tr("Un soplo grave y una nota de bajo que resbala: habla por dentro la voz de la calle, la de tu fama. Lo que dice va justo después.")),
@@ -1076,6 +1087,30 @@ SONIDOS = {
         ("martillo", tr("Martillazos de obra"), tr("Una obra a lo lejos, en el puerto y en los polígonos.")),
         ("claxon_lejano", tr("Claxon lejano"), tr("Un claxon a lo lejos, de ambiente: no es para ti.")),
         ("sirena_lejana", tr("Sirena lejana"), tr("Una sirena a lo lejos, de ambiente: no vienen a por ti. Si suena a menudo, la vigilancia de fondo está alta y pasan más patrullas por donde andas.")),
+        ("amb_tm_selva", tr("Ambiente de La Espesura, en Tierra Mansa"), tr("Estás en La Espesura: aire húmedo, insectos, pájaros de muchas clases, el goteo de las hojas, monos aulladores muy lejos y algún chaparrón sobre las copas.")),
+        ("amb_tm_dunas", tr("Ambiente de las dunas, en Tierra Mansa"), tr("Estás en las Dunas de Arenisca: viento seco que va y viene, arena que se arrastra y, de tarde en tarde, el zumbido grave de la arena que canta.")),
+    ],
+    "tambor": [
+        ("tambor_grada", tr("Tu tambor"), tr("Un golpe de tu tambor en la grada.")),
+        ("tambor_guia", tr("La grada marca el ritmo"), tr("La grada da una palmada con un golpe de bombo lejano: el golpe que tienes que repetir con tu tambor.")),
+        ("tambor_turno", tr("Te toca a ti con el tambor"), tr("Dos toques secos de madera: la grada calla y te toca repetir el ritmo.")),
+        ("tambor_ronda", tr("Un ritmo de tambor con la grada"), tr("Tu tambor y las palmas de la grada, a la vez, durante un ritmo entero.")),
+        ("tambor_redoble", tr("Redoble del gol"), tr("Un redoble de tu tambor que acaba en un golpe fuerte: celebras un gol del Atlético.")),
+    ],
+    "oido": [
+        ("circuito_zumbido", tr("Un circuito que zumba"), tr("El zumbido parejo de un circuito eléctrico sano. Más agudo, está sobrecargado; más grave y ronco, pierde corriente.")),
+        ("interruptor_cuadro", tr("El interruptor del cuadro"), tr("Un golpe seco de palanca: la corriente se corta o vuelve.")),
+        ("cerradura_pin", tr("Un pin en su sitio"), tr("El clic limpio de un pin de la cerradura que encaja.")),
+        ("cerradura_abre", tr("La cerradura gira"), tr("La llave da la vuelta y el pestillo se retira.")),
+        ("cerradura_rota", tr("La cerradura se parte"), tr("Un crujido de metal y piezas que caen.")),
+        ("latido_soplo", tr("Un latido con soplo"), tr("El corazón de un animal con un soplido entre latido y latido.")),
+        ("animal_respira", tr("Un animal que respira bien"), tr("El aire entra y sale limpio, oído con el fonendo.")),
+        ("animal_silbido", tr("Un animal que silba al respirar"), tr("La respiración con un silbido: los pulmones no van bien.")),
+        ("animal_tripas", tr("Las tripas de un animal"), tr("El gorgoteo normal de una barriga.")),
+        ("caricia_animal", tr("Acaricias a un animal"), tr("Una mano que pasa por el pelo y un resoplido tranquilo.")),
+        ("luz_roja", tr("En el aire"), tr("El micrófono de la radio se abre.")),
+    ],
+    "clima": [
         ("tiempo_niebla", tr("Niebla"), tr("Un aire quieto y apagado, con gotas que caen de los aleros: hay niebla. La policía y los testigos ven menos.")),
         ("niebla_sirena", tr("La sirena del ferry en la niebla"), tr("Un bramido grave y largo, por el lado del mar: con niebla, los barcos avisan de dónde están.")),
         ("tiempo_levante", tr("Levante"), tr("Ráfagas de viento que silban entre los edificios: sopla levante. Se nota en la pesca, el golf, el paracaídas y el vuelo.")),
@@ -1084,8 +1119,8 @@ SONIDOS = {
         ("temporal_ola", tr("Una ola golpea tu barco"), tr("Un golpe hueco y el agua que cae sobre la cubierta: con temporal, cada ola daña el barco.")),
         ("apagon", tr("Apagón"), tr("El zumbido de la red que se cae y un chasquido: un barrio se ha quedado sin luz.")),
         ("tiempo_gota_fria", tr("Gota fría"), tr("Una tromba de agua y las calles que corren como ríos, con borbotones: gota fría. Los coches se calan y el agua arrastra género de las tiendas.")),
-        ("amb_tm_selva", tr("Ambiente de La Espesura, en Tierra Mansa"), tr("Estás en La Espesura: aire húmedo, insectos, pájaros de muchas clases, el goteo de las hojas, monos aulladores muy lejos y algún chaparrón sobre las copas.")),
-        ("amb_tm_dunas", tr("Ambiente de las dunas, en Tierra Mansa"), tr("Estás en las Dunas de Arenisca: viento seco que va y viene, arena que se arrastra y, de tarde en tarde, el zumbido grave de la arena que canta.")),
+        ("temblor", tr("Tiembla la tierra"), tr("El suelo ruge y todo lo que hay alrededor traquetea, cristales y persianas incluidos, mientras dura el temblor.")),
+        ("temblor_aviso", tr("Aviso de un temblor"), tr("Un zumbido muy grave que sube desde el suelo: en unos segundos va a temblar la tierra.")),
     ],
     "interiores": [
         ("amb_dentro_tren", tr("Dentro de la estación de tren"), tr("El vestíbulo de la estación de tren: techos altos, gente que pasa, maletas con ruedas, un aviso por megafonía y un tren parado al fondo.")),
