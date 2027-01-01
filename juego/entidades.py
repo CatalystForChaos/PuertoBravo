@@ -29,6 +29,8 @@ from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
+from .estado_grupo import EstadoGrupo
+from .estado_locales_perdidos import EstadoLocalesPerdidos
 from .estado_banda_ajena import EstadoBandaAjena
 from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
@@ -210,6 +212,8 @@ class Jugador:
         self.caza_mayor = EstadoCazaMayor()  # los animales jefe, las batidas, los trofeos y los guisos (caza_mayor.py)
         self.caza_furtiva = EstadoCazaFurtiva()  # el mercado negro de la caza y lo que te ha costado (caza_furtiva.py)
         self.asociacion = EstadoAsociacion()  # tu banda en la asociación de bandas: cuota, acuerdos, fondo y congresos (asociacion_bandas.py)
+        self.grupo = EstadoGrupo()      # tu grupo pequeño para dar golpes, sin barrios (grupo_golpes.py)
+        self.locales_perdidos = EstadoLocalesPerdidos()      # los negocios que te han quitado y puedes recuperar (locales_perdidos.py)
         self.banda_ajena = EstadoBandaAjena()  # la banda ajena en la que has entrado: rango, respeto, compañeros y el golpe (banda_ajena.py)
         self.prestigio = EstadoPrestigio()  # lo que pasa de 100 de prestigio y tu última buena obra (prestigio_vivo.py)
         self.ropa = tr("ropa de calle")

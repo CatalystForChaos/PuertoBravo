@@ -299,6 +299,9 @@ SECCIONES_VIDA_COMUN = ("prision_fuera", "fin_cita", "vida_en_casa", "escenas_ca
 # caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
 SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
                          "banda_ajena_preparativos", "banda_ajena_perfiles")
+# Un grupo pequeño para dar golpes y recuperar un negocio perdido (grupo_golpes.json; grupo_golpes.py, grupo_traslados.py y
+# locales_perdidos.py): los números y las frases, los traslados, y las formas de recuperarlo
+SECCIONES_GRUPO = ("grupo_golpes", "traslados_grupo", "locales_perdidos")
 # La naturaleza (naturaleza.json, naturaleza.py, issue 203): los números y las frases, los entornos (el campo, la ribera, la
 # espesura, las dunas...) y los animales que se dejan ver
 SECCIONES_NATURALEZA = ("ajuste_naturaleza", "entornos_naturaleza", "animales_naturaleza")
@@ -556,6 +559,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "familia_peligro.json", SECCIONES_FAMILIA_PELIGRO)      # unos datos antiguos, sin el archivo: tu familia en peligro vale lo de serie
     _secciones(d, "familia_vida.json", SECCIONES_FAMILIA_VIDA)      # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
     _secciones(d, "social_foro.json", SECCIONES_SOCIAL_FORO)      # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
+    _secciones(d, "grupo_golpes.json", SECCIONES_GRUPO)      # unos datos antiguos, sin el archivo: el grupo y recuperar un negocio valen lo de serie
     _secciones(d, "foro_banda.json", SECCIONES_FORO_BANDA)      # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
     _secciones(d, "joyeria.json", SECCIONES_JOYERIA)      # unos datos antiguos, sin el archivo: la joyería vale lo de serie
     _secciones(d, "constructor.json", SECCIONES_CONSTRUCTOR)      # unos datos antiguos, sin el archivo: el modo constructor vale lo de serie
@@ -631,7 +635,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_GRUPO
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -854,7 +858,8 @@ def configurar_modulos(d):
     avisos_juego.configurar(d)                                 # los retos de la semana (1.8.5)
     from . import seguridad_privada
     seguridad_privada.configurar(d)                            # los escalones de la seguridad contratada (1.8.5)
-    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas, banda_ajena_datos      # noqa: F401
+    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas, banda_ajena_datos, grupo_datos, locales_perdidos      # noqa: F401
+    grupo_datos.configurar(d)                                  # los traslados del grupo
     banda_ajena_datos.configurar(d)                            # los rangos, los encargos y lo demás de la banda en la que entras
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)

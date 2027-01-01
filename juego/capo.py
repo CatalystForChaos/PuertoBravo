@@ -25,6 +25,7 @@ from .i18n import tr
 import math
 import random
 
+from . import grupo_datos
 from .ajustes import Ajustes
 
 AJ = Ajustes("capo", {
@@ -355,7 +356,7 @@ class Capo:
             return
         j = self.j
         avisos = []
-        if j.banda:
+        if j.banda and not grupo_datos.es_grupo(j):             # un grupo pequeño no pide nada entre trabajo y trabajo (grupo_golpes.py)
             self._lealtad_del_dia()
             traido = 0
             for f in list(self.banda_fichas()):

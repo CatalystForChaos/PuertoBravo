@@ -12196,6 +12196,15 @@
       "frases_baja": [
         "Te das de baja de {asociacion}. Te despiden sin una palabra; los acuerdos que tenías se acaban."
       ],
+      "frases_sin_banda": [
+        "Te has quedado sin banda, pero tu silla en {asociacion} sigue a tu nombre y la cuota también. ¿Sales de ella? Contesta en el móvil, en Notificaciones."
+      ],
+      "frases_silla": [
+        "Conservas tu silla en {asociacion}. Sigues pagando la cuota, puedes ir a los congresos a escuchar, y si fundas otra banda ya estará inscrita."
+      ],
+      "frases_silla_ocupada": [
+        "En {asociacion} te esperaban: {banda} ocupa la silla que guardabas, sin pagar otra inscripción."
+      ],
       "frases_congreso_hoy": [
         "Hoy a las {hora} hay congreso de {asociacion} en {lugar}."
       ],

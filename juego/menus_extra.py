@@ -773,9 +773,10 @@ def territorios(p):
                           lambda: __import__("juego.pactos", fromlist=["x"]).menu_pactos(p),
                           ayuda=tr("Tres tratos que propones tú: devolverles un barrio tuyo a cambio de dinero, comprarles uno sin pegar un tiro, o cobrarles un tributo diario por dejarles estar. "
                                 "Lo que contestan depende de tu fuerza y de cómo te lleves con ellos, y no es igual cada día.")))
-    ops.append(Opcion(lambda: tr('Tu banda: {v}, {banda} de {cupo}').format(v=(j.banda_nombre or tr('sin nombre')), banda=(j.banda), cupo=(sistemas.cupo(j))) if j.territorios else tr("Tu banda: necesitas un territorio para tenerla"),
-                      lambda: sistemas.menu_banda(p, Menu, Opcion, EntradaTexto),
-                      ayuda=tr("Con un territorio puedes reclutar gente. Te siguen, suben a tu vehículo y pelean a tu lado. Cada territorio te deja mantener a uno más.")))
+    ops.append(Opcion(lambda: tr('Tu banda: {v}, {banda} de {cupo}').format(v=(j.banda_nombre or tr('sin nombre')), banda=(j.banda), cupo=(sistemas.cupo(j))) if j.territorios else p.sis.grupo.entrada().texto,
+                      lambda: sistemas.menu_banda(p, Menu, Opcion, EntradaTexto) if j.territorios or p.en_servidor else p.sis.grupo.abrir(),
+                      ayuda=tr("Con un territorio puedes reclutar gente. Te siguen, suben a tu vehículo y pelean a tu lado. Cada territorio te deja mantener a uno más. "
+                               "Sin territorios puedes formar un grupo pequeño para dar golpes.")))
     if contenido.juega(p, "guerra_calle", "guerra"):           # en un servidor, si tiene las heridas encendidas y la arbitra él
         ops.append(Opcion(tr("Buscar pelea con una banda, sin conquistar nada"), lambda: buscar_pelea(p),
                           ayuda=tr("Para pelear por pelear: eliges una banda y vienen a por ti donde estés. No hay barrio en juego ni premio, y esa banda te cogerá más manía.")

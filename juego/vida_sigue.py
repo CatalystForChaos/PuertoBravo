@@ -920,6 +920,7 @@ class VidaSigue:
             j.dinero, j.banco = 0, 0
         if (t.get("banda") or relevo) != relevo:
             j.banda, j.banda_gente, j.territorios = 0, [], []
+            j.grupo.__init__()                                   # ni el grupo, si lo era
         # quién es ahora
         j.nombre, j.genero = nuevo["nombre"], nuevo["genero"]
         j.nombre_dicho = ""
