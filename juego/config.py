@@ -14,6 +14,8 @@ POR_DEFECTO = {
     "vol_efectos": 1.0,
     "vol_ambiente": 0.6,
     "vol_ambiente_general": 1.0,   # el fondo propio de una localidad, debajo del de sus barrios (ambiente_barrios.py)
+    "ambiente_interiores": "normal",      # el fondo de dentro de cada sitio: normal | suave | fuerte | antes | no (ambiente_interiores.py)
+    "disparos_estereo": "no",      # tus disparos, en estéreo y sin sitio: no | si | sin_eco (disparos_estereo.py)
     "ambiente_fundido": "suave",   # al cambiar de barrio, el fondo cambia: golpe | suave | muy_suave (ambiente_barrios.py)
     "vol_musica": 0.5,
     "musica_igualar": "normal",    # igualar el volumen de la música propia y la radio: no | suave | normal | fuerte (1.8.3, foro, musica.py)
@@ -1153,6 +1155,8 @@ OPCIONES = {
     "pack_cambio": ["al_pararse", "al_momento"],
     "ia_local_arranque": ["normal", "siempre", "al_usar"],
     "ambiente_fundido": ["golpe", "suave", "muy_suave"],
+    "ambiente_interiores": ["normal", "suave", "fuerte", "antes", "no"],
+    "disparos_estereo": ["no", "si", "sin_eco"],
     "sonidos_a_la_vez": ["normal", "reducido", "minimo"],
     "detector_aviso": ["todo", "pitido", "voz", "no"],
     "ventanillas": ["realista", "sencillo", "no"],

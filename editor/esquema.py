@@ -120,6 +120,7 @@ ESQUEMAS = {
           "Sin marcar ninguno, vende de todo, como en versiones anteriores."), ref="vendible", si=_es("tienda")),
         c("musica", tr("Suena la radio de fondo al entrar"), "si_no", tr("En tiendas, bares, restaurantes, gimnasios, talleres y otros locales ya suena sin marcar nada: "
           "cada local tiene su emisora, bajita. Márcalo para ponerla en un lugar de otro tipo.")),
+        c("sonido_dentro", tr("Ambiente de dentro"), "ref", tr("El fondo que suena mientras estás dentro. Sin valor, el de su clase de sitio."), ref="sonido"),
         c("sin_musica", tr("Aquí no suena música de fondo"), "si_no", tr("Para un local que tendría hilo musical por su tipo y prefieres que esté en silencio.")),
         c("cajero", tr("Tiene un cajero automático"), "si_no", tr("En su menú sale el cajero, para sacar dinero del banco. Lo que se compra se paga con lo que llevas encima.")),
         c("fuente", tr("Tiene una fuente para beber"), "si_no", tr("Con la vida realista, aquí se bebe gratis: en su menú sale Beber agua de la fuente. "

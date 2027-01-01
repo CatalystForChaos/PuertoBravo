@@ -17,6 +17,7 @@ import time
 import numpy as np
 from . import registro
 from .catalogo_sonidos import SIN_SITIO
+from .disparos_estereo import copia as copia_estereo, es_disparo
 
 SR = 44100
 ITD_MAX = 28.0      # muestras de retardo máximo entre oídos
@@ -78,6 +79,7 @@ class Canal:
         self.parando = False
         self.fin = False
         self.estereo = False
+        self.toma = None
         self.nuevo = True
         self.senal = False      # es una señal de ayuda (baliza, radar, tono de puntería): tiene su propio volumen
         self.protegido = False  # señal de orientación: sin oclusión, ni oído amortiguado, ni bajadas de la mezcla
@@ -176,6 +178,7 @@ class Mezclador:
         self.oyente = (0.0, 0.0, 0.0)
         self.vols = {"maestro": 0.8, "efectos": 1.0, "ambiente": 0.6, "musica": 0.5, "interfaz": 0.8, "senales": 1.0}
         self._lock_cadena = threading.Lock()
+        self.disparos_estereo = False      # lo que disparas tú, en estéreo (disparos_estereo.py)
         self.diferidos = {}         # sonidos largos que se cargan cuando hacen falta: nombre -> función que los lee
         self._provisional = {}      # lo que suena mientras tanto: el sonido de serie
         self._dif_estado = {}       # nombre -> "cargando" o "listo"
@@ -293,6 +296,11 @@ class Mezclador:
             threading.Thread(target=self._cargar_diferido, args=(nombre,), daemon=True).start()
         return False
 
+    def pedir_ya(self, nombre):
+        """Como pedir, pero espera a que esté: para un sonido que empieza ahora y no se volverá a pedir (un interior)."""
+        if nombre in self.diferidos and self._dif_estado.get(nombre) != "listo":
+            self._cargar_diferido(nombre)
+
     def _cargar_diferido(self, nombre):
         try:
             d = self.diferidos[nombre]()
@@ -362,8 +370,12 @@ class Mezclador:
             opciones = self.tomas[nombre]
             muestra = self._azar_tomas.choice([k for k in opciones if k != self.ultima_toma.get(nombre)])
             self.ultima_toma[nombre] = muestra
+        c.toma = muestra                                         # la de verdad, en mono: la que repite el eco de un disparo
         if xy is None and not pan and isinstance(muestra, str) and (cat == "interfaz" or muestra in SIN_SITIO) and muestra + "@estereo" in self.sonidos:
             muestra += "@estereo"                                # un aviso sin sitio, en estéreo como su archivo (issue 207, packs.py)
+        elif self.disparos_estereo and xy is None and not pan and es_disparo(nombre):      # lo que disparas tú, en estéreo si se ha pedido
+            otra = copia_estereo(muestra)
+            muestra = otra if otra in (self.datos_tomas if isinstance(otra, tuple) else self.sonidos) else muestra
         c.muestra = muestra
         d = self.datos_tomas[muestra] if isinstance(muestra, tuple) else self.sonidos.get(muestra)
         if d is None:

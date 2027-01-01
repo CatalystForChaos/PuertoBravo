@@ -95,7 +95,7 @@ SECCIONES_VIDA = ("recogida_pareja", "sucesos", "ajuste_sucesos_entorno", "ajust
                   "categorias_lugar")
 # El tiempo libre (1.8.0, ocio.json): billar, dardos, bolos, golf, tenis, pulsos, póquer, caballos, caza y carreras deportivas.
 # Cómo suena el mundo (acustica.json, acustica.py): los ajustes, los grupos de la mezcla, el eco de cada sitio y las suelas
-SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
+SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido", "ajuste_ambientes_interior", "ambientes_interior", "tren_calle")
 # El agua limpia (limpieza.json, limpieza.py, issue 67): los números y las frases, las zonas de agua y la basura que se recoge
 SECCIONES_LIMPIEZA = ("limpieza", "aguas_limpieza", "basuras")
 # Los vehículos en la calle (vehiculos_calle.json, vehiculos_calle.py, 1.8.1): los números y las frases de los atropellos, los
@@ -906,11 +906,12 @@ def configurar_modulos(d):
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
-    from . import ambiente_barrios, asaltos, aviso_pendientes, captura, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import ambiente_barrios, ambiente_interiores, transporte, asaltos, aviso_pendientes, captura, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     mascaras.configurar(d)                                     # con qué taparse la cara
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
+    ambiente_interiores.configurar(d)                          # el ambiente de dentro de cada clase de sitio
     limpieza.configurar(d)                                     # las zonas de agua y la basura que se recoge (issue 67)
     vehiculos_calle.configurar(d)                              # las clases de masa de los vehículos y las lesiones de los atropellos
     iglesias.configurar(d)                                     # las iglesias, los sermones, los pecados, las penitencias y la congregación
