@@ -24,7 +24,7 @@ from .subsistemas import Subsistema, registrar
 
 _AZAR = random.Random()
 VALORES = ("robo", "disparo", "escape")
-MALOS = ("salida", "muelle", "embarcadero", "comisaria")
+MALOS = ("salida", "muelle", "embarcadero", "comisaria", "carrera")      # en la salida de una carrera no hay menú a pie: no se podría preguntar por la banda
 
 
 @registrar
