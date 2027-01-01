@@ -15494,5 +15494,73 @@
         "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
       ]
     }
+  ],
+  "familia_protagonista": [
+    {
+      "personaje": "ariel",
+      "id": "ariel_madre",
+      "nombre": "Nieves",
+      "parentesco": "tu madre",
+      "genero": "m",
+      "lugar": "cb_cofradia",
+      "rol": "progenitor",
+      "edad": 58,
+      "desc": "Lleva las cuentas de la cofradía de Cala Brava y no se le escapa un céntimo. Ni una mentira tuya."
+    },
+    {
+      "personaje": "ariel",
+      "id": "ariel_padre",
+      "nombre": "Tomé",
+      "parentesco": "tu padre",
+      "genero": "h",
+      "lugar": "cb_faro",
+      "rol": "progenitor",
+      "edad": 61,
+      "desc": "Salía al mar antes de que amaneciera. Ahora cuida del faro y mira los barcos de los demás."
+    },
+    {
+      "personaje": "ariel",
+      "id": "ariel_hermana",
+      "nombre": "Marina",
+      "parentesco": "tu hermana mayor",
+      "genero": "m",
+      "lugar": "cb_chiringuito",
+      "rol": "hermano",
+      "edad": 34,
+      "desc": "Atiende el chiringuito de la playa. Dice que salió a su madre, y es verdad."
+    },
+    {
+      "personaje": "pau",
+      "id": "pau_madre",
+      "nombre": "Amalia",
+      "parentesco": "tu madre",
+      "genero": "m",
+      "lugar": "mf_hospital",
+      "rol": "progenitor",
+      "edad": 57,
+      "desc": "Enfermera en Monteferro de toda la vida. Te mira la cara y sabe si has dormido."
+    },
+    {
+      "personaje": "pau",
+      "id": "pau_padre",
+      "nombre": "Evaristo",
+      "parentesco": "tu padre",
+      "genero": "h",
+      "lugar": "mf_meson",
+      "rol": "progenitor",
+      "edad": 63,
+      "desc": "Bajó a la mina treinta años. Ahora juega al dominó y discute de política sin enfadarse. Casi."
+    },
+    {
+      "personaje": "pau",
+      "id": "pau_hermano",
+      "nombre": "Joel",
+      "parentesco": "tu hermano pequeño",
+      "genero": "h",
+      "lugar": "mf_recreativos",
+      "rol": "hermano",
+      "edad": 20,
+      "desc": "Trabaja en los recreativos y te pide consejo para todo. Luego hace lo que quiere."
+    }
   ]
 }

@@ -8,7 +8,7 @@ import math
 import random
 import re
 
-from . import genero, prestigio_vivo, registro, reparto, vestuario
+from . import genero, padre_vivo, prestigio_vivo, registro, reparto, vestuario
 
 PROPIO = "propio"            # el id del personaje que se hace el jugador
 MAX_NOMBRE = 20
@@ -128,6 +128,7 @@ class Vida:
     def txt_jugador(self, texto):
         """Pone el nombre del personaje elegido en los textos de la historia, escritos para Dani Roca."""
         j = self.j
+        texto = padre_vivo.texto(j, texto)                       # quien tiene a su padre vivo, en la Alameda tiene a su abuelo
         if not isinstance(texto, str) or (j.nombre == "Dani" and j.apellido == "Roca") or "Dani" not in texto:
             return texto
         texto = texto.replace("Dani Roca", f"{j.nombre} {j.apellido}".strip())
