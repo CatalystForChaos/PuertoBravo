@@ -8,7 +8,7 @@ import random
 
 from . import aspecto_gente
 from . import embarazo_imprevisto as EI
-from . import familia as F
+from . import familia as F, familia_tope
 from .familia import AJ, huecos
 from .menus import EntradaTexto, Menu, Opcion
 
@@ -45,6 +45,9 @@ def _custodia_sin_huecos(p, h):
         return p.sis.casa_hijos.donde_vive(h) or huecos(tr("vive por su cuenta"), h)
     if p.fam_retirado(h):
         return tr("está unos días fuera de casa, por los servicios sociales")
+    con = p.sis.abuelos.donde(h)                             # unos días con los abuelos (abuelos_cuidan.py)
+    if con:
+        return con
     s = p.fp_retenido("hijo", h.get("id"))
     if s:
         return tr("sigue en manos de {quien}").format(quien=s["quien"]["nombre"])
@@ -133,7 +136,10 @@ def opciones_ficha(p, pers, refrescar):
                           ayuda=tr("Lo que habéis decidido juntos. Si lo dejáis, se puede volver a hablar cuando queráis.")))
     elif (f.get("adopcion") or {}).get("pareja") == pid and p.fam_adopcion_retirable():
         ops.append(_opcion_retirar(p, refrescar))
-    elif not f.get("embarazo") and not f.get("adopcion") and len(p.fam_hijos()) < AJ.entero("max_hijos"):
+    elif not f.get("embarazo") and not f.get("adopcion"):
+        tope = familia_tope.motivo(p, AJ.entero("max_hijos"))
+        if tope:                                                 # con el tope, la opción se queda y dice por qué no se puede
+            return ops + [Opcion(tr("Hablar de tener otro hijo: no se puede, sois una familia al completo"), lambda: (p.app.son("error"), p.app.decir(tope, True)), ayuda=tope)]
         texto = tr("Hablar de tener un hijo") if not hijos else tr("Hablar de tener otro hijo")
         if f.get("propuesta") == pid:
             texto += tr(": te lo ha pedido")
@@ -341,11 +347,14 @@ def menu_familia(p, l=None):
             lista.append(Opcion(lambda h=h: tr("{n}, {edad}: {estado}").format(n=h.get("nombre") or tr("tu bebé, aún sin nombre"), edad=p.fam_edad_txt(h),
                                                                               estado=_custodia_txt(p, h) if p.fam_es_adulto(h) else _cuidado_txt(h) + "; " + _carino_txt(h) + "; " + _custodia_txt(p, h)),
                                 lambda h=h: menu_hijo(p, h, l), ayuda=tr("Intro abre lo que podéis hacer juntos.")))
+        lista += p.sis.nietos.opciones_familia(lambda: m.refrescar(False))      # lo que te piden tus hijos mayores, y tus nietos (nietos.py)
         if not lista:
             lista.append(Opcion(tr("Aún no tenéis hijos. Se habla en la ficha de tu pareja, en Vida social"),
                                 ayuda=tr("Hace falta vivir juntos y que los dos queráis.")))
         if F.activo(p):
             lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_familia(p, l, lambda: m.refrescar(False))     # salir en familia (issue 96)
+        lista += p.sis.ninera_fija.opciones_familia(lambda: m.refrescar(False))      # quien cuida de ellos cada día, con su sueldo (ninera_fija.py)
+        lista += p.sis.abuelos.opciones_familia(lambda: m.refrescar(False))      # que se queden con los abuelos (abuelos_cuidan.py)
         lista += p.sis.vida_en_casa.opciones_familia(lambda: m.refrescar(False))      # lo de casa, los hermanos y el embarazo (vida_en_casa.py)
         lista += p.sis.viaje_familia.opciones_menu(lambda: m.refrescar(False)) + p.sis.viaje_familia.opciones_recuerdos()      # viajar juntos (viaje_familia.py)
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
@@ -390,6 +399,7 @@ def menu_hijo(p, h, l=None):
                                 ayuda=tr("En casa salen los momentos de cada día: comer, jugar, el baño, un cuento, el colegio. Recogerle del colegio se hace desde aquí, estés donde estés, "
                                          "y el médico, en el hospital.")))
         lista += p.sis.ninera.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))          # la niñera y la guardería (issue 114)
+        lista += p.sis.nietos.opciones_hijo(h, lambda: mh.refrescar(False))                   # sus hijos: tus nietos (nietos.py)
         lista += p.sis.casa_hijos.opciones_hijo(h, l, lambda: mh.refrescar(False))            # la casa que le das de mayor (casa_hijos.py)
         lista += p.sis.instituto.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))       # el instituto y el permiso para salir (issue 224)
         lista += p.sis.cursos_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))    # su curso, las notas y repasar (cursos_hijos.py)

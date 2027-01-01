@@ -309,6 +309,10 @@ SECCIONES_VIDA_COMUN = ("prision_fuera", "fin_cita", "vida_en_casa", "escenas_ca
 # instituto por cursos, con sus preguntas (cursos.py), y los viajes en familia (viaje_familia.py)
 SECCIONES_CURSOS_VACACIONES = ("vacaciones_trabajo", "cursos_escolares", "cursos_escuela", "preguntas_curso", "viaje_familia", "destinos_familia",
                                "transportes_viaje", "planes_viaje", "sucesos_viaje")
+# Más de la familia (familia_mas.json): la niñera fija y quien busca trabajo (ninera_fija.py), los nietos, el tiempo que te los dejan y
+# los ratos con ellos (nietos.py), los abuelos que cuidan (abuelos_cuidan.py), con qué te quedas al heredar (herencia_eleccion.py) y los
+# textos de la historia para quien tiene a su padre vivo (padre_vivo.py)
+SECCIONES_FAMILIA_MAS = ("ninera_fija", "nineras_fijas", "nietos", "tiempos_nietos", "ratos_nietos", "abuelos_cuidan", "herencia_eleccion", "textos_padre_vivo")
 # Entrar en una banda que ya existe (banda_ajena.json, banda_ajena.py): los números y las frases, los rangos, los encargos, los
 # caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
 SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
@@ -573,6 +577,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "golpes_oficios.json", SECCIONES_GOLPES_OFICIOS)      # unos datos antiguos, sin el archivo: los golpes, oficios y encargos valen lo de serie
     _secciones(d, "mudanza.json", SECCIONES_MUDANZA)      # unos datos antiguos, sin el archivo: mudarte a casa de tu pareja vale lo de serie
     _secciones(d, "familia_peligro.json", SECCIONES_FAMILIA_PELIGRO)      # unos datos antiguos, sin el archivo: tu familia en peligro vale lo de serie
+    _secciones(d, "familia_mas.json", SECCIONES_FAMILIA_MAS)      # unos datos antiguos, sin el archivo: lo de serie
     _secciones(d, "familia_vida.json", SECCIONES_FAMILIA_VIDA)      # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
     _secciones(d, "social_foro.json", SECCIONES_SOCIAL_FORO)      # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
     _secciones(d, "foro_banda.json", SECCIONES_FORO_BANDA)      # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
@@ -655,7 +660,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -985,7 +990,9 @@ def configurar_modulos(d):
     mudanza.configurar(d)                                      # mudarte a casa de tu pareja: números, frases, viviendas y normas (1.8.3, issue 83)
     from . import familia_peligro
     familia_peligro.configurar(d)                              # los avisos de la escalada cuando tu familia está en peligro (1.8.3, issue 83)
-    from . import familia_vida
+    from . import familia_vida, nietos, ninera_fija, padre_vivo
+    for modulo in (ninera_fija, nietos, padre_vivo):
+        modulo.configurar(d)                                   # quien busca trabajo de niñera, los nietos y los textos del padre vivo
     familia_vida.configurar(d)                                 # las salidas en familia y la vida de los hijos adultos (1.8.4, issue 96)
     suenos.configurar(d)                                       # los sueños de la gente (1.8.3, social_foro.json)
     dormir_calle.configurar(d)                                 # los sitios donde se duerme en la calle (1.8.3, social_foro.json)

@@ -21,6 +21,7 @@ from .estado_marli import EstadoMarli
 from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios, EstadoPeriodismo
 from .estado_estilos import EstadoEstilos
 from .estado_cursos_vacaciones import EstadoCursos, EstadoVacaciones, EstadoViajesFamilia
+from .estado_familia_mas import EstadoAbuelos, EstadoNietos, EstadoNineraFija
 from .estado_vida_comun import EstadoPrisionFuera, EstadoVidaEnCasa
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
@@ -112,6 +113,9 @@ class Jugador:
         self.seguridad = EstadoSeguridad()   # la seguridad contratada y los almacenes ampliados (seguridad_privada.py, 1.8.5)
         self.talentos = EstadoTalentos()     # los talentos de tus habilidades (habilidades_mas.py, 1.8.5)
         self.mascotas_mas = EstadoMascotasMas()   # tu perro que espera o vigila, su salud y tu gato (mascotas_mas.py)
+        self.ninera_fija = EstadoNineraFija()     # la niñera que viene cada día, lo que le debes y lo que te pide (ninera_fija.py)
+        self.nietos = EstadoNietos()              # los hijos de tus hijos, los que cuidas y lo que te piden (nietos.py)
+        self.abuelos = EstadoAbuelos()            # quién se ha quedado con tus hijos unos días (abuelos_cuidan.py)
         self.casa_hijos = EstadoCasaHijos()       # las casas que les has dado a tus hijos mayores (casa_hijos.py)
         self.desgaste = EstadoDesgaste()     # armas sucias y averías de tus locales (desgaste.py)
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)

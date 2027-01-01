@@ -1685,6 +1685,46 @@
    "version": "1.8.10",
    "entrada": "En el móvil, Tu familia",
    "prueba": "pruebas/test_viaje_familia.py"
+  },
+  {
+   "id": "ninera_fija",
+   "nombre": "Una niñera fija",
+   "modulo": "ninera_fija",
+   "motivo": "en un servidor no hay hijos, ni testamento: tu familia está en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En el móvil, Tu familia",
+   "prueba": "pruebas/test_1811_familia.py"
+  },
+  {
+   "id": "nietos",
+   "nombre": "Los nietos",
+   "modulo": "nietos",
+   "motivo": "en un servidor no hay hijos, ni testamento: tu familia está en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En el móvil, Tu familia",
+   "prueba": "pruebas/test_1811_familia.py"
+  },
+  {
+   "id": "abuelos_cuidan",
+   "nombre": "Que los abuelos se queden con tus hijos",
+   "modulo": "abuelos_cuidan",
+   "motivo": "en un servidor no hay hijos, ni testamento: tu familia está en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En el móvil, Tu familia",
+   "prueba": "pruebas/test_1811_familia.py"
+  },
+  {
+   "id": "herencia_eleccion",
+   "nombre": "Elegir con qué te quedas al heredar",
+   "modulo": "herencia_eleccion",
+   "motivo": "en un servidor no hay hijos, ni testamento: tu familia está en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "Al seguir la historia como otra persona",
+   "prueba": "pruebas/test_1811_familia.py"
   }
  ]
 }

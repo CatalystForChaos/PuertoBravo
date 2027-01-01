@@ -333,6 +333,7 @@ FOTO = ("dificultad", "localidades_ocultas", "conexiones_mods", "velocidad_juego
         "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "gato_comida", "gato_trucos", "gato_aranazo", "mascotas_escapan", "casa_hijos", "casa_hijos_enfado", "familia_tiempo", "familia_cuidados",
         "epoca_presente", "ventanillas", "golpes_vehiculo", "taxi_llaves", "grua_llaves", "alquiler_oficio_dias", "aficiones_material", "instituto", "permiso_salir", "vacaciones_trabajo", "cursos_escolares", "examenes_hijos", "cursos_propios", "viajes_familia",
         "ganaderia", "retirada_veterinaria", "ganado_aprovechar", "apicultura", "riesgos_campo", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "servicios_rurales", "emergencias_campo", "farmacia_clinica",
+        "hijos_max", "momentos_hijos", "ninera_fija", "nietos", "nietos_cuidar", "abuelos_cuidan", "herencia_elegir",
         "perfil_juego", "perfil_previo")
 
 

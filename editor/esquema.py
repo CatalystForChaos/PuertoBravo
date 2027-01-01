@@ -495,6 +495,8 @@ ESQUEMAS = {
         c("genero", tr("Le hablan"), "opcion", tr("Si lo dejas sin valor, quien juega elige al empezar si le hablan en masculino o en femenino. Ponlo solo si el personaje tiene que ser él o ella. "
           "En los textos, lo que cambia se escribe entre corchetes con las dos formas: Bienvenid[o|a], [el sobrino|la sobrina]."),
           ops=[("h", tr("En masculino")), ("m", tr("En femenino"))]),
+        c("voz", tr("Con qué voz habla"), "opcion", tr("La de uno de los cuatro protagonistas que tienen sus frases grabadas. Sin valor, la de Dani."),
+          ops=[("dani", tr("la de Dani")), ("alex", tr("la de Álex")), ("sam", tr("la de Sam")), ("cris", tr("la de Cris"))]),
         c("desc", tr("Descripción"), "largo", tr("Se lee en el menú de elegir personaje. Cuenta sus ventajas."), req=True),
         c("historia", tr("Historia propia"), ayuda=tr("Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.")),
         c("inicio", tr("Dónde empieza"), "objeto", sub="inicio_personaje", ayuda=tr("Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.")),
@@ -1942,6 +1944,8 @@ from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final
 esquema_vida_comun.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_cursos_vacaciones  # noqa: E402  (las vacaciones del trabajo, el colegio y el instituto por cursos y los viajes en familia)
 esquema_cursos_vacaciones.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_familia_mas  # noqa: E402  (la niñera fija, los nietos, los abuelos que cuidan y con qué te quedas al heredar)
+esquema_familia_mas.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_banda_ajena  # noqa: E402  (entrar en una banda que ya existe: rangos, encargos, compañeros y el golpe al jefe)
 esquema_banda_ajena.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)

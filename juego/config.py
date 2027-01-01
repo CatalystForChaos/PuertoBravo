@@ -673,6 +673,13 @@ POR_DEFECTO = {
     "tener_hijos": False,          # los hijos de las parejas (1.8.3, issue 78, familia.py): embarazo o adopción, crianza, custodia
     "familia_ritmo": "normal",     # cuánto duran el embarazo y las etapas de los hijos: normal, rapido o lento (familia.py)
     "familia_tiempo": "juntos",    # mientras crecen tus hijos, tú y tu pareja cumplís los mismos años (juntos) o los hijos van más deprisa (hijos_deprisa) (vida_sigue._vs_anios_en)
+    "hijos_max": "datos",          # cuántos hijos como mucho: datos (los de los datos, 4) | 1 | 2 | 3 | 6 | 8 | sin (familia_tope.py)
+    "momentos_hijos": "todos",     # los ratos con tus hijos: todos | basicos (sin los extra de los datos) (familia_tope.py)
+    "ninera_fija": "normal",       # una niñera fija con sueldo: normal | tranquila (te espera si no cobra) | no (ninera_fija.py)
+    "nietos": "normal",            # nietos: normal | pocos | muchos | no (nietos.py)
+    "nietos_cuidar": "a_veces",    # que te pidan cuidar de ellos: a_veces | a_menudo | no (nietos.py)
+    "abuelos_cuidan": "normal",    # pedir a los abuelos que se queden con tus hijos: normal | siempre | no (abuelos_cuidan.py)
+    "herencia_elegir": "preguntar",  # al heredar, con qué te quedas: preguntar | todo (herencia_eleccion.py)
     "casa_hijos": "normal",        # dar una casa a tus hijos mayores: normal (desde la edad de los datos) | adulto | no (casa_hijos.py)
     "casa_hijos_enfado": "normal",  # si está enfadado, en su casa: normal (no abre y con el tiempo se va) | suave (no abre) | no (casa_hijos.py)
     "familia_cuidados": "normal",  # cuánto te necesitan tus hijos: normal, poco, mucho o nada (familia.py)
@@ -1101,6 +1108,13 @@ OPCIONES = {
     "mudanza_normas": ["normales", "suaves", "estrictas", "ninguna"],
     "mudanza_gastos": ["mitad", "poco", "nada"],
     "familia_cuidados": ["normal", "poco", "mucho", "nada"],
+    "hijos_max": ["datos", "1", "2", "3", "6", "8", "sin"],
+    "momentos_hijos": ["todos", "basicos"],
+    "ninera_fija": ["normal", "tranquila", "no"],
+    "nietos": ["normal", "pocos", "muchos", "no"],
+    "nietos_cuidar": ["a_veces", "a_menudo", "no"],
+    "abuelos_cuidan": ["normal", "siempre", "no"],
+    "herencia_elegir": ["preguntar", "todo"],
     "casa_hijos": ["normal", "adulto", "no"],
     "casa_hijos_enfado": ["normal", "suave", "no"],
     "hijos_noches": ["noches", "aparte"],
