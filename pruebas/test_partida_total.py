@@ -676,6 +676,7 @@ def test_todo_el_transporte_publico(robot):
     t = Total(robot)
     app = robot.app
     p.cfg["sucesos"] = False
+    p.cfg["sociedad"] = False                # sin días de huelga de transporte, que salen al azar
     ayudas.camino_corto(app)                 # parada a parada, al momento; el viaje largo de cada ciudad enciende el trayecto
     viajes = {"tranvia": 0, "tren": 0, "avion": 0}
     # tranvía: en cada ciudad, la vuelta entera parada a parada, y un viaje largo con trayecto bajándose a mitad
