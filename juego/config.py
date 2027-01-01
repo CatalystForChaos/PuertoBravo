@@ -853,6 +853,12 @@ POR_DEFECTO = {
     "avisos_importantes": "todo",       # lo urgente y lo que espera respuesta: todo (sonido propio y vibración) | sonido | vibracion | no (avisar.py)
     "urgentes_siempre": False,          # lo urgente suena aunque el móvil esté en no molestar
     "avisos_donde": True,               # cuando alguien te pide algo, decir que se contesta en Por contestar (por_contestar.py)
+    "oficios_oido": True,          # electricista, cerrajero, veterinario, centralita y locutor (oficios_oido.py)
+    "oido_dificultad": "normal",   # lo difíciles que son: facil | normal | dificil
+    "oido_reloj": "con_tiempo",    # sus plazos: con_tiempo | mucho | sin_prisa
+    "oido_palabras": "tecla",      # decir con palabras lo que suena: tecla (con la H) | siempre
+    "oido_consecuencias": "normales",   # los accidentes y los errores graves: no | suaves | normales
+    "oido_empresa": True,          # tu propia empresa de un oficio (empresa_oficio.py)
     "turnos_hosteleria": "pasos",  # los turnos de cocinero y de camarero: pasos (jugados enteros) | casos (como antes) (turnos_hosteleria.py)
     "turnos_dificultad": "normal",  # lo difíciles que son: facil | normal | dificil
     "turnos_reloj": "con_tiempo",  # su reloj: con_tiempo | mucho (el doble) | sin_prisa
@@ -980,6 +986,10 @@ OPCIONES = {
     "perfil_juego": ["gusto", "accion", "completa"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
     "cocina_vacia": ["come", "menu"],
+    "oido_dificultad": ["facil", "normal", "dificil"],
+    "oido_reloj": ["con_tiempo", "mucho", "sin_prisa"],
+    "oido_palabras": ["tecla", "siempre"],
+    "oido_consecuencias": ["no", "suaves", "normales"],
     "turnos_hosteleria": ["pasos", "casos"],
     "turnos_dificultad": ["facil", "normal", "dificil"],
     "turnos_reloj": ["con_tiempo", "mucho", "sin_prisa"],

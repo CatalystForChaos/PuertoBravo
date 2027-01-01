@@ -363,6 +363,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.banda_viva.opciones_movil(Opcion),
                  *p.sis.metas.opciones_movil(Opcion),                   # tus metas de vida y los resúmenes (metas.py, issue 141)
                  *p.sis.familia_prota.opciones_movil(Opcion),           # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
+                 *p.sis.oficios_oido.opciones_movil(Opcion),            # los oficios de oído y tu empresa (oficios_oido.py)
                  *p.sis.oficios.opciones_movil(Opcion),                 # trabajos turbios sin sitio fijo (oficios_jugados.py, issue 143)
                  *p.sis.historia_mas.opciones_movil(Opcion),            # tu origen, tus relaciones, casos e historias (historia_mas.py, issue 145)
                  *p.sis.sonido_mas.opciones_movil(Opcion),              # enciclopedia de sonidos, grabadora y silbar (sonido_mas.py, issue 144)

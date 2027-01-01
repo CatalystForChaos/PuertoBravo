@@ -37,6 +37,7 @@ from .estado_agresion_social import EstadoAgresionSocial
 from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoAguaCampo, EstadoCertificacionCampo, EstadoHuerto, EstadoRegistroProductos, EstadoSanidadCultivos
 from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
+from .estado_oficios_oido import EstadoEmpresaOficio, EstadoOficiosOido
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
@@ -188,6 +189,8 @@ class Jugador:
         self.ficha_partida = EstadoFichaPartida()  # la nota de la partida guardada (ficha_partida.py)
         self.licitaciones = EstadoLicitaciones()  # los concursos grandes de tu empresa (licitaciones.py)
         self.charla_pasajeros = EstadoCharlaPasajeros()  # lo que oyes trabajando de taxista o de repartidor (charla_pasajeros.py)
+        self.oficios_oido = EstadoOficiosOido()      # los oficios que se trabajan de oído (oficios_oido.py)
+        self.empresa_oficio = EstadoEmpresaOficio()  # tu empresa de uno de ellos (empresa_oficio.py)
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)
         self.policia_equipo = EstadoPoliciaEquipo()  # de agente: quién patrulla contigo, la cámara corporal, informes y denuncias (policia_equipo.py)
         self.policia_pruebas = EstadoPoliciaPruebas()      # de agente: las pruebas que llevas para entregar en la comisaría (policia_pruebas.py)

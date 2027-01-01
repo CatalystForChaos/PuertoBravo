@@ -175,7 +175,7 @@ class RoboCasas(Subsistema):
         p, c = self.p, self.st().casa
         if not self.cerca():
             return p.app.decir(AJ.frase("frases_lejos"), True)
-        ruido = {"puerta": AJ("ruido_ganzua"), "ventana": AJ("ruido_ventana"), "terraza": AJ("ruido_terraza")}[como]
+        ruido = {"puerta": AJ("ruido_ganzua") * self.p.sis.oficios_oido.factor_ganzua(), "ventana": AJ("ruido_ventana"), "terraza": AJ("ruido_terraza")}[como]
         if como == "puerta":
             if p.j.objetos.get("ganzua", 0) <= 0:
                 return p.app.decir(tr("Sin ganzúas no abres esa cerradura. Se compran en algunas tiendas."), True)

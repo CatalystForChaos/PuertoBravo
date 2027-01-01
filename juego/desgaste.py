@@ -206,7 +206,8 @@ class Desgaste(Subsistema):
             p.son("taller_golpe", cat="interfaz")
             p.app.decir(tr("Arreglado: {a}.").format(a=av), True)
         seguro = p.sis.vida_mas.seguro("hogar")
-        return [Opcion(tr("Arreglar {a}: gratis, con tu seguro de hogar").format(a=av) if seguro else tr("Arreglar {a}: {e} euros").format(a=av, e=AJ.entero("averia_local_precio")), arreglar,
+        of = p.sis.oficios_oido                                   # la luz la arregla quien es electricista (oficios_oido.py)
+        return (of.opciones_arreglo(av, lambda: self.j.desgaste.locales.pop(l.id, None)) if of.es_de_luz(av) else []) + [Opcion(tr("Arreglar {a}: gratis, con tu seguro de hogar").format(a=av) if seguro else tr("Arreglar {a}: {e} euros").format(a=av, e=AJ.entero("averia_local_precio")), arreglar,
                        ayuda=tr("Mientras no se arregle, en casa no descansas igual y un negocio da algo menos."))]
 
 

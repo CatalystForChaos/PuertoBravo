@@ -332,7 +332,11 @@ class Catalogo:
             lista = (b["adultos"] if clave in ADULTOS else b).get(clave, [])
             campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"
             out = {x["id"]: str(x.get(campo, x["id"])) for x in lista}
-            for x in sec.get(clave, []):
+            propias = list(sec.get(clave, []))
+            if ref == "titulo_estudios":                         # un grado de la universidad también es un título (honrado.hon_titulos)
+                out.update({x["id"]: str(x.get("nombre", x["id"])) for x in b.get("carreras_universidad", []) if x.get("id")})
+                propias += sec.get("carreras_universidad", [])
+            for x in propias:
                 if x.get("id"):
                     out[x["id"]] = str(x.get(campo, x["id"])) + tr(", del mod")
             return sorted(out.items(), key=lambda e: e[1].lower())
