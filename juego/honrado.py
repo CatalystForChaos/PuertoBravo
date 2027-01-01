@@ -958,24 +958,8 @@ class Honrado:
         return 1.0 + (d if d >= 0 else d * self.hon_f())
 
     def ingreso_negocio(self, l, detalle=False):
-        """Lo que da un negocio tuyo al día: la base de los datos por sus mejoras, su gente, su nombre y tus decisiones."""
-        base = 0 if self.sis.licitaciones.precintado(l) else int(l.get("ingresos", 0))     # precintado tras un concurso amañado (licitaciones.py)
-        if self.en_servidor or l.id not in self.j.empresa:
-            return (base, 0) if detalle else base
-        e = self.hon_emp(l)
-        m = self.hon_mejora(int(e["nivel"]))
-        bruto = base * (1.0 + (_n(m, "ingresos") if m else 0.0) / 100.0)
-        bruto *= 1.0 + e["emp"] * AJ("empleado_rinde") / 100.0
-        bruto *= self.hon_rep_factor(e)
-        bruto *= 1.0 + {"bajos": -AJ("precios_bajos_ingreso"), "altos": AJ("precios_altos_ingreso")}.get(e["precios"], 0.0) / 100.0
-        if e["horario"] == "ampliado" and e["emp"]:
-            bruto *= 1.0 + AJ("horario_ingreso") / 100.0
-        if e.get("dano", 0) > 0:
-            bruto *= 1.0 - AJ("extorsion_dano") / 100.0
-        sueldos = int(e["emp"] * base * AJ("empleado_sueldo") / 100.0)
-        if e.get("encargado"):
-            sueldos += int(base * AJ("encargado_sueldo") / 100.0)
-        neto = max(0, int(bruto) - sueldos)
+        """Lo que da un negocio tuyo al día, ya con sus sueldos pagados; con detalle, también los sueldos (cuenta_negocio.py)."""
+        neto, sueldos = self.sis.cuenta_negocio.neto(l)
         return (neto, sueldos) if detalle else neto
 
     def hon_negocio_txt(self, l):
@@ -1038,7 +1022,7 @@ class Honrado:
             self.app.son("error")
             return self.decir(motivo, True)
         m = self.hon_mejora(int(e["nivel"]) + 1)
-        if not self.pagar_sin_fiar(self.hon_mejora_coste(l, m)):
+        if not self.sis.pagos.pagar(self.hon_mejora_coste(l, m)):
             return None
         e["nivel"] = int(e["nivel"]) + 1
         self.j.stats["mejoras_negocio"] = self.j.stats.get("mejoras_negocio", 0) + 1
@@ -1191,13 +1175,8 @@ class Honrado:
         return tr('Próximo cobro, dentro de {quedan} {v}: unos {total} euros. ').format(quedan=(quedan), v=(tr('día') if quedan == 1 else tr('días')), total=(total)) + "; ".join(f"{c}, {n}" for c, n in partes).capitalize()
 
     def hon_cobrar_de_cuentas(self, n):
-        """Cobra primero del banco y luego del bolsillo. Devuelve lo que no se ha podido cobrar."""
-        j = self.j
-        del_banco = min(j.banco, n)
-        j.banco -= del_banco
-        del_bolsillo = min(j.dinero, n - del_banco)
-        j.dinero -= del_bolsillo
-        return n - del_banco - del_bolsillo
+        """Cobra del banco y del bolsillo, en el orden de la opción (pagar_de.py). Devuelve lo que no se ha podido cobrar."""
+        return self.sis.pagos.cobrar_noche(n)
 
     def _hon_dia_cobro(self):
         j, h = self.j, self.hon()
@@ -1566,7 +1545,7 @@ class Honrado:
                 clave = "pagar"
             if clave == "sobornar":
                 soborno = int(int(l.get("precio", 0)) * AJ("soborno_pct") / 100.0) if l else a["euros"] // 2
-                if not self.pagar_sin_fiar(soborno):
+                if not self.sis.pagos.pagar_soborno(soborno):
                     return
                 prob = max(15, min(90, AJ("soborno_prob") + j.reputacion / 4.0 - 10 * (self.hon_nivel() - 2)))
                 if random.random() * 100 < prob:

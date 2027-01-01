@@ -205,27 +205,35 @@ class Clientela(Subsistema):
 
     # ------------------------------------------------------------------ lo que da
     def factor(self, l):
-        """Lo que multiplica lo que da un negocio esta medianoche (partida._cobrar_negocios y locales.dia): lo vendido frente
-        a lo pedido, con su suelo, las averías sin arreglar, un incendio, un rival que abre cerca y si lo has mandado cerrar."""
+        """Lo que multiplica lo que da un negocio esta medianoche (cuenta_negocio.noche y locales.dia)."""
+        f = 1.0
+        for _, x in self.partes(l):
+            f *= x
+        return max(0.0, f)
+
+    def partes(self, l):
+        """[(clave, lo que multiplica)]: lo vendido frente a lo pedido, con su suelo, las averías sin arreglar, un incendio, un
+        rival que abre cerca y si lo has mandado cerrar."""
         cierre = self.factor_cierre(l)
         if not self.activa():
-            return cierre
+            return [("cierre", cierre)]
         st = self.j.clientela
-        f = cierre
         d = st.hoy.get(l.id)
         if d and d["v"] + d["p"] > 0:
             suelo = AJ("suelo_pct") / 100.0
-            f = suelo + (1 - suelo) * d["v"] / float(d["v"] + d["p"])
+            partes = [("ventas", suelo + (1 - suelo) * d["v"] / float(d["v"] + d["p"]))]
+        else:
+            partes = [("cierre", cierre)]
         if d and self.p.sis.afluencia.realista():
-            f *= self.p.sis.afluencia.factor(l, d)                # la gente atendida frente a un día corriente, con su margen
+            partes.append(("gente", self.p.sis.afluencia.factor(l, d)))      # la gente atendida frente a un día corriente, con su margen
         if l.id in st.averias:
-            f *= 1 - AJ("averia_resta") / 100.0
+            partes.append(("averia", 1 - AJ("averia_resta") / 100.0))
         if l.id in st.incendio:
-            f *= 1 - AJ("incendio_resta") / 100.0
+            partes.append(("incendio", 1 - AJ("incendio_resta") / 100.0))
         r = st.rival.get(l.id)
         if r and int(r) >= self.p.dia:
-            f *= 1 - AJ("rival_resta") / 100.0
-        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r) * self.p.sis.estilos.factor("negocios"))      # la nota, el espionaje y la guerra de precios; y tu estilo (estilos.py)
+            partes.append(("rival", 1 - AJ("rival_resta") / 100.0))
+        return partes + [("nota", self.p.sis.negocios_vivos.factor(l, r)), ("estilo", self.p.sis.estilos.factor("negocios"))]      # la nota, el espionaje y la guerra de precios; y tu estilo (estilos.py)
 
     def factor_taller(self, l, e, mecanicos):
         """Tus mecánicos contratados gastan piezas de tu estantería: sin piezas, arreglan menos (talleres.dia_talleres)."""
@@ -736,7 +744,7 @@ class Clientela(Subsistema):
             if p.pagar_sin_fiar(AJ.entero("inspector_multa")):
                 return tr("Pagas la multa.")
             return tr("El inspector te la deja puesta.") + a_deber.apuntar(p, p.hon_cobrar_de_cuentas(AJ.entero("inspector_multa")))
-        if not p.pagar_sin_fiar(AJ.entero("inspector_soborno")):
+        if not p.sis.pagos.pagar_soborno(AJ.entero("inspector_soborno")):
             return tr("No te llega para eso.")
         if random.random() * 100 < AJ("inspector_pillado_pct"):
             return tr("El inspector se guarda el sobre y además te pone la multa doble. Mal negocio.") + a_deber.apuntar(p, p.hon_cobrar_de_cuentas(AJ.entero("inspector_multa") * 2))

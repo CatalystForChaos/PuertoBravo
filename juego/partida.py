@@ -2617,7 +2617,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         for pid in self.j.propiedades:
             l = self.lugares.get(pid)
             if l and l.tipo == "negocio":
-                ingresos[l.id] = int(self.ingreso_negocio(l) * self.sis.apagones.factor_negocio(l) * self.sis.negocios.factor(l) * self.sis.desgaste.factor_negocio(l) * self.sis.clientela.factor(l) * self.sis.negocios_mas.factor(l))      # lo vendido y lo de cada negocio nuevo (1.8.6)
+                ingresos[l.id] = self.sis.cuenta_negocio.noche(l)      # lo que da de base y todo lo que lo sube o lo baja
         self.repartir_ingresos_negocios(sum(ingresos.values()), ingresos)
         self.cobrar_banco()
         self.ingresos_territorios()
@@ -2673,8 +2673,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         n = sum(1 for p in self.personas if p.tipo == "aliado" and not p.muerto and not getattr(p, "de_banda", False))      # la banda cobra aparte
         if n:
             coste = self.precio("guardaespaldas_sueldo", 200) * n
-            if self.j.dinero >= coste:
-                self.j.dinero -= coste
+            if self.sis.pagos.pagar_noche(coste):
                 self.decir(tr('Pagas {coste} euros de sueldo a tus guardaespaldas.').format(coste=(coste)), prioridad="secundario")
             else:
                 self.personas = [p for p in self.personas if p.tipo != "aliado" or getattr(p, "de_banda", False)]
