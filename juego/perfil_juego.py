@@ -22,6 +22,7 @@ _APAGAR = {
     # la familia
     "familia_prota": False, "tener_hijos": False, "embarazo_imprevisto": "no", "familia_cuidados": "nada", "familia_peligro": "nunca", "ninera": "no",
     "instituto": "no", "permiso_salir": "no", "ropa_hijos": False, "salidas_hijos": "no", "hijos_adultos": "no", "vida_en_casa": "no", "embarazo_mimos": "no",
+    "cursos_escolares": "no", "examenes_hijos": "solos", "cursos_propios": "no", "viajes_familia": "no",
     # el campo
     "granja": False, "acuicultura": "no", "conservera": "no", "litoral": "no", "bosque": "no", "silvicultura": "no", "agronomia": False, "sanidad_cultivos": "no",
     "ayuda_cultivos": False, "huerto": False, "frutales": False, "agroindustria": False, "registro_productos": False, "certificacion_campo": False,
