@@ -1,0 +1,37 @@
+{
+  "pesca_capturas": [
+    {
+      "id": "general",
+      "suerte_min": 0.8,
+      "suerte_max": 1.3,
+      "marca_min": 0.8,
+      "marca_max": 0.97,
+      "premio_veces": 1.5,
+      "premio_min": 25,
+      "premio_prestigio": 0.5,
+      "frases_pican": [
+        "¡Pican!"
+      ],
+      "frases_primera": [
+        "Es el primero de su especie que sacas.",
+        "No habías sacado ninguno así: va a tu libro de capturas."
+      ],
+      "frases_record": [
+        "Es tu récord de esta especie.",
+        "Nunca habías sacado uno tan grande de esta especie."
+      ],
+      "frases_pizarra": [
+        "Y bate el récord de la lonja, que era de {quien}, con {kilos}: tu nombre va a la pizarra y te dan {euros}.",
+        "En la lonja no han visto otro igual: le quitas el récord a {quien}, que lo tenía con {kilos}, y te llevas {euros} de premio."
+      ],
+      "duenos": [
+        "la patrona del Gaviota",
+        "un viejo de Cala Brava",
+        "el farero",
+        "la cuadrilla del muelle",
+        "una bióloga de paso",
+        "el cocinero de la taberna"
+      ]
+    }
+  ]
+}

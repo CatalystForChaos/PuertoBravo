@@ -84,6 +84,7 @@ class Extras:
             ps["fase"] = "pica"
             ps["t"] = 1.3
             self.son("pez_pica", vol=0.9, cat="interfaz")
+            self.sis.capturas.pican()                            # también se dice, no solo suena (pesca_capturas.py)
             self.app.vibrar(0.3, 1.0, 500)
         else:
             self.pesca = None
@@ -112,11 +113,12 @@ class Extras:
         if pez.get("valor", 0) <= 0:
             self.decir(tr('Sacas {nombre}. No vale nada.').format(nombre=(pez['nombre'])), True)
             return
-        self.j.pescado.append({"nombre": pez["nombre"], "valor": int(pez["valor"] * random.uniform(0.8, 1.3) * (1 + 0.05 * self.nivel("pesca") + self.sis.habilidades.extra("valor_pez")) * self.ast_valor_pez())})
-        self.sis.pesca_mas.al_pescar(self.j.pescado[-1])         # las vedas (pesca_mas.py, issue 144)
+        c = self.sis.capturas.medir(pez)                         # lo que mide y pesa, y de ahí lo que vale (pesca_capturas.py)
+        self.j.pescado.append({**{k: v for k, v in c.items() if k != "suerte"}, "valor": int(pez["valor"] * c["suerte"] * (1 + 0.05 * self.nivel("pesca") + self.sis.habilidades.extra("valor_pez")) * self.ast_valor_pez())})
+        veda = self.sis.pesca_mas.al_pescar(self.j.pescado[-1])  # las vedas (pesca_mas.py, issue 144)
         self.ganar_xp("pesca", 25)
         self.j.stats["peces"] = self.j.stats.get("peces", 0) + 1
-        self.decir(tr('¡Has pescado {nombre}! Llevas {len} capturas. Véndelas en una pescadería o en la lonja.').format(nombre=(pez['nombre']), len=(len(self.j.pescado))), True)
+        self.sis.capturas.pescado(self.j.pescado[-1], veda)      # qué es, cuánto pesa, si es un récord y lo que vale
 
     # ------------------------------------------------------ atracar peatones
     def atracar_peaton(self):

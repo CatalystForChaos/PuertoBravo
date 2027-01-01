@@ -372,6 +372,7 @@ POR_DEFECTO = {
     "contaminacion": True,         # la contaminación (ciudad_mas.py)
     "compras_internet": True,      # comprar por internet y el paquete robado (ciudad_mas.py)
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
+    "pesca_detalle": "normal",     # cuánto se dice de lo que pescas: como_antes | corto | normal | completo (pesca_capturas.py)
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "acuicultura_cuidados": True,  # el agua del estanque se ensucia y cada especie se siembra en su época (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
@@ -1131,6 +1132,7 @@ OPCIONES = {
     "bosque": ["normal", "sin_incendios", "no"],
     "silvicultura": ["normal", "sin_plagas", "no"],
     "litoral": ["normal", "sin_riesgos", "no"],
+    "pesca_detalle": ["como_antes", "corto", "normal", "completo"],
     "maquinaria_campo": ["normal", "tranquila", "no"],
     "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],

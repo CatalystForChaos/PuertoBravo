@@ -9,12 +9,14 @@ from . import agua_campo, certificacion_campo, registro_productos      # el agua
 from . import caza_furtiva, caza_mayor, encargos_caza, ocio, rastreo_caza
 from . import campo_conflictos, campo_crimen, campo_vida, ganaderia
 from . import apicultura, ganado_aprovecha, riesgos_campo     # las colmenas, aprovechar el ganado y los riesgos de las faenas
+from . import pesca_capturas      # lo que se dice de lo que pescas
 from . import emergencias_campo, maquinaria_campo, servicios_rurales     # la maquinaria, el voluntariado y las emergencias del pueblo
 
 
 def opciones(si_no, lista_p, D):
     """Las opciones de la sección, en su orden."""
     ops = []
+    ops += pesca_capturas.opciones(si_no, lista_p, D)           # cuánto se dice de lo que pescas
     ops += acuicultura.opciones(si_no, lista_p, D)              # el estanque de engorde de la lonja
     ops += conservera.opciones(si_no, lista_p, D)               # el ahumadero y las conservas de pescado
     ops += litoral.opciones(si_no, lista_p, D)                  # el marisco con permiso, las algas y la salina

@@ -150,6 +150,8 @@ SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehic
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
 SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios",
                          "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas")
+# El mar (mar_abierto.json): lo que se dice de lo que pescas
+SECCIONES_MAR_ABIERTO = ("pesca_capturas",)
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -544,6 +546,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "servidor_social.json", SECCIONES_SERVIDOR_SOCIAL)      # unos datos antiguos, sin el archivo: la calle entre jugadores vale lo de serie
     _secciones(d, "aliento_motos.json", SECCIONES_ALIENTO_MOTOS)      # unos datos antiguos, sin el archivo: el aliento, las caídas y las puertas valen lo de serie
     _secciones(d, "calle_cielo.json", SECCIONES_CALLE_CIELO)      # unos datos antiguos, sin el archivo: la calle y el cielo valen lo de serie
+    _secciones(d, "mar_abierto.json", SECCIONES_MAR_ABIERTO)      # unos datos antiguos, sin el archivo: el mar vale lo de serie
     _secciones(d, "mente_vida.json", SECCIONES_MENTE_VIDA)      # unos datos antiguos, sin el archivo: la mente y la vida que sigue valen lo de serie
     _secciones(d, "accesibilidad.json", SECCIONES_ACCESIBILIDAD)      # unos datos antiguos, sin el archivo: las ayudas valen lo de serie
     _secciones(d, "foro_183c.json", SECCIONES_FORO_183C)      # unos datos antiguos, sin el archivo: valen lo de serie
@@ -634,7 +637,7 @@ def cargar_datos(con_mods=True, traducir=True):
         secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
-        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
+        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO + SECCIONES_MAR_ABIERTO
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
@@ -907,6 +910,7 @@ def configurar_modulos(d):
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
     from . import ambiente_barrios, asaltos, aviso_pendientes, captura, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import pesca_capturas                               # noqa: F401  (lo que pescas: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     mascaras.configurar(d)                                     # con qué taparse la cara
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales

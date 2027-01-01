@@ -782,8 +782,9 @@ def pescaderia(p, l):
     from . import limpieza
     m = _menu(p, l, lambda: [Opcion(lambda: tr('Vender tu pesca: {len} capturas por {sum} euros').format(len=(len(j.pescado)), sum=(sum(x['valor'] for x in j.pescado))), vender,
                                     ayuda=tr("Vendes todo lo que has pescado de una vez y cobras al momento. Se pesca en barco, pulsando P, o desde un muelle.")),
-                             Opcion(lambda: tr("Tus capturas: ") + (", ".join(x["nombre"] for x in j.pescado) or "ninguna"),
-                                    ayuda=tr("Lo que has pescado y aún no has vendido. Desde tierra solo pican peces pequeños; los grandes están mar adentro."))]
+                             Opcion(lambda: tr("Tus capturas: ") + (", ".join(x["nombre"] for x in j.pescado) or tr("ninguna")), lambda: p.sis.capturas.menu_capturas(lambda: m.refrescar(False)),
+                                    ayuda=tr("Lo que has pescado y aún no has vendido. Intro dice cada pieza con lo que pesa y lo que vale, y abre tu libro de capturas. "
+                                             "Desde tierra solo pican peces pequeños; los grandes están mar adentro."))]
               + p.sis.pesca_mas.opciones_lonja(lambda: m.refrescar(False))      # la subasta y el vivero (pesca_mas.py, issue 144)
               + limpieza.opciones_lugar(p, l, lambda: m.refrescar(False)))      # el contenedor de la lonja y la limpieza del agua (issue 67)
 
