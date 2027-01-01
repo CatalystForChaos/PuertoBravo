@@ -50,6 +50,7 @@ POR_DEFECTO = {
     "sucesos_volante": "despacio",  # en un vehículo, pararse cuando pasa algo cerca: despacio (con el piloto o yendo despacio) | piloto | no (sucesos_volante.py)
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
+    "semaforos_duracion": "normal",   # cuánto dura cada luz de los semáforos: corta | normal | larga (semaforos.py)
     "frenada_auto": True,
     "piloto_frena": "todos",       # ante quién frena el piloto de tu coche y la frenada automática: todos | policia | nadie (issue 228)
     "motor_al_subir": True,        # al subir a un vehículo, el motor arranca solo; con no, se arranca con Mayúsculas E (issue 61)
@@ -1177,6 +1178,7 @@ OPCIONES = {
     "intereses_banco": ["realistas", "generosos", "no"],
     "plazos_fijos": ["realistas", "generosos", "no"],
     "riesgo_banco": ["raro", "a_veces", "no"],
+    "semaforos_duracion": ["corta", "normal", "larga"],
     "prestigio_tope": ["sin_tope", "cien"],
     "prestigio_olvido": ["no", "lento", "normal", "rapido"],
     "cronicas_origen": ["causas", "azar"],

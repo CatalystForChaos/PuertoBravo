@@ -241,7 +241,7 @@ SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventan
                             "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
-SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos", "riesgo_banco",
+SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos", "riesgo_banco", "semaforos",
                        "avisos_juego", "retos_semana", "apagones",      # y los avisos, los retos y los apagones (avisos_juego.py y apagones.py)
                        "sedes_mapa", "seguridad_privada", "niveles_seguridad",      # las sedes, la seguridad
                        "habilidades_mas", "talentos", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "especialidades_negocio", "casa_hijos", "juegos_gato", "trucos_gato",      # la vida
@@ -1153,6 +1153,8 @@ def ambiente_general(c):
 
 
 class Mundo:
+    segundos_luz = 14.0                    # lo que dura cada luz de los semáforos; lo pone al día semaforos.py según la opción
+
     def __init__(self, c):
         if "ciudad" in c and "avenidas" not in c:
             c = c["ciudad"]
@@ -1546,7 +1548,11 @@ class Mundo:
 
     def verde_vertical(self, i, j, t):
         """True si el semáforo del cruce deja pasar el tráfico norte-sur."""
-        return (int((t + getattr(self, "desfase_luces", 0.0)) // 14) + i + j) % 2 == 0
+        return (int((t + getattr(self, "desfase_luces", 0.0)) // self.segundos_luz) + i + j) % 2 == 0
+
+    def falta_luz(self, t):
+        """Los segundos que les faltan a los semáforos para cambiar: todos van con el mismo reloj."""
+        return self.segundos_luz - ((t + getattr(self, "desfase_luces", 0.0)) % self.segundos_luz)
 
     # --------------------------------------------------------------- aparcados
     def _generar_aparcados(self):

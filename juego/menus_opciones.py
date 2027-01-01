@@ -19,6 +19,7 @@ from . import accesibilidad, alcaldia, apagones, grada, prestigio_vivo, arsenal_
 from . import academia_policia, agente_servicio, clasificaciones, menus_contenido, patrulla_ordenes, patrulla_operacion, policia_dureza, policia_equipo, policia_pruebas, reserva_policia
 from . import ambiente_barrios, opciones_campo, opciones_mas      # opciones_mas: lo que se suma a cualquier sección. El campo, la caza y la pesca: su sección, con las opciones de cada mecánica del campo
 from . import menus_partidas, opciones_propias      # las ranuras, guardar, exportar e importar; las opciones de juego propias de cada partida
+from . import opciones_idioma      # el idioma del juego, lo primero
 from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
@@ -243,21 +244,6 @@ def opciones(app, abrir=True, construir=False):
         from . import menus_extra
         menus_extra.opciones_mando(app)
 
-    from . import i18n
-
-    def idioma_txt():
-        if cfg["idioma"] == "auto":                       # cada idioma, en el tuyo y en el suyo: «vietnamita (Tiếng Việt)»
-            t = tr('Idioma: automático, el de tu sistema ({nombre})').format(nombre=i18n.idioma_en(i18n.elegir("auto")))
-        else:
-            t = tr('Idioma: {nombre}').format(nombre=i18n.nombre_en(cfg["idioma"]))
-        return t + (tr(". Se aplica al volver a abrir el juego") if i18n.elegir(cfg["idioma"]) != i18n.actual() else "")
-
-    def cambiar_idioma(d):
-        ops = ["auto"] + list(i18n.disponibles())
-        actual = cfg["idioma"] if cfg["idioma"] in ops else "auto"
-        cfg["idioma"] = ops[(ops.index(actual) + d) % len(ops)]
-        cfg.guardar()
-
     SAPI = D("voz_sapi", cuando=lambda c: c["voz_sapi"] or bool(getattr(getattr(app, "voz", None), "sapi", False)))     # o sin lector de pantalla
     ENVOLVENTE = D("motor_sonido", "sonido_mono", cuando=lambda c: c["motor_sonido"] == "envolvente" and not c["sonido_mono"])
     CLASICO = D("motor_sonido", "sonido_mono", cuando=lambda c: c["motor_sonido"] != "envolvente" or c["sonido_mono"])
@@ -269,10 +255,7 @@ def opciones(app, abrir=True, construir=False):
                        ayuda=tr("Escribe una palabra, como hambre, policía o radio, y salen las opciones de todas las secciones que la tienen en su nombre o en su explicación. "
                                 "Cada una se cambia allí mismo y dice en qué sección está. Encuentra también las que ahora no se ven porque no tienen efecto."))
     secciones = [
-        Opcion(idioma_txt, ajuste=cambiar_idioma,
-               ayuda=tr("Cámbialo con las flechas izquierda y derecha. Automático usa el idioma de tu sistema: si es español, el juego va en español; "
-                        "si no, en ese idioma si está instalado, y si no, en inglés. El cambio se aplica al volver a abrir el juego. "
-                        "Los idiomas nuevos se instalan desde Opciones, Actualizaciones, Componentes, o copiando su carpeta en data, idiomas.")),
+        opciones_idioma.opcion(app),      # el idioma, que pregunta antes de cambiar
         buscar_op,
         si_no("opciones_todas", tr("Mostrar también las opciones que ahora no tienen efecto"),
               tr("Muchas opciones solo tienen efecto según cómo tengas otra: la respiración al cansarte, si te cansas al correr; la guía del policía, si puedes trabajar de policía; "

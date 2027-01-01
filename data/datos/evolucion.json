@@ -417,6 +417,14 @@
       ]
     }
   ],
+  "semaforos": [
+    {
+      "id": "general",
+      "corta": 7,
+      "normal": 14,
+      "larga": 21
+    }
+  ],
   "avisos_juego": [
     {
       "id": "general",
