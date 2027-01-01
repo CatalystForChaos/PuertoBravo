@@ -54,6 +54,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "huida_agua", "asaltos", "mascaras", "captura",      # huir a nado, los asaltos a casas y comercios, taparse la cara y que te secuestre una banda
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
+           "ninera_fija", "nietos", "abuelos_cuidan", "herencia_eleccion",      # quien cuida de tus hijos, tus nietos y con qué te quedas al heredar
            "casa_hijos",      # la casa que les das a tus hijos mayores
            "avisos_voz",      # hablar menos y decir antes lo que importa
            "descarga_obra",      # descargar los materiales en tu obra con la X
