@@ -51,6 +51,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "peinado", "ropa_usada", "plazos_fijos",      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla
            "dinero_movimientos",      # los últimos movimientos de tu dinero
            "avisar", "por_contestar", "donde_tengo",      # los niveles de los avisos del móvil, lo que espera tu respuesta y dónde tienes cada cosa
+           "asientos",      # en qué asiento subes al vehículo de otro jugador
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor
            "huida_agua", "asaltos", "aviso_112", "mascaras", "cara_tapada", "calabozo", "turno_comisaria", "captura",      # huir a nado, los asaltos a casas y comercios, taparse la cara y que te secuestre una banda
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche

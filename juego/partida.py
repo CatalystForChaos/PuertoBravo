@@ -524,7 +524,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
 
     def frente(self):
         """Rumbo hacia el que mira el oyente."""
-        if self.j.veh:
+        if self.j.veh or self.sis.asientos.sentado():            # sentado en el de otro jugador, también hacia donde mira el vehículo
             return self.oy_rumbo
         if self.cfg["movimiento"] == "giro":
             return self.j.rumbo
@@ -1108,7 +1108,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         elif k == pygame.K_COMMA:
             self.elegir_arma(None, -1 if mayus else 1)
         elif k == pygame.K_f:
-            if mayus and self.en_servidor and not self.j.veh:    # en un servidor: sacar a otro jugador de su vehículo
+            if mayus and self.pasajero is not None:              # en el vehículo de otro jugador: los asientos (asientos.py)
+                self.sis.asientos.menu_cambiar()
+            elif mayus and self.en_servidor and not self.j.veh:  # en un servidor: sacar a otro jugador de su vehículo
                 if not self.sv_asaltar_cerca():
                     self.decir(tr("No hay ningún jugador al volante a tu lado."), True)
             elif not (mayus and self.j.veh and self.sis.aparcado.aparcar()):     # Mayúsculas F al volante: aparcar (aparcado.py)

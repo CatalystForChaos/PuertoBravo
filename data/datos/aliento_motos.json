@@ -110,6 +110,25 @@
       "pasajeros_autobus": 3
     }
   ],
+  "asientos_linea": [
+    {
+      "id": "general",
+      "plazas_coche": 5,
+      "plazas_moto": 2,
+      "plazas_camion": 3,
+      "plazas_barco": 5,
+      "plazas_aereo": 4,
+      "metros_subir": 8,
+      "motor_delante": 75,
+      "motor_detras": 50,
+      "frases_cambio": ["Te cambias de sitio: {asiento}."],
+      "frases_cambia_otro": ["{nombre} se cambia de sitio: {asiento}."],
+      "frases_sube_otro": ["{nombre} sube también: {asiento}."],
+      "frases_baja_otro": ["{nombre} se baja."],
+      "frases_sin_conductor": ["{nombre} deja el volante y el vehículo se queda parado. Sigues dentro: {asiento}."],
+      "frases_nuevo_conductor": ["Ahora conduce {nombre}."]
+    }
+  ],
   "vehiculos_electricos": [
     {
       "id": "general",

@@ -145,7 +145,7 @@ SECCIONES_MEJORAS = ("ceder_negocio", "robo_guardias", "separacion", "regimenes_
 SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectaculos", "salas_espectaculo", "funciones", "funeraria", "epocas")
 # Cansarse al correr, caerse de la moto, las puertas de los pasajeros y los eléctricos (aliento_motos.json): aliento.py, motos.py,
 # pasajeros.py y vehiculos_electricos.py
-SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
+SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "asientos_linea", "vehiculos_electricos")
 # La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
 SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios",
