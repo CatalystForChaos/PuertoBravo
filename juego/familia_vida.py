@@ -596,6 +596,7 @@ def salir(p, plan, hijos, con_pareja=False, cerca=None, al_acabar=None):
 def salida_hecha(p, plan, hijos, pers=None, extra=()):
     """Las consecuencias de una salida ya vivida y pagada. Devuelve la frase de la vuelta."""
     h = hijos[0]
+    horas = _n(plan.get("horas"), 1.5) + 2 * AJ("camino_horas")
     for x in hijos:
         x.setdefault("hoy", {})["salida"] = p.dia
         carino = _n(plan.get("carino"), 0) + (AJ("carino_hermanos") if len(hijos) > 1 else 0)
@@ -613,9 +614,8 @@ def salida_hecha(p, plan, hijos, pers=None, extra=()):
         p.sumar_afinidad(pers["id"], AJ.entero("pareja_afinidad"))
         if hasattr(p, "visto_con_pareja"):
             p.visto_con_pareja(pers["id"])
-            if not adulto:
-                p.sis.pareja_dia.apuntar("hijos", nombres)
-    p.pasar_horas(_n(plan.get("horas"), 1.5) + 2 * AJ("camino_horas"))
+        p.sis.pareja_dia.cita(pers["id"], horas, "hijos", h.get("nombre"))
+    p.pasar_horas(horas)
     p.cambiar_animo(AJ("animo_salida"))
     p.j.stats["salidas_familia"] = p.j.stats.get("salidas_familia", 0) + 1
     adulto = p.fam_es_adulto(h)

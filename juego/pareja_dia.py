@@ -118,10 +118,10 @@ class ParejaDia(Subsistema):
         h["n"] += 1
         h["dato"] = str(dato or h["dato"])
 
-    def cita(self, pid, horas):
-        """Un plan o una cita: si es con tu pareja, cuenta como tiempo juntos. Se llama antes de que pasen esas horas."""
+    def cita(self, pid, horas, hecho="cita", dato=""):
+        """Un plan, una cita o una salida con los hijos: si es con tu pareja, cuenta como tiempo juntos. Se llama antes de que pasen esas horas."""
         if pid and pid == self.j.pareja and self.activo():
-            self.apuntar("cita")
+            self.apuntar(hecho, dato)
             if not self._con:                                    # yendo contigo, las horas ya las suma _al_pasar_horas
                 self.dia()["min"] += float(horas or 0) * 60.0
 
