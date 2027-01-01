@@ -33,7 +33,7 @@ AJ = Ajustes("nietos", {
     "carino_inicial": 50, "hijo_animo": 8, "conocer_minutos": 90, "conocer_carino": 8, "conocer_dias": 4, "conocer_olvido": 6,
     "pide_pct": 12, "menudo": 2.5, "pide_carino": 25, "no_carino": 4, "no_seguido": 2, "sin_respuesta": 6, "se_cansa": 3, "se_cansa_dias": 8,
     "menos_carino": 1, "menos_acepta_pct": 75, "bien_hijo": 5, "mal_hijo": 8, "mal_nieto": 5, "mal_dias": 10, "policia_estrellas": 2, "policia_hijo": 15,
-    "pedir_carino": 30, "salir_carino": 25, "llamar_carino": 2, "cumple_minutos": 120, "cumple_carino": 8, "cumple_llamada": 3, "cumple_olvido": 5,
+    "pedir_carino": 30, "salir_carino": 25, "llamar_carino": 2, "cumple_minutos": 120, "cumple_carino": 8, "cumple_llamada": 3, "cumple_olvido": 5, "cumple_dias": 5,
     "ayuda_pareja": 1, "ayuda_ninera": 1,
 }, {
     "motivos": [tr("tiene turno doble"), tr("celebran su aniversario"), tr("se les casa una amiga"), tr("están de mudanza"), tr("necesitan dormir una noche entera"),
@@ -83,7 +83,7 @@ AJ = Ajustes("nietos", {
     "frases_relevo_ex": [tr("{pareja} y tú os separasteis por las malas fechas, pero los niños se quedan contigo.")],
     "frases_relevo_sobrinos": [tr("{ninos}, de tu familia: siguen con sus padres. Les llamas desde el móvil, en Tu familia.")],
 }, cero=("nace_pct", "hijo_animo", "conocer_olvido", "pide_pct", "no_carino", "no_seguido", "sin_respuesta", "menos_carino", "bien_hijo", "mal_hijo", "mal_nieto",
-         "policia_hijo", "llamar_carino", "cumple_olvido", "ayuda_pareja", "ayuda_ninera", "pide_carino", "pedir_carino", "salir_carino", "conocer_minutos", "cumple_minutos"))
+         "policia_hijo", "llamar_carino", "cumple_olvido", "cumple_dias", "ayuda_pareja", "ayuda_ninera", "pide_carino", "pedir_carino", "salir_carino", "conocer_minutos", "cumple_minutos"))
 
 MODOS = ("normal", "pocos", "muchos", "no")
 MODOS_CUIDAR = ("a_veces", "a_menudo", "no")
@@ -326,8 +326,8 @@ class Nietos(Subsistema):
         anios = p.fam_anios(n)
         if anios > int(_n(n.get("cumple"))):
             n["cumple"] = anios
-            if n.get("visto"):
-                n["cumple_hoy"] = p.dia
+            if n.get("visto") and p.dia - int(_n(n.get("cumple_dia"), -99)) >= AJ("cumple_dias"):      # crecen deprisa: no hay fiesta todos los días
+                n["cumple_hoy"] = n["cumple_dia"] = p.dia
                 p.son("cumple_aviso", cat="interfaz", vol=0.5)
                 p.decir(F.huecos(AJ.frase("frases_cumple", que=que_es(n), anios=tr("un año") if anios == 1 else tr("{a} años").format(a=anios)), n))
 
@@ -787,7 +787,7 @@ class Nietos(Subsistema):
     def como_hijo(self, n):
         """La ficha de un hijo tuyo hecha con la de un nieto, con otro identificador."""
         p = self.p
-        h = {k: v for k, v in n.items() if k not in ("de", "otro", "visto", "cumple_hoy")}
+        h = {k: v for k, v in n.items() if k not in ("de", "otro", "visto", "cumple_hoy", "cumple_dia")}
         h.update(id=max([int(_n(x.get("id"))) for x in p.fam()["hijos"] if isinstance(x, dict)] + [0]) + 1, pareja="", custodia="tuya", via="familia",
                  medico=p.dia, ultimo=p.dia, hoy={}, cuidado=max(60.0, _n(n.get("cuidado"), 60)))
         return h

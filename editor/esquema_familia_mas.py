@@ -77,6 +77,7 @@ _NUM_NIETOS = {
     "pedir_carino": (tr("Cariño mínimo de tu hijo para que te los deje"), _G_TU, _CARINO, 0, 100), "salir_carino": (tr("Cariño mínimo de tu hijo para salir con ellos"), _G_TU, _CARINO, 0, 100),
     "llamar_carino": (tr("Cariño que da una llamada"), _G_TU, _PUNTOS, 0, 100), "cumple_minutos": (tr("Minutos que dura la fiesta"), _G_CUMPLE, "", 0, 1440),
     "cumple_carino": (tr("Cariño que da ir a la fiesta"), _G_CUMPLE, _PUNTOS, 1, 100), "cumple_llamada": (tr("Cariño que da llamar o mandar un regalo"), _G_CUMPLE, _PUNTOS, 1, 100),
+    "cumple_dias": (tr("Días entre una fiesta de cumpleaños y otra"), _G_CUMPLE, tr("Crecen deprisa: los cumpleaños que caen antes no se celebran. Con cero, todos."), 0, 365),
     "cumple_olvido": (tr("Cariño que baja si se te olvida"), _G_CUMPLE, _PUNTOS, 0, 100), "ayuda_pareja": (tr("Ratos al día que pone quien vive contigo"), _G_CUIDAR, "", 0, 10),
     "ayuda_ninera": (tr("Ratos al día que pone tu niñera fija"), _G_CUIDAR, "", 0, 10),
 }

@@ -299,6 +299,9 @@ def test_los_cumpleanos_las_llamadas_y_las_salidas(robot):
     p.dia += 1
     s._dia_nieto(n)
     assert n["carino"] < antes                                   # se te olvidó
+    n["cumple"] = -1
+    s._dia_nieto(n)
+    assert "cumple_hoy" not in n                                 # crecen deprisa: no hay fiesta cada día
     assert not s.motivo_salir([n])
     s.menu_nieto(n)
     elegir(robot, "Salir con")
