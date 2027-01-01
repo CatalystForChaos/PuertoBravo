@@ -410,11 +410,13 @@ def test_tu_taller_en_persona_cobra_tu_y_gana_fama(robot):
     t.n = 1
     fama = p.tal_fama(l)
     dinero = p.j.dinero
-    while t.coche and t.coche["averia"]["requiere"]:
-        t.coche = None
+    t.cliente_fijo = next(c for c in T.CLIENTES if c["clase"] == "normal")      # un pandillero o quien va con prisa se pueden ir sin arreglarlo, y la fama no se mueve
+    t.coche = None
+    while t.coche is None or t.coche["averia"]["requiere"]:
+        t.coche = t.tarea = None
         t.atendidos = 0
         t.nuevo_coche()
-    _reparar_entero(robot, t, pant)
+    assert _reparar_entero(robot, t, pant)
     t.tarea = None
     robot.tecla(pygame.K_RETURN)
     assert pant not in robot.app.pila and p.j.dinero > dinero and p.tal_fama(l) != fama

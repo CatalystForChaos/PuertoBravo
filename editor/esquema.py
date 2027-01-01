@@ -1338,6 +1338,12 @@ ESQUEMAS = {
         c("ya_juntos_horas", tr("Horas por delante en que una quedada se da por hecha si ya estás con esa persona"), "entero",
           tr("Si se viene contigo, tenéis una cita o pasáis la noche juntos antes de la hora, su quedada de las próximas horas queda cumplida, sin plantón. Las más lejanas siguen en pie. Con cero, cualquiera."),
           minimo=0, maximo=168, defecto=18, grupo=tr("Quedar")),
+        c("casa_noche", tr("Hora de la noche desde la que está en casa quien vive contigo"), "entero",
+          tr("Salvo que vaya contigo, esté trabajando o hayáis quedado."), minimo=1, maximo=23, defecto=19, grupo=tr("Horarios")),
+        c("casa_manana", tr("Hora de la mañana hasta la que está en casa quien vive contigo"), "entero", minimo=0, maximo=23, defecto=9, grupo=tr("Horarios")),
+        c("casa_dia_pct", tr("Probabilidad de que esté en casa durante el día, por ciento"), "entero",
+          tr("Se decide cada tres horas. El resto del día está en su sitio de trabajo o a lo suyo."), minimo=0, maximo=100, defecto=35, grupo=tr("Horarios")),
+        c("metros_banda", tr("Metros a los que la pareja que está en tu banda cuenta como que va contigo"), "entero", minimo=5, maximo=500, defecto=40, grupo=tr("Horarios")),
         c("conocido_precio", tr("Lo que pagas al tomar algo con un conocido"), "entero", minimo=0, maximo=1000, defecto=8, grupo=tr("Quedar")),
         c("conocido_animo", tr("Ánimo que da quedar con un conocido"), "entero", minimo=0, maximo=50, defecto=5, grupo=tr("Quedar")),
         c("conocido_amistad", tr("Amistad que suma cada quedada con un conocido, de 100"), "entero", minimo=0, maximo=100, defecto=10, grupo=tr("Quedar")),
@@ -1939,6 +1945,8 @@ from . import esquema_negocios_ampliar  # noqa: E402  (ampliar tus negocios, la 
 esquema_negocios_ampliar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo con tu pareja, tus conocidos y los padrinos de tus ceremonias)
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_pareja_dia  # noqa: E402  (los mensajes y las charlas de tu pareja según lo vivido, y entrar armado en casa)
+esquema_pareja_dia.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402
 esquema_avisos_movil.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final de una cita y la vida en casa)
@@ -1949,6 +1957,8 @@ from . import esquema_familia_mas  # noqa: E402  (la niñera fija, los nietos, l
 esquema_familia_mas.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_banda_ajena  # noqa: E402  (entrar en una banda que ya existe: rangos, encargos, compañeros y el golpe al jefe)
 esquema_banda_ajena.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_grupo_golpes  # noqa: E402  (un grupo pequeño para dar golpes, sus traslados y recuperar un negocio perdido)
+esquema_grupo_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)
@@ -1988,6 +1998,8 @@ from . import esquema_silvicultura  # noqa: E402  (silvicultura.py: los aprovech
 esquema_silvicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_litoral  # noqa: E402  (litoral.py: el marisqueo con permiso, las algas y la salina)
 esquema_litoral.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_mar  # noqa: E402  (el mar: lo que se dice de lo que pescas, y los kilos y centímetros de cada pez)
+esquema_mar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_reglas  # noqa: E402  (los sucesos que duran varios días y las acciones de los sitios, sobre las reglas del mundo)
 esquema_reglas.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, ir con mala pinta y la ventanilla)

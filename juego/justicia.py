@@ -1037,7 +1037,7 @@ class Justicia:
         x = preso_def(ident)
         if x is None:
             return False, ""
-        if not j.territorios:
+        if not sistemas.cupo(j):
             return False, tr("Para tener banda necesitas un territorio. Conquista un barrio primero.")
         if j.banda >= sistemas.cupo(j):
             return False, sistemas.sin_sitio_en_banda(j)

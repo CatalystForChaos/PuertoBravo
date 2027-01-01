@@ -26,6 +26,7 @@ en data/datos/familia_vida.json, editable con el editor de mods.
 """
 import random
 
+from . import encuentros
 from .i18n import tr
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
@@ -489,7 +490,7 @@ def motivo_salida(p, h):
         return p.sis.instituto.motivo_salida(h)                 # en el instituto o con sus amigos; sin instituto, nada (instituto.py)
     if _etapa(p, h) == "nino" and dia_semana(p) < 5 and hora < AJ("salida_lectivo_desde"):
         return tr("entre semana tiene clase: después de las {h}").format(h=AJ.entero("salida_lectivo_desde"))
-    return ""
+    return p.sis.instituto.no_esta(h)                            # aún sin recoger del colegio o de la guardería
 
 
 def hijos_para_salir(p):
@@ -502,6 +503,9 @@ def _pareja_puede(p, hijos):
     pers = p.conviviente()
     if not pers or not hijos or any(p.fam_es_adulto(h) for h in hijos):
         return None
+    donde = encuentros.donde_esta(p, pers)[0]
+    if donde in ("retenida", "fuera") or donde == "trabajo" and encuentros.modo(p) != "apagado":
+        return None                                              # no está en la ciudad, o a esta hora trabaja
     return pers if all(h.get("pareja") == pers["id"] or p.fam_custodia(h) == "comun" for h in hijos) else None
 
 
@@ -593,6 +597,7 @@ def salir(p, plan, hijos, con_pareja=False, cerca=None, al_acabar=None):
 def salida_hecha(p, plan, hijos, pers=None, extra=()):
     """Las consecuencias de una salida ya vivida y pagada. Devuelve la frase de la vuelta."""
     h = hijos[0]
+    horas = _n(plan.get("horas"), 1.5) + 2 * AJ("camino_horas")
     for x in hijos:
         x.setdefault("hoy", {})["salida"] = p.dia
         carino = _n(plan.get("carino"), 0) + (AJ("carino_hermanos") if len(hijos) > 1 else 0)
@@ -610,7 +615,8 @@ def salida_hecha(p, plan, hijos, pers=None, extra=()):
         p.sumar_afinidad(pers["id"], AJ.entero("pareja_afinidad"))
         if hasattr(p, "visto_con_pareja"):
             p.visto_con_pareja(pers["id"])
-    p.pasar_horas(_n(plan.get("horas"), 1.5) + 2 * AJ("camino_horas"))
+        p.sis.pareja_dia.cita(pers["id"], horas, "hijos", h.get("nombre"))
+    p.pasar_horas(horas)
     p.cambiar_animo(AJ("animo_salida"))
     p.j.stats["salidas_familia"] = p.j.stats.get("salidas_familia", 0) + 1
     adulto = p.fam_es_adulto(h)

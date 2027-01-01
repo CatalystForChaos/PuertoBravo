@@ -153,6 +153,8 @@ SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambien
 # La comisaría por dentro (comisaria.json, 1.8.11): llevar a los detenidos hasta la celda (calabozo.py), con cómo es cada uno y sus
 # antecedentes, y los turnos en el mostrador con sus casos (turno_comisaria.py)
 SECCIONES_COMISARIA = ("comisaria_calabozo", "comisaria_turno", "comisaria_caracteres", "comisaria_antecedentes", "comisaria_casos")
+# El mar (mar_abierto.json): lo que se dice de lo que pescas, alta mar y las tripulaciones piratas
+SECCIONES_MAR_ABIERTO = ("pesca_capturas", "mar_abierto", "piratas", "piratas_golpes", "piratas_tripulaciones", "piratas_rangos", "piratas_presas")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -299,6 +301,10 @@ SECCIONES_AMPLIAR = ("ajuste_ampliaciones", "ampliaciones_negocio", "ajuste_cabi
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
                         "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_amistades", "planes_amigos", "ajuste_padrinos", "ceremonias",
                         "ajuste_pareja_altibajos", "climas_pareja", "temperamentos_pareja", "sucesos_pareja", "ajuste_pareja_banda", "oficios_riesgo_pareja")
+# El día con tu pareja y las armas en casa (pareja_dia.json): los mensajes según lo vivido, las charlas de pareja en la banda
+# (pareja_dia.py) y lo que pasa si entras armado (armas_en_casa.py)
+SECCIONES_PAREJA_DIA = ("ajuste_pareja_dia", "mensajes_pareja_dia", "temas_charla_pareja", "charlas_pareja", "respuestas_charla_pareja",
+                        "ajuste_armas_casa", "reacciones_arma_hijos")
 # El móvil y sus avisos (avisos_movil.json): los movimientos de tu dinero (dinero_movimientos.py), los niveles de los avisos
 # (avisar.py) lo que espera respuesta (por_contestar.py) y los perfiles de juego (perfil_juego.py)
 SECCIONES_AVISOS_MOVIL = ("ajuste_movimientos", "conceptos_dinero", "ajuste_avisos_movil", "clases_aviso", "ajuste_por_contestar", "perfiles_juego")
@@ -317,6 +323,9 @@ SECCIONES_FAMILIA_MAS = ("ninera_fija", "nineras_fijas", "nietos", "tiempos_niet
 # caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
 SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
                          "banda_ajena_preparativos", "banda_ajena_perfiles")
+# Un grupo pequeño para dar golpes y recuperar un negocio perdido (grupo_golpes.json; grupo_golpes.py, grupo_traslados.py y
+# locales_perdidos.py): los números y las frases, los traslados, y las formas de recuperarlo
+SECCIONES_GRUPO = ("grupo_golpes", "traslados_grupo", "locales_perdidos")
 # La naturaleza (naturaleza.json, naturaleza.py, issue 203): los números y las frases, los entornos (el campo, la ribera, la
 # espesura, las dunas...) y los animales que se dejan ver
 SECCIONES_NATURALEZA = ("ajuste_naturaleza", "entornos_naturaleza", "animales_naturaleza")
@@ -567,6 +576,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "servidor_social.json", SECCIONES_SERVIDOR_SOCIAL)      # unos datos antiguos, sin el archivo: la calle entre jugadores vale lo de serie
     _secciones(d, "aliento_motos.json", SECCIONES_ALIENTO_MOTOS)      # unos datos antiguos, sin el archivo: el aliento, las caídas y las puertas valen lo de serie
     _secciones(d, "calle_cielo.json", SECCIONES_CALLE_CIELO)      # unos datos antiguos, sin el archivo: la calle y el cielo valen lo de serie
+    _secciones(d, "mar_abierto.json", SECCIONES_MAR_ABIERTO)      # unos datos antiguos, sin el archivo: el mar vale lo de serie
     _secciones(d, "mente_vida.json", SECCIONES_MENTE_VIDA)      # unos datos antiguos, sin el archivo: la mente y la vida que sigue valen lo de serie
     _secciones(d, "accesibilidad.json", SECCIONES_ACCESIBILIDAD)      # unos datos antiguos, sin el archivo: las ayudas valen lo de serie
     _secciones(d, "foro_183c.json", SECCIONES_FORO_183C)      # unos datos antiguos, sin el archivo: valen lo de serie
@@ -580,6 +590,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "familia_mas.json", SECCIONES_FAMILIA_MAS)      # unos datos antiguos, sin el archivo: lo de serie
     _secciones(d, "familia_vida.json", SECCIONES_FAMILIA_VIDA)      # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
     _secciones(d, "social_foro.json", SECCIONES_SOCIAL_FORO)      # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
+    _secciones(d, "grupo_golpes.json", SECCIONES_GRUPO)      # unos datos antiguos, sin el archivo: el grupo y recuperar un negocio valen lo de serie
     _secciones(d, "foro_banda.json", SECCIONES_FORO_BANDA)      # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
     _secciones(d, "joyeria.json", SECCIONES_JOYERIA)      # unos datos antiguos, sin el archivo: la joyería vale lo de serie
     _secciones(d, "constructor.json", SECCIONES_CONSTRUCTOR)      # unos datos antiguos, sin el archivo: el modo constructor vale lo de serie
@@ -610,6 +621,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "cocina_negocios.json", SECCIONES_COCINA)      # unos datos antiguos, sin el archivo: ningún plato lleva ingredientes
     _secciones(d, "negocios_ampliar.json", SECCIONES_AMPLIAR)      # unos datos antiguos, sin el archivo: los números de serie, sin ampliaciones ni pasos de cabina
     _secciones(d, "relaciones.json", SECCIONES_RELACIONES)      # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
+    _secciones(d, "pareja_dia.json", SECCIONES_PAREJA_DIA)      # unos datos antiguos, sin el archivo: los números de serie, sin mensajes ni charlas
     try:
         vco = _leer_json(os.path.join(rutas.DATOS, "vida_comun.json"))
     except (OSError, ValueError):
@@ -637,6 +649,9 @@ def cargar_datos(con_mods=True, traducir=True):
                     d["mapas"].append(_leer_json(os.path.join(carpeta_mapas, nombre)))
                 except (OSError, ValueError) as e:
                     d["errores_mods"].append(f"{nombre}: {e}")
+    for c in d["mapas"]:                                         # y las localidades enteras así marcadas (alta mar), con todos sus lugares
+        if isinstance(c, dict) and c.get("solo_sin_conexion"):
+            apuntar_sin_conexion(d, {"mapas": [c]})
     # Los lugares marcados «solo_sin_conexion» (los negocios nuevos de la 1.8.6, issue 135): fuera de la huella del mundo,
     # que no cambia para los servidores de la 1.8.5, y de lo que se manda al servidor
     _fuera += [str(l["id"]) for c in d["mapas"] if isinstance(c, dict) for l in c.get("lugares", [])
@@ -660,10 +675,10 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS + SECCIONES_PAREJA_DIA + SECCIONES_GRUPO
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
-        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
+        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO + SECCIONES_MAR_ABIERTO
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
@@ -884,7 +899,8 @@ def configurar_modulos(d):
     avisos_juego.configurar(d)                                 # los retos de la semana (1.8.5)
     from . import seguridad_privada
     seguridad_privada.configurar(d)                            # los escalones de la seguridad contratada (1.8.5)
-    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas, banda_ajena_datos      # noqa: F401
+    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas, banda_ajena_datos, grupo_datos, locales_perdidos      # noqa: F401
+    grupo_datos.configurar(d)                                  # los traslados del grupo
     banda_ajena_datos.configurar(d)                            # los rangos, los encargos y lo demás de la banda en la que entras
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
@@ -945,6 +961,7 @@ def configurar_modulos(d):
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
     from . import ambiente_barrios, ambiente_interiores, transporte, asaltos, aviso_112, aviso_pendientes, captura, cara_tapada, cielo_ambiente, fuego_vecino, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente, temblores      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     from . import calabozo, turno_comisaria                    # la comisaría por dentro: apuntan sus ajustes al cargarse
+    from . import mar_abierto, pesca_capturas, piratas_datos   # noqa: F401  (el mar: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     calabozo.configurar(d)                                     # cómo es cada detenido y sus antecedentes
     turno_comisaria.configurar(d)                              # los casos del mostrador
@@ -962,6 +979,7 @@ def configurar_modulos(d):
     trabajos_mundo.configurar(d)                               # la mina, el campo y el ferry (issue 68)
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
+    piratas_datos.configurar(d)                                # las tripulaciones, los rangos y los barcos que se abordan
     litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
     cocina_negocios.configurar(d)                              # los ingredientes, los platos y los proveedores de tus cocinas
     despensa_campo.configurar(d)                               # qué producto de la granja entra en la cesta de casa
@@ -1659,6 +1677,11 @@ class Mar(Mundo):
         self.ancho = float(c["ancho"])
         self.alto = float(c["alto"])
         self.islas = c.get("islas", [])
+        # alta mar (mar_abierto.py): qué mar de la costa tiene dentro, en qué punto y cuánto mide; por ahí se pasa de uno a otro
+        self.costero = c.get("mar_costero") or None
+        self.costa_xy = tuple(float(v) for v in c.get("mar_costero_xy") or (0, 0))
+        medidas = [float(v) for v in c.get("mar_costero_medidas") or (0, 0)]
+        self.costa_caja = self.costa_xy + (self.costa_xy[0] + medidas[0], self.costa_xy[1] + medidas[1])
         self.peces_solo_locales = bool(c.get("peces_solo_locales"))      # pesca: solo peces con este mar en «mapas» (extras.py)
         self.barrios = [{"id": self.id, "nombre": self.nombre, "ambiente": "amb_mar", "vehiculos": c.get("barcos", ["lancha"]),
                          "descripcion": c.get("descripcion", tr("Mar abierto."))}]
@@ -1674,10 +1697,17 @@ class Mar(Mundo):
     def superficie(self, x, y):
         if x < 0 or y < 0 or x > self.ancho or y > self.alto:
             return "fuera"
+        if self.costero and self.en_costa(x, y):
+            return "fuera"
         for i in self.islas:
             if math.hypot(x - i["x"], y - i["y"]) <= i["r"]:
                 return "arena"
         return "agua"
+
+    def en_costa(self, x, y):
+        """En alta mar, ¿cae ese punto dentro del mar de la costa, que es otro mapa?"""
+        x0, y0, x1, y1 = self.costa_caja
+        return x0 < x < x1 and y0 < y < y1
 
     def transitable(self, x, y):
         return self.superficie(x, y) == "agua"
@@ -1685,6 +1715,9 @@ class Mar(Mundo):
     def punto_libre(self, x, y):
         x = max(5.0, min(self.ancho - 5, x))
         y = max(5.0, min(self.alto - 5, y))
+        if self.costero and self.en_costa(x, y):                 # fuera del mar de la costa, por el lado más cercano
+            x0, y0, x1, _ = self.costa_caja
+            x, y = min(((x, y0 - 5), (x0 - 5, y), (x1 + 5, y)), key=lambda q: math.hypot(q[0] - x, q[1] - y))
         for i in self.islas:
             d = math.hypot(x - i["x"], y - i["y"])
             if d <= i["r"] + 3:

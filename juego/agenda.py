@@ -18,7 +18,7 @@ Los números, las frases y las ideas están en data/datos/agenda_ayudas.json (se
 import math
 
 from .i18n import tr
-from . import presente_pausa
+from . import mar_abierto, presente_pausa
 from .ajustes import Ajustes
 from . import registro
 
@@ -53,6 +53,9 @@ _IDEAS_SERIE = [
     {"id": "ropa", "texto": tr("Cambiar de ropa en una tienda"), "tipos": ["ropa"], "desde": 10, "hasta": 21, "dinero_min": 80, "prioridad": 0},
     {"id": "taller", "texto": tr("Arreglar tu vehículo en un taller"), "tipos": ["taller"], "desde": 8, "hasta": 20, "dinero_min": 50, "con": "vehiculo_danado", "prioridad": 2},
     {"id": "dormir", "texto": tr("Dormir en una casa tuya"), "tipos": ["casa"], "desde": 23, "hasta": 30, "dinero_min": 0, "propia": True, "prioridad": 1},
+    {"id": "alta_mar", "texto": tr("Salir a alta mar desde el muelle"), "tipos": ["embarcadero", "muelle"], "desde": 7, "hasta": 18, "dinero_min": 0, "con": "alta_mar", "prioridad": 0},
+    {"id": "botin", "texto": tr("Repartir el botín en el patio de Isla Ceniza"), "tipos": ["muelle", "monumento"], "desde": 0, "hasta": 24, "dinero_min": 0, "con": "botin_pirata", "prioridad": 3},
+    {"id": "golpe_mar", "texto": tr("Un golpe en el mar: preguntar en el patio de Isla Ceniza"), "tipos": ["muelle", "monumento"], "desde": 0, "hasta": 24, "dinero_min": 0, "con": "golpe_pirata", "prioridad": 1},
 ]
 
 
@@ -436,6 +439,8 @@ class Agenda:
                     continue
                 if con == "vehiculo_danado" and not (j.veh and j.veh.salud < j.veh.salud_max * 0.7):
                     continue
+                if con in mar_abierto.IDEAS and not self.sis.mar_abierto.idea(con):
+                    continue
             except (TypeError, ValueError, AttributeError):
                 continue
             if "mision" in idea["tipos"]:
@@ -451,6 +456,8 @@ class Agenda:
             sitios = [l for l in self.mundo.lugares.values() if l.tipo in idea["tipos"] and math.hypot(l.x - x, l.y - y) <= AJ("ideas_metros")]
             if idea.get("propia"):
                 sitios = [l for l in sitios if l.id in j.propiedades]
+            if con in mar_abierto.IDEAS:                         # del muelle que da al mar, o del patio de los piratas
+                sitios = [l for l in sitios if self.sis.mar_abierto.vale_idea(con, l)]
             sitios = [l for l in sitios if encuentros.local_abierto(self, l)[0]]
             if not sitios:
                 continue

@@ -423,7 +423,8 @@
    "contrato": "liquidacion",
    "sistemas": [
     "pesca_mas",
-    "litoral"
+    "litoral",
+    "pesca_capturas"
    ],
    "estado": "online",
    "version_cambio": "",
@@ -1725,6 +1726,46 @@
    "version": "1.8.11",
    "entrada": "Al seguir la historia como otra persona",
    "prueba": "pruebas/test_1811_familia.py"
+  },
+  {
+   "id": "grupo_golpes",
+   "nombre": "Un grupo pequeño para dar golpes y traslados",
+   "modulo": "grupo_golpes",
+   "motivo": "en un servidor tu gente son los demás jugadores: se juntan en una banda o un grupo en el menú En línea. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En el móvil, Tu banda o tu grupo, o Alt B",
+   "prueba": "pruebas/test_1811_grupo_golpes.py"
+  },
+  {
+   "id": "locales_perdidos",
+   "nombre": "Recuperar un negocio que te han quitado",
+   "modulo": "locales_perdidos",
+   "motivo": "en un servidor los locales no se toman sin comprarlos, así que ninguna banda te los quita. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En la puerta del local, o en el móvil, Propiedades",
+   "prueba": "pruebas/test_1811_locales_perdidos.py"
+  },
+  {
+   "id": "alta_mar",
+   "nombre": "Alta mar",
+   "modulo": "mar_abierto",
+   "motivo": "es un mapa que el servidor no tiene, y el tiempo, las olas y el gasóleo son los de tu partida. Se juega en ella, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En un barco, más allá del borde del Mar de Poniente, con la opción Alta mar",
+   "prueba": "pruebas/test_mar_abierto.py"
+  },
+  {
+   "id": "tripulacion_pirata",
+   "nombre": "Las tripulaciones piratas",
+   "modulo": "piratas",
+   "motivo": "viven en alta mar, que no está en los servidores. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En las tabernas del puerto, y en el móvil, El mar, con la opción Las tripulaciones piratas de alta mar",
+   "prueba": "pruebas/test_piratas.py"
   }
  ]
 }

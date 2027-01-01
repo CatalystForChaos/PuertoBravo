@@ -40,7 +40,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado", "turnos_hosteleria", "taxi_alquilado",
            "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_banda",
-           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",
+           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "grupo_golpes", "locales_perdidos", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",
            "fuego_vecino", "temblores", "partido_parado",      # el fuego que se extiende, los temblores de tierra y las lesiones del Atlético
            "periodismo", "furgon_blindado", "sucesos_volante", "agresion_social", "policia_pruebas", "patrulla_operacion",
            "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "registro_productos", "certificacion_campo", "agua_campo", "despensa_campo", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",
@@ -56,6 +56,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
            "ninera_fija", "nietos", "abuelos_cuidan", "herencia_eleccion",      # quien cuida de tus hijos, tus nietos y con qué te quedas al heredar
+           "armas_en_casa", "pareja_dia",      # entrar armado en casa; lo que has vivido hoy con tu pareja, sus mensajes y vuestras charlas
            "casa_hijos",      # la casa que les das a tus hijos mayores
            "vacaciones",      # las vacaciones pagadas de tu contrato fijo
            "cursos", "cursos_hijos", "cursos_adultos",      # el colegio y el instituto por cursos, de tus hijos y tuyo
@@ -67,6 +68,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios", "ambiente_interiores",      # la calle, la policía y el cielo
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
            "cocina_negocios", "encargos_comida",      # el género por ingredientes de tus negocios de comida, y cocinar para otros
+           "pesca_capturas", "mar_abierto", "piratas",      # qué has pescado, con sus récords; alta mar, con su tiempo y cómo volver; y las tripulaciones piratas
            "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 

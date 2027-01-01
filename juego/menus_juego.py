@@ -210,7 +210,7 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
     def otras_localidades():
         ops = [Opcion(f"{nombre_localidad(m)}. {p.desc_localidad(m)}", (lambda m=m: lista_lugares(p, al_elegir, None, m, False)),
                       ayuda=tr("Abre la lista de lugares de esa localidad. Al elegir uno, el GPS te lleva primero hasta la carretera, la estación o el embarcadero que va allí."))
-               for m in p.mapas.values() if m.id != p.mundo.id and m.tipo != "recinto"]
+               for m in p.mapas.values() if m.id != p.mundo.id and m.tipo != "recinto" and p.sis.mar_abierto.se_ve(m)]
         app.abrir(Menu(app, tr("Otras localidades"), ops, intro=tr("El GPS te guiará hasta la carretera, la estación o el embarcadero que lleva allí")))
 
     aqui = mundo is p.mundo                                      # en otra localidad la distancia no dice nada: siempre alfabético

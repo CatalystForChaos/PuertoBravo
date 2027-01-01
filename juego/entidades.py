@@ -23,7 +23,7 @@ from .estado_estilos import EstadoEstilos
 from .estado_cursos_vacaciones import EstadoCursos, EstadoVacaciones, EstadoViajesFamilia
 from .estado_familia_mas import EstadoAbuelos, EstadoNietos, EstadoNineraFija
 from .estado_vida_comun import EstadoPrisionFuera, EstadoVidaEnCasa
-from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
+from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaDia, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_ganaderia import EstadoApicultura, EstadoGanaderia, EstadoRiesgosCampo
 from .estado_campo_vida import EstadoCampoVida
@@ -32,6 +32,8 @@ from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
 from .estado_temblores import EstadoTemblores
 from .estado_asociacion import EstadoAsociacion
+from .estado_grupo import EstadoGrupo
+from .estado_locales_perdidos import EstadoLocalesPerdidos
 from .estado_banda_ajena import EstadoBandaAjena
 from .estado_almacenes import EstadoAlmacenes
 from .estado_ampliar import EstadoAmpliaciones, EstadoAtaudes, EstadoCabina, EstadoCuentaNegocio
@@ -52,6 +54,7 @@ from .estado_acuicultura import EstadoAcuicultura
 from .estado_cocina_negocios import EstadoCocinaNegocios, EstadoEncargosComida
 from .estado_conservera import EstadoConservera
 from .estado_litoral import EstadoLitoral
+from .estado_mar import EstadoCapturas, EstadoMarAbierto, EstadoPiratas
 from .estado_bosque import EstadoBosque
 from .estado_silvicultura import EstadoSilvicultura
 from .estado_maquinaria_campo import EstadoMaquinariaCampo
@@ -158,6 +161,7 @@ class Jugador:
         self.encargos_comida = EstadoEncargosComida()  # las raciones que te piden otros (encargos_comida.py)
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
+        self.capturas, self.mar_abierto, self.piratas = EstadoCapturas(), EstadoMarAbierto(), EstadoPiratas()      # el libro de capturas, alta mar y la tripulación (estado_mar.py)
         self.litoral = EstadoLitoral()                # el permiso de marisqueo, lo sacado del litoral y las eras de la salina (litoral.py)
         self.bosque = EstadoBosque()                  # la parcela forestal, sus árboles y la madera (bosque.py)
         self.silvicultura = EstadoSilvicultura()    # lo recogido de tu bosque, lo elaborado y cómo cuidas el monte (silvicultura.py)
@@ -220,6 +224,7 @@ class Jugador:
         self.adicciones = EstadoAdicciones()  # las adicciones de la gente de tu vida social: señales, apoyo, terapia (adicciones_pareja.py)
         self.complices = EstadoComplices()  # lo que has hecho con tu gente al margen de la ley (pareja_complice.py)
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
+        self.pareja_dia = EstadoParejaDia()    # lo que has vivido cada día con tu pareja, vuestros recuerdos y las charlas (pareja_dia.py)
         self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
         self.prision_fuera = EstadoPrisionFuera()  # cómo estaba lo tuyo al entrar en la cárcel (prision_fuera.py)
         self.vida_en_casa = EstadoVidaEnCasa()    # lo que pasa en casa con tus hijos, los antojos y las invitaciones de tu pareja (vida_en_casa.py)
@@ -232,6 +237,8 @@ class Jugador:
         self.caza_mayor = EstadoCazaMayor()  # los animales jefe, las batidas, los trofeos y los guisos (caza_mayor.py)
         self.caza_furtiva = EstadoCazaFurtiva()  # el mercado negro de la caza y lo que te ha costado (caza_furtiva.py)
         self.asociacion = EstadoAsociacion()  # tu banda en la asociación de bandas: cuota, acuerdos, fondo y congresos (asociacion_bandas.py)
+        self.grupo = EstadoGrupo()      # tu grupo pequeño para dar golpes, sin barrios (grupo_golpes.py)
+        self.locales_perdidos = EstadoLocalesPerdidos()      # los negocios que te han quitado y puedes recuperar (locales_perdidos.py)
         self.banda_ajena = EstadoBandaAjena()  # la banda ajena en la que has entrado: rango, respeto, compañeros y el golpe (banda_ajena.py)
         self.prestigio = EstadoPrestigio()  # lo que pasa de 100 de prestigio y tu última buena obra (prestigio_vivo.py)
         self.ropa = tr("ropa de calle")

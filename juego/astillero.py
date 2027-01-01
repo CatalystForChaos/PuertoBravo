@@ -240,6 +240,8 @@ class Astillero:
 
     def ast_remolque(self):
         """Te has quedado seco en el mar: Salvamento te remolca hasta el muelle más cercano. True si se ha hecho."""
+        if self.sis.mar_abierto.fuera():                         # desde alta mar, a la costa, y también sin ser tuyo (mar_abierto.py)
+            return self.sis.mar_abierto.remolcar()
         v = self.ast_mi_barco()
         if v is None or self.mundo.tipo != "mar":
             return False

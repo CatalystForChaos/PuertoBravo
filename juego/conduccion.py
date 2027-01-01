@@ -981,7 +981,7 @@ class Conduccion:
                     self._piloto_parado = True
                     if self.chofer_conduce():
                         self.son("llegada", cat="interfaz", vol=0.6)
-                        self._chofer_dice("chofer_frases_llegada", tr('{nombre}. Con F te bajas, y te espera.').format(nombre=(self.gps['nombre'])))
+                        self._chofer_dice("chofer_frases_llegada", self.gps["nombre"] + ". " + self.chofer_te_bajas())
                     else:
                         self.decir(tr('El piloto se detiene: has llegado a {nombre}.').format(nombre=(self.gps['nombre'])), canal="gps")
             else:
@@ -1240,6 +1240,8 @@ class Conduccion:
             return
         if mar:
             if s != "agua":
+                if self.sis.mar_abierto.borde(v, nx, ny, s):     # por aquí se pasa a alta mar, o se vuelve; y en la costa, las rocas (mar_abierto.py)
+                    return
                 imp = abs(v.vel)
                 if imp > 2:
                     self.son("choque" if imp > 8 else "choque_leve")

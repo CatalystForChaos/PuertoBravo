@@ -374,6 +374,10 @@ POR_DEFECTO = {
     "contaminacion": True,         # la contaminación (ciudad_mas.py)
     "compras_internet": True,      # comprar por internet y el paquete robado (ciudad_mas.py)
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
+    "pesca_detalle": "normal",     # cuánto se dice de lo que pescas: como_antes | corto | normal | completo (pesca_capturas.py)
+    "mar_abierto": "normal",       # alta mar, más allá del Mar de Poniente: no (acaba donde siempre) | tranquilo | normal | duro (mar_abierto.py)
+    "mar_abierto_guia": "normal",  # la radiobaliza que te guía a la costa: no | normal | siempre (mar_abierto.py)
+    "piratas": "normal",           # las tripulaciones piratas de alta mar: no | suave | normal | duro (piratas.py)
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "acuicultura_cuidados": True,  # el agua del estanque se ensucia y cada especie se siembra en su época (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
@@ -455,6 +459,11 @@ POR_DEFECTO = {
     "pareja_banda": "si",          # proponerle a tu pareja entrar en tu banda: si | sin_enfados | no (pareja_banda.py)
     "fin_cita": "elegir",          # al acabar una cita: elegir | avisar | no (fin_cita.py)
     "vida_en_casa": "normal",      # tu pareja y los hermanos en casa: normal | poca | mucha | no (vida_en_casa.py)
+    "pareja_dia": "normal",        # los mensajes de tu pareja según lo que habéis vivido hoy: normal | pocos | muchos | no (pareja_dia.py)
+    "pareja_charla": "completa",   # hablar de lo vuestro con tu pareja en el menú de la banda: completa | sencilla | no (pareja_dia.py)
+    "armas_casa": "segun_arma",    # entrar armado en casa: segun_arma | suave | estricta | no (armas_en_casa.py)
+    "cocinar_comer": "preguntar",  # el plato que cocinas: preguntar | comer | guardar (cocina_raciones.py)
+    "cocinar_pareja": True,        # quien vive contigo come de lo que cocinas si está en casa (cocina_raciones.py)
     "embarazo_mimos": "si",        # antojos y cuidados del embarazo: si | sin_prisa | no (vida_en_casa.py)
     "pareja_invita": "a_veces",    # tu pareja te invita a salir: a_veces | a_menudo | no (vida_en_casa.py)
     "carcel_fuera": "suave",       # tu pareja, tu banda y tus barrios mientras estás en la cárcel: suave | congelada | dura (prision_fuera.py)
@@ -496,6 +505,15 @@ POR_DEFECTO = {
     "coaliciones_bandas": "normales",      # bandas que se alían contra ti cuantos más barrios tienes: normales | raras | frecuentes | no (coaliciones.py)
     "llamada_excepcional": True,   # en un asalto a gran escala acuden más de los tuyos (coaliciones.py)
     "asociacion_bandas": True,     # la asociación de bandas: cuota, congresos y acuerdos (asociacion_bandas.py)
+    "grupo_golpes": True,          # un grupo pequeño para dar golpes, sin barrios (grupo_golpes.py)
+    "grupo_tamano": "normal",      # cuántos caben: pequeno | normal | grande
+    "grupo_crecer": "trabajos",    # trabajos (uno más con cada trabajo que sale bien) | directo
+    "grupo_reparto": "papeles",    # papeles | iguales | generoso | tacano
+    "grupo_lealtad": "trabajos",   # trabajos (solo cambia con ellos) | fija | enfria
+    "grupo_traslados": "avisan",   # avisan | callados | no (grupo_traslados.py)
+    "grupo_sin_barrios": "disuelve",   # una banda que pierde todos sus barrios: disuelve | grupo
+    "locales_bandas": "como_ahora",    # que una banda te quite un local tomado: como_ahora | plazo | no (locales_perdidos.py)
+    "recuperar_locales": "normal",     # recuperar un negocio que te han quitado: normal | facil | dificil | no
     "asociacion_fondo": True,      # su fondo común para sobornar a la policía (asociacion_bandas.py)
     "banda_ajena": "invitaciones",   # entrar en una banda que ya existe: invitaciones | presentarte | no (banda_ajena.py)
     "banda_ajena_ritmo": "normal",   # su dureza: suave | normal | exigente
@@ -701,6 +719,7 @@ POR_DEFECTO = {
     # la vida social del foro (1.8.3, social_foro.py y sus módulos)
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
     "llevar_confianza": "normal",  # la confianza que hace falta para pedírselo: normal, baja o alta (llevar_conocido.py)
+    "llevar_espera": "normal",     # te esperan en el coche cuando te bajas: normal | mucho | no, se despiden (llevar_conocido.py)
     "llevar_charla": "normal",     # la charla por el camino: normal, poca, mucha o no (llevar_conocido.py)
     "agresion_conocidos": "todo",  # si atacas a alguien de tu vida social (su coche, con esa persona dentro): todo | sin_muertes | no (agresion_social.py, foro)
     "prestar_coche": True,         # tu pareja te presta su coche, y a veces te pide el tuyo (coche_pareja.py)
@@ -905,7 +924,8 @@ POR_DEFECTO = {
     "ataudes_distancia": "plazo",  # encargar ataúdes por teléfono para tu funeraria: plazo | momento | no (ataudes_distancia.py)
     "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
     "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
-    "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
+    "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora | dos_partes (issue 254, menus_movil.por_categorias)
+    "movil_negocios": "ciudad",    # dónde salen tus negocios en el móvil: ciudad | calle (movil_apartados.py)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
     "reconectar": True,            # en un servidor: si se corta o se reinicia, esperar y volver a entrar solo, con la partida tal cual
@@ -1033,7 +1053,8 @@ OPCIONES = {
     "dinero_sin_decir": ["no_dichos", "todos", "no"],
     "avisos_importantes": ["todo", "sonido", "vibracion", "no"],
     "perfil_juego": ["gusto", "accion", "completa"],
-    "movil_categorias": ["lista", "categorias", "categorias_ahora"],
+    "movil_categorias": ["lista", "categorias", "categorias_ahora", "dos_partes"],
+    "movil_negocios": ["ciudad", "calle"],
     "cocina_vacia": ["come", "menu"],
     "oido_dificultad": ["facil", "normal", "dificil"],
     "oido_reloj": ["con_tiempo", "mucho", "sin_prisa"],
@@ -1053,6 +1074,14 @@ OPCIONES = {
     "limpiar_casa": ["no", "suave", "realista"],
     "patio_casa": ["no", "facil", "normal"],
     "limpieza_convive": ["no", "normal", "mucho"],
+    "locales_bandas": ["como_ahora", "plazo", "no"],
+    "recuperar_locales": ["normal", "facil", "dificil", "no"],
+    "grupo_tamano": ["pequeno", "normal", "grande"],
+    "grupo_crecer": ["trabajos", "directo"],
+    "grupo_reparto": ["papeles", "iguales", "generoso", "tacano"],
+    "grupo_lealtad": ["trabajos", "fija", "enfria"],
+    "grupo_traslados": ["avisan", "callados", "no"],
+    "grupo_sin_barrios": ["disuelve", "grupo"],
     "persecucion_agua": ["no", "suave", "normal"],
     "asaltos_locales": ["nunca", "pocos", "normales", "muchos"],
     "mascaras": ["no", "facil", "normal"],
@@ -1138,6 +1167,7 @@ OPCIONES = {
     "perro_rastreo": ["normal", "fino", "no"],
     "llevar_conocidos": ["amigos", "pareja", "conocidos", "no"],
     "llevar_confianza": ["normal", "baja", "alta"],
+    "llevar_espera": ["normal", "mucho", "no"],
     "llevar_charla": ["normal", "poca", "mucha", "no"],
     "agresion_conocidos": ["todo", "sin_muertes", "no"],
     "prestar_coche_plazo": ["normal", "corto", "largo"],
@@ -1209,6 +1239,10 @@ OPCIONES = {
     "bosque": ["normal", "sin_incendios", "no"],
     "silvicultura": ["normal", "sin_plagas", "no"],
     "litoral": ["normal", "sin_riesgos", "no"],
+    "pesca_detalle": ["como_antes", "corto", "normal", "completo"],
+    "mar_abierto": ["no", "tranquilo", "normal", "duro"],
+    "mar_abierto_guia": ["no", "normal", "siempre"],
+    "piratas": ["no", "suave", "normal", "duro"],
     "maquinaria_campo": ["normal", "tranquila", "no"],
     "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],
@@ -1354,6 +1388,10 @@ OPCIONES = {
     "pareja_banda": ["si", "sin_enfados", "no"],                  # tu pareja en tu banda (pareja_banda.py)
     "fin_cita": ["elegir", "avisar", "no"],                       # al acabar una cita (fin_cita.py)
     "vida_en_casa": ["normal", "poca", "mucha", "no"],            # la vida en casa con tus hijos (vida_en_casa.py)
+    "pareja_dia": ["normal", "pocos", "muchos", "no"],            # los mensajes de tu pareja según el día (pareja_dia.py)
+    "pareja_charla": ["completa", "sencilla", "no"],              # hablar de lo vuestro en el menú de la banda (pareja_dia.py)
+    "armas_casa": ["segun_arma", "suave", "estricta", "no"],      # entrar armado en casa (armas_en_casa.py)
+    "cocinar_comer": ["preguntar", "comer", "guardar"],           # el plato que cocinas (cocina_raciones.py)
     "embarazo_mimos": ["si", "sin_prisa", "no"],                  # antojos y cuidados del embarazo (vida_en_casa.py)
     "pareja_invita": ["a_veces", "a_menudo", "no"],               # tu pareja te invita a salir (vida_en_casa.py)
     "carcel_fuera": ["suave", "congelada", "dura"],               # lo tuyo mientras estás en la cárcel (prision_fuera.py)

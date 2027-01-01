@@ -1035,6 +1035,15 @@ class MisVehiculos:
         self.decir(tr('Conduce {nombre}: tú vas de pasajero. ').format(nombre=(self.chofer['nombre'])) + (tr('Vais a {nombre}.').format(nombre=(self.gps['nombre'])) if self.gps else tr("Marca un destino con la L.")), True)
         return True
 
+    def chofer_espera(self):
+        """¿Te espera al bajarte? El de la banda y tu pareja cuando pasa a buscarte, siempre; quien te lleva, según la opción."""
+        from . import llevar_conocido
+        return not self.chofer.get("conocido") or llevar_conocido.minutos_espera(self) > 0
+
+    def chofer_te_bajas(self):
+        """Lo que pasa al bajarte, dicho igual en todas partes: que te espera, o que se despide."""
+        return tr("Con F te bajas, y te espera.") if self.chofer_espera() else tr("Con F te bajas, y se despide.")
+
     def actualizar_chofer(self, dt):
         c = getattr(self, "chofer", None)
         if not c:
@@ -1064,7 +1073,8 @@ class MisVehiculos:
                 c["estado"] = "aqui"
                 if v.sirena is None:
                     v.sirena = self.son("loc_vehiculo", bucle=True, xy=(v.x, v.y), ref=5, maxd=70)
-                self._chofer_dice("chofer_frases_espera")
+                if self.chofer_espera():
+                    self._chofer_dice("chofer_frases_espera")
                 return
             dest = self.gps["dest"] if self.gps else None
             antes = c.get("tenia_gps")
@@ -1074,7 +1084,7 @@ class MisVehiculos:
                 if dest is not None:
                     self._chofer_dice("chofer_frases_marcha")
                 elif antes is not None and math.hypot(antes[0] - v.x, antes[1] - v.y) < 45:      # el GPS se ha apagado porque habéis llegado
-                    self._chofer_dice("chofer_frases_llegada", tr("Con F te bajas, y te espera."))
+                    self._chofer_dice("chofer_frases_llegada", self.chofer_te_bajas())
                     c["sin_destino"] = 45.0
             if dest is None:
                 c["sin_destino"] -= dt

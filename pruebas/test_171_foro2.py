@@ -718,22 +718,17 @@ def test_defenderte_a_tiros_de_un_atracador_con_un_agente_delante_no_es_delito(r
 
 
 def test_parar_al_atracador_de_un_suceso_disparando_tu_primero_tampoco(robot, datos_de_serie):
-    import random
     from juego import calle as C
     C.AJUSTES["auxilio_prob"] = 0
     p = _armado(robot)
     p.cfg["rebotes"] = False                                        # una bala que rebota y da a quien pasa sí es delito: aquí no se prueba eso
-    original = random.choice
     p.cfg["sucesos"] = True
-    p.t_evento = 0.0
-    p.cfg["sucesos_apagados"] = ["maletin", "banda"]                # desde la 1.7.6 los sucesos son datos: solo queda el atraco
-    try:
-        for _ in range(300):
-            p.actualizar_extras(1 / 30)
-            if p.evento:
-                break
-    finally:
-        random.choice = original
+    p.cfg["sucesos_apagados"] = [s["id"] for s in p.datos["sucesos"] if s["id"] != "atraco"]
+    for _ in range(300):
+        p.t_evento = 0.0                                            # si no hay hueco cerca, el juego lo deja para más tarde
+        p.actualizar_extras(1 / 30)
+        if p.evento:
+            break
     assert p.evento and p.evento["tipo"] == "atraco"
     malos = [q for q in p.evento["personas"] if q.tipo == "enemigo"]
     x, y = p.pos()

@@ -913,13 +913,11 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
     def naufragar(self, callar=False):
         """Te quedas sin barco en el mar: te rescatan y te dejan en el puerto más cercano."""
         j = self.j
-        x, y = self.pos()
-        muelles = [l for l in self.mundo.lugares.values() if l.get("a_mapa") in self.mapas and self.lug(l.get("a_lugar"))]
+        muelles = self.sis.mar_abierto.muelles(True)             # desde alta mar, los de la costa
         if not muelles:
             dest = self.app.mundo.lugares.get("hospital") or next(iter(self.app.mundo.lugares.values()))
         else:
-            m = min(muelles, key=lambda l: math.hypot(l.x - x, l.y - y))
-            dest = self.lug(m.get("a_lugar"))
+            dest = self.lug(muelles[0].get("a_lugar"))
         remolque = self.remolcar_barco(dest.mapa, comprobar=not callar)
         self.cambiar_mapa(dest.mapa, dest.x, dest.y)
         if remolque:
@@ -957,8 +955,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             __import__("juego.aprender_teclas", fromlist=["x"]).abrir(self)      # cada tecla dice lo que hace, sin hacerlo (1.8.3)
         elif k == pygame.K_F1:
             mj.ayuda_teclas(self.app, "coche" if j.veh else "pie", bool(getattr(ev, "mando", False)))      # con el mando, primero el mando
-        elif ev.mod & pygame.KMOD_ALT and (self.sis.radio_propia.tecla_alt(k) or self.sis.fijar_filtro.tecla_alt(k)):
-            pass                                                 # Alt R, Alt punto y Alt coma: la radio y tu música (radio_propia.py); Alt Q: a quién fija la Q (fijar_filtro.py)
+        elif ev.mod & pygame.KMOD_ALT and (self.sis.radio_propia.tecla_alt(k) or self.sis.fijar_filtro.tecla_alt(k) or self.sis.grupo.tecla_alt(k)):
+            pass                                                 # Alt R, Alt punto y Alt coma: la radio y tu música (radio_propia.py); Alt Q: a quién fija la Q (fijar_filtro.py); Alt B: tu banda o tu grupo (grupo_golpes.py)
         elif k == pygame.K_c:
             self.donde(mayus)
         elif k == pygame.K_v:
@@ -1233,7 +1231,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             return True
         if not self.buceando:
             for l in self.mundo.lugares.values():               # llegar nadando a un muelle te saca a tierra
-                dest = self.lug(l.get("a_lugar")) if l.get("a_mapa") in self.mapas else None
+                dest = self.lug(l.get("a_lugar")) if l.get("a_mapa") in self.mapas and not l.get("mar_abierto") and not l.get("refugio") else None
                 if dest is not None and math.hypot(l.x - j.x, l.y - j.y) < 14:
                     self._fin_agua()
                     remolque = self.remolcar_barco(dest.mapa)
@@ -1387,7 +1385,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         l = self.lugar_cercano(16)
         if l:
             t += " " + self.situar(l.x, l.y, l.nombre) + "."
-        self.decir(t, True)
+        self.decir(t + self.sis.mar_abierto.donde_txt(), True)
 
     def estado(self):
         j = self.j
