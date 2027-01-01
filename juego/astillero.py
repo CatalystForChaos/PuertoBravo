@@ -124,6 +124,17 @@ def euros_txt(n):
     return tr("1 euro") if int(n) == 1 else tr("{n} euros").format(n=int(n))
 
 
+def resumen_partes(v):
+    """Las mejoras del astillero de un barco, dichas como las del taller en el resumen del vehículo (sistemas.resumen,
+    Mayúsculas W): «motor marino nivel 2»."""
+    out = []
+    for k, n in (getattr(v, "mejoras_barco", None) or {}).items():
+        m = mejora(k)
+        if m is not None and n:
+            out.append(tr("{lower} nivel {n}").format(lower=tr(m["nombre"]).lower(), n=min(int(n), m["niveles"])))
+    return out
+
+
 class _Barco:
     """Lo que necesitan las cuentas: un objeto con las mejoras de un barco amarrado."""
 
