@@ -1023,6 +1023,8 @@ class Conduccion:
         t = self.app.teclas
         if self.chofer_conduce():                       # conduce tu chófer: los pedales y el volante son suyos
             t = frozenset()
+        if self.sis.aparcado.paso(v, dt, t):                     # la maniobra de aparcar junto a la acera (aparcado.py)
+            return
         if self.truco_pilotar(v, dt, t):                         # el piloto del GPS para barcos y aviones (trucos_mundo.py)
             return
         mo = v.modelo
@@ -1085,7 +1087,8 @@ class Conduccion:
             self._aviso_cruce(v)
             if not self.piloto_completo():
                 self._aviso_semaforo(v)
-            self._mover_via(v, dt, lat, self._decidir_jugador)
+            if not self.sis.aparcado.quieto(v, t):
+                self._mover_via(v, dt, lat, self._decidir_jugador)
             if self.mundo.via_cercana(v.x, v.y)[2] > M.ACERA + 2:
                 self.libre_temp = True
         else:

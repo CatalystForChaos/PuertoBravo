@@ -15,7 +15,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import aspecto_vehiculos, furgon_blindado, palmares, vehiculo_ajustado, ventanillas, a_deber
+from . import aspecto_vehiculos, constructor_carga, furgon_blindado, palmares, vehiculo_ajustado, ventanillas, a_deber
 
 AJUSTES = {
     "sed_horas": 9, "higiene_horas": 30,
@@ -179,6 +179,7 @@ class Realismo:
         vehiculo_ajustado.a_dict(v, d)                           # lo cambiado con el truco Ajustar tu vehículo
         furgon_blindado.a_dict(v, d)                             # las sacas y la baliza de un furgón blindado
         ventanillas.a_dict(v, d)                                 # subidas o bajadas, como las dejaste
+        constructor_carga.a_dict(v, d)                           # los materiales de obra que lleva
         return d
 
     def averias_de_dict(self, v, d):
@@ -205,6 +206,7 @@ class Realismo:
         palmares.de_dict(v, d)
         furgon_blindado.de_dict(v, d)
         ventanillas.de_dict(v, d)
+        constructor_carga.de_dict(v, d)
 
     # ------------------------------------------------------------------ normas de tráfico
     def normas_activas(self):

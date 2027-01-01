@@ -364,7 +364,7 @@ SIN_BOTON = {
     "En caída libre": tr("no es una tecla: explica el paracaídas, que se abre con el botón de interactuar y se dirige con la palanca izquierda"),
 }
 # Teclas de la ayuda general que solo valen a pie, con el porqué: no hace falta que estén en el mando al volante.
-SOLO_A_PIE = {"Mayúsculas F": tr("al volante esa tecla te baja del vehículo; sacar a otro jugador del suyo se hace a pie")}
+SOLO_A_PIE = {"Mayúsculas F": tr("al volante esa tecla aparca junto a la acera; sacar a otro jugador del suyo se hace a pie")}
 # En las pantallas que se recorren, teclas que con el mando llegan como otra: la C de la cesta es X o Cuadrado, que allí es Tabulador.
 ALIAS_PANTALLA = {K.K_c: K.K_TAB}
 

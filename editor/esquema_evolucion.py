@@ -154,7 +154,8 @@ _NUMEROS["seguridad_privada"] = {
     "ampliar_paso": (tr("Cajas de más en cada ampliación de un almacén"), "", 1, 1000), "ampliar_precio": (tr("Euros de la primera ampliación"), tr("La segunda, el doble; la tercera, el triple."), 0, 10000000),
     "ampliar_max": (tr("Ampliaciones como mucho"), "", 0, 20)}
 _NUMEROS["habilidades_mas"] = {"lento": (tr("Experiencia con ritmo lento, en veces"), "", 0, 5), "normal": (tr("Con ritmo normal"), "", 0, 5), "rapido": (tr("Con ritmo rápido"), "", 0, 5),
-                               "primer_talento": (tr("Nivel del primer talento"), "", 1, 10), "segundo_talento": (tr("Nivel del segundo talento"), "", 1, 10)}
+                               "primer_talento": (tr("Nivel del primer talento"), "", 1, 10), "segundo_talento": (tr("Nivel del segundo talento"), "", 1, 10),
+                               "xp_curso": (tr("Experiencia que da un curso de la academia"), tr("Para el nivel n hacen falta 60 por n por n: 4860 para el 9 y 6000 para el 10."), 1, 100000)}
 _NUMEROS["casa_hijos"] = {
     "edad_min": (tr("Edad desde la que se le puede dar una casa"), tr("Con la opción en normal. Si nadie envejece, basta con que sea mayor de edad."), 0, 100),
     "regalo_carino": (tr("Cariño que gana al darle la casa"), "", 0, 100), "regalo_animo": (tr("Ánimo que te da"), "", 0, 100),
@@ -557,9 +558,16 @@ _NUMEROS["vehiculos_mas"] = {
     "marchas": (tr("Marchas del cambio manual"), "", 3, 6), "marcha_base": (tr("Velocidad de la primera, en veces"), "", 0.05, 1),
     "ahogo_acel": (tr("Aceleración con una marcha demasiado larga, en veces"), "", 0.05, 1),
     "carga_por_hueco": (tr("Aceleración que se pierde por cada hueco de la mochila"), "", 0, 1), "carga_por_persona": (tr("Y por cada uno de los tuyos"), "", 0, 1),
+    "carga_por_tonelada": (tr("Y por cada tonelada de materiales de obra"), "", 0, 1),
     "carga_min": (tr("Aceleración, como poco, en veces"), "", 0.05, 1), "firme_factor": (tr("Velocidad fuera del asfalto, en veces"), "", 0.1, 1),
     "aparcar_metros": (tr("Metros al destino del GPS para aparcar en su acera con Mayúsculas F"), "", 1, 1000), "aparcar_vel": (tr("Velocidad máxima para aparcar, en metros por segundo"), "", 0, 20),
-    "aparcar_hueco": (tr("Metros entre plaza y plaza al buscar un hueco libre"), "", 1, 30), "suciedad_km": (tr("Suciedad por kilómetro"), "", 0, 100), "suciedad_lluvia": (tr("De más con lluvia"), "", 0, 100), "suciedad_tierra": (tr("De más por caminos"), "", 0, 100),
+    "aparcar_hueco": (tr("Metros entre plaza y plaza al buscar un hueco libre"), "", 1, 30),
+    "aparcar_maniobra_vel": (tr("Velocidad de la maniobra de aparcar, en metros por segundo"), "", 0.5, 20),
+    "aparcar_maniobra_min": (tr("Segundos de la maniobra, como poco"), "", 0.5, 30), "aparcar_maniobra_max": (tr("Y como mucho"), "", 1, 60),
+    "aparcar_espera": (tr("Segundos que espera si hay algo en medio del hueco"), "", 1, 60),
+    "aparcar_olvida_segundos": (tr("Segundos tras llegar en los que recuerda el destino del GPS para aparcar en su acera"), "", 1, 3600),
+    "aparcar_olvida_metros": (tr("Metros a los que lo olvida al alejarte"), "", 1, 2000),
+    "suciedad_km": (tr("Suciedad por kilómetro"), "", 0, 100), "suciedad_lluvia": (tr("De más con lluvia"), "", 0, 100), "suciedad_tierra": (tr("De más por caminos"), "", 0, 100),
     "suciedad_aviso": (tr("Suciedad con la que se avisa"), "", 1, 100), "lavar_precio": (tr("Precio del túnel de lavado"), "", 0, 10000),
     "lavar_minutos": (tr("Minutos de lavar a mano"), "", 1, 240), "localizador_pct": (tr("Probabilidad de que un coche robado lleve localizador"), _PCT, 0, 100),
     "corte_segundos": (tr("Segundos hasta que cortan el motor"), "", 1, 600), "buscar_minutos": (tr("Minutos de buscar el localizador"), "", 1, 120),

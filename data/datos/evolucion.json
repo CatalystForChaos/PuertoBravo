@@ -616,6 +616,7 @@
       "rapido": 1.6,
       "primer_talento": 5,
       "segundo_talento": 10,
+      "xp_curso": 320,
       "niveles": [
         "0=aprendiz",
         "3=aficionado",
@@ -15492,6 +15493,106 @@
       ],
       "frases_mezcla": [
         "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
+      ]
+    }
+  ],
+  "vehiculos_mas": [
+    {
+      "id": "general",
+      "marchas": 5,
+      "marcha_base": 0.22,
+      "ahogo_acel": 0.45,
+      "carga_por_hueco": 0.015,
+      "carga_por_persona": 0.04,
+      "carga_por_tonelada": 0.08,
+      "carga_min": 0.55,
+      "firme_factor": 0.72,
+      "suciedad_km": 6,
+      "suciedad_lluvia": 2,
+      "suciedad_tierra": 3,
+      "suciedad_aviso": 70,
+      "lavar_precio": 8,
+      "lavar_minutos": 25,
+      "localizador_pct": 35,
+      "corte_segundos": 45,
+      "buscar_minutos": 10,
+      "registro_pct": 40,
+      "registro_busqueda": 3,
+      "marea_deriva": 0.6,
+      "aparcar_metros": 80,
+      "aparcar_vel": 1.5,
+      "aparcar_hueco": 6,
+      "aparcar_maniobra_vel": 5,
+      "aparcar_maniobra_min": 2.5,
+      "aparcar_maniobra_max": 8,
+      "aparcar_espera": 6,
+      "aparcar_olvida_segundos": 120,
+      "aparcar_olvida_metros": 150,
+      "frases_marcha": [
+        "{n}."
+      ],
+      "frases_ahoga": [
+        "El motor se ahoga: baja una marcha."
+      ],
+      "frases_sucio": [
+        "Tu vehículo está muy sucio. En las gasolineras se lava."
+      ],
+      "frases_lavado_mano": [
+        "Mojas la carrocería con la manguera, la enjabonas con la esponja y la aclaras. Queda reluciente."
+      ],
+      "frases_lavado_tunel": [
+        "Los cepillos giran, el agua a presión, el secado. Sale como nuevo."
+      ],
+      "frases_corte": [
+        "El motor se para de golpe: la policía lo ha cortado a distancia con el localizador."
+      ],
+      "frases_localizador": [
+        "Debajo del salpicadero encuentras una cajita con un piloto que parpadea: el localizador. Lo arrancas."
+      ],
+      "frases_sin_localizador": [
+        "Buscas por todas partes y no hay ningún localizador."
+      ],
+      "frases_registro": [
+        "«Abra el maletero, por favor.» Encuentran {cosas}."
+      ],
+      "frases_registro_limpio": [
+        "«Abra el maletero, por favor.» Miran, no encuentran nada y te dejan ir."
+      ],
+      "frases_ancla": [
+        "Echas el ancla. La cadena corre y el barco se queda quieto."
+      ],
+      "frases_levar": [
+        "Levas el ancla."
+      ],
+      "frases_aparcas_en": [
+        "Aparcas pegado a la acera de {lugar}."
+      ],
+      "frases_aparcas": [
+        "Aparcas pegado a la acera."
+      ],
+      "frases_aparcar_rapido": [
+        "Para primero: en marcha no se aparca."
+      ],
+      "frases_aparcar_no": [
+        "Aquí no hay acera donde aparcar."
+      ],
+      "frases_aparcar_lleno": [
+        "No hay ningún hueco libre junto a la acera."
+      ],
+      "frases_aparcar_maniobra": [
+        "Maniobras para aparcar."
+      ],
+      "frases_aparcar_dejas": [
+        "Dejas la maniobra."
+      ],
+      "frases_aparcar_estorbo": [
+        "Hay algo en medio del hueco: dejas la maniobra."
+      ],
+      "frases_aparcar_persecucion": [
+        "Con la policía detrás no hay tiempo de aparcar."
+      ],
+      "frases_aparcar_remolque": [
+        "Con un remolque detrás no cabes en el hueco."
       ]
     }
   ]

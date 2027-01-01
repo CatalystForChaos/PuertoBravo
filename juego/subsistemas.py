@@ -60,6 +60,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "proteccion_piezas",      # chalecos, cascos y protecciones de brazos y de piernas: comprarlos, repararlos y llevarlos
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios",      # la calle, la policía y el cielo
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
+           "aparcado",      # aparcar junto a la acera con su maniobra
            "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 

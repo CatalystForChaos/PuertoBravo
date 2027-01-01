@@ -415,6 +415,7 @@ POR_DEFECTO = {
     "firme": True,                 # por tierra, arena o hierba se va más despacio (vehiculos_mas.py)
     "suciedad_coche": True,        # la suciedad del vehículo y el lavado (vehiculos_mas.py)
     "localizador_corte": True,     # el localizador de los coches robados corta el motor (vehiculos_mas.py)
+    "aparcar_acera": "maniobra",   # Mayúsculas F al volante aparca junto a la acera: maniobra (unos segundos) | momento | no (aparcado.py)
     "registro_maletero": True,     # la policía mira el maletero al pararte (vehiculos_mas.py)
     "fondear": True,               # el ancla y la marea (vehiculos_mas.py)
     "palmares_valor": True,        # las carreras que ha ganado un vehículo suben lo que paga el desguace (palmares.py, issue 158)
@@ -961,6 +962,7 @@ OPCIONES = {
     "policia_golpes": ["detener", "como_antes"],
     "redadas_agencia": ["normal", "frecuentes", "nunca"],
     "calle_ausencia": ["acecho", "retirar", "no"],
+    "aparcar_acera": ["maniobra", "momento", "no"],
     "golpes_condenas": ["normales", "blandas", "duras"],
     "vehiculos_aspecto": ["aparte", "siempre", "no"],
     "golpes_alarma": ["como_ahora", "margen", "sin_margen"],
