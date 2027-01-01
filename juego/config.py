@@ -558,6 +558,9 @@ POR_DEFECTO = {
     "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "bomberos_manguera": True,     # de bombero, o en un camión de bomberos, el fuego al que acudes sigue hasta que lo apagas tú con la manguera (1.8.3)
     "policia_moto": True,          # en los pueblos que lo dicen, la patrulla sale en moto o en cuatrimoto de la policía (policia_mapa.py)
+    "fuego_extiende": "normal",   # el fuego salta a lo que tiene al lado: no | poco | normal | mucho (fuego_vecino.py)
+    "temblores": "no",            # temblores de tierra: no | leves | normales | fuertes (temblores.py)
+    "temblores_danos": True,      # los temblores dejan grietas en tus casas y negocios, que se arreglan (temblores.py)
     "helicoptero_dispara": True,   # ese helicóptero también dispara, avisando antes, según policia_dureza (helicoptero_ataque.py, foro)
     "fijar_filtro": "todos",       # a quién fija la Q: todos | bandas | policia | peatones; Alt Q lo cambia (fijar_filtro.py, foro)
     "cielo_ambiente": "normal",    # aviones y helicópteros que cruzan el cielo, solo de oído: no | pocos | normal | muchos (cielo_ambiente.py, foro)
@@ -952,6 +955,8 @@ OPCIONES = {
     "cielo_ambiente": ["no", "pocos", "normal", "muchos"],
     "cielo_avisos": ["primera", "siempre", "no"],
     "nombres_peatones": ["no", "pocos", "mitad", "todos"],
+    "fuego_extiende": ["no", "poco", "normal", "mucho"],
+    "temblores": ["no", "leves", "normales", "fuertes"],
     "conocidos_calle": ["no", "pocas", "normal", "muchas"],
     "policia_dureza": ["suave", "normal", "dura", "implacable"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],

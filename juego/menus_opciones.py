@@ -7,7 +7,7 @@ from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquilere
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia, dependiente, sucesos_volante      # cuánta gente entra en tus negocios y los eventos; la paciencia de tus clientes; pararse al volante ante un suceso
-from . import taller_restaurar      # el encargado vende los coches restaurados
+from . import taller_restaurar, fuego_vecino, temblores      # el encargado vende los coches restaurados; el fuego que se extiende; los temblores
 from . import tratos_hampa, criptas, ring_calle      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía; las criptas y el ring clandestino
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
@@ -866,7 +866,7 @@ def opciones(app, abrir=True, construir=False):
                   "una moto o una bicicleta te dejan malherido. Puedes quedarte con una pierna rota, que te hace cojear y no te deja correr, un brazo roto, que te hace apuntar peor, "
                   "costillas rotas o una herida que sangra hasta que la taponas con un botiquín. Todo se cura solo con los días, o en un hospital pagando. La tecla V dice lo que tienes. "
                   "Con no, un atropello solo quita algo de salud, como antes. Los números, las clases de vehículo y las lesiones están en los datos y en el editor de mods.")),
-            *vehiculos_calle.opciones(si_no),                     # el atropello con escena (PR 226)
+            *vehiculos_calle.opciones(si_no), *fuego_vecino.opciones(lista_p),      # el atropello con escena; el fuego que se extiende
             si_no("coches_obstaculo", tr("A pie, los vehículos parados no se atraviesan"),
                   tr("Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. "
                   "Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. "
@@ -1186,7 +1186,7 @@ def opciones(app, abrir=True, construir=False):
             *llamar_encargado.opciones(si_no),           # llamar a tus encargados desde el móvil
             *funeraria_comun.opciones(si_no, lista_p),   # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria
             *historia_mas.opciones(si_no),               # origen, relaciones, heredero, casos e historias (1.8.6, issue 145)
-            *mundo_vida.opciones(si_no),                 # viajes, granja, salidas, sociedad y catástrofes (1.8.6, issue 144)
+            *mundo_vida.opciones(si_no), *temblores.opciones(si_no, lista_p, D),      # viajes, granja, salidas, sociedad, catástrofes y temblores
             *vida_mas.opciones(si_no, lista_p),                 # sueño, crédito, seguros, directo, crónicas, casa y aficiones (1.8.6, issue 144)
             *ciudad_mas.opciones(si_no),                 # cruceros, ferias, barrio de moda, mercadillo, aire e internet (1.8.6, issue 144)
             *suenos_noche.opciones(lista_p, si_no, D),   # los sueños al dormir

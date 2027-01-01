@@ -948,6 +948,7 @@ class Calle:
         self.t_heli = self.t + aj("helicoptero_vuelve")
         self.son("explosion", xy=(x, y), ref=30, maxd=400)
         self.son("cristal", xy=(x, y), ref=20, maxd=200)
+        self.sis.fuego_vecino.prender(x, y, tr("los restos del helicóptero"))
         self.app.vibrar(1.0, 1.0, 600)
         j = self.j
         px, py = self.pos()
