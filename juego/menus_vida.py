@@ -273,6 +273,7 @@ def academia(p, l):
                           ayuda=tr('Devuelve {int} puntos, hasta el tope de {int2}. Si te lo han retirado, con el curso vuelves a tenerlo.').format(int=(int(R.aj('puntos_curso'))), int2=(int(R.aj('puntos_carne'))))))
     ops += p.sis.carnes.opciones_academia(l)                     # el carné de moto, el de coche y la licencia de armas (carnes.py, 1.8.6)
     ops += universidad.opciones_academia(p, l, Opcion)          # las carreras son en la universidad, no aquí
+    ops += p.sis.cursos_adultos.opciones_academia(l)             # el instituto para adultos, por cursos (cursos_adultos.py)
     if p.datos.get("titulos"):
         from . import menus_honrado as mh
         ops.append(Opcion(lambda: tr("Estudios con título. ") + mh.estudios_txt(p), lambda: mh.menu_estudios(p, l),

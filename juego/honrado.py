@@ -512,8 +512,8 @@ class Honrado:
     def hon_titulo(self, ident):
         t = next((t for t in self.datos.get("titulos", []) if t.get("id") == ident), None)
         if t is None:                                            # un grado de la universidad (universidad.py)
-            from . import universidad
-            t = universidad.carrera(ident)
+            from . import cursos, universidad
+            t = cursos.titulo() if ident == cursos.TITULO else universidad.carrera(ident)
         return t
 
     def hon_titulo_nombre(self, ident):
@@ -547,7 +547,7 @@ class Honrado:
         self.hon()["estudio_dia"] = self.dia
         e = j.titulos.setdefault(t["id"], {"s": 0, "ok": 0})
         e["s"] += 1
-        horas, total = int(_n(t, "horas", 3)), int(_n(t, "sesiones", 4))
+        horas, total = int(_n(t, "horas", 3)), self.sis.cursos.sesiones(t)
         self.pasar_horas(horas)
         if e["s"] < total:
             self.son("diploma", cat="interfaz")
@@ -644,7 +644,7 @@ class Honrado:
                 k = 1
             h["cartas"] = []
         j.contrato = {"empleo": c["id"], "puesto": k, "jefe": jefe, "caracter": caracter, "desde": self.dia, "fin": self.dia + AJ.entero("periodo_dias"),
-                      "turnos": 0, "calidad": [], "avisos": 0, "meritos": 0, "periodos": 0}
+                      "turnos": 0, "calidad": [], "avisos": 0, "meritos": self.sis.cursos.merito_inicial(), "periodos": 0}
         p = c["puestos"][k]
         self._hon_sv_contrato("firmar", empleo=c["id"], puesto=k)       # en un servidor, la nómina la paga él: que lo sepa
         self.son("mision_ok", cat="interfaz")
@@ -824,14 +824,13 @@ class Honrado:
             return
         cupo = max(1, int(_n(p, "cupo", 3)))
         quedan = ct["fin"] - self.dia
-        if quedan == 2 and ct["turnos"] < cupo and ct.get("avisado") != ct["fin"]:
+        if quedan == 2 and (faltan := self.sis.vacaciones.faltan(ct, cupo)) > 0 and ct.get("avisado") != ct["fin"]:
             ct["avisado"] = ct["fin"]
-            self.hon_decir(AJ.frase("frases_falta_turnos", jefe=ct["jefe"], dias=quedan, faltan=cupo - ct["turnos"]), "notificacion")
+            self.hon_decir(AJ.frase("frases_falta_turnos", jefe=ct["jefe"], dias=quedan, faltan=faltan), "notificacion")
         if quedan > 0:
             return
         # fin del periodo: la evaluación
-        cumplimiento = min(1.0, ct["turnos"] / cupo)
-        calidad = sum(ct["calidad"]) / len(ct["calidad"]) if ct["calidad"] else 0.0
+        cumplimiento, calidad = self.sis.vacaciones.evaluar(ct, cupo)      # los días de vacaciones cubren su parte (vacaciones.py)
         nota = 60.0 * cumplimiento + 0.4 * calidad
         duro = 5 if ct["caracter"].startswith("exigente") else -5 if ct["caracter"].startswith("paciente") else 0
         from . import universidad
@@ -893,7 +892,7 @@ class Honrado:
         ct, c = j.contrato, self.hon_empleo()
         if not ct:
             return
-        j.contrato = {}
+        self.sis.vacaciones.dejar_contrato(ct)                   # te pagan los días que te quedaban
         self._hon_sv_contrato("dejar")
         if c:
             h["vetos"][c["id"]] = self.dia + AJ.entero("veto_dias")
@@ -908,7 +907,7 @@ class Honrado:
         ct, c = j.contrato, self.hon_empleo()
         if not ct:
             return
-        j.contrato = {}
+        self.sis.vacaciones.dejar_contrato(ct)                   # te pagan los días que te quedaban
         self._hon_sv_contrato("dejar")
         empresa = c["empresa"] if c else tr("la empresa")
         self.decir(AJ.frase("frases_dimision", jefe=ct["jefe"], empresa=empresa), True)
