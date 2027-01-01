@@ -201,7 +201,7 @@ def test_la_partida_guardada_los_lleva_y_una_de_antes_carga(robot):
     d = json.loads(json.dumps(p.j.a_dict()))
     j.de_dict(d)
     assert j.encargos_comida.lista == p.j.encargos_comida.lista
-    for k in [k for k in d if k.startswith(("ec_", "cne_"))]:
+    for k in [k for k in d if k.startswith(("ecm_", "cne_"))]:
         d.pop(k)
     j = Jugador()
     j.de_dict(d)

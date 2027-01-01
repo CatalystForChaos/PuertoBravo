@@ -11,8 +11,8 @@ class EstadoCocinaNegocios(Estado):
 
 class EstadoEncargosComida(Estado):
     """j.encargos_comida: lo que te piden que cocines para otros."""
-    CAMPOS = (("lista", "ec_lista", []),              # [{"uid", "cliente", "lugar", "receta", "n", "pago", "hasta", "aceptado", "listo": [{"n", "nota"}]}]
-              ("fama", "ec_fama", {}),                # {id del cliente: de -100 a 100}: lo que piensa de tu cocina
-              ("num", "ec_num", 0),                   # el número del último encargo
-              ("ultima", "ec_ultima", -1),            # la última hora de juego en que se miró si llega uno
-              ("stats", "ec_stats", {}))              # {"hechos", "fallados", "raciones", "euros"}
+    CAMPOS = (("lista", "ecm_lista", []),              # [{"uid", "cliente", "lugar", "receta", "n", "pago", "hasta", "aceptado", "listo": [{"n", "nota"}]}]
+              ("fama", "ecm_fama", {}),                # {id del cliente: de -100 a 100}: lo que piensa de tu cocina
+              ("num", "ecm_num", 0),                   # el número del último encargo
+              ("ultima", "ecm_ultima", -1),            # la última hora de juego en que se miró si llega uno
+              ("stats", "ecm_stats", {}))              # {"hechos", "fallados", "raciones", "euros"}

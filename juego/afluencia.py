@@ -319,7 +319,7 @@ def atender_hora(cl, l, e, hora_reloj, secs):
         if random.random() * 100 >= _n(t, "compra_pct", 75):
             continue
         s = random.choice(secs)
-        falta = p.sis.cocina_negocios.vender(l, e, s, d)         # un plato de la cocina gasta sus ingredientes (cocina_negocios.py)
+        falta = p.sis.cocina_negocios.vender(l, e, s, d, unidad=unidad)         # un plato de la cocina gasta sus ingredientes (cocina_negocios.py)
         if falta == "" or (falta is None and int(g.get(s["id"], 0)) > 0):
             fr[s["id"]] = float(fr.get(s["id"], 0.0)) + (unidad if falta is None else 0.0)
             if fr[s["id"]] >= 1.0:

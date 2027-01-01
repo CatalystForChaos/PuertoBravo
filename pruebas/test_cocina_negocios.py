@@ -157,7 +157,18 @@ def test_los_clientes_gastan_ingredientes_y_con_de_todo_se_vende_todo(robot):
     d = _dia(p, l)
     assert d["v"] > 10 and d["p"] == 0
     gastado = sum(antes[i] - cn.raciones(l, i) for i in antes)
-    assert gastado >= p.j.cocina_negocios.stats["platos"] * 2 > 0
+    assert gastado >= p.j.cocina_negocios.stats["platos"] > 0
+
+
+def test_con_la_escala_realista_cada_venta_gasta_su_parte(robot):
+    p, cn, l = _p(robot, "bar_puerto")
+    e, sec = cn._estado(l), {"id": "cocina_bar", "nombre": "cocina"}
+    cn.cocina(l)["fuera"] = [x["id"] for x in cn.platos(l, True)][1:]
+    plato = cn.platos(l)[0]["id"]
+    antes = {i: cn.raciones(l, i) for i in CN.PLATOS[plato]}
+    for _ in range(20):
+        assert cn.vender(l, e, sec, {"q": 0, "e": 0}, unidad=1 / 20.0) == ""
+    assert all(antes[i] - cn.raciones(l, i) == pytest.approx(CN.AJ("raciones_unidad"), abs=1) for i in antes)
 
 
 def test_lo_que_falta_deja_de_servirse_y_esa_noche_el_negocio_da_menos(robot):

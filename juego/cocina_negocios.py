@@ -299,11 +299,12 @@ class CocinaNegocios(Subsistema):
         self._apuntar(l, e, c)
         return c
 
-    def _gastar(self, l, plato):
-        return self._gastar_de(self.cocina(l), PLATOS.get(str(plato), ()), 1)
+    def _gastar(self, l, plato, n=1):
+        return self._gastar_de(self.cocina(l), PLATOS.get(str(plato), ()), n)
 
     def _gastar_de(self, c, ingredientes, n):
-        """Gasta n raciones de cada ingrediente, lo que antes caduca primero. Devuelve (calidad media, si llevaba algo caducado)."""
+        """Gasta n raciones de cada ingrediente, lo que antes caduca primero. Devuelve (calidad media, si llevaba algo caducado).
+        Con n a cero no gasta, pero dice cómo está lo que toca usar."""
         cal, malo, k = 0.0, False, 0
         for i in ingredientes:
             queda = n
@@ -312,9 +313,10 @@ class CocinaNegocios(Subsistema):
                 x["n"] = int(x["n"]) - toma
                 queda -= toma
                 pasado = self.completo() and bool(x["cad"]) and self.p.dia > x["cad"]
-                malo = malo or (pasado and toma > 0)
-                cal += 0 if pasado else float(x["cal"]) * toma
-                k += toma
+                malo = malo or (pasado and (toma > 0 or n == 0))
+                peso = toma if n else 1
+                cal += 0 if pasado else float(x["cal"]) * peso
+                k += peso
                 if queda <= 0:
                     break
         c["lotes"] = [x for x in c["lotes"] if int(x["n"]) > 0]
@@ -331,8 +333,9 @@ class CocinaNegocios(Subsistema):
         return AJ("calidad_serie")
 
     # ------------------------------------------------------------------ servir
-    def vender(self, l, e, sec, d, rng=random):
-        """Un cliente pide algo de esta sección. None si no es de la cocina; "" si se le ha servido; si no, el plato que faltaba."""
+    def vender(self, l, e, sec, d, rng=random, unidad=None):
+        """Un cliente pide algo de esta sección. None si no es de la cocina; "" si se le ha servido; si no, el plato que faltaba.
+        unidad: lo que gasta cada venta con la escala realista (afluencia.py), en unidades del estante; sin ella, una ración."""
         if not self.es_cocina(l, sec):
             return None
         c = self._mirar(l, e)
@@ -345,7 +348,9 @@ class CocinaNegocios(Subsistema):
             if not otros or rng.random() * 100 >= AJ("otro_plato_pct"):
                 return x["nombre"]
             x = rng.choice(otros)
-        cal, malo = self._gastar(l, x["id"])
+        gasta = 1.0 if unidad is None else unidad * AJ("raciones_unidad") + float(c.get("resto", 0))
+        cal, malo = self._gastar(l, x["id"], int(gasta))
+        c["resto"] = round(gasta - int(gasta), 4) if unidad is not None else c.get("resto", 0)
         c["n"] = int(c.get("n", 0)) + 1
         c["suma"] = round(float(c.get("suma", 0)) + cal, 1)
         self._stat("platos", 1)

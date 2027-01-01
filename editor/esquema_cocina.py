@@ -87,10 +87,10 @@ def _campos(aj, numeros, propias=None):
         campos.append(c(k, e, "decimal" if float(serie) != int(serie) else "entero", ayuda, minimo=0, maximo=100000, defecto=serie))
     for k in aj._l:
         if k in numeros:
-            campos.append(c(k, numeros[k][0], "lista", numeros[k][1]))
+            campos.append(c(k, numeros[k][0], "textos", numeros[k][1]))
         else:
             huecos = sorted({h.split("}")[0] for f in aj._l[k] for h in f.split("{")[1:]})
-            campos.append(c(k, (propias or {}).get(k) or _FRASES[k], "lista", tr("Una frase por línea: se dice una al azar.")
+            campos.append(c(k, (propias or {}).get(k) or _FRASES[k], "textos", tr("Una frase por línea: se dice una al azar.")
                             + (" " + tr("Huecos: {huecos}.").format(huecos=", ".join("{" + h + "}" for h in huecos)) if huecos else "")))
     return campos
 
@@ -104,10 +104,10 @@ ESQUEMAS = {
         c("precio", tr("Precio de una unidad"), "decimal", tr("En euros, en la tienda. Vacío, el del producto."), minimo=0, maximo=100000),
         c("caduca", tr("Días que aguanta"), "entero", tr("Cero, no caduca. Vacío, los del producto."), minimo=0, maximo=10000),
         c("raciones", tr("Raciones que salen de una unidad"), "entero", "", minimo=1, maximo=1000, defecto=6),
-        c("pesca", tr("Pesca que vale"), "lista", tr("Una por línea: fresca, o el identificador de una receta del ahumadero, como ahumado, salazon o conserva."))]},
+        c("pesca", tr("Pesca que vale"), "textos", tr("Una por línea: fresca, o el identificador de una receta del ahumadero, como ahumado, salazon o conserva."))]},
     "plato_cocina": {"titulo": tr("Ingredientes de un plato"), "resumen": lambda d: f"{d.get('id', '?')}: {', '.join(d.get('ingredientes') or [])}", "campos": [
         c("id", tr("Plato"), req=True, ayuda=tr("El identificador del plato en las cartas o en el mostrador.")),
-        c("ingredientes", tr("Ingredientes"), "lista", tr("Uno por línea, por su identificador: de los ingredientes de cocina o de los productos de las tiendas."), req=True)]},
+        c("ingredientes", tr("Ingredientes"), "textos", tr("Uno por línea, por su identificador: de los ingredientes de cocina o de los productos de las tiendas."), req=True)]},
     "proveedor_cocina": {"titulo": tr("Proveedor de cocina"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Con su artículo: «el mayorista».")),
@@ -120,7 +120,7 @@ ESQUEMAS = {
     "cliente_encargo": {"titulo": tr("Quien encarga comida"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Quién es"), req=True, ayuda=tr("Con su artículo: «la cocina del hospital».")),
-        c("tipos", tr("Tipos de lugar desde los que llama"), "lista", tr("Uno por línea: hospital, hotel, club, bar..."), req=True),
+        c("tipos", tr("Tipos de lugar desde los que llama"), "textos", tr("Uno por línea: hospital, hotel, club, bar..."), req=True),
         c("minimo", tr("Raciones, como poco"), "entero", "", minimo=1, maximo=1000, defecto=5),
         c("maximo", tr("Raciones, como mucho"), "entero", tr("Cuanto mejor cocinas, más te piden, hasta esto."), minimo=1, maximo=1000, defecto=10),
         c("horas_min", tr("Plazo más corto"), "entero", tr("En horas del juego."), minimo=1, maximo=1000, defecto=8),
@@ -128,7 +128,7 @@ ESQUEMAS = {
         c("pago_pct", tr("Lo que paga"), "entero", tr("Por ciento de lo normal."), minimo=1, maximo=10000, defecto=100),
         c("peso", tr("Cada cuánto llama"), "entero", tr("Frente a los demás: el doble, el doble de veces."), minimo=0, maximo=1000, defecto=1),
         c("prestigio", tr("Prestigio si queda bien"), "entero", "", minimo=0, maximo=100),
-        c("recetas", tr("Recetas que pide"), "lista", tr("Una por línea, por su identificador. Vacío, cualquiera."))]},
+        c("recetas", tr("Recetas que pide"), "textos", tr("Una por línea, por su identificador. Vacío, cualquiera."))]},
 }
 SECCIONES = [("ajuste_cocina_negocios", tr("Cocinas de tus negocios: números y frases"), "ajuste_cocina_negocios"),
              ("ingredientes_cocina", tr("Cocinas de tus negocios: ingredientes"), "ingrediente_cocina"),
