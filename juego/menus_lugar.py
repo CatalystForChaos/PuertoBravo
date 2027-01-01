@@ -856,6 +856,12 @@ def _surtidor(p, l):
 
 
 def _tienda(p, l):
+    _menu_lugar(p, l, opciones_tienda(p, l))
+
+
+def opciones_tienda(p, l):
+    """Lo que se hace en una tienda: el surtidor si es una gasolinera, la comida, lo que vende y el atraco. También en una
+    gasolinera construida por ti (constructor.py), encima de lo de tu negocio, y allí sin el atraco."""
     app = p.app
     j = p.j
 
@@ -887,7 +893,9 @@ def _tienda(p, l):
            and o["id"] not in ("botiquin", "ganzua", "walkman", "escaner", "pienso", gato_casa.COMIDA)] \
         + __import__("juego.portatil", fromlist=["x"]).opciones_tienda(p, l) \
         + [__import__("juego.loteria", fromlist=["x"]).opcion_en_local(p, l), Opcion(tr("Atracar la tienda"), atracar, ayuda=tr("Necesitas un arma de fuego en la mano. La policía te buscará, y la tienda te recuerda: durante unos días no te dejan entrar."))]
-    m = _menu_lugar(p, l, ops)
+    if l.get("como") == "tienda" and l.id in j.propiedades:     # tu gasolinera construida no la atracas
+        ops = [o for o in ops if o.texto != tr("Atracar la tienda")]
+    return ops
 
 
 def _salud_intima(p):
@@ -1185,7 +1193,7 @@ def _negocio(p, l):
     if l.id in j.propiedades and p.sis.licitaciones.menu_precintado(l):
         return
     if l.id in j.propiedades:
-        mm = _menu_lugar(p, l, lambda: [
+        mm = _menu_lugar(p, l, lambda: (opciones_tienda(p, l) if l.get("como") == "tienda" else []) + [      # tu gasolinera construida (constructor.py)
             Opcion(lambda: tr('Es tuyo. Da {ingreso_negocio} euros cada día, a medianoche').format(ingreso_negocio=(p.ingreso_negocio(l))),
                    ayuda=tr("Lo que te da este negocio cada medianoche, según cómo lo cobres. Puede subir o bajar según lo atiendas.")),
             Opcion(lambda: tr('Forma de cobro de todos tus negocios: {cobro_txt}').format(cobro_txt=(p.cobro_txt())), lambda: (p.cambiar_cobro(), mm.refrescar(False)),

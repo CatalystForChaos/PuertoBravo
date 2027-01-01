@@ -755,8 +755,15 @@
         "sala_tienda"
       ],
       "surtidor": true,
+      "como": "tienda",
+      "surtido": "gasolinera",
+      "vende": [
+        "botiquin",
+        "pienso"
+      ],
+      "cajero": true,
       "sonido": "lugar_taller",
-      "desc": "Surtidores y una tiendita. Repostas gratis tú, y los demás pagan.",
+      "desc": "Surtidores y una tiendita: repostas y compras como en cualquier gasolinera, pagando, y lo que gastan los clientes entra en tu caja.",
       "corto": "gasolinera"
     },
     {

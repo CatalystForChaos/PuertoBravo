@@ -37058,6 +37058,9 @@
 "Con tiempo, que es lo de serie, las mesas se impacientan y, si tardas mucho, se van. Con el doble de tiempo, aguantan el doble. Sin prisas no hay relojes: nadie protesta ni se va, nada se quema y las mesas llegan de una en una. Se cobra igual. El tiempo de más de Accesibilidad se suma a esto.": [
 "juego/turnos_hosteleria.py"
 ],
+"Con tienda de comida, al entrar compras como en cualquier tienda (y en el surtidor, si lo tiene), y como negocio tuyo lleva encargado, género y stock.": [
+"editor/esquema_constructor.py"
+],
 "Con toda la cantidad, te paga lo hablado; si llegas tarde, menos. Si te falta algo, te dice cuánto.": [
 "juego/tactica.py"
 ],
@@ -61632,6 +61635,9 @@
 ],
 "El identificador de cada modelo, uno por línea. Vacío, los de los encargos del desguace.": [
 "editor/esquema_banda_ajena.py"
+],
+"El identificador de la clase de tienda de comida: gasolinera. Vacío, por su nombre.": [
+"editor/esquema_constructor.py"
 ],
 "El identificador de la cooperativa. Sin valor, en todas.": [
 "editor/esquema_trabajos_mundo.py"
@@ -124386,6 +124392,9 @@
 "Lo que vende cada joven el día que no vas, en por ciento de un día normal": [
 "editor/esquema_vida_honrada.py"
 ],
+"Lo que vende su tienda además de comida": [
+"editor/esquema_constructor.py"
+],
 "Lo que vendes en un día, como mucho": [
 "editor/esquema_vida_honrada.py"
 ],
@@ -152545,6 +152554,9 @@
 "Pasillos de las tiendas": [
 "editor/esquema.py"
 ],
+"Pasillos de su tienda": [
+"editor/esquema_constructor.py"
+],
 "Pasillos que tiene": [
 "editor/esquema.py"
 ],
@@ -158023,6 +158035,9 @@
 ],
 "Por dentro estás {t}.": [
 "juego/mente.py"
+],
+"Por dentro funciona como": [
+"editor/esquema_constructor.py"
 ],
 "Por detrás llega otro agente, te baja los brazos a la espalda y te esposa.": [
 "juego/policia_equipo.py",
@@ -189265,7 +189280,7 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
 ],
-"Surtidores y una tiendita. Repostas gratis tú, y los demás pagan.": [
+"Surtidores y una tiendita: repostas y compras como en cualquier gasolinera, pagando, y lo que gastan los clientes entra en tu caja.": [
 "data/datos/constructor.json",
 "data/datos/constructor.json"
 ],
@@ -196958,6 +196973,9 @@
 "Tiene buena cabeza: te la guardas como trofeo para el taxidermista.": [
 "juego/caza_mayor.py",
 "data/datos/ocio.json"
+],
+"Tiene cajero automático": [
+"editor/esquema_constructor.py"
 ],
 "Tiene cara de estafador": [
 "data/datos/vida_civica.json"
@@ -214227,6 +214245,9 @@
 "editor/esquema_constructor.py"
 ],
 "Una por línea: el identificador de cada estancia.": [
+"editor/esquema_constructor.py"
+],
+"Una por línea: el identificador de cada objeto, como botiquin o pienso.": [
 "editor/esquema_constructor.py"
 ],
 "Una por línea: el identificador de un objeto de la mochila (objetos de valor), como lucerna_bronce.": [
@@ -252186,6 +252207,9 @@
 "un negocio de tu banda": [
 "juego/enlinea.py"
 ],
+"un negocio sin más": [
+"editor/esquema_constructor.py"
+],
 "un neumático": [
 "data/datos/limpieza.json",
 "data/datos/limpieza.json"
@@ -253983,6 +254007,9 @@
 ],
 "una tienda": [
 "data/datos/constructor.json"
+],
+"una tienda de comida": [
+"editor/esquema_constructor.py"
 ],
 "una tipa de fuera": [
 "juego/rumores.py",
