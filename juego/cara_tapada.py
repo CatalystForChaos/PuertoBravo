@@ -63,6 +63,15 @@ class CaraTapada(Subsistema):
         """Alguien que conoces y a quien hablas con la cara tapada: lo que contesta, o "" si te reconoce."""
         return quien_es(AJ.frase("frases_conocido", nombre=nombre)) if self.no_te_conocen() else ""
 
+    def control_rutina(self, minutos, frase):
+        """El control al que te paran por tus antecedentes (honrado.py): si vas con la cara tapada, primero te piden que te descubras."""
+        def seguir():
+            self.p.reloj += minutos
+            self.p.son("emisora", cat="interfaz", vol=0.5)
+            self.p.decir(frase)
+        if not self.en_control(seguir):
+            seguir()
+
     def _hace_frio(self):
         from .trabajos_mundo import estacion
         return estacion(self.p) in FRIO
