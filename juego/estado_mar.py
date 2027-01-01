@@ -46,6 +46,7 @@ class EstadoPiratas(Estado):
               ("ronda", "pr_ronda", -1),                   # el último día que invitaste
               ("trato", "pr_trato", 0),                    # 0, nada; 1, hablaste con la guardia costera; 2, ya los has entregado
               ("venganza", "pr_venganza", -1),             # desde qué día pueden venir a por ti; -1, nadie viene
+              ("voto", "pr_voto", -1),                     # hasta qué día no puedes volver a pedir la votación
               ("vetado", "pr_vetado", -1),                 # hasta qué día no te dejan volver
               ("limpio", "pr_limpio", -1),                 # hasta qué día la guardia costera mira para otro lado
               ("historial", "pr_historial", []))           # [{"nombre", "desde", "hasta", "rango", "como"}]

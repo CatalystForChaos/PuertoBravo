@@ -10,7 +10,7 @@ import math
 
 LADOS = 12            # puntos alrededor de cada isla
 HOLGURA = 3.0         # metros de más en esos puntos, para que la recta entre dos no roce la isla
-TIERRA = 12.0         # un destino metido en tierra a menos de estos metros del agua vale: un muelle en la orilla
+TIERRA = 10.0         # un destino metido en tierra a menos de estos metros del agua vale: un muelle en la orilla
 
 
 def _a_recta(px, py, ax, ay, bx, by):
@@ -40,13 +40,30 @@ def _corta_caja(caja, ax, ay, bx, by):
     return True
 
 
+def _caja(mundo):
+    """El rectángulo del mar de la costa, que en alta mar es otro mapa, o None."""
+    return mundo.costa_caja if getattr(mundo, "costero", None) else None
+
+
+def _a_flote(mundo, x, y):
+    """El agua más cercana a un punto de tierra que está en la orilla de una isla, o None si está tierra adentro."""
+    for i in mundo.islas:
+        d = math.hypot(x - i["x"], y - i["y"])
+        if i["r"] - TIERRA <= d <= i["r"] and d > 0:
+            k = (i["r"] + 1.0) / d
+            q = (i["x"] + (x - i["x"]) * k, i["y"] + (y - i["y"]) * k)
+            return q if mundo.transitable(*q) else None
+    return None
+
+
 def _libre(mundo, a, b, margen):
     for i in mundo.islas:
         # quien sale de al lado de una isla, o va a ella, no puede dejar más agua que la que tiene allí
         r = min(i["r"] + margen, *(max(i["r"], math.hypot(q[0] - i["x"], q[1] - i["y"]) - 0.01) for q in (a, b)))
         if _a_recta(i["x"], i["y"], *a, *b) < r:
             return False
-    return not (mundo.costero and _corta_caja(mundo.costa_caja, *a, *b))
+    caja = _caja(mundo)
+    return caja is None or not _corta_caja(caja, *a, *b)
 
 
 def _vertices(mundo, margen):
@@ -55,8 +72,8 @@ def _vertices(mundo, margen):
     for i in mundo.islas:
         r = (i["r"] + margen + HOLGURA) / math.cos(math.pi / LADOS)
         sitios += [(i["x"] + r * math.sin(2 * math.pi * k / LADOS), i["y"] + r * math.cos(2 * math.pi * k / LADOS)) for k in range(LADOS)]
-    if mundo.costero:
-        x0, y0, x1, y1 = mundo.costa_caja
+    if _caja(mundo):
+        x0, y0, x1, y1 = _caja(mundo)
         m = margen + HOLGURA
         sitios += [(x0 - m, y0 - m), (x1 + m, y0 - m), (x0 - m, y1 + m), (x1 + m, y1 + m)]
     return [q for q in sitios if mundo.transitable(*q) and all(math.hypot(q[0] - i["x"], q[1] - i["y"]) > i["r"] + margen for i in mundo.islas)]
@@ -67,8 +84,8 @@ def buscar(mundo, desde, hasta, margen=0.0):
     desde, hasta = (float(desde[0]), float(desde[1])), (float(hasta[0]), float(hasta[1]))
     meta = hasta
     if not mundo.transitable(*hasta):
-        meta = mundo.punto_libre(*hasta)
-        if math.hypot(meta[0] - hasta[0], meta[1] - hasta[1]) > TIERRA:
+        meta = _a_flote(mundo, *hasta)
+        if meta is None:
             return []
     final = [meta] if meta == hasta else [meta, hasta]
     if _libre(mundo, desde, meta, margen):

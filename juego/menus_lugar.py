@@ -56,6 +56,12 @@ def lugar(p, l):
     if p.hon_negativa(l):                                        # con el nivel exigente, donde te evitan hay comercios que no te atienden
         return
     en_coche = j.veh is not None
+    if p.sis.mar_abierto.es_suyo(l):                             # el paso a alta mar y el barco faro (mar_abierto.py)
+        if en_coche and abs(j.veh.vel) > 3 and l.get("mar_abierto") != "paso":
+            app.decir(tr("Detén el vehículo primero."), True)
+            return
+        p.sis.mar_abierto.menu_lugar(p, l)
+        return
     if en_coche and p.sis.ventanilla_comida.atiende(l):          # pedir comida sin bajarte (ventanilla_comida.py)
         p.sis.ventanilla_comida.abrir(l)
         return

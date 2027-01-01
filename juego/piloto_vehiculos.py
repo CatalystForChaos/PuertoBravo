@@ -36,6 +36,7 @@ LEJOS = 40.0                 # metros desde la ruta a los que ya no la retoma: l
 DANADO = 0.2                 # por debajo de esta salud, en tanto por uno, el barco no sigue solo
 REINTENTO = 2.0              # segundos entre un intento y otro de buscar camino cuando está parado
 MARGEN = 1.5                 # metros de agua que deja a cada lado al acortar la ruta: más cerca de la costa hay poca agua
+DENTRO = 0.75                # un barco para algo dentro del radio: si el servidor lo corrige al llegar, sigue en el sitio
 ORILLA = 4.0                 # metros de agua que deja, si puede, entre la ruta y la costa
 
 
@@ -276,7 +277,10 @@ def paso(p, v, dt, teclas, ruta_agua):
     fx, fy = pil.ruta[-1]
     d = math.hypot(tx - v.x, ty - v.y)
     falta = math.hypot(fx - v.x, fy - v.y)
-    if len(pil.ruta) == 1 and falta <= float(g.get("radio") or 12.0):
+    radio = float(g.get("radio") or 12.0)
+    if not aire and _libre(p.mundo, aire, fx, fy):
+        radio *= DENTRO
+    if len(pil.ruta) == 1 and falta <= radio:
         v.vel = 0.0
         pil.estado, pil.motivo, pil.esperado = "llegado", "", (v.x, v.y)
         pil.dicho = "llegado"

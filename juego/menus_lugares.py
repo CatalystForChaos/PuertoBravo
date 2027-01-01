@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados
+from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados, piratas_datos
 from .extras import agua_de
 from .formato import euros
 from .menus import Menu, Opcion, pedir_numero
@@ -480,6 +480,10 @@ def muelle(p, l):
     if not p.mapa_jugable(dest.mapa):                            # una expansión que solo se juega sin conexión
         app.son("error")
         app.decir(f"{l.nombre}. " + p.aviso_sin_conexion(dest.mapa), True)
+        return
+    if l.get("refugio") and not p.sis.piratas.deja_atracar():    # la cala de los piratas: sin conocer a nadie, no (piratas.py)
+        app.son("error")
+        app.decir(f"{l.nombre}. " + piratas_datos.AJ.frase("frases_alto"), True)
         return
     cerrada = p.sis.mundo_abierto.cerrada(dest.mapa)            # el mundo que se abre poco a poco: sigues a bordo
     if cerrada:

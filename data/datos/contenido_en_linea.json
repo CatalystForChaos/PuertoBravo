@@ -422,7 +422,8 @@
    "contrato": "liquidacion",
    "sistemas": [
     "pesca_mas",
-    "litoral"
+    "litoral",
+    "pesca_capturas"
    ],
    "estado": "online",
    "version_cambio": "",
@@ -1554,6 +1555,26 @@
    "version": "1.8.9",
    "entrada": "En el móvil, Tu familia",
    "prueba": "pruebas/test_vida_en_casa.py"
+  },
+  {
+   "id": "alta_mar",
+   "nombre": "Alta mar",
+   "modulo": "mar_abierto",
+   "motivo": "es un mapa que el servidor no tiene, y el tiempo, las olas y el gasóleo son los de tu partida. Se juega en ella, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En un barco, más allá del borde del Mar de Poniente, con la opción Alta mar",
+   "prueba": "pruebas/test_mar_abierto.py"
+  },
+  {
+   "id": "tripulacion_pirata",
+   "nombre": "Las tripulaciones piratas",
+   "modulo": "piratas",
+   "motivo": "viven en alta mar, que no está en los servidores. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.11",
+   "entrada": "En las tabernas del puerto, y en el móvil, El mar, con la opción Las tripulaciones piratas de alta mar",
+   "prueba": "pruebas/test_piratas.py"
   }
  ]
 }

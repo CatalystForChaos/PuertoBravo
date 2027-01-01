@@ -65,6 +65,7 @@ class Extras:
         self.pesca = {"fase": "espera", "t": random.uniform(3, 10) * (1 - 0.05 * self.nivel("pesca")) * (1 - self.sis.habilidades.extra("picada")), "muelle": desde_muelle, "agua": agua or "mar", "mapa": self.mundo.id, "x": self.pos()[0], "y": self.pos()[1]}
         self.pesca["t"] *= self.limpieza_espera(self.pesca["agua"], self.pesca["x"], self.pesca["y"])      # en agua limpia pican antes (limpieza.py)
         self.pesca["t"] *= self.ast_pesca_espera()               # con el sonar de tu barco, antes aún (astillero.py)
+        self.pesca["t"] *= self.sis.mar_abierto.pesca_espera()   # en alta mar, según cómo esté la mar (mar_abierto.py)
         self.pesca["t"] *= self.cl_pesca()                       # con levante o temporal, tardan más en picar (clima.py)
         self.son("pesca_lanzar", vol=0.7)
         self.decir(tr("Lanzas el anzuelo. Cuando oigas que pican, pulsa Espacio enseguida. No te muevas."), True)
@@ -105,7 +106,7 @@ class Extras:
             peces = [{"nombre": tr("Sardina"), "valor": 5, "peso": 10}]
         if ps["muelle"]:
             peces = [p for p in peces if p.get("valor", 0) <= 40] or peces
-        pez = random.choices(peces, weights=self.sis.pesca_mas.pesos(peces, self.ast_pesos_peces(peces, self.limpieza_pesos(peces, ps))))[0]      # la marea (pesca_mas.py)      # y con el sonar, mejores      # con el agua limpia, menos basura y más peces buenos (limpieza.py)
+        pez = random.choices(peces, weights=self.sis.mar_abierto.pesos_peces(peces, self.sis.pesca_mas.pesos(peces, self.ast_pesos_peces(peces, self.limpieza_pesos(peces, ps)))))[0]      # la marea (pesca_mas.py)      # y con el sonar, mejores      # con el agua limpia, menos basura y más peces buenos (limpieza.py)
         self.son("carrete", vol=0.6)
         self.son("salpicadura", vol=0.6)
         if self.limpieza_pescada(pez, ps):                       # una bota vieja o un neumático: a la bolsa de basura

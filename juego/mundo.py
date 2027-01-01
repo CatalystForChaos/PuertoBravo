@@ -150,8 +150,8 @@ SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehic
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
 SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios",
                          "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas")
-# El mar (mar_abierto.json): lo que se dice de lo que pescas
-SECCIONES_MAR_ABIERTO = ("pesca_capturas",)
+# El mar (mar_abierto.json): lo que se dice de lo que pescas, alta mar y las tripulaciones piratas
+SECCIONES_MAR_ABIERTO = ("pesca_capturas", "mar_abierto", "piratas", "piratas_golpes", "piratas_tripulaciones", "piratas_rangos", "piratas_presas")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -611,6 +611,9 @@ def cargar_datos(con_mods=True, traducir=True):
                     d["mapas"].append(_leer_json(os.path.join(carpeta_mapas, nombre)))
                 except (OSError, ValueError) as e:
                     d["errores_mods"].append(f"{nombre}: {e}")
+    for c in d["mapas"]:                                         # y las localidades enteras así marcadas (alta mar), con todos sus lugares
+        if isinstance(c, dict) and c.get("solo_sin_conexion"):
+            apuntar_sin_conexion(d, {"mapas": [c]})
     # Los lugares marcados «solo_sin_conexion» (los negocios nuevos de la 1.8.6, issue 135): fuera de la huella del mundo,
     # que no cambia para los servidores de la 1.8.5, y de lo que se manda al servidor
     _fuera += [str(l["id"]) for c in d["mapas"] if isinstance(c, dict) for l in c.get("lugares", [])
@@ -910,7 +913,7 @@ def configurar_modulos(d):
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
     from . import ambiente_barrios, asaltos, aviso_pendientes, captura, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
-    from . import pesca_capturas                               # noqa: F401  (lo que pescas: apunta sus ajustes al cargarse)
+    from . import mar_abierto, pesca_capturas, piratas_datos   # noqa: F401  (el mar: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     mascaras.configurar(d)                                     # con qué taparse la cara
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
@@ -925,6 +928,7 @@ def configurar_modulos(d):
     trabajos_mundo.configurar(d)                               # la mina, el campo y el ferry (issue 68)
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
+    piratas_datos.configurar(d)                                # las tripulaciones, los rangos y los barcos que se abordan
     litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
     despensa_campo.configurar(d)                               # qué producto de la granja entra en la cesta de casa
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
@@ -1613,6 +1617,11 @@ class Mar(Mundo):
         self.ancho = float(c["ancho"])
         self.alto = float(c["alto"])
         self.islas = c.get("islas", [])
+        # alta mar (mar_abierto.py): qué mar de la costa tiene dentro, en qué punto y cuánto mide; por ahí se pasa de uno a otro
+        self.costero = c.get("mar_costero") or None
+        self.costa_xy = tuple(float(v) for v in c.get("mar_costero_xy") or (0, 0))
+        medidas = [float(v) for v in c.get("mar_costero_medidas") or (0, 0)]
+        self.costa_caja = self.costa_xy + (self.costa_xy[0] + medidas[0], self.costa_xy[1] + medidas[1])
         self.peces_solo_locales = bool(c.get("peces_solo_locales"))      # pesca: solo peces con este mar en «mapas» (extras.py)
         self.barrios = [{"id": self.id, "nombre": self.nombre, "ambiente": "amb_mar", "vehiculos": c.get("barcos", ["lancha"]),
                          "descripcion": c.get("descripcion", tr("Mar abierto."))}]
@@ -1628,10 +1637,17 @@ class Mar(Mundo):
     def superficie(self, x, y):
         if x < 0 or y < 0 or x > self.ancho or y > self.alto:
             return "fuera"
+        if self.costero and self.en_costa(x, y):
+            return "fuera"
         for i in self.islas:
             if math.hypot(x - i["x"], y - i["y"]) <= i["r"]:
                 return "arena"
         return "agua"
+
+    def en_costa(self, x, y):
+        """En alta mar, ¿cae ese punto dentro del mar de la costa, que es otro mapa?"""
+        x0, y0, x1, y1 = self.costa_caja
+        return x0 < x < x1 and y0 < y < y1
 
     def transitable(self, x, y):
         return self.superficie(x, y) == "agua"
@@ -1639,6 +1655,9 @@ class Mar(Mundo):
     def punto_libre(self, x, y):
         x = max(5.0, min(self.ancho - 5, x))
         y = max(5.0, min(self.alto - 5, y))
+        if self.costero and self.en_costa(x, y):                 # fuera del mar de la costa, por el lado más cercano
+            x0, y0, x1, _ = self.costa_caja
+            x, y = min(((x, y0 - 5), (x0 - 5, y), (x1 + 5, y)), key=lambda q: math.hypot(q[0] - x, q[1] - y))
         for i in self.islas:
             d = math.hypot(x - i["x"], y - i["y"])
             if d <= i["r"] + 3:
