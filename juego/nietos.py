@@ -897,7 +897,7 @@ class Nietos(Subsistema):
                 app.decir(texto, True)
                 refrescar()
             return f
-        m = Menu(app, tr("¿Cuánto tiempo?"), [Opcion(t["nombre"].capitalize(), pedir(t), callado=True) for t in TIEMPOS] + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
+        m = Menu(app, tr("¿Cuánto tiempo?"), [Opcion(t["nombre"].capitalize(), pedir(t), callado=True, ayuda=tr("El tiempo que los tendrás contigo.")) for t in TIEMPOS] + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
         app.abrir(m)
 
     def _menu_regalo(self, n, refrescar):
@@ -911,7 +911,7 @@ class Nietos(Subsistema):
                     app.decir(t, True)
                     refrescar()
             return f
-        m = Menu(app, tr("¿Qué le mandas a {n}?").format(n=n["nombre"]), [Opcion(tr("{r}: {e}").format(r=r[0].capitalize(), e=euros(r[1])), mandar(r), callado=True) for r in _regalos("regalos_cumple")]
+        m = Menu(app, tr("¿Qué le mandas a {n}?").format(n=n["nombre"]), [Opcion(tr("{r}: {e}").format(r=r[0].capitalize(), e=euros(r[1])), mandar(r), callado=True, ayuda=tr("Se lo mandas ahora y lo pagas al momento.")) for r in _regalos("regalos_cumple")]
                  + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
         app.abrir(m)
 
@@ -943,7 +943,8 @@ class Nietos(Subsistema):
                 todos = quienes + (mios if con else [])
                 for plan in FV.planes_para(p, todos):
                     coste = FV.precio(p, plan, todos)
-                    lista.append(Opcion(tr("{plan}, {con}").format(plan=plan["nombre"], con=txt) + (": " + euros(coste) if coste else ""), ir(quienes, plan, con), callado=True))
+                    lista.append(Opcion(tr("{plan}, {con}").format(plan=plan["nombre"], con=txt) + (": " + euros(coste) if coste else ""), ir(quienes, plan, con), callado=True,
+                                        ayuda=tr("Salís todos juntos. Si cuesta algo, lo pagas tú.")))
             return lista + [Opcion(tr("Volver"), lambda: app.cerrar(m))]
         m = Menu(app, tr("Salir con tus nietos"), ops)
         app.abrir(m)

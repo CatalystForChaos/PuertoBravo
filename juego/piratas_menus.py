@@ -128,7 +128,7 @@ def llevar(s):
             app.decir(tr("{nombre} vendrá contigo.").format(nombre=n) if n else tr("No llevas a nadie de tu banda."), True)
         return f
     ops = [Opcion(f["n"], poner(f["n"]), callado=True, ayuda=tr("Vendrá en los asaltos hasta que elijas a otra persona.")) for f in s.tuyos()]
-    m = Menu(app, tr("Quién viene contigo"), ops + [Opcion(tr("Nadie"), poner(""), callado=True)])
+    m = Menu(app, tr("Quién viene contigo"), ops + [Opcion(tr("Nadie"), poner(""), callado=True, ayuda=tr("Irás a los asaltos sin nadie de tu banda."))])
     app.abrir(m)
     return m
 

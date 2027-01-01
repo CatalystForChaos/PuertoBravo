@@ -399,7 +399,7 @@ class Vacaciones(Subsistema):
 
         def ops():
             if not self.contrato():
-                return [Opcion(tr("Ya no tienes este contrato"), lambda: p.app.cerrar(m))]
+                return [Opcion(tr("Ya no tienes este contrato"), lambda: p.app.cerrar(m), ayuda=tr("Sin contrato fijo no hay vacaciones que pedir. Intro cierra el menú."))]
             st = self.st
             lista = [Opcion(self.resumen(), ayuda=tr("Ganas {dias} por cada periodo cumplido, con un tope de {tope}. Si dejas el puesto, te pagan los que te queden.").format(
                 dias=self._cifra(self._por_periodo(self.j.contrato.get("periodos", 0))), tope=AJ.entero("saldo_tope")))]

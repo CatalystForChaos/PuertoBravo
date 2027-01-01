@@ -351,7 +351,7 @@ class VehiculosMas(Subsistema):
             app.decir(constructor_carga.dejar_material(p, v), True)
             menu.refrescar(False)
         m = Menu(app, tr("¿Dejar aquí {m}? Se pierden").format(m=constructor_carga.txt(v)),
-                 [Opcion(tr("No, seguir con la carga"), lambda: app.cerrar(m)), Opcion(tr("Sí, dejarlos aquí"), si, callado=True)])
+                 [Opcion(tr("No, seguir con la carga"), lambda: app.cerrar(m)), Opcion(tr("Sí, dejarlos aquí"), si, callado=True, ayuda=tr("Los materiales se quedan en el suelo y no se recuperan."))])
         app.abrir(m)
 
     def opciones_lugar(self, l):

@@ -285,7 +285,7 @@ class Abuelos(Subsistema):
                         if refrescar:
                             refrescar()
                     return g
-                mt = Menu(app, tr("¿Cuánto tiempo?"), [Opcion(t["nombre"].capitalize(), pedir(t), callado=True) for t in nietos.TIEMPOS] + [Opcion(tr("Volver"), lambda: app.cerrar(mt))])
+                mt = Menu(app, tr("¿Cuánto tiempo?"), [Opcion(t["nombre"].capitalize(), pedir(t), callado=True, ayuda=tr("El tiempo que estarán cuidando de los pequeños.")) for t in nietos.TIEMPOS] + [Opcion(tr("Volver"), lambda: app.cerrar(mt))])
                 app.abrir(mt)
             return f
 

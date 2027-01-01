@@ -77,7 +77,8 @@ HIJAS_POLICIA = ("De servicio, guía para parar a un conductor", "De agente, al 
                  "De agente, cómo se entra en la policía", "De agente, el conductor se va tras la multa o el aviso",
                  "De agente, el arma de servicio",      # 1.8.8, foro
                  "De agente, lo que sueltan los caídos", "De agente, un coche patrulla para las operaciones",      # 1.8.8, foro 1328
-                 "De agente, cerrar solo un aviso que no avanza")      # 1.8.9, foro
+                 "De agente, cerrar solo un aviso que no avanza",      # 1.8.9, foro
+                 "De agente, turnos dentro de la comisaría", "De agente, lo que decides en la comisaría")      # 1.8.11, foro
 
 
 def test_el_policia_y_su_guia(robot):

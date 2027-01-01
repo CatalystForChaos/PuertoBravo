@@ -494,7 +494,7 @@ def test_minas_se_compran_se_ponen_y_estallan_con_fuego(robot):
     robot.frames(40)                                               # se arma
     m = minas[0]
     _enemigo(p, m["x"] + 0.5, m["y"], salud=40)
-    robot.frames(3)
+    robot.frames(1)                                                # uno solo: estás encima, y si caes pasan horas y el fuego se apaga
     assert not p.tru()["minas"]
     assert p.vc_fuegos                                             # la explosión prende fuego
 
