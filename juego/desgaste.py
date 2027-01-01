@@ -16,7 +16,7 @@ Subsistema p.sis.desgaste; el estado en j.desgaste (estado_evolucion.py). Los n�
 """
 import random
 
-from . import antiguo_dueno, contenido, combustible
+from . import antiguo_dueno, contenido, combustible, formato
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -178,7 +178,7 @@ class Desgaste(Subsistema):
 
         def ops():
             out = [Opcion(tr("{lugar}: {a}. Arreglarlo, gratis con tu seguro de hogar").format(lugar=p.nombre_lugar(l), a=av) if seguro else
-                          tr("{lugar}: {a}. Arreglarlo, {e} euros").format(lugar=p.nombre_lugar(l), a=av, e=AJ.entero("averia_local_precio")),
+                          tr("{lugar}: {a}. Arreglarlo, {precio}").format(lugar=p.nombre_lugar(l), a=av, precio=formato.euros(AJ.entero("averia_local_precio"))),
                           (lambda l=l: antiguo_dueno.ir_con_gps(p, l)),
                           ayuda=tr("Se arregla allí, desde el menú del sitio. Intro lo marca en el GPS. Mientras no se arregle, en casa no descansas igual y un negocio da algo menos."))
                    for l, av in self.pendientes()]
@@ -206,7 +206,7 @@ class Desgaste(Subsistema):
             p.son("taller_golpe", cat="interfaz")
             p.app.decir(tr("Arreglado: {a}.").format(a=av), True)
         seguro = p.sis.vida_mas.seguro("hogar")
-        return [Opcion(tr("Arreglar {a}: gratis, con tu seguro de hogar").format(a=av) if seguro else tr("Arreglar {a}: {e} euros").format(a=av, e=AJ.entero("averia_local_precio")), arreglar,
+        return [Opcion(tr("Arreglar {a}: gratis, con tu seguro de hogar").format(a=av) if seguro else tr("Arreglar {a}: {precio}").format(a=av, precio=formato.euros(AJ.entero("averia_local_precio"))), arreglar,
                        ayuda=tr("Mientras no se arregle, en casa no descansas igual y un negocio da algo menos."))]
 
 

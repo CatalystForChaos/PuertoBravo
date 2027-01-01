@@ -609,6 +609,27 @@ class Calle:
                 self.ambulancia = None
                 self.t_ambulancia = self.t + 40
 
+    def auxilios_pasar_horas(self):
+        """Han pasado horas sin ti (el calabozo, dormir, un turno): la ambulancia y los bomberos que iban a venir ya vinieron
+        y se fueron, sin decir nada, con los caídos y los fuegos. Antes la cuenta se quedaba parada, y la ambulancia del
+        atracador que mataste aparecía horas después de salir de comisaría (calle_ausencia.py)."""
+        a, self.ambulancia = self.ambulancia, None
+        if a:
+            self.personas = [q for q in self.personas if not (q.muerto and not q.tag and q.dist(a["x"], a["y"]) < 30)]
+            self.t_ambulancia = self.t + 60
+            if a["veh"] is not None and a["veh"] is not self.j.veh:
+                self.quitar_vehiculo(a["veh"])
+        b, self.vc_bomberos = self.vc_bomberos, None
+        for f in [f for f in self.vc_fuegos if not f.get("tuyo")]:      # a estas horas ya no arde nada: sin el siseo de apagarlo
+            if f.get("canal") is not None:
+                f["canal"].parar()
+            self.vc_fuegos.remove(f)
+        if b:
+            if b.get("canal") is not None:
+                b["canal"].parar()
+            if b["veh"] is not None and b["veh"] is not self.j.veh:
+                self.quitar_vehiculo(b["veh"])
+
     def _decidir_destino(self, v, i, j):
         tx, ty = v.destino
         ops = self._validas(v, i, j)

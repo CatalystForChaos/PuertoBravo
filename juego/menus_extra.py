@@ -269,7 +269,7 @@ def progreso(p):
     def habilidades():
         ops = []
         for h, (nombre, desc) in HABILIDADES.items():
-            ops.append(Opcion(tr('{nombre}: nivel {nivel} de 10').format(nombre=(nombre), nivel=(p.nivel(h))) + ", " + p.sis.habilidades.nombre_nivel(p.nivel(h)), ayuda=desc))
+            ops.append(Opcion(tr('{nombre}: nivel {nivel} de 10').format(nombre=(nombre), nivel=(p.nivel(h))) + ", " + p.sis.habilidades.nombre_nivel(p.nivel(h)) + ". " + p.sis.habilidades.falta_txt(h), ayuda=desc))
         ops += p.sis.habilidades.opciones_habilidades(Opcion, lambda: app.cerrar(app.pila[-1]))      # talentos y las que iban sueltas (habilidades_mas.py)
         ops.append(Opcion(tr('Salud máxima: {int} de 150. Se sube entrenando en un gimnasio').format(int=(int(j.salud_max))),
                           ayuda=tr("Es lo más que llega a tener tu salud: cuanta más, más golpes y disparos aguantas. Cada entrenamiento en el gimnasio la sube cinco puntos, uno al día.")))

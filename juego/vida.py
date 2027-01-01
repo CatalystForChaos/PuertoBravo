@@ -242,6 +242,7 @@ class Vida:
         return t + "." + (self.sis.joyas.aspecto() if hasattr(self, "sis") else "")        # las joyas del joyero que llevas (joyas_puestas.py)
 
     def curso(self, hab):
+        from . import habilidades_mas
         j = self.j
         if j.curso_dia == self.dia:
             self.app.son("error")
@@ -256,7 +257,8 @@ class Vida:
         self.pasar_horas(4)
         self.son("diploma", cat="interfaz")
         self.decir(tr('Cuatro horas de clase de {v}. Son las {hora_txt}.').format(v=(HAB_NOMBRE[hab]), hora_txt=(self.hora_txt())), True)
-        self.ganar_xp(hab, 320)
+        self.ganar_xp(hab, habilidades_mas.AJ("xp_curso"))
+        self.decir(self.sis.habilidades.falta_txt(hab, curso=True))      # la habilidad sube cada vez más despacio: cuánto queda
         self.cambiar_ciudadania(1.0)
 
     def donar(self, cantidad):
