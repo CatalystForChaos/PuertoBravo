@@ -242,7 +242,7 @@ POR_DEFECTO = {
     "elecciones_votar": "todo",    # votar y ser miembro de mesa en las elecciones: todo | votar | no (1.8.5, issue 114, votar.py)
     "ir_al_bano": "sin_apuros",    # con la vida realista, las ganas de ir al baño: sin_apuros | realista | no (bano.py)
     "muelle_gente": True,          # tu pareja y tus conocidos también publican en El Muelle (1.8.5, foro 979, muelle_gente.py)
-    "aspecto_gente": "completo",   # cómo es la gente: completo | breve | no (1.8.8, issue 213, aspecto_gente.py)
+    "aspecto_gente": "detallado",  # cómo es la gente: detallado | completo | breve | no (issue 213, aspecto_gente.py)
     "social_por_ciudad": "localidad",   # Vida social: gente por conocer de tu localidad | todas (1.8.8, PR 223, menus_adultos.py)
     "atropello_escena": True,   # el atropello deja escena: herido en el suelo, cadáver y botín (1.8.8, PR 226, vehiculos_calle.py)
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
@@ -1165,7 +1165,7 @@ OPCIONES = {
     "ir_al_bano": ["sin_apuros", "realista", "no"],
     "ritmo_necesidades": ["suave", "muy_suave", "realista"],
     "persona_esquiva": ["dificil", "muy_dificil", "normal", "no"],
-    "aspecto_gente": ["completo", "breve", "no"],
+    "aspecto_gente": ["detallado", "completo", "breve", "no"],
     "social_por_ciudad": ["localidad", "todas"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],

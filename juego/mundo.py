@@ -238,7 +238,7 @@ SECCIONES_PORTATIL = ("portatil", "modelos_portatil", "tiendas_portatil")
 # sueño (cafeina.py) y vender una casa tuya (venta_casa.py); desde la 1.8.5 (foro 976), las ventanillas (ventanillas.py) y desarmar (desarme.py)
 SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventanillas", "desarme", "noqueo", "votar", "bano", "muelle_gente",
                             "persona_esquiva", "perfiles_esquiva", "escenas_esquiva",       # la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
-                            "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
+                            "aspecto_gente", "detalle_gente")                                 # cómo es la gente (aspecto_gente.py y detalle_gente.py)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
 SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos",
