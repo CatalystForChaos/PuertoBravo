@@ -31,6 +31,7 @@ from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
 from .estado_banda_ajena import EstadoBandaAjena
 from .estado_almacenes import EstadoAlmacenes
+from .estado_ampliar import EstadoAmpliaciones, EstadoAtaudes, EstadoCabina, EstadoCuentaNegocio
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
@@ -181,6 +182,7 @@ class Jugador:
         self.contrabando = EstadoContrabando()  # la mercancía escondida en el tráiler, las deudas con las bandas y las trastiendas (contrabando_pesado.py)
         self.contenido = EstadoContenido()  # las liquidaciones, la escena privada y los negocios propios en línea (contenido_red.py)
         self.suenos_noche = EstadoSuenosNoche()  # qué has soñado y cuándo, y tu diario de sueños (suenos_noche.py)
+        self.ampliaciones, self.cabina, self.ataudes_distancia, self.cuenta_negocio = EstadoAmpliaciones(), EstadoCabina(), EstadoAtaudes(), EstadoCuentaNegocio()  # tus negocios: lo que montas, la cabina, lo encargado y la cuenta (estado_ampliar.py)
         self.funeraria = EstadoFuneraria()  # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria (issue 168)
         self.tratos_hampa = EstadoTratosHampa()  # tu infiltrado en la comisaría, el abogado de la banda y el casino (tratos_hampa.py)
         self.marli = EstadoMarli()  # Marli, la curandera de Fuentefría, sus protecciones y su historia (marli.py)

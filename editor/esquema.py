@@ -1927,6 +1927,8 @@ from . import esquema_estilos  # noqa: E402  (los estilos de juego: tu banda, la
 esquema_estilos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_almacenes  # noqa: E402  (la gestión de stock: almacenes, políticas, repartos y plantas que producen)
 esquema_almacenes.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_negocios_ampliar  # noqa: E402  (ampliar tus negocios, la cabina de pintura, la cuenta de la noche, de dónde se paga y los ataúdes por teléfono)
+esquema_negocios_ampliar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo con tu pareja, tus conocidos y los padrinos de tus ceremonias)
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402
