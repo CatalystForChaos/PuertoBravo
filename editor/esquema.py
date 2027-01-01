@@ -1997,6 +1997,8 @@ from . import esquema_silvicultura  # noqa: E402  (silvicultura.py: los aprovech
 esquema_silvicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_litoral  # noqa: E402  (litoral.py: el marisqueo con permiso, las algas y la salina)
 esquema_litoral.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_mar  # noqa: E402  (el mar: lo que se dice de lo que pescas, y los kilos y centímetros de cada pez)
+esquema_mar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_reglas  # noqa: E402  (los sucesos que duran varios días y las acciones de los sitios, sobre las reglas del mundo)
 esquema_reglas.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, ir con mala pinta y la ventanilla)

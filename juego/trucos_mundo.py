@@ -13,7 +13,7 @@ import math
 import random
 
 from .trucos import AJ, ARMAS, _num
-from . import piloto_vehiculos, vehiculo_ajustado, venta_lugares
+from . import piloto_vehiculos, ruta_mar, vehiculo_ajustado, venta_lugares
 
 
 # ====================================================================== noticias
@@ -233,10 +233,10 @@ def _ruta_agua(mundo, desde, hasta, paso=6.0, tope=4000, margen=0.0):
     """Una ruta por el agua (o por donde se pueda pasar en el mar) de desde a hasta, por una rejilla. [] si no hay. Con
     margen, cada punto deja esos metros de agua a su alrededor (el piloto, para no rozar la costa)."""
     import heapq
+    if mundo.tipo == "mar":                                      # en el mar, sin rejilla: no da tirones y llega a cualquier distancia (ruta_mar.py)
+        return ruta_mar.buscar(mundo, desde, hasta, margen)
 
     def agua(x, y):
-        if mundo.tipo == "mar":
-            return mundo.transitable(x, y)
         return mundo.superficie(x, y) == "agua"
 
     def libre(x, y):

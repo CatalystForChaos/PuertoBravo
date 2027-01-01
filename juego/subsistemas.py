@@ -68,6 +68,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios",      # la calle, la policía y el cielo
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
            "cocina_negocios", "encargos_comida",      # el género por ingredientes de tus negocios de comida, y cocinar para otros
+           "pesca_capturas", "mar_abierto", "piratas",      # qué has pescado, con sus récords; alta mar, con su tiempo y cómo volver; y las tripulaciones piratas
            "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay
            )
 

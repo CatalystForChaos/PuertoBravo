@@ -1240,6 +1240,8 @@ class Conduccion:
             return
         if mar:
             if s != "agua":
+                if self.sis.mar_abierto.borde(v, nx, ny, s):     # por aquí se pasa a alta mar, o se vuelve; y en la costa, las rocas (mar_abierto.py)
+                    return
                 imp = abs(v.vel)
                 if imp > 2:
                     self.son("choque" if imp > 8 else "choque_leve")

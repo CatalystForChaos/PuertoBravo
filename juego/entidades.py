@@ -54,6 +54,7 @@ from .estado_acuicultura import EstadoAcuicultura
 from .estado_cocina_negocios import EstadoCocinaNegocios, EstadoEncargosComida
 from .estado_conservera import EstadoConservera
 from .estado_litoral import EstadoLitoral
+from .estado_mar import EstadoCapturas, EstadoMarAbierto, EstadoPiratas
 from .estado_bosque import EstadoBosque
 from .estado_silvicultura import EstadoSilvicultura
 from .estado_maquinaria_campo import EstadoMaquinariaCampo
@@ -160,6 +161,7 @@ class Jugador:
         self.encargos_comida = EstadoEncargosComida()  # las raciones que te piden otros (encargos_comida.py)
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
+        self.capturas, self.mar_abierto, self.piratas = EstadoCapturas(), EstadoMarAbierto(), EstadoPiratas()      # el libro de capturas, alta mar y la tripulación (estado_mar.py)
         self.litoral = EstadoLitoral()                # el permiso de marisqueo, lo sacado del litoral y las eras de la salina (litoral.py)
         self.bosque = EstadoBosque()                  # la parcela forestal, sus árboles y la madera (bosque.py)
         self.silvicultura = EstadoSilvicultura()    # lo recogido de tu bosque, lo elaborado y cómo cuidas el monte (silvicultura.py)

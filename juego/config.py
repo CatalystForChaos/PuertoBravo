@@ -372,6 +372,10 @@ POR_DEFECTO = {
     "contaminacion": True,         # la contaminación (ciudad_mas.py)
     "compras_internet": True,      # comprar por internet y el paquete robado (ciudad_mas.py)
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
+    "pesca_detalle": "normal",     # cuánto se dice de lo que pescas: como_antes | corto | normal | completo (pesca_capturas.py)
+    "mar_abierto": "normal",       # alta mar, más allá del Mar de Poniente: no (acaba donde siempre) | tranquilo | normal | duro (mar_abierto.py)
+    "mar_abierto_guia": "normal",  # la radiobaliza que te guía a la costa: no | normal | siempre (mar_abierto.py)
+    "piratas": "normal",           # las tripulaciones piratas de alta mar: no | suave | normal | duro (piratas.py)
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "acuicultura_cuidados": True,  # el agua del estanque se ensucia y cada especie se siembra en su época (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
@@ -1233,6 +1237,10 @@ OPCIONES = {
     "bosque": ["normal", "sin_incendios", "no"],
     "silvicultura": ["normal", "sin_plagas", "no"],
     "litoral": ["normal", "sin_riesgos", "no"],
+    "pesca_detalle": ["como_antes", "corto", "normal", "completo"],
+    "mar_abierto": ["no", "tranquilo", "normal", "duro"],
+    "mar_abierto_guia": ["no", "normal", "siempre"],
+    "piratas": ["no", "suave", "normal", "duro"],
     "maquinaria_campo": ["normal", "tranquila", "no"],
     "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],
