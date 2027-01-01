@@ -146,7 +146,8 @@ def _calcular(p, v, pil, aire, ruta_agua):
         pil.ruta = [pil.destino]
     else:                                                        # lejos de la costa si se puede; si no (un puerto estrecho), como se pueda
         ruta = ruta_agua(p.mundo, (v.x, v.y), pil.destino, margen=ORILLA) or ruta_agua(p.mundo, (v.x, v.y), pil.destino)
-        pil.ruta = _alisar(p.mundo, aire, (v.x, v.y), list(ruta or []))
+        # en el mar ya viene derecha de isla en isla (ruta_mar.py): mirarla otra vez metro a metro era lo que daba tirones
+        pil.ruta = list(ruta or []) if p.mundo.tipo == "mar" else _alisar(p.mundo, aire, (v.x, v.y), list(ruta or []))
     pil.t_reintento = REINTENTO
     return bool(pil.ruta)
 
