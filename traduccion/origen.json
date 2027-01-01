@@ -9701,6 +9701,9 @@
 "Al chocar en moto, bici, quad o scooter a cierta velocidad, contra un vehículo o una pared, sales despedid[o|a] y caes al suelo fuera del vehículo; pierdes salud según lo rápido que fueras y, con los atropellos realistas puestos, puedes romperte algo o hacerte una herida. Se oye la caída y el vehículo se queda en el suelo, de lado: acércate y pulsa F para levantarlo y subir. Con el casco, que se compra en las tiendas de motos y te pones solo al subir, el golpe hace mucho menos daño. Pasa igual si conduce el piloto del GPS. Con leve hace falta ir más rápido para caerte, el golpe duele la mitad y no te lesionas; con realista basta con menos velocidad, duele más y te lesionas más a menudo. Con sin caída, un choque en moto es como en un coche, como antes.": [
 "juego/menus_opciones.py"
 ],
+"Al chocar, el golpe se reparte según la masa de cada clase: 1 si pesan igual. Un camión contra un coche se lleva esto.": [
+"editor/esquema_aliento_motos.py"
+],
 "Al chocar, tu vehículo se daña una cuarta parte menos.": [
 "juego/habilidades_mas.py",
 "data/datos/evolucion.json",
@@ -28515,6 +28518,9 @@
 "Choque leve": [
 "juego/catalogo_sonidos.py"
 ],
+"Choques entre vehículos": [
+"juego/menus_opciones.py"
+],
 "Chorizo": [
 "juego/compra.py",
 "data/datos/vida.json",
@@ -29216,6 +29222,9 @@
 ],
 "Clases de masa de los vehículos": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Clases de masa que no arden al destrozarse": [
+"editor/esquema_aliento_motos.py"
 ],
 "Clases de masa que te tiran al suelo": [
 "editor/esquema_aliento_motos.py"
@@ -35106,6 +35115,9 @@
 ],
 "Con nombres: quién cobra, quién paga y quién se va a quedar los locales": [
 "data/datos/misiones_honrada.json"
+],
+"Con normal, que es lo de serie, al chocar con otro vehículo el tuyo se lleva menos daño que el otro, pesen lo que pesen. Con realista, el golpe se reparte según lo que pesa cada uno: en un camión contra un coche, el coche se lleva casi todo y tú apenas lo notas; en un coche contra un camión, te llevas más que antes, y camión contra camión, lo de siempre. Además, si le das a una moto o una bici a cierta velocidad, quien la lleva sale por los aires y queda en el suelo, como en un atropello, porque lo es; si sobrevive, a veces te denuncia. También cuentan el tranvía y el tren: estrellarte contra el tranvía hace daño de verdad, a ti y a tu vehículo, y el tren destroza un coche o una moto, deja muy tocado un camión y a ti te da un buen golpe; en moto o en bici, te arrolla. Con suave, tu vehículo y tú os lleváis la mitad del daño, y nadie se cae de la moto. Con cualquiera, una bici destrozada no arde: queda hecha chatarra. Los números se cambian en el editor de mods.": [
+"juego/menus_opciones.py"
 ],
 "Con normal, que es lo de serie, cuando tienes ganado los cuatreros rondan tu granja de vez en cuando: te avisan, y si esa noche haces guardia hay pelea; si no, tu perro pastor puede pararlos, y si no, se llevan animales, que puedes denunciar en el cuartel. En verano y en otoño los jabalíes estropean tu parcela si no tiene pastor eléctrico, y alguna vez el huerto y la fruta madura de la granja. Y de noche, en el menú de la granja, puedes robar ganado tú, con su riesgo y su dinero negro. Con pocos, los cuatreros y los jabalíes vienen menos. Con no, nada de esto. En un servidor en línea, con los delitos encendidos.": [
 "juego/campo_conflictos.py"
@@ -42144,6 +42156,9 @@
 "Cuántas veces denuncia a la policía el antiguo dueño cuando le amenazas o le asustas: normal, que es lo de serie, pocas veces, a menudo o nunca. Una denuncia es una multa y búsqueda.": [
 "juego/menus_opciones.py"
 ],
+"Cuántas veces el golpe se lleva tu vehículo contra el tranvía": [
+"editor/esquema_aliento_motos.py"
+],
 "Cuántas veces el ritmo del arma tarda uno de los tuyos": [
 "editor/esquema_evolucion.py"
 ],
@@ -45348,6 +45363,12 @@
 "editor/esquema.py",
 "editor/esquema_trucos.py"
 ],
+"Daño a quien tiras de la moto": [
+"editor/esquema_aliento_motos.py"
+],
+"Daño a ti y a tu vehículo con los choques suaves": [
+"editor/esquema_aliento_motos.py"
+],
 "Daño a vehículos cada diez segundos": [
 "servidor/opciones.py"
 ],
@@ -45448,6 +45469,9 @@
 ],
 "Daño de los tuyos con un arma, por ciento del tuyo": [
 "editor/esquema_evolucion.py"
+],
+"Daño de más a quien tiras, por cada metro por segundo": [
+"editor/esquema_aliento_motos.py"
 ],
 "Daño de más por cada comida sin hambre": [
 "editor/esquema_trucos.py"
@@ -45578,6 +45602,9 @@
 ],
 "Daño que reciben, por ciento del arma": [
 "editor/esquema_evolucion.py"
+],
+"Daño que te hace el tren dentro de tu vehículo": [
+"editor/esquema_aliento_motos.py"
 ],
 "Daño que te haces en la mano": [
 "editor/esquema_caos.py"
@@ -71799,6 +71826,9 @@
 ],
 "En metros desde la esquina suroeste de la localidad. Mejor en una plaza, un parque o una playa.": [
 "editor/esquema_vehiculos.py"
+],
+"En metros por segundo, al darle con tu vehículo.": [
+"editor/esquema_aliento_motos.py"
 ],
 "En metros por segundo, con el margen estricto.": [
 "editor/esquema_vehiculos_calle.py"
@@ -101273,6 +101303,9 @@
 "juego/biblioteca.py",
 "data/datos/estadio_universidad.json"
 ],
+"La bici queda en chatarra": [
+"editor/esquema_aliento_motos.py"
+],
 "La bicicleta": [
 "data/datos/vida_comun.json",
 "data/datos/vida_comun.json"
@@ -118430,6 +118463,9 @@
 "Lo menos que se llega a pagar, por ciento": [
 "editor/esquema_evolucion.py"
 ],
+"Lo menos que se lleva del golpe el vehículo que pesa más": [
+"editor/esquema_aliento_motos.py"
+],
 "Lo menos que vale alguien recién reclutado, de 0 a 100": [
 "editor/esquema_golpes.py"
 ],
@@ -118661,6 +118697,9 @@
 "Lo más que pueden dar todas las acciones en un día, en euros": [
 "editor/esquema_reglas.py"
 ],
+"Lo más que quita el tren, en vidas de tu vehículo": [
+"editor/esquema_aliento_motos.py"
+],
 "Lo más que reconoce el servidor en una hora de reloj de todo lo privado junto, sumando todas las fuentes, en euros. Con 0, nada: lo privado se juega pero su dinero cuenta contra la ganancia por hora.": [
 "servidor/opciones.py"
 ],
@@ -118675,6 +118714,9 @@
 ],
 "Lo más que se da por bueno en una hora de todos los encargos repetibles juntos, en euros, sin gastar la ganancia por hora. Lo que pase de ahí cuenta contra la ganancia por hora. Con 0 no hay más tope que el de cada tipo.": [
 "servidor/opciones.py"
+],
+"Lo más que se lleva del golpe el vehículo que pesa menos": [
+"editor/esquema_aliento_motos.py"
 ],
 "Lo más que se lleva tu gente entre todos, por ciento del botín": [
 "editor/esquema_golpes.py"
@@ -118719,6 +118761,9 @@
 ],
 "Lo más sucia que se queda una zona si nadie la limpia": [
 "editor/esquema_limpieza.py"
+],
+"Lo más; en un camión, algo menos. En moto o en bici te arrolla como a pie.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Lo máximo que dan de propina": [
 "editor/esquema_golpes_oficios.py"
@@ -121053,6 +121098,9 @@
 ],
 "Lo que le quita cada punto de hambre": [
 "editor/esquema_evolucion.py"
+],
+"Lo que le quita siempre; es un atropello.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Lo que le sacas en el susto, como poco": [
 "editor/esquema_foro_banda.py"
@@ -125673,6 +125721,9 @@
 ],
 "Los chinos. Tienes {dinero} euros": [
 "juego/mesa.py"
+],
+"Los choques con otros vehículos": [
+"editor/esquema_aliento_motos.py"
 ],
 "Los choques contra paredes y contra otros vehículos le hacen menos daño al tuyo, y a ti dentro. Se oye: los golpes suenan más secos y más bajos.": [
 "data/datos/vida.json",
@@ -137272,6 +137323,9 @@
 "Más daño a la gente, pero alcanza menos.": [
 "juego/heridas.py"
 ],
+"Más de 1 lo destroza aunque lleve blindaje.": [
+"editor/esquema_aliento_motos.py"
+],
 "Más de 1.": [
 "editor/esquema_vida_honrada.py"
 ],
@@ -142542,6 +142596,9 @@
 "juego/agronomia.py",
 "data/datos/trabajos_mundo.json"
 ],
+"No queda nada de {vehiculo}: solo chatarra retorcida.": [
+"juego/motos.py"
+],
 "No queda nada que borrar.": [
 "juego/menus_partidas.py"
 ],
@@ -147175,6 +147232,9 @@
 "editor/esquema_social_foro.py"
 ],
 "Opciones, Caerse de la moto: leve. 1 es el normal.": [
+"editor/esquema_aliento_motos.py"
+],
+"Opciones, Choques entre vehículos: suave. 1 es el normal.": [
 "editor/esquema_aliento_motos.py"
 ],
 "Opciones, Cuánto se enfada si le devuelves mal el coche.": [
@@ -162440,6 +162500,9 @@
 "Probabilidad de que te den el alto": [
 "editor/esquema_evolucion.py"
 ],
+"Probabilidad de que te denuncie quien tiras, por ciento": [
+"editor/esquema_aliento_motos.py"
+],
 "Probabilidad de que te denuncie si sobrevive, por ciento": [
 "editor/esquema_social_foro.py"
 ],
@@ -165959,6 +166022,9 @@
 ],
 "Quedan escombros por quitar: suenan alrededor. Intro junto a cada montón": [
 "juego/sitios_abandonados.py"
+],
+"Quedan hechas chatarra en vez de arder y explotar: la bici.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Quedan las coronas y los ramos de la familia junto a la tumba. ¿Qué haces con ellos?": [
 "data/datos/evolucion.json"
@@ -183387,6 +183453,9 @@
 "Si sigues así de cerca cuando llega la policía, empieza el cerco.": [
 "editor/esquema_policia_golpes.py"
 ],
+"Si sobrevive: la denuncia llega a la policía al rato, aunque nadie lo haya visto.": [
+"editor/esquema_aliento_motos.py"
+],
 "Si solo le heriste, por ciento de esa probabilidad": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -185812,6 +185881,12 @@
 "editor/esquema_mundo_cuenta.py"
 ],
 "Solo con los atropellos realistas puestos.": [
+"editor/esquema_aliento_motos.py"
+],
+"Solo con los choques realistas. En partes de su vida: con 0,075, a un camión, que pesa diez veces menos, le quita tres cuartos.": [
+"editor/esquema_aliento_motos.py"
+],
+"Solo con los choques realistas; con los demás, como mucho 16 de daño.": [
 "editor/esquema_aliento_motos.py"
 ],
 "Solo con los sucesos activados.": [
@@ -198185,6 +198260,9 @@
 "Tirarlo todo a la basura": [
 "juego/menus_cocina.py"
 ],
+"Tiras a alguien de la moto": [
+"editor/esquema_aliento_motos.py"
+],
 "Tiras a la basura {cosas}: se ha echado a perder.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -205880,6 +205958,9 @@
 "Un coche con las luces apagadas lleva toda la noche parado frente a {casa}. Cuando sales a mirar, arranca despacio.": [
 "data/datos/familia_peligro.json",
 "data/datos/familia_peligro.json"
+],
+"Un coche contra un camión se lleva esto; 1 es como si pesaran igual.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Un coche corto y redondeado, de tres puertas y poco más de tres metros y medio, con el morro chato y faros grandes como ojos. Suele ser blanco, rojo o azul claro, con los tapacubos de plástico gris.": [
 "data/datos/vehiculos.json"
@@ -219268,6 +219349,9 @@
 "Velocidad desde la que te puedes lesionar": [
 "editor/esquema_aliento_motos.py"
 ],
+"Velocidad desde la que tiras a quien va en moto o en bici": [
+"editor/esquema_aliento_motos.py"
+],
 "Velocidad fija": [
 "editor/esquema_agenda_ayudas.py"
 ],
@@ -220438,6 +220522,9 @@
 ],
 "Vida que le queda al vehículo cuando empieza a echar humo": [
 "editor/esquema_caos.py"
+],
+"Vida que quita el tren por cada vez que pesa más que tu vehículo": [
+"editor/esquema_aliento_motos.py"
 ],
 "Vida realista: hambre, sed, sueño e higiene": [
 "juego/menus_opciones.py"
@@ -247044,6 +247131,9 @@
 "realista, más daño y más lesiones": [
 "juego/menus_opciones.py"
 ],
+"realista, según lo que pesa cada uno": [
+"juego/menus_opciones.py"
+],
 "realistas": [
 "juego/plazos_fijos.py"
 ],
@@ -249127,6 +249217,9 @@
 "juego/puerta_sucio.py",
 "juego/ring_calle.py",
 "juego/suplantacion.py"
+],
+"suave, a ti te duele la mitad": [
+"juego/menus_opciones.py"
 ],
 "suave, casi todo buena gente": [
 "juego/vida_honrada.py"
@@ -271356,6 +271449,9 @@
 "¡Le alcanzas!": [
 "juego/duelos.py",
 "data/datos/golpes_oficios.json"
+],
+"¡Le das a {vehiculo}: {quien} sale despedid{o} y cae rodando por el asfalto!": [
+"juego/motos.py"
 ],
 "¡Le encanta! Has acertado de lleno.": [
 "juego/menus_adultos.py"

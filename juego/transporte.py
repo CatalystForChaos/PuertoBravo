@@ -146,9 +146,11 @@ def paso(p, dt):
                 t["t_golpe"] = p.t + 3.0
                 t["espera"] = 3.0
                 p.son("choque_leve", xy=(tx, ty), vol=0.9)
-                p.danar_vehiculo(j.veh, min(16.0, abs(j.veh.vel) * 0.6))
-                j.veh.vel *= 0.2
+                v, imp = j.veh, abs(j.veh.vel)
+                v.vel *= 0.2
                 p.decir(tr("¡Chocas con el tranvía!"))
+                if not p.mt_tranvia(v, imp):                     # con los choques realistas, como contra un camión (motos.py)
+                    p.danar_vehiculo(v, min(16.0, imp * 0.6))
             elif delante and d < 14:
                 t["espera"] = 1.5
                 if not t.get("frenado"):
@@ -248,7 +250,9 @@ def _paso_tren(p, dt, x, y):
         if por_delante < 4.0 and not p.transicion:
             p.son("choque", xy=(tx, ty), vol=1.0)
             ax, ay = m.fuera_de_la_via(x, y)
-            if j.veh:
+            if j.veh and p.mt_tren(j.veh, ax, ay, (tx, ty), VEL_TREN, tr("¡Te ha arrollado el tren! Sales despedido fuera de las vías.")):
+                pass                                             # con los choques realistas, según lo que pesa (motos.py)
+            elif j.veh:
                 p.danar_vehiculo(j.veh, 50)
                 j.veh.vel *= 0.1
                 j.veh.x, j.veh.y = ax, ay

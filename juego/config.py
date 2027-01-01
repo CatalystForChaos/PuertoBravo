@@ -173,6 +173,7 @@ POR_DEFECTO = {
     "respiracion_volumen": "normal",   # la respiración agitada al cansarte: normal, baja, alta o apagada (aliento.py)
     "respiracion_frecuencia": "normal",  # y cada cuánto se oye: normal, lenta o rápida (aliento.py)
     "caidas_moto": "normal",       # caerse de la moto al chocar (1.8.3): normal, leve, realista o sin caída (motos.py)
+    "choques": "normal",           # choques entre vehículos: normal, realista (según el peso; quien va en moto se cae) o suave (motos.py)
     "motos_calle": True,           # las motos nuevas de la 1.8.3 también por la calle, en el tráfico y aparcadas (motos.py)
     "puertas_pasajeros": True,     # las puertas de los que suben o bajan contigo, cada una desde su asiento (pasajeros.py)
     "puerta_autobus": True,        # la puerta neumática de los autobuses en las paradas y al subir y bajar (vehiculos_electricos.py, issue 169)
@@ -930,6 +931,7 @@ OPCIONES = {
     "respiracion_volumen": ["normal", "baja", "alta", "apagada"],
     "respiracion_frecuencia": ["normal", "lenta", "rapida"],
     "caidas_moto": ["normal", "leve", "realista", "sin"],
+    "choques": ["normal", "realista", "suave"],
     "clasif_permiso": ["preguntar", "nombre", "anonimo", "no"],
     "alcaldia_red_noticias": ["todas", "importantes", "no"],
     "opciones_partida": ["avisar", "recuperar", "no"],

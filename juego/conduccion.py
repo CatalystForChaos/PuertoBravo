@@ -1330,12 +1330,15 @@ class Conduccion:
                 fg = self._golpe(v)
                 self.son("choque" if imp > 8 else "choque_leve", xy=(o.x, o.y), ref=10, vol=0.5 + 0.5 * fg, tono=0.8 + 0.2 * fg)
                 self.app.vibrar(min(1.0, imp / 14.0), 0.5, 300)
-                self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
-                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4))
+                # Opciones, Choques entre vehículos (motos.py): con realista, según lo que pesa cada uno; con suave, a ti te duele la mitad
+                pv, po, pj = self.mt_choque(v, o)
+                self.mt_tirar(v, o, imp)                         # quien va en moto o en bici sale por los aires (motos.py)
+                self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * pv * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
+                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4) * po)
                 if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
                     pass
-                elif imp > 14:
-                    self.danar_jugador(imp * 0.4 * fg, None)
+                elif imp * pj > 14:
+                    self.danar_jugador(imp * 0.4 * fg * pj, None)
                 atras = -1 if v.vel > 0 else 1
                 v.x += math.sin(rad) * 1.5 * atras
                 v.y += math.cos(rad) * 1.5 * atras

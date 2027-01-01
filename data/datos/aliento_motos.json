@@ -52,9 +52,21 @@
       "realista_dano": 1.5,
       "realista_vel": 0.8,
       "realista_lesion": 1.4,
+      "peso_min": 0.25,
+      "peso_max": 1.75,
+      "otros_vel": 9,
+      "otros_dano_base": 15,
+      "otros_dano_ms": 3,
+      "denuncia_pct": 33,
+      "suave_dano": 0.5,
+      "tranvia_dano": 6,
+      "tren_dano": 0.075,
+      "tren_dano_max": 1.5,
+      "tren_cuerpo": 70,
       "modelos_nuevos": ["moto_rayo", "chopper", "trail", "ciclomotor", "moto_electrica"],
       "clases": ["moto", "bici"],
       "excluidos": ["buggy"],
+      "sin_fuego": ["bici"],
       "objeto_casco": ["casco_moto"],
       "frases_caida": [
         "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.",
@@ -79,6 +91,12 @@
       ],
       "frases_aviso_casco": [
         "Vas sin casco: si te caes, te harás mucho más daño. Se venden en las tiendas de motos."
+      ],
+      "frases_tiras": [
+        "¡Le das a {vehiculo}: {quien} sale despedid{o} y cae rodando por el asfalto!"
+      ],
+      "frases_chatarra": [
+        "No queda nada de {vehiculo}: solo chatarra retorcida."
       ]
     }
   ],
