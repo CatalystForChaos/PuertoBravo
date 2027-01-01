@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
  <h2>1. Где все находится</h2> 
  <ul> 
  <li><code>data\sonidos</code>: все звуковые эффекты, разделенные на подпапки.</li> 
- <li><code>data\sonidos\por_defecto</code>: стандартные звуки, по одному файлу на звук. Это файлы 974. Если он отсутствует или удален, игра воссоздает его.</li> 
+ <li><code>data\sonidos\por_defecto</code>: стандартные звуки, по одному файлу на звук. Это файлы 1017. Если он отсутствует или удален, игра воссоздает его.</li> 
  <li><code>data\radio</code>: музыка со станций, по одному файлу на станцию.</li> 
  <li><code>data\radio\mi_musica</code>: ваша собственная станция. Скопируйте сюда нужные песни.</li> 
  <li><code>data\musica</code>: эмбиентная музыка, с папкой для каждой ситуации и несколькими пьесами в каждой.</li> 
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
  <p>Каждая запись имеет разную громкость. Чтобы это не портило баланс игры, при загрузке измененного вами звука игра доводит его до уровня оригинала: измеряет самый сильный участок вашего файла, сравнивает его с исходным звуком и при необходимости повышает или понижает его, не давая ему насыщаться. Поэтому шаги не могут быть громче выстрела или неслышимого маяка. Его можно отключить в меню «Параметры», «Звук и музыка», «Согласовать громкость измененных звуков».</p> 
  <p>If a particular sound still seems loud or soft, go to Options, Sound & music, Adjust the volume of each sound. Все они находятся в тех же группах, что и список в конце этого документа: Enter заставляет его звучать, а стрелки влево и вправо понижают или повышают его от 30 до 200 процентов. Поиск звука находит его по слову в названии, без необходимости знать, в какой группе он находится. Меню сообщает вам, сколько звуков вы изменили, всего и в каждой группе, и позволяет вам вернуть один, всю группу или все из них на громкость по умолчанию. Настройка сохраняется с вашими параметрами и присваивается имени файла, поэтому она не теряется при обновлении игры.</p> 
  <h3>Listen to any sound within the game</h3> 
- <p>В главном меню и в меню паузы программы «Изучение звуков» есть 974 звуки игры: сначала группа «Самые важные», затем «Поиск звука», а затем все, в тех же группах, что и список в конце этого документа, и в том же порядке. Войдите в группу и нажмите Enter на звуке: игра скажет, как он называется и что означает, и заставит его звучать отдельно, вместе с рюкзаком, который вы носите. С помощью функции «Поиск звука» вы пишете слово, например сирена, и появляются все те слова, у которых оно есть в названии или объяснении, с акцентами или без них. Он используется для проверки качества вашей записи без необходимости запуска звука при воспроизведении.</p> 
+ <p>В главном меню и в меню паузы программы «Изучение звуков» есть 1017 звуки игры: сначала группа «Самые важные», затем «Поиск звука», а затем все, в тех же группах, что и список в конце этого документа, и в том же порядке. Войдите в группу и нажмите Enter на звуке: игра скажет, как он называется и что означает, и заставит его звучать отдельно, вместе с рюкзаком, который вы носите. С помощью функции «Поиск звука» вы пишете слово, например сирена, и появляются все те слова, у которых оно есть в названии или объяснении, с акцентами или без них. Он используется для проверки качества вашей записи без необходимости запуска звука при воспроизведении.</p> 
 
  <h2>3. Звуковые пакеты</h2> 
  <p>Пак представляет собой папку с файлами, имеющими то же название, что и звуки в игре. Пакеты находятся внутри <code>data\sonidos</code>, каждый в своей подпапке рядом с <code>por_defecto</code>, и выбираются в игре в меню «Настройки», «Звук и музыка», «Звуковой пакет» стрелками влево и вправо. Изменение будет услышано немедленно и не повлияет на ваши файлы <code>data\sonidos\por_defecto</code>: чтобы вернуться назад, выберите «по умолчанию».</p> 
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
  <li>Громкость каждого звука в пакете равна громкости оригинала, как описано выше.</li> 
  <li>В комплект поставки игры входят точно такие же файлы, как и <code>por_defecto</code>, с теми же именами: ни больше, ни меньше. Его записи находятся в общественном достоянии (лицензия CC0) и доступны на сайтах kenney.nl, opengameart.org, freesound.org и bigsoundbank.com.</li> 
  <li>Тоны ролевых каналов (<code>chat_personaje</code>, <code>chat_fuera</code> и <code>chat_accion</code>) и ожидающего сервера (<code>espera_servidor</code>), кстати, стандартны во всех паках: это код тонов и они всегда должны звучать одинаково.</li> 
- <li>Пакеты «Альтернатива» со звуками 974, «Конверт» со звуками 974, «Реалистичный» со звуками 974, «Винтаж» со звуками 974устанавливаются в стандартной комплектации. В каждом из них присутствуют все звуки игры: все, что не является ориентированием, заменяется общедоступными записями, а в звуках ориентирования сохраняются оригинальные: маяки, тоны, светофоры, радары, локаторы и звуки мест. В файле <code>CREDITOS.txt</code> в каждом пакете указано, откуда взят каждый звук и какие из них оригинальные.</li> 
+ <li>Пакеты «Альтернатива» со звуками 1017, «Конверт» со звуками 1017, «Реалистичный» со звуками 1017, «Винтаж» со звуками 1017устанавливаются в стандартной комплектации. В каждом из них присутствуют все звуки игры: все, что не является ориентированием, заменяется общедоступными записями, а в звуках ориентирования сохраняются оригинальные: маяки, тоны, светофоры, радары, локаторы и звуки мест. В файле <code>CREDITOS.txt</code> в каждом пакете указано, откуда взят каждый звук и какие из них оригинальные.</li> 
  </ul> 
  <h3>Обычные и расширенные пакеты</h3>
 <p>Когда ты выбираешь пакет в «Опциях», игра говорит, какого он типа. Обычный пакет содержит звуки игры с теми же именами. Расширенный пакет содержит ещё и звуки, которые игра использует, только если они есть в пакете:</p>
@@ -137,7 +137,7 @@ li { margin-bottom: .3em; }
  <p>Имя файла — то, которое появляется в начале каждой строки, с расширением <code>.flac</code> в тех, которые идут в комплекте с игрой. Ваш может носить любой из принятых. За ним стоит имя, под которым игра произносит это вслух и что значит это услышать.</p> 
  <p>Группы те же, с теми же названиями и в том же порядке, что и в «Изучение звуков» и в «Параметры», «Звук и музыка», «Регулировка громкости каждого звука». Они идут за тем, что сделано в игре. Внутри каждой группы звуки располагаются в алфавитном порядке произносимого имени. Каждая группа представляет собой заголовок: переходите от одной к другой клавишей H или ищите слово с помощью поиска браузера.</p> 
 
-<p>Это группы 35:</p>
+<p>Это группы 39:</p>
 <ol>
 <li>Наведение и GPS: Звучит 38.</li>
 <li>Звуки мест: Звучит 40.</li>
@@ -145,7 +145,7 @@ li { margin-bottom: .3em; }
 <li>Транспортные средства и вождение: Звучит 44.</li>
 <li>Дорога с её мостами, туннелями и железнодорожными переездами: Звучит 10.</li>
 <li>Поломки, мастерская, угон бензина и транспорта: Звучит 17.</li>
-<li>Лодки, вертолеты, поезд, трамвай и самолет: Звучит 30.</li>
+<li>Лодки, вертолеты, поезд, трамвай и самолет: Звучит 34.</li>
 <li>Тюнинг, прыжки, парашют и дайвинг: Звучит 27.</li>
 <li>Оружие, стрельба из каждого: Звучит 16.</li>
 <li>Бой, меткость и ранения: Звучит 39.</li>
@@ -161,17 +161,21 @@ li { margin-bottom: .3em; }
 <li>Рыбалка, казино и игры: Звучит 45.</li>
 <li>Игровые автоматы и новый бизнес: Звучит 13.</li>
 <li>Церкви, месса, праздники и венчания: Звучит 22.</li>
-<li>Стадион, театр, концерты, университет и библиотека: Звучит 41.</li>
+<li>Стадион, театр, концерты, университет и библиотека: Звучит 42.</li>
 <li>Шахта, поле и паром: Звучит 45.</li>
 <li>Музеи и кладбище: Звучит 20.</li>
 <li>Суд и тюрьма: Звучит 11.</li>
 <li>Автомастерская механика: Звучит 33.</li>
 <li>Ваш образ, телевизор, приставка и телефон: Звучит 27.</li>
 <li>Читы: Звучит 9.</li>
-<li>Семья и дети: Звучит 29.</li>
+<li>Семья и дети: Звучит 31.</li>
 <li>Внутренние голоса, стресс, вкусы и завещание: Звучит 16.</li>
 <li>Дела, ремёсла и заказы: Звучит 26.</li>
-<li>Окружающая среда и климат: Звучит 45.</li>
+<li>Окружающая среда и климат: Звучит 37.</li>
+<li>El tambor de la grada: Звучит 5.</li>
+<li>Oficios de oído: Звучит 11.</li>
+<li>El mal tiempo y los temblores: Звучит 10.</li>
+<li>Dentro de los sitios: Звучит 18.</li>
 <li>Отношения, только с контентом для взрослых: Звучит 12.</li>
 <li>Вещества и дело, только с контентом для взрослых: Звучит 20.</li>
 </ol>
@@ -376,8 +380,12 @@ li { margin-bottom: .3em; }
 <li><code>cadenas_grua</code>: Цепи эвакуатора. Стук звеньев и защёлкивающийся крюк: вы цепляете или отцепляете машину своим эвакуатором. Длится 1.30 секунд.</li>
 </ul>
 <h3>Лодки, вертолеты, поезд, трамвай и самолет</h3>
-Звучит <p>30. Поезд, трамвай и кабина самолета звучат как петля, как и двигатели.</p>
+Звучит <p>34. Поезд, трамвай и кабина самолета звучат как петля, как и двигатели.</p>
 <ul>
+<li><code>tren_ralenti</code>: El tren parado en la estación. El motor grande de la locomotora al ralentí, con el compresor y el aire de los frenos que se escapa: hay un tren parado en el andén, a punto de salir. Он воспроизводится в цикле. Длится 8.00 секунд.</li>
+<li><code>tren_pasa</code>: El tren que pasa por la vía. Un tren visto desde la calle: el motor de la locomotora, el golpeteo de las ruedas en las juntas del raíl y el retumbo de los vagones. Crece cuando viene y se pierde cuando se va: no te quedes en las vías. Он воспроизводится в цикле. Длится 8.00 секунд.</li>
+<li><code>radiobaliza_mar</code>: Radiobaliza de la costa. Dos pitidos de radio, uno grave y otro agudo, que llegan desde donde queda la costa cuando estás en alta mar: síguelos y vuelves. Длится 0.80 секунд.</li>
+<li><code>bulto_flota</code>: Un bulto flotando. Una caja que cabecea en el agua: golpes huecos de madera contra las olas. Suena donde está, para ir hacia ella. Длится 1.40 секунд.</li>
 <li><code>abordaje</code>: Абордаж. Два железных крюка падают на борт, натягиваются канаты, и кто-то прыгает на палубу: пираты берут судно на абордаж. Звучит там, где это происходит. Длится 2.00 секунд.</li>
 <li><code>motor_helicoptero</code>: вертолет. Лопасти вертолета, на котором вы едете. Он воспроизводится в цикле. Длится 1.00 секунд.</li>
 <li><code>avion_despegue</code>: взлет самолета. Самолет разгоняется по взлетно-посадочной полосе и взлетает. Длится 4.00 секунд.</li>
@@ -392,7 +400,7 @@ li { margin-bottom: .3em; }
 <li><code>megafonia_tren</code>: Объявления в поезде. Три восходящие ноты колокола перед объявлением: внутри поезда, когда вы объявляете следующую станцию, и чуть ниже — на платформе. Длится 1.90 секунд.</li>
 <li><code>avion</code>: пассажирский самолет. Вы отправляетесь в путешествие на самолете: гул салона в полете. Он воспроизводится в цикле. Длится 3.00 секунд.</li>
 <li><code>paso_nivel</code>: Переезд. Когда вы ведёте поезд, звонят колокола переезда впереди: тем громче, чем он ближе. Подайте гудок, прежде чем его пересечь. Он воспроизводится в цикле. Длится 1.20 секунд.</li>
-<li><code>tren</code>: Поезд. Вы отправляетесь в путешествие на поезде: вагон движется, с грохотом рельсов. Он воспроизводится в цикле. Длится 2.00 секунд.</li>
+<li><code>tren</code>: Поезд. Vas de viaje en tren: el vagón por dentro, en marcha, con el traqueteo de los raíles. Он воспроизводится в цикле. Длится 4.00 секунд.</li>
 <li><code>aterrizaje</code>: Посадка. Аппарат падает на землю: стук, визг колес и прекращающееся перекатывание. Длится 1.25 секунд.</li>
 <li><code>aviso_senal</code>: Предупреждение о сигнале. Ведя поезд или трамвай, два тона при объявлении сигнала: высокие, если он зелёный, средние, если жёлтый, и низкие, если красный или неисправен. Длится 0.34 секунд.</li>
 <li><code>avion_cielo</code>: Самолёт в небе. Низкий широкий гул доносится с большой высоты, проходит и удаляется: пассажирский или грузовой самолёт пересекает небо. Это просто фон. Он воспроизводится в цикле. Длится 8.00 секунд.</li>
@@ -404,7 +412,7 @@ li { margin-bottom: .3em; }
 <li><code>barco_deriva</code>: Судно без управления. Деревянный корпус скрипит на каждой волне, канат бьётся о борт, плещет вода: судно дрейфует без рулевого. Звучит там, где оно. Длится 2.60 секунд.</li>
 <li><code>motor_locomotora</code>: Тепловоз. Вы ведёте грузовой поезд: мощный, отрывистый двигатель локомотива. Тон повышается со скоростью. Он воспроизводится в цикле. Длится 2.00 секунд.</li>
 <li><code>tono_altitud</code>: тон высоты. Пилотирование — нота, которая звучит каждый раз, когда вы меняете высоту: чем она выше, тем выше вы летите. Длится 0.13 секунд.</li>
-<li><code>freno_tren</code>: Тормоза поезда. Ведя поезд или трамвай, скрип колодок и выдох воздуха при торможении: чем сильнее тормозите, тем громче. Он воспроизводится в цикле. Длится 1.50 секунд.</li>
+<li><code>freno_tren</code>: Тормоза поезда. Conduciendo un tren o un tranvía, el chirrido de las zapatas y el soplido del aire mientras frenas: cuanto más fuerte frenas, más se oye. A pie, un tren que llega a la estación y se para. Он воспроизводится в цикле. Длится 1.50 секунд.</li>
 <li><code>tranvia</code>: трамвай. Едешь на трамвае: на рельсах электрический гул. Он воспроизводится в цикле. Длится 2.00 секунд.</li>
 <li><code>tranvia_campana</code>: трамвайный звонок. Трамвай трогается: два удара колокола. Когда вы ведёте трамвай, это его колокол. Длится 0.90 секунд.</li>
 <li><code>turbulencia</code>: Турбулентность. Аппарат трясёт: это турбулентность, или вы идёте сквозь грозу. Длится 1.30 секунд.</li>
@@ -904,8 +912,9 @@ li { margin-bottom: .3em; }
 <li><code>fiesta_feria</code>: Ярмарка. Вальсовая шарманка и люди среди палаток: ярмарка. Звучит со своего места. Он воспроизводится в цикле. Длится 7.00 секунд.</li>
 </ul>
 <h3>Стадион, театр, концерты, университет и библиотека</h3>
-Звучит <p>41. Футбол на Муниципальном стадионе, театр и концерты, занятия и экзамены в университете и зал библиотеки. Публика стадиона и зала, аудитория и зал библиотеки повторяются без разрыва: конец должен стыковаться с началом.</p>
+Звучит <p>42. Футбол на Муниципальном стадионе, театр и концерты, занятия и экзамены в университете и зал библиотеки. Публика стадиона и зала, аудитория и зал библиотеки повторяются без разрыва: конец должен стыковаться с началом.</p>
 <ul>
+<li><code>estadio_silencio</code>: El estadio callado. El estadio entero guarda silencio por un jugador lesionado: solo viento, alguna tos y voces sueltas muy lejos. Он воспроизводится в цикле. Длится 8.00 секунд.</li>
 <li><code>estadio_ocasion_propia</code>: «Атлетико» упускает момент. Долгое горестное «у-у-у!» всей трибуны, которое растёт с надеждой и медленно стихает, с отдельными вздохами и подбадривающими хлопками: «Атлетико Браво» чуть не забил. Длится 2.60 секунд.</li>
 <li><code>aplausos_teatro</code>: Аплодисменты в театре. Весь зал аплодирует: закончилась часть представления или артисты выходят на поклон. Длится 4.00 секунд.</li>
 <li><code>audiolibro</code>: Аудиокнига. Щелчок наушников и две мягкие ноты колокольчика: начинается или заканчивается глава аудиокниги. Длится 1.30 секунд.</li>
@@ -1118,8 +1127,10 @@ li { margin-bottom: .3em; }
 <li><code>truco_desactivar</code>: Чит выключен. Те же колокольчики, но вниз: вы выключили чит. Длится 0.80 секунд.</li>
 </ul>
 <h3>Семья и дети</h3>
-Звучит <p>29. Что звучит с твоими детьми: плачущий или лепечущий малыш, детский смех, УЗИ, колыбельная, погремушка, сказка, школа, день рождения и первый крик при родах. Сердцебиение на УЗИ повторяется без разрыва: конец должен стыковаться с началом.</p>
+Звучит <p>31. Что звучит с твоими детьми: плачущий или лепечущий малыш, детский смех, УЗИ, колыбельная, погремушка, сказка, школа, день рождения и первый крик при родах. Сердцебиение на УЗИ повторяется без разрыва: конец должен стыковаться с началом.</p>
 <ul>
+<li><code>manualidades</code>: Hacer manualidades. Haces manualidades con tus hijos: tijeras que cortan cartulina y papel que se pega. Длится 2.50 секунд.</li>
+<li><code>cabana_salon</code>: Montar una cabaña con cojines. Montáis una cabaña en el salón: cojines que caen y una sábana que se extiende. Длится 3.00 секунд.</li>
 <li><code>hermanos_juegan</code>: Братья и сёстры играют. Двое детей по очереди смеются и бегают: ваши дети играют вместе. Длится 2.60 секунд.</li>
 <li><code>hermanos_pelea</code>: Братья и сёстры ссорятся. Два детских голоса перебивают друг друга и жалуются: ваши дети ссорятся. Длится 2.00 секунд.</li>
 <li><code>fp_reencuentro</code>: Возвращаются домой. Тёплый аккорд, поднимающийся и раскрывающийся: твой родственник возвращается к тебе целым и невредимым. Длится 2.00 секунд.</li>
@@ -1201,7 +1212,7 @@ li { margin-bottom: .3em; }
 <li><code>go_cuadro</code>: Электрощиток. Электрическое гудение с щелчками: электрощиток места, которое вы собираетесь грабить. Звучит по кругу оттуда, где находится. Длится 3.00 секунд.</li>
 </ul>
 <h3>Окружающая среда и климат</h3>
-Звучит <p>45. Длинные петли, которые звучат на заднем плане каждого района, под дождем и ночью, и случайные звуки, которые время от времени появляются вокруг.</p>
+Звучит <p>37. Длинные петли, которые звучат на заднем плане каждого района, под дождем и ночью, и случайные звуки, которые время от времени появляются вокруг.</p>
 <ul>
 <li><code>amb_rv_embalse</code>: Атмосфера водохранилища, Рокавива. Вы у водохранилища Пеньянегра: вода лижет берег, вдали гудит плотина, и порой совсем тихо звонит колокол. Он воспроизводится в цикле. Длится 11.70 секунд.</li>
 <li><code>amb_nc_gull</code>: Атмосфера Галл-Пойнта, Нью-Калдер. Вы на набережной Нью-Калдера, 1929 год: волны, ярмарочная шарманка со своим вальсом, гуляющие люди и смех. Он воспроизводится в цикле. Длится 12.00 секунд.</li>
@@ -1219,7 +1230,6 @@ li { margin-bottom: .3em; }
 <li><code>amb_residencial</code>: Атмосфера тихого района. Вы находитесь в жилом районе. Он воспроизводится в цикле. Длится 7.70 секунд.</li>
 <li><code>amb_tm_selva</code>: Атмосфера Чащи, в Тьерра-Мансе. Вы в Чаще: влажный воздух, насекомые, множество разных птиц, капель с листьев, очень далёкие ревуны и иногда ливень по кронам. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
 <li><code>viento_playa</code>: Ветер. Ветер в лицо, когда едешь на вертолете. Длится 8.70 секунд.</li>
-<li><code>temporal_ola</code>: Волна бьёт по вашей лодке. Глухой удар и вода, льющаяся на палубу: при шторме каждая волна повреждает корабль. Длится 1.80 секунд.</li>
 <li><code>amb_montana</code>: горная среда. Вы в горах: ветер. Он воспроизводится в цикле. Длится 9.70 секунд.</li>
 <li><code>trueno</code>: Гром. Гром, когда идет дождь. Длится 3.50 секунд.</li>
 <li><code>sirena_lejana</code>: далекая сирена. Далёкая сирена, фоном: за вами не едут. Если она звучит часто, фоновая бдительность высока, и патрулей там, где вы ходите, больше. Длится 2.00 секунд.</li>
@@ -1230,24 +1240,77 @@ li { margin-bottom: .3em; }
 <li><code>lluvia_chapa</code>: Дождь по крыше. Вы внутри заведения, а снаружи идёт дождь: капли стучат по крыше. Он воспроизводится в цикле. Длится 3.70 секунд.</li>
 <li><code>lluvia_cabina</code>: Дождь по крыше машины. Вы едете в закрытой машине, и идёт дождь: капли барабанят по крыше. Он воспроизводится в цикле. Длится 3.70 секунд.</li>
 <li><code>lluvia_charco</code>: Дождь по лужам. Тихий слой поверх дождя: дождь идёт по земле, траве или песку, и образуются лужи. Он воспроизводится в цикле. Длится 3.70 секунд.</li>
-<li><code>tiempo_calor</code>: Жара. Цикады, время от времени трещащие: жара усиливается. При реалистичной жизни сильнее хочется пить. Он воспроизводится в цикле. Длится 5.70 секунд.</li>
-<li><code>tiempo_levante</code>: Леванте. Порывы ветра, свистящие между зданиями: дует леванте. Это чувствуется на рыбалке, в гольфе, при прыжках с парашютом и в полёте. Он воспроизводится в цикле. Длится 7.70 секунд.</li>
 <li><code>musica_local</code>: Музыка из заведения. Вы проходите мимо двери открытой дискотеки или клуба: слышна музыка, тем яснее, чем ближе вы подходите. Это не сигнал места. Он воспроизводится в цикле. Длится 4.94 секунд.</li>
 <li><code>amb_noche</code>: ночная атмосфера. Ночь: сверчки. Он воспроизводится в цикле. Длится 5.80 секунд.</li>
 <li><code>amb_industrial</code>: Окружающая среда промышленной недвижимости. Вы находитесь в промышленной зоне: техника. Он воспроизводится в цикле. Длится 5.70 секунд.</li>
-<li><code>apagon</code>: Отключение света. Гул падающей сети и щелчок: район остался без света. Длится 1.60 секунд.</li>
 <li><code>amb_playa</code>: пляжная атмосфера. Вы на пляже: волны. Он воспроизводится в цикле. Длится 8.70 секунд.</li>
 <li><code>amb_puerto</code>: портовая атмосфера. Вы в порту: волны и далекий корабельный сирен. Он воспроизводится в цикле. Длится 8.70 секунд.</li>
 <li><code>pajaro</code>: птица. Птица в парках и тихих районах. Длится 0.90 секунд.</li>
 <li><code>charla</code>: Разговоры в заведении. Вы проходите мимо двери открытого бара, ресторана или казино: слышно людей внутри. Он воспроизводится в цикле. Длится 5.80 секунд.</li>
 <li><code>multitud</code>: Ропот многих людей. Вокруг много людей. Он воспроизводится в цикле. Длится 5.70 секунд.</li>
-<li><code>niebla_sirena</code>: Сирена парома в тумане. Низкий долгий рёв со стороны моря: в тумане корабли подают сигнал, где они. Длится 3.00 секунд.</li>
 <li><code>amb_mar</code>: среда открытого моря. Вы находитесь в море, далеко от берега. Он воспроизводится в цикле. Длится 9.70 секунд.</li>
-<li><code>tiempo_niebla</code>: Туман. Неподвижный глухой воздух с каплями, падающими с карнизов: туман. Полиция и свидетели видят хуже. Он воспроизводится в цикле. Длится 7.70 секунд.</li>
 <li><code>martillo</code>: Удары рабочего молотка. Работа на расстоянии, в порту и в промышленных зонах. Длится 1.20 секунд.</li>
-<li><code>tiempo_gota_fria</code>: Холодная капля. Ливень и улицы, текущие, как реки, с бульканьем: холодная капля. Машины глохнут, и вода уносит товар из магазинов. Он воспроизводится в цикле. Длится 6.70 секунд.</li>
 <li><code>gaviota</code>: Чайки. Чайки на пляже и в порту. Длится 2.00 секунд.</li>
+</ul>
+<h3>El tambor de la grada</h3>
+Звучит <p>5. Lo que suena al tocar el tambor en el estadio. Se toca a ritmo: el golpe tiene que empezar en el primer instante, sin silencio delante. Tu tambor, la grada que marca el ritmo y el aviso de que te toca deben distinguirse sin dudar.</p>
+<ul>
+<li><code>tambor_guia</code>: La grada marca el ritmo. La grada da una palmada con un golpe de bombo lejano: el golpe que tienes que repetir con tu tambor. Длится 0.30 секунд.</li>
+<li><code>tambor_redoble</code>: Redoble del gol. Un redoble de tu tambor que acaba en un golpe fuerte: celebras un gol del Atlético. Длится 2.00 секунд.</li>
+<li><code>tambor_turno</code>: Te toca a ti con el tambor. Dos toques secos de madera: la grada calla y te toca repetir el ritmo. Длится 0.35 секунд.</li>
+<li><code>tambor_grada</code>: Tu tambor. Un golpe de tu tambor en la grada. Длится 0.35 секунд.</li>
+<li><code>tambor_ronda</code>: Un ritmo de tambor con la grada. Tu tambor y las palmas de la grada, a la vez, durante un ritmo entero. Длится 5.00 секунд.</li>
+</ul>
+<h3>Oficios de oído</h3>
+Звучит <p>11. El cuadro eléctrico, la cerradura, la consulta del veterinario y la cabina del locutor: el sonido es la pista. El juego cambia el tono de algunos para decir que algo va mal. El zumbido del circuito se repite sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>caricia_animal</code>: Acaricias a un animal. Una mano que pasa por el pelo y un resoplido tranquilo. Длится 1.10 секунд.</li>
+<li><code>interruptor_cuadro</code>: El interruptor del cuadro. Un golpe seco de palanca: la corriente se corta o vuelve. Длится 0.25 секунд.</li>
+<li><code>cerradura_abre</code>: La cerradura gira. La llave da la vuelta y el pestillo se retira. Длится 0.90 секунд.</li>
+<li><code>cerradura_rota</code>: La cerradura se parte. Un crujido de metal y piezas que caen. Длится 1.00 секунд.</li>
+<li><code>animal_tripas</code>: Las tripas de un animal. El gorgoteo normal de una barriga. Длится 1.10 секунд.</li>
+<li><code>animal_respira</code>: Un animal que respira bien. El aire entra y sale limpio, oído con el fonendo. Длится 1.90 секунд.</li>
+<li><code>animal_silbido</code>: Un animal que silba al respirar. La respiración con un silbido: los pulmones no van bien. Длится 1.60 секунд.</li>
+<li><code>circuito_zumbido</code>: Un circuito que zumba. El zumbido parejo de un circuito eléctrico sano. Más agudo, está sobrecargado; más grave y ronco, pierde corriente. Он воспроизводится в цикле. Длится 2.00 секунд.</li>
+<li><code>latido_soplo</code>: Un latido con soplo. El corazón de un animal con un soplido entre latido y latido. Длится 0.90 секунд.</li>
+<li><code>cerradura_pin</code>: Un pin en su sitio. El clic limpio de un pin de la cerradura que encaja. Длится 0.15 секунд.</li>
+<li><code>luz_roja</code>: в воздухе. El micrófono de la radio se abre. Длится 0.35 секунд.</li>
+</ul>
+<h3>El mal tiempo y los temblores</h3>
+Звучит <p>10. La niebla, el levante, el calor, el temporal, la gota fría, el apagón y los temblores de tierra. El tiempo y el temblor se repiten sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>temblor_aviso</code>: Aviso de un temblor. Un zumbido muy grave que sube desde el suelo: en unos segundos va a temblar la tierra. Длится 3.00 секунд.</li>
+<li><code>temblor</code>: Tiembla la tierra. El suelo ruge y todo lo que hay alrededor traquetea, cristales y persianas incluidos, mientras dura el temblor. Он воспроизводится в цикле. Длится 4.00 секунд.</li>
+<li><code>temporal_ola</code>: Волна бьёт по вашей лодке. Глухой удар и вода, льющаяся на палубу: при шторме каждая волна повреждает корабль. Длится 1.80 секунд.</li>
+<li><code>tiempo_calor</code>: Жара. Цикады, время от времени трещащие: жара усиливается. При реалистичной жизни сильнее хочется пить. Он воспроизводится в цикле. Длится 5.70 секунд.</li>
+<li><code>tiempo_levante</code>: Леванте. Порывы ветра, свистящие между зданиями: дует леванте. Это чувствуется на рыбалке, в гольфе, при прыжках с парашютом и в полёте. Он воспроизводится в цикле. Длится 7.70 секунд.</li>
+<li><code>apagon</code>: Отключение света. Гул падающей сети и щелчок: район остался без света. Длится 1.60 секунд.</li>
+<li><code>niebla_sirena</code>: Сирена парома в тумане. Низкий долгий рёв со стороны моря: в тумане корабли подают сигнал, где они. Длится 3.00 секунд.</li>
+<li><code>tiempo_niebla</code>: Туман. Неподвижный глухой воздух с каплями, падающими с карнизов: туман. Полиция и свидетели видят хуже. Он воспроизводится в цикле. Длится 7.70 секунд.</li>
+<li><code>tiempo_gota_fria</code>: Холодная капля. Ливень и улицы, текущие, как реки, с бульканьем: холодная капля. Машины глохнут, и вода уносит товар из магазинов. Он воспроизводится в цикле. Длится 6.70 секунд.</li>
 <li><code>tiempo_temporal</code>: Шторм на побережье. Волны, разбивающиеся о мол каждые несколько секунд, с гулом: шторм. Паром не выходит, и плавать опасно. Он воспроизводится в цикле. Длится 7.80 секунд.</li>
+</ul>
+<h3>Dentro de los sitios</h3>
+Звучит <p>18. El fondo que suena en bucle mientras estás dentro de una estación, un bar, una comisaría, una tienda o una casa. Van en estéreo en los packs. Deben dejar oír los menús y las voces.</p>
+<ul>
+<li><code>amb_dentro_armeria</code>: Dentro de la armería. Un local pequeño: un cerrojo que corre, cargadores que encajan, la vitrina y algún disparo en la galería del sótano. Он воспроизводится в цикле. Длится 12.00 секунд.</li>
+<li><code>amb_dentro_comisaria</code>: Dentro de la comisaría. Teléfonos, teclados, la radio de la policía que se abre y se cierra y, al fondo, una puerta de celda. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_autobuses</code>: Dentro de la estación de autobuses. El motor de un autobús en la dársena, sus puertas de aire, la máquina de los billetes y la cola. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_tren</code>: Dentro de la estación de tren. El vestíbulo de la estación de tren: techos altos, gente que pasa, maletas con ruedas, un aviso por megafonía y un tren parado al fondo. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_lonja</code>: Dentro de la pescadería. Hielo que se echa a paladas, el cuchillo en la tabla, agua y gente que pide. Он воспроизводится в цикле. Длится 12.00 секунд.</li>
+<li><code>amb_dentro_animales</code>: Dentro de la protectora. Perros que ladran en las jaulas, uno que gime, los cuencos de metal y la manguera. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_almacen</code>: Dentro de un almacén o un local escondido. Una nave fría que retumba: una gota, cajas que se arrastran, una carretilla y pasos. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_comedor</code>: Dentro de un sitio de comidas. Cubiertos y platos, conversaciones en las mesas y, detrás, la plancha de la cocina y una campanilla. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_casa</code>: Dentro de una casa. La nevera, el reloj de pared, una gota en el fregadero y la calle muy apagada detrás de la ventana. Он воспроизводится в цикле. Длится 12.00 секунд.</li>
+<li><code>amb_dentro_oficina</code>: Dentro de una oficina. Teclados, la impresora, un teléfono discreto y hojas que pasan: el banco, el periódico o la oficina de empleo. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_tienda</code>: Dentro de una tienda. La caja que pita y se abre, bolsas, perchas, la campanilla de la puerta y una cámara que zumba. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_terminal</code>: Dentro del aeropuerto. La terminal: aire acondicionado, mucha gente lejos, maletas, el aviso de un vuelo y un avión fuera. Он воспроизводится в цикле. Длится 16.00 секунд.</li>
+<li><code>amb_dentro_bar</code>: Dentro del bar. La barra: vasos, la cafetera que echa vapor y gente que habla y se ríe. Он воспроизводится в цикле. Длится 16.00 секунд.</li>
+<li><code>amb_dentro_casino</code>: Dentro del casino. Las tragaperras, la bola en la ruleta, las fichas y la gente alrededor de las mesas. Он воспроизводится в цикле. Длится 16.00 секунд.</li>
+<li><code>amb_dentro_cine</code>: Dentro del cine. El vestíbulo: las palomitas que saltan, la cola y la película que retumba detrás de la puerta. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_gimnasio</code>: Dentro del gimnasio. Discos de hierro, alguien que corre en la cinta, un saco que recibe golpes y resoplidos. Он воспроизводится в цикле. Длится 12.00 секунд.</li>
+<li><code>amb_dentro_clinica</code>: Dentro del hospital o de la farmacia. Un pasillo largo: un monitor que pita a su ritmo, una camilla que rueda, pasos de suela de goma y una llamada por megafonía. Он воспроизводится в цикле. Длится 14.00 секунд.</li>
+<li><code>amb_dentro_hotel</code>: Dentro del hotel. El vestíbulo: la campanilla del mostrador, el ascensor que llega, una fuente y pasos en el mármol. Он воспроизводится в цикле. Длится 16.00 секунд.</li>
 </ul>
 <h3>Отношения, только с контентом для взрослых</h3>
 Звучит <p>12. Сентиментальные отношения.</p>
