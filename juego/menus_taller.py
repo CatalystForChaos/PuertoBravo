@@ -1522,6 +1522,11 @@ def opciones_vehiculo(p, l, v):
     if not v.tag and not v.modelo.get("vuela"):
         ops.append(Opcion(tr("Montar tú una mejora: nitro, turbo, escape, ruedas antibalas o doble fondo"), lambda: menu_montar_mejora(p, l, v),
                           ayuda=tr("Las mejoras del taller de tuneo, montadas por ti: pagas solo las piezas.")))
+    if not v.tag and not v.modelo.get("vuela"):                  # la de los talleres del mapa (menus_lugar), hecha por ti
+        coste_pin = int(p.precio("pintura", 300) * AJ("propio_piezas_pct") / 100.0)
+        ops.append(Opcion(tr("Pintarlo tú y cambiarle las matrículas: {euros} de piezas").format(euros=euros(coste_pin)), lambda: pintar_tu_vehiculo(p, l, v, coste_pin), callado=True,
+                          ayuda=tr("De otro color y con matrículas nuevas, paso a paso: solo pagas la pintura. Como en cualquier taller, la policía deja de buscarte y de buscar este "
+                                   "vehículo. No se puede con agentes o una patrulla cerca.")))
     if p.tal_es_noche() and not v.tag and not p.es_mio(v) and not getattr(v, "alquilado", False):
         ops += opciones_clandestino(p, l, v)
     return ops
@@ -1540,6 +1545,26 @@ def reparar_tu_vehiculo(p, l, v, coste):
             p.tal_practicar(AJ("practica_buena") / 2)
             return tr("{coche} queda como nuevo, reparado por ti.").format(coche=v.nombre)
         return tr("Lo dejas a medias. Las piezas ya las habías pagado.")
+    return trabajo_suelto(p, l, a, fin, coche=v.nombre.lower())
+
+
+def pintar_tu_vehiculo(p, l, v, coste):
+    """La pintura y las matrículas de los talleres (menus_lugar), hechas por ti en tu taller: el trabajo «pintura_propia»."""
+    x, y = p.pos()
+    if any(e.tipo == "policia" and not e.muerto and e.dist(x, y) < 45 for e in p.personas) or any(p.es_patrulla(o) and o.dist(x, y) < 45 for o in p.vehiculos):
+        p.son("error", cat="interfaz")
+        return p.decir(tr("¡Tienes a la policía encima! Despístalos un poco antes de pintar."), True)
+    a = T.averia("pintura_propia") or T.averia("puesta_punto") or T.AVERIAS[0]
+    if not p.pagar_sin_fiar(coste):
+        return None
+
+    def fin(t):
+        if t.hechos:
+            p._fin_persecucion()
+            v.color = None                                       # de otro color: la radio de la policía ya no lo describe igual
+            p.tal_practicar(AJ("practica_buena") / 2)
+            return tr("{coche}, pintado por ti y con matrículas nuevas. La policía ya no busca este vehículo.").format(coche=v.nombre)
+        return tr("Lo dejas a medias. La pintura ya la habías pagado.")
     return trabajo_suelto(p, l, a, fin, coche=v.nombre.lower())
 
 

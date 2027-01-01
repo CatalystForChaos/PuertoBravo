@@ -644,3 +644,29 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_con_su_grupo():
     for h in T.HERRAMIENTAS:
         assert h["sonido"] in S, h["id"]
     assert {"radio_taller", "taller_ambiente"} <= sintesis.BUCLES
+
+
+def test_en_tu_taller_lo_pintas_tu_y_le_cambias_las_matriculas(robot):
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    v.color = "rojo"
+    p.j.estrellas, p.j.puntos_busqueda = 2, 2.0
+    op = next(o for o in MT.opciones_vehiculo(p, l, v) if o.texto.startswith("Pintarlo tú y cambiarle las matrículas"))
+    coste = int(p.precio("pintura", 300) * T.AJ("propio_piezas_pct") / 100.0)
+    assert str(coste) in op.texto
+    dinero = p.j.dinero
+    op.accion()
+    a = _montar_lo_abierto(robot)
+    assert a["id"] == "pintura_propia" and p.j.dinero == dinero - coste
+    assert v.color is None and p.j.estrellas == 0 and "matrículas nuevas" in robot.dicho()
+
+
+def test_con_la_policia_cerca_no_lo_pintas_ni_pagas(robot):
+    from juego.entidades import Persona
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    x, y = p.pos()
+    p.personas.append(Persona("policia", x + 3, y))
+    dinero = p.j.dinero
+    MT.pintar_tu_vehiculo(p, l, v, 100)
+    assert p.j.dinero == dinero and not isinstance(robot.app.pila[-1], MT.PantallaTaller) and "policía encima" in robot.dicho()
