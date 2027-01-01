@@ -35,7 +35,7 @@ AJ = Ajustes("policia_oficio", {
     # 1.8.4, foro: defenderte de quien te ataca no es falta; un lance cuenta una vez; lo que te expulsa sin más, según el rigor
     "expulsion_puntos": 4, "falta_cada": 30, "peligro_metros": 60,
     # refuerzos, traslado de los detenidos y la taquilla (agente_servicio.py)
-    "refuerzos_max": 2, "refuerzos_llegada": 10, "refuerzos_agentes": 2, "refuerzos_vel": 6.2, "refuerzos_alcance": 1.8, "refuerzos_descuento": 10,
+    "choque_leve_vel": 8, "choque_aviso_cada": 30, "refuerzos_max": 2, "refuerzos_llegada": 10, "refuerzos_agentes": 2, "refuerzos_vel": 6.2, "refuerzos_alcance": 1.8, "refuerzos_descuento": 10,
     "refuerzos_perder_mult": 2.5, "traslado_plazas": 3, "traslado_plazo": 300, "traslado_extra": 50, "entrega_metros": 30, "custodia_metros": 8,
     "uniforme_paga": 5, "uniforme_alto": 10, "aturdido_rinde": 90,
 }, {
@@ -115,6 +115,8 @@ AJ = Ajustes("policia_oficio", {
     "frases_refuerzos_no": [tr("Central: no hay más unidades libres para este aviso. Ya ha pedido refuerzos {n} veces.")],
     "frases_refuerzos_llegan": [tr("Se oye la sirena: llega la patrulla de refuerzo y se bajan {n} agentes. {situar}. Van a por los que huyen."),
                                 tr("Llegan los refuerzos con la sirena puesta: {n} agentes salen a la carrera. {situar}.")],
+    "frases_choque_leve": [tr("Un roce entre patrullas: te hacen una seña y cada cual a lo suyo."), tr("Solo ha sido un toque. Desde la otra patrulla te levantan la mano: sin parte.")],
+    "frases_choque_urgente": [tr("Central: golpe entre patrullas en plena urgencia, anotado. No cuenta como falta."), tr("Los de la otra patrulla lo entienden: con esas prisas, pasa.")],
     "frases_refuerzos_detienen": [tr("{agente} alcanza a {nombre}, le reduce y le esposa. La patrulla de refuerzo se lo lleva."),
                                   tr("{agente}, por la emisora: tenemos a {nombre}, esposado. Nos lo llevamos.")],
     "frases_aturdido_rinde": [tr("{nombre} se queda en el suelo sin fuerzas para seguir: se rinde. Acércate y pulsa Intro para detenerle."),

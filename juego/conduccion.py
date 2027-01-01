@@ -1335,7 +1335,7 @@ class Conduccion:
                 self.mt_tirar(v, o, imp)                         # quien va en moto o en bici sale por los aires (motos.py)
                 self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * pv * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
                 self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4) * po)
-                if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
+                if self.mt_caida(v, imp, vehiculo=True):         # en moto, sales despedid[o|a] (motos.py)
                     pass
                 elif imp * pj > 14:
                     self.danar_jugador(imp * 0.4 * fg * pj, None)
@@ -1348,7 +1348,8 @@ class Conduccion:
                 if o.ia == "trafico":
                     self.son(o.modelo.get("claxon", "claxon"), xy=(o.x, o.y))
                 if o.ia == "policia" and (delante > 0.3 or o.vel < 0.5):       # si es la patrulla la que te da por detrás, no es culpa tuya
-                    self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
+                    if not self.sis.policia_servicio.choque_perdonado(imp):      # de servicio, ni un roce ni los gajes de una persecución
+                        self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
                 return
         if abs(v.vel) > 3:
             for p in self.personas:

@@ -69,6 +69,8 @@ def opciones(lista_p, si_no):
 class PoliciaServicio(Subsistema):
     nombre = "policia_servicio"
 
+    _t_choque = -999.0                                           # la última vez que se dijo que un golpe entre patrullas no cuenta
+
     def conectar(self, eventos):
         eventos.escuchar("tiempo", self._al_tiempo)
 
@@ -317,6 +319,28 @@ class PoliciaServicio(Subsistema):
                 s.aturdido_visto = False
 
     # ------------------------------------------------------------------ el traslado de los detenidos
+    def urgencia(self):
+        """¿Vas con prisa de verdad? Persigues a un vehículo, acudes o sigues a alguien con la sirena puesta o llevas detenidos."""
+        p = self.p
+        a = (p.trabajo or {}).get("aviso") if p.de_servicio() else None
+        if self.custodia():
+            return True
+        return bool(a) and (p.sirena_propia is not None or (a.get("fase") == "seguir" and (a["tipo"] == "persecucion" or bool(a.get("huyo")))))
+
+    def choque_perdonado(self, imp):
+        """Un golpe contra otra patrulla estando de servicio: los roces y los de una persecución, una urgencia o un traslado no
+        cuentan como falta (foro 1593); los fuertes, sin motivo, sí. Se dice de vez en cuando, para que se sepa."""
+        p = self.p
+        if not p.de_servicio():
+            return False
+        urge = self.urgencia()
+        if not urge and imp >= AJ("choque_leve_vel"):
+            return False
+        if p.t - self._t_choque >= AJ("choque_aviso_cada"):
+            self._t_choque = p.t
+            p.decir(AJ.frase("frases_choque_urgente" if urge and imp >= AJ("choque_leve_vel") else "frases_choque_leve"))
+        return True
+
     def custodia(self):
         t = self._t() or {}
         return t.setdefault("custodia", [])
