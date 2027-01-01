@@ -38,4 +38,4 @@ def opciones(si_no, lista_p, D):
                      "larga": tr("mucho, {n} segundos cada luz").format(n=AJ.entero("larga"))},
                     tr("Lo que tarda un semáforo en pasar de rojo a verde y de verde a rojo. Vale para todos los de la ciudad: los que esperas al volante, los que oyes a pie, los del piloto y los "
                        "del resto del tráfico. Con poco, esperas menos, pero también hay menos tiempo para cruzar en verde. En un servidor en línea van siempre con lo normal, para que sean "
-                       "iguales para todos. Para que saltárselos no te cueste una multa, está Normas de tráfico, en esta misma sección."))]
+                       "iguales para todos. Si te multan o no por saltártelos lo decide la opción Normas de tráfico."))]

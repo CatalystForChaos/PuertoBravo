@@ -337,9 +337,9 @@ def opcion_huida(lista_p, depende=None):
     """En Movimiento y conducción: si el piloto pasa en rojo con la policía detrás (conduccion.piloto_huye)."""
     return lista_p("piloto_huida", tr("Con la policía detrás, el piloto del GPS"),
                    {"con_prisa": tr("con prisa, no para en rojo"), "siempre": tr("no para en rojo en ningún modo"), "no": tr("hace lo que diga su modo, como antes")},
-                   tr("Cuando te busca la policía y el piloto del GPS lleva el coche. Con con prisa, que es lo de serie, si lo tienes en el modo con prisa tampoco espera "
-                      "en los semáforos, para poder escapar, y lo dice al empezar; en normal sigue parando en rojo. Con no para en rojo en ningún modo, ni en normal: "
-                      "corre como con prisa y no espera. Con hace lo que diga su modo, como antes: solo con mucha prisa o temerario se salta los semáforos. "
+                   tr("Cuando te busca la policía y el piloto del GPS lleva el coche. Con «con prisa», que es lo de serie, si lo tienes en el modo con prisa tampoco espera "
+                      "en los semáforos, para poder escapar, y lo dice al empezar; en normal sigue parando en rojo. Con «no para en rojo en ningún modo», tampoco para en el modo normal: "
+                      "corre como con prisa y no espera. Con «hace lo que diga su modo», como antes: solo con mucha prisa o temerario se salta los semáforos. "
                       "Con la policía detrás no hay multa por saltarte un semáforo. El modo se cambia con Mayúsculas Y al volante."), depende=depende)
 
 
