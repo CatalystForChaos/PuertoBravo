@@ -986,7 +986,8 @@ class Familia:
                 if self.fam_contigo(h):                          # se celebra en casa, contigo; si hoy no está contigo, ni aviso ni olvido
                     h["cumple_hoy"] = self.dia
                     self.son("cumple_fiesta", cat="interfaz", vol=0.5)
-                    self.decir(frase("frases_cumple", h, anios=tr("{a} años").format(a=anios) if anios != 1 else tr("un año")))
+                    if h["id"] not in self.sis.viaje_familia.fuera:                  # de viaje con los tuyos se celebra allí (viaje_familia.py)
+                        self.decir(frase("frases_cumple", h, anios=tr("{a} años").format(a=anios) if anios != 1 else tr("un año")))
                 else:
                     h["cumple"] = anios
             c = self.fam_custodia(h)

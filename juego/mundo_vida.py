@@ -185,13 +185,20 @@ class MundoVida(Subsistema):
             p.cambiar_animo(AJ("viaje_animo"))
         j.salud = j.salud_max
         t = AJ.frase("frases_viaje", rng=azar, destino=destino)
-        casas = [x for x in j.propiedades if p.lugares.get(x) is not None and getattr(p.lugares[x], "tipo", "") != "negocio"]
-        if casas and azar.random() * 100 < AJ("robo_casa_pct"):
-            n = min(int(j.banco), AJ.entero("robo_casa"))
-            j.banco -= n
-            t += " " + AJ.frase("frases_robo_casa", rng=azar, euros=euros(n))
+        robo = self.robo_casa(azar)
         self.st().viajes += 1
-        return t
+        p.sis.vacaciones.descansar()                             # el cansancio de trabajar sin parar se pasa (vacaciones.py)
+        return t + (" " + robo if robo else "")
+
+    def robo_casa(self, azar=_AZAR):
+        """La casa vacía mientras estás de viaje: a veces entran. Devuelve lo que se dice, o vacío."""
+        p, j = self.p, self.j
+        casas = [x for x in j.propiedades if p.lugares.get(x) is not None and getattr(p.lugares[x], "tipo", "") != "negocio"]
+        if not casas or azar.random() * 100 >= AJ("robo_casa_pct"):
+            return ""
+        n = min(int(j.banco), AJ.entero("robo_casa"))
+        j.banco -= n
+        return AJ.frase("frases_robo_casa", rng=azar, euros=euros(n))
 
     def comprar_granja(self):
         p, st = self.p, self.st()
@@ -299,6 +306,7 @@ class MundoVida(Subsistema):
         def ops():
             lista = []
             if self.si("viajes"):
+                lista += p.sis.viaje_familia.opciones_menu(lambda: m.refrescar(False))      # con tu pareja y tus hijos (viaje_familia.py)
                 lista.append(Opcion(tr("Irte de viaje"), submenu(tr("¿Adónde?"), [
                     Opcion(tr("{d}: {n} días, {euros}").format(d=d, n=n, euros=euros(AJ.entero("viaje_dia") * int(n or 3))),
                            (lambda d=d, n=n: (p.app.cerrar(p.app.pila[-1]), p.app.decir(self.viajar(d, int(n or 3)) or "", True))),
