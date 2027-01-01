@@ -577,6 +577,55 @@ for _clave in ("realista", "alternativo"):
         _otro = 9.0 if _clave == "alternativo" and _col != "B171" else 0.0
         PACKS[_clave]["sonidos"][_sonido] = (_col, _archivo, dict(_op, juego=1.0, desde=_op["desde"] + (_otro if _archivo != MOTOR[1] else _otro / 9)))
 
+# Los oficios de oído, el mar, los hijos y el estadio callado (1.8.11): (realista, alternativo). Los tambores, el temblor, el circuito, el pin y
+# lo que se oye con el fonendo no llevan grabación: se toca a ritmo con ellos o su tono es la pista, así que suena el del juego en todos.
+TIJERA, PAPEL, LLAVE, GOLPES = "@58-random-sound-effects", "C100", "@fantasy-accessory-sfx-library", "@100-cc0-metal-and-wood-sfx"
+SALPICA = "@6-short-water-splashes"
+
+
+def _tijeras(papel, mano):
+    """Tres cortes, el papel que se desliza y la palma que lo pega dos veces."""
+    corte = (TIJERA, "Sound_Effects/Scissors_Snip_02", {"dur": 0.24, "hi": 7000})
+    return (*corte[:2], dict(corte[2], veces=(0.0, 0.38, 0.74), mezcla=[
+        ("RK", "cloth4", {"hi": 3000}, 0.0, 0.25), ("RK", "cloth4", {"hi": 3000}, 0.74, 0.25), (PAPEL, papel, {"hi": 7000}, 1.15, 0.6),
+        ("K", mano, {"dur": 0.2}, 1.8, 0.3), ("K", mano, {"dur": 0.2}, 2.12, 0.36)], largo=2.5))
+
+
+def _cojines(golpe, tela):
+    return ("K", golpe, {"dur": 0.4, "hi": 1500, "veces": (0.0, 0.5, 1.0), "mezcla": [
+        ("RK", tela, {"hi": 3500}, 1.5, 0.8), ("RK", "cloth1", {"hi": 2500}, 1.95, 0.7), ("RK", "cloth3", {"hi": 2000}, 2.4, 0.4)], "largo": 3.0})
+
+
+def _bulto(golpe):
+    agua = (SALPICA, "ezwa-water_splash/ezwa-water_splash/water_splash-01", {"dur": 0.4, "hi": 3500, "fundido": 0.25})
+    return ("K", golpe, {"dur": 0.35, "veces": (0.0, 0.37, 0.92), "mezcla": [(*agua, 0.04, 0.4), (*agua, 0.42, 0.25), (*agua, 0.97, 0.35)], "largo": 1.4})
+
+
+def _rota(golpe, pieza):
+    trozo = ("K", pieza, {"dur": 0.15, "hi": 6000})
+    return (GOLPES, f"100-CC0-wood-metal-SFX/{golpe}", {"hi": 7000, "mezcla": [
+        (*trozo, 0.28, 0.4), (*trozo, 0.4, 0.3), (*trozo, 0.47, 0.22), (*trozo, 0.6, 0.2), (*trozo, 0.66, 0.14), (*trozo, 0.78, 0.1)], "largo": 1.0})
+
+
+def _caricia(tela, aire):
+    return ("RK", tela, {"lo": 150, "hi": 3500, "veces": (0.0, 0.4), "mezcla": [(*aire, {"hi": 1500, "dur": 0.3, "fundido": 0.15}, 0.78, 0.7)], "largo": 1.1})
+
+
+OIDOS = {
+    "manualidades": (_tijeras("paper_02", "impactSoft_medium_000"), _tijeras("paper_01", "impactSoft_medium_003")),
+    "cabana_salon": (_cojines("impactSoft_heavy_000", "cloth2"), _cojines("impactSoft_heavy_003", "cloth4")),
+    "bulto_flota": (_bulto("impactPlank_medium_000"), _bulto("impactPlank_medium_003")),
+    "estadio_silencio": ((*GENTE, {"juego": 1.0, "desde": 130.0, "fuerza": 0.35, "hi": 900}), (*GENTE, {"juego": 1.0, "desde": 155.0, "fuerza": 0.35, "hi": 900})),
+    "interruptor_cuadro": ((PAPEL, "switch_01", {"dur": 0.2}), ("V2", "sfx100v2_switch_02", {"dur": 0.2, "hi": 7000})),
+    "cerradura_abre": ((LLAVE, "accessory/sfx/keyhole-lockbox-turn-05", {"hi": 7000}), (LLAVE, "accessory/sfx/keyhole-lockbox-turn-02", {"hi": 7000})),
+    "cerradura_rota": (_rota("metal_hit_03", "impactMetal_light_000"), _rota("metal_hit_04", "impactMetal_light_003")),
+    "caricia_animal": (_caricia("cloth1", ("@80-cc0-creature-sfx", "80-CC0-creature-SFX_0/breath")),
+                       _caricia("cloth3", ("@80-cc0-creture-sfx-2", "80-CC0-creature-sfx-2/breath_02"))),
+}
+for _sonido, _dos in OIDOS.items():
+    for _clave, _origen in zip(("realista", "alternativo"), _dos):
+        PACKS[_clave]["sonidos"][_sonido] = _origen
+
 # Los sonidos de orientación no se sustituyen nunca: de ellos depende poder jugar sin ver.
 ORIENTACION = ("baliza", "tono_", "semaforo_", "lugar_", "loc_", "radar", "sonar", "cruce", "bordillo", "cursor_mapa")
 
