@@ -1882,6 +1882,58 @@ r("tren_pasa", [sfx("car_engine", rpm=640, cylinders=12, load=0.9, rough=0.3, pi
 r("tren_ralenti", [sfx("car_engine", rpm=318, cylinders=12, load=0.5, rough=0.4, pipe=0.02, dur=8.0, seed=884, gain=0.9, fx=[lp(2000)]), sfx("tone", freq=53, dur=8.0, wave="triangle", gain=0.15), sfx("car_engine", rpm=900, cylinders=2, load=0.3, dur=2.6, seed=885, at=1.2, gain=0.15, fx=[fade(0.8, 0.8)]),
                    sfx("air_brake", dur=1.1, seed=886, at=4.1, gain=0.3), sfx("air_brake", dur=0.5, seed=887, at=6.5, gain=0.2)], fx=[lp(4500)], dur=7.7, loop=0.3)
 
+# ------------------------------------------------------------------ los temblores, el tambor de la grada, los oficios de oído, el mar y los hijos (1.8.11)
+# El tambor se toca a ritmo: todo lo que da el golpe va en el instante 0 y con ataque de medio milisegundo.
+def tambor(at=0.0, gain=1.0, tune=72, decay=0.24):
+    return [drum("tom", tune=tune, decay=decay, at=at, gain=gain), sfx("noise", dur=0.006, color="white", attack=0.0003, at=at, gain=0.3 * gain, fx=[bp(2000, 0.8)])]
+
+
+def palmas(at=0.0, gain=1.0):
+    return [sfx("noise", dur=0.07, color="white", attack=0.0003, at=at + dt, gain=g * gain, fx=[bp(c, 1.0), lp(4000), fade(0.0, 0.06)])
+            for dt, g, c in ((0.0, 1.0, 1700), (0.004, 0.5, 1250), (0.009, 0.4, 2100))] + [drum("tom", tune=125, decay=0.1, at=at, gain=0.07 * gain)]
+
+
+r("tambor_grada", tambor(), fx=[lp(4000)], dur=0.35)
+r("tambor_guia", palmas(), dur=0.3)
+r("tambor_turno", [drum("woodblock", tune=1200), drum("woodblock", tune=1600, at=0.12)], dur=0.35)
+r("tambor_ronda", [c for i, x in enumerate("x.x.xxx." * 2) if x == "x" for c in tambor(i * 0.3) + palmas(i * 0.3, 1.0)], fx=[lp(4500)], dur=5.0)
+r("tambor_redoble", [c for i in range(25) for c in tambor(i * 0.06, 0.55 * (0.4 + 0.6 * i / 24), decay=0.1)] + tambor(1.5, 1.0, 52, 0.45), fx=[lp(4000)], dur=2.0)
+r("estadio_silencio", [sfx("noise", dur=8.4, color="pink", gain=0.5, fx=[hp(200), lp(1400), trem(0.25, 0.3)]), sfx("cloth", dur=2.2, weight=0.8, seed=900, at=0.9, gain=0.3, fx=[trem(7.0, 0.8)]),
+                       sfx("cloth", dur=1.7, weight=0.9, seed=901, at=5.4, gain=0.22, fx=[trem(8.0, 0.8)]), sfx("crowd", mood="murmur", size=0.0, dur=3.0, lang="es", seed=902, at=2.4, gain=0.09, fx=[lp(900), fade(0.8, 0.8)]),
+                       sfx("noise", dur=0.18, color="pink", attack=0.003, at=4.5, gain=0.35, fx=[bp(600, 0.9), fade(0.0, 0.14)]), sfx("noise", dur=0.16, color="pink", attack=0.003, at=4.74, gain=0.25, fx=[bp(560, 0.9), fade(0.0, 0.12)])],
+  fx=[hp(180), lp(1700)], dur=8.0, loop=0.4)
+r("temblor", [sfx("noise", dur=4.3, color="brown", gain=1.0, fx=[hp(25), lp(80), trem(4.3, 0.45), trem(3.1, 0.3)]), sfx("noise", dur=4.3, color="brown", gain=0.25, fx=[bp(170, 0.8), trem(5.2, 0.6)])]
+  + [sfx("steel_ball" if i % 3 == 0 else "click", at=(i * 0.0871 + 0.031 * (i * 7 % 5)) % 4.2, gain=0.03 + 0.01 * (i % 4), fx=[bp(900 + 170 * (i * 5 % 9), 1.5)], **({"surface": "metal", "force": 0.2, "seed": 905 + i} if i % 3 == 0 else {"tone": 900 + 180 * (i * 5 % 9)})) for i in range(48)],
+  dur=4.0, loop=0.3)
+r("temblor_aviso", [sfx("sweep_up", start=38, end=56, dur=2.9, fx=[fade(2.4, 0.4)]), sfx("sweep_up", start=76, end=112, dur=2.9, gain=0.3, fx=[fade(2.4, 0.4)]), sfx("sweep_up", start=114, end=168, dur=2.9, gain=0.2, fx=[fade(2.4, 0.4)])]
+  + [drum("finger_cymbals", tune=1500 + 130 * (i % 3), open=0.3, at=t, gain=0.05 + 0.01 * i, fx=[lp(4000)]) for i, t in enumerate((2.05, 2.19, 2.3, 2.4, 2.52, 2.63))], dur=3.0)
+r("circuito_zumbido", [sfx("tone", freq=f, dur=2.3, wave="sine", gain=g) for f, g in ((100, 0.5), (200, 0.3), (300, 0.24), (500, 0.13))] + [sfx("noise", dur=2.3, color="pink", gain=0.03, fx=[hp(300), lp(2200)])], dur=2.0, loop=0.1)
+r("interruptor_cuadro", [c for t, g in ((0.0, 0.5), (0.045, 1.0)) for c in (drum("log_drum", tune=200, decay=0.05, at=t, gain=g), drum("clave", tune=2500, at=t, gain=0.5 * g, fx=[fade(0.0, 0.03)]))], fx=[lp(4500)], dur=0.25)
+r("cerradura_pin", [drum("clave", tune=2800, gain=1.0), drum("log_drum", tune=310, decay=0.04, gain=0.25)], fx=[lp(5000)], dur=0.15)
+r("cerradura_abre", [drum("clave", tune=f, at=t, gain=0.7) for t, f in ((0.0, 2300), (0.17, 2450), (0.28, 2600))] + [sfx("zipper", direction="down", dur=0.28, seed=910, at=0.32, gain=0.3, fx=[lp(2200)]),
+                     sfx("solenoid", size=0.8, metal=0.5, thump=0.9, seed=911, at=0.62, gain=0.6), drum("log_drum", tune=150, decay=0.1, at=0.62, gain=0.5)], fx=[lp(4500)], dur=0.9)
+r("cerradura_rota", [sfx("pickaxe", hits=1, seed=912, gain=1.0, fx=[lp(3500), fade(0.0, 0.2)]), sfx("wood_crack", size=0.2, seed=913, gain=0.5)]
+  + [drum("clave", tune=f, at=t + dt, gain=g) for t, f in ((0.26, 1900), (0.33, 2650), (0.4, 1500), (0.47, 2250)) for dt, g in ((0.0, 0.35), (0.13, 0.2), (0.21, 0.12), (0.26, 0.07))], fx=[lp(5000)], dur=1.0)
+r("latido_soplo", [drum("kick", tune=50, decay=0.14, punch=0.3, fx=[lp(160)]), drum("kick", tune=50, decay=0.14, punch=0.3, at=0.28, vel=0.7, gain=0.7, fx=[lp(160)]),
+                   sfx("noise", dur=0.2, color="pink", attack=0.06, at=0.075, gain=7.0, fx=[hp(200), lp(600), fade(0.07, 0.08)])], dur=0.9)
+r("animal_respira", [sfx("breath", kind="in", dur=0.8, seed=915, gain=0.85), sfx("breath", kind="out", dur=1.0, seed=916, at=0.82)], fx=[lp(600), lp(800)], dur=1.9)
+r("animal_silbido", [sfx("breath", kind="in", dur=0.65, seed=917, gain=0.85, fx=[lp(700)]), sfx("breath", kind="out", dur=0.88, seed=918, at=0.66, fx=[lp(700)]),
+                     sfx("tone", freq=1000, dur=0.7, wave="sine", at=0.74, gain=0.2, fx=[{"type": "vibrato", "rate": 5.5, "depth": 0.9}, trem(9.0, 0.3), fade(0.15, 0.3)])]
+  + [sfx("bubble", freq=f, at=t, gain=0.25) for t, f in ((0.45, 240), (0.83, 300), (1.05, 220))], fx=[lp(1500)], dur=1.6)
+r("animal_tripas", [c for t, f in ((0.02, 105), (0.4, 145), (0.74, 115)) for c in (sfx("sweep_up", start=f, end=f * 1.9, dur=0.24, at=t, fx=[trem(20.0, 0.6), fade(0.05, 0.1)]), sfx("bubble", freq=f * 2.2, at=t + 0.08, gain=0.3), sfx("bubble", freq=f * 1.8, at=t + 0.17, gain=0.25))],
+  fx=[lp(900)], dur=1.1)
+r("caricia_animal", [sfx("cloth", dur=0.36, weight=0.5, seed=920, gain=0.5), sfx("cloth", dur=0.34, weight=0.6, seed=921, at=0.38, gain=0.5),
+                     sfx("noise", dur=0.32, color="pink", attack=0.03, at=0.74, gain=0.9, fx=[hp(200), lp(1400), trem(27.0, 0.4), fade(0.02, 0.24)])], fx=[lp(3000)], dur=1.1)
+r("luz_roja", [sfx("click", tone=1300, gain=0.7), nota("wurli", "A4", 0.2, at=0.07, vel=0.4, gain=0.6, tremolo=0.0)], fx=[lp(3000)], dur=0.35)
+r("radiobaliza_mar", [sfx("tone", freq=440, dur=0.15, wave="square", gain=0.7, fx=[lp(1800), fade(0.001, 0.012)]), sfx("tone", freq=660, dur=0.15, wave="square", at=0.23, gain=0.7, fx=[lp(2400), fade(0.001, 0.012)]),
+                      sfx("noise", dur=0.75, color="white", gain=0.04, fx=[hp(800), lp(3000), fade(0.0, 0.3)])], fx=[rev(0.1, 0.25)], dur=0.8)
+r("bulto_flota", [c for i, (t, g) in enumerate(((0.0, 1.0), (0.37, 0.7), (0.92, 0.9))) for c in (drum("log_drum", tune=140, decay=0.26, at=t, gain=g), drum("log_drum", tune=212, decay=0.2, at=t, gain=0.5 * g),
+                  sfx("splash", size=0.15, seed=925 + i, at=t + 0.04, gain=0.28 * g, fx=[hp(450), lp(2600)]))], fx=[lp(4000)], dur=1.4)
+r("manualidades", [c for i, t in enumerate((0.03, 0.4, 0.75)) for c in (sfx("paper", action="tear", dur=0.22, seed=930 + i, at=t, gain=0.3, fx=[lp(4000)]), sfx("click", tone=2100 + 90 * i, at=t + 0.2, gain=0.6))]
+  + [sfx("paper", action="turn", seed=934, at=1.15, gain=0.45)] + [sfx("knock", count=1, surface="wood", force=0.25, seed=935 + i, at=t, gain=g, fx=[lp(900)]) for i, (t, g) in enumerate(((1.8, 0.28), (2.12, 0.33)))], fx=[lp(5200)], dur=2.5)
+r("cabana_salon", [c for i, t in enumerate((0.03, 0.53, 1.03)) for c in (sfx("punch", dur=0.3, at=t, gain=0.9, fx=[lp(260)]), sfx("cloth", dur=0.3, weight=0.9, seed=940 + i, at=t, gain=0.4))]
+  + [sfx("cloth", dur=0.45, weight=0.8, seed=944, at=1.5, gain=0.9), sfx("punch", dur=0.25, at=1.82, gain=0.35, fx=[lp(500)]), sfx("cloth", dur=1.1, weight=1.0, seed=945, at=1.88, gain=0.7)], fx=[lp(3600)], dur=3.0)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.
