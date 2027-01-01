@@ -40,7 +40,7 @@ def apagar(x, corte=900.0):
     """Versión apagada de un sonido (pasa bajos). El final enlaza con el principio, para que los bucles no den un chasquido.
 
     Se hace la primera vez que suena cada sonido, con el juego en marcha: por eso se suman unas pocas muestras vecinas en vez
-    de transformar el sonido entero, que da lo mismo y tarda muchas veces más."""
+    de transformar el sonido entero, que da lo mismo y tardaría muchas veces más."""
     if len(x) < 8:
         return x.copy()
     pesos = _filtro_apagar(corte)

@@ -134,7 +134,7 @@ def _alisar(mundo, aire, desde, ruta):
     de la ruta va en escalera, y seguirla punto a punto haría dar al timón un bandazo en cada peldaño.
 
     Prueba primero con el último, que en mar abierto es lo normal, y si no se ve, va partiendo por la mitad: mirar los
-    puntos de uno en uno paraba el juego más de un segundo en una ruta larga."""
+    puntos de uno en uno pararía el juego más de un segundo en una ruta larga."""
     out, x, y, i = [], desde[0], desde[1], 0
     while i < len(ruta):
         j, lejos = i, len(ruta)                                  # al de j se llega; el de lejos no se ve (o no existe)

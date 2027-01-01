@@ -93,7 +93,7 @@ class EventoFalso:
 
 def apartar_lo_cargado():
     """Lo que se carga al abrir el juego (datos, mapas, módulos) dura hasta que se cierra: se saca de lo que Python repasa de
-    vez en cuando buscando memoria que soltar. Cada repaso entero paraba el juego más de cien milisegundos, y mucho más en
+    vez en cuando buscando memoria que soltar. Cada repaso entero pararía el juego más de cien milisegundos, y mucho más en
     un equipo antiguo."""
     gc.collect()
     gc.freeze()
