@@ -66,7 +66,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "oficios_oido", "empresa_oficio",      # los oficios que se trabajan de oído y la empresa propia de uno de ellos
            "descarga_obra",      # descargar los materiales en tu obra con la X
            "proteccion_piezas",      # chalecos, cascos y protecciones de brazos y de piernas: comprarlos, repararlos y llevarlos
-           "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios",      # la calle, la policía y el cielo
+           "aviso_pendientes", "fijar_filtro", "helicoptero_ataque", "cielo_ambiente", "nombres_gente", "gente_conocida", "ambiente_barrios", "ambiente_interiores",      # la calle, la policía y el cielo
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
            "cocina_negocios", "encargos_comida",      # el género por ingredientes de tus negocios de comida, y cocinar para otros
            "pesca_capturas", "mar_abierto", "piratas",      # qué has pescado, con sus récords; alta mar, con su tiempo y cómo volver; y las tripulaciones piratas

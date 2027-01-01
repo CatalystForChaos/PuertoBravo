@@ -181,6 +181,7 @@ def lugar(p, l):
     if app.pila and app.pila[-1] is p:
         p.salir_interior(silencio=True)
     elif not en_coche and app.pila and isinstance(app.pila[-1], Menu):
+        p.sis.ambiente_interiores.vestibulo(l)                   # la estación y el aeropuerto: se abren sin puerta, y suenan por dentro
         from . import atracos, sistemas
         sistemas.con_recorrido(p, l, app.pila[-1], Opcion)
         atracos.con_atraco(p, l, app.pila[-1], Opcion)           # todo local con caja en los datos se puede atracar

@@ -106,6 +106,7 @@ from .grupos_ciudad import GruposCiudad
 from .orientacion import Orientacion
 from .volante import Volante
 from .amenazas import Amenazas
+from .disparos_estereo import con_eco
 from .mundo_cuenta import MundoCuenta
 from .poder import Poder
 from .politica import Politica
@@ -476,7 +477,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.pitido_oidos(fuerza)                            # el pitido de oídos de un pack extendido (1.8.3)
             if distancia < 50 and self.mez.vol_grupos["combate"] * self.mez.vols["efectos"] > .01:
                 self.mez.combate_hasta = ahora + 1.2
-            if self.cfg["eco_lugares"] and len(self.reflejos) < 8:
+            if self.cfg["eco_lugares"] and len(self.reflejos) < 8 and con_eco(self.cfg, nombre, xy):
                 sala = self.mez.entorno
                 from .acustica import eco
                 cola = eco(sala)                                 # (demora, nivel) por tipo de sitio: acustica.json
@@ -489,7 +490,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                         imagen = imagen_fachada(self.mundo, origen)
                         extra = math.dist(oyente, imagen) - distancia
                         demora = max(.025, min(.16, extra / 343.)) if extra > 0 else demora
-                    self.reflejos.append((self.t + demora, nombre, imagen, canal.vol * nivel, canal.maxd, canal.ref, canal.muestra))
+                    self.reflejos.append((self.t + demora, nombre, imagen, canal.vol * nivel, canal.maxd, canal.ref, canal.toma))
         return canal
 
     UMBRAL_PITIDO = {"normal": .5, "solo_muy_cerca": .75, "a_menudo": .3}

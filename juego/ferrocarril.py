@@ -28,6 +28,7 @@ import pygame
 from . import ferrocarril_sucesos as SUC, mundo as M, rutas_localidades
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
+from .transporte import _callar_tren
 
 AJ = Ajustes("ferrocarril", {
     # la vía entre estaciones
@@ -668,6 +669,7 @@ class Cabina:
         if self.motor is not None:
             return
         app = self.app
+        self.p.salir_interior(silencio=True)                     # del vestíbulo de la estación a la cabina
         self.motor = app.son(self.mod["motor"], bucle=True, vol=0.12, tono=self.mod["tono"] * 0.55)
         self.rodar = app.son(self.mod["rodar"], bucle=True, vol=0.0, tono=0.5)
         self.freno_c = app.son("freno_tren", bucle=True, vol=0.0)
@@ -1085,7 +1087,7 @@ class Cabina:
             self.motor.volumen(0.12 + 0.12 * f + 0.28 * empuje)
         if self.rodar is not None:
             self.rodar.tono(0.5 + 0.8 * f)
-            self.rodar.volumen(0.0 if self.v < 0.3 else min(0.7, 0.15 + f * 0.8))
+            self.rodar.volumen(0.0 if self.v < 0.3 else min(0.5, 0.1 + f * 0.55))
         if self.freno_c is not None:
             fr = getattr(self, "_frenado", 0.0) / max(0.1, self.mod["emergencia"])
             self.freno_c.volumen(0.0 if self.v < 0.3 else min(0.7, 0.15 + 0.55 * fr) if fr > 0 else 0.0)
@@ -1892,8 +1894,7 @@ def robar_cercano(p, cerca_veh=None):
     linea, ruta = rng.choice(linea_ruta)
     ruta = ruta[:2]
     R = recorrido_tren(p, linea, ruta, "robo", rng)
-    if t.get("canal") is not None:
-        t["canal"].parar()
+    _callar_tren(t)
     p.tren = None
     p.delito(AJ("robo_puntos"), tr("robo de un tren"), siempre=True)
     if m.policia:
