@@ -275,7 +275,7 @@ SONIDOS = {
         ("tranvia", tr("Tranvía"), tr("Vas en tranvía: un zumbido eléctrico sobre raíles.")),
         ("tranvia_campana", tr("Campana del tranvía"), tr("El tranvía arranca: dos toques de campana. Conduciendo un tranvía, es su campana.")),
         ("motor_locomotora", tr("Locomotora diésel"), tr("Conduces un tren de mercancías: el motor grande de la locomotora, a golpes. Sube de tono con la velocidad.")),
-        ("freno_tren", tr("Frenos del tren"), tr("Conduciendo un tren o un tranvía, el chirrido de las zapatas y el soplido del aire mientras frenas: cuanto más fuerte frenas, más se oye.")),
+        ("freno_tren", tr("Frenos del tren"), tr("Conduciendo un tren o un tranvía, el chirrido de las zapatas y el soplido del aire mientras frenas: cuanto más fuerte frenas, más se oye. A pie, un tren que llega a la estación y se para.")),
         ("puertas_abrir", tr("Puertas que se abren"), tr("Conduciendo un tren o un tranvía, abres las puertas en el andén: dos notas que suben y el soplido del aire.")),
         ("puertas_cerrar", tr("Puertas que se cierran"), tr("Conduciendo un tren o un tranvía, cierras las puertas: cuatro pitidos de aviso, el aire y el golpe de las hojas.")),
         ("megafonia_tren", tr("Megafonía del tren"), tr("Tres notas de campana que suben antes de un aviso: dentro del tren cuando anuncias la próxima estación, y algo más grave en el andén.")),
