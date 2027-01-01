@@ -163,7 +163,7 @@ def colocar(mapas):
     se llega a ellas: una que tiene muelle queda donde esté su muelle en el mar; una a la que se llega por carretera,
     a unos kilómetros de su vecina, hacia el lado por el que sale esa carretera. La que no se pueda deducir se queda
     donde la ponga punto_aire."""
-    mar = next((m for m in mapas.values() if m.tipo == "mar"), None)
+    mar = next((m for m in mapas.values() if m.tipo == "mar" and not getattr(m, "costero", None)), None)       # el de la costa, no alta mar
     faltan = [m for m in mapas.values() if m.id not in MAPA_AIRE and m.tipo not in ("mar", "recinto") and not getattr(m, "epoca", None)]
     for _ in range(len(faltan) + 1):
         puestos = 0

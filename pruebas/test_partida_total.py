@@ -100,7 +100,7 @@ class Total:
 
 
 def _mapa_de_mar(p):
-    return next(m for m in p.mapas.values() if m.tipo == "mar")
+    return next(m for m in p.mapas.values() if m.tipo == "mar" and not m.costero)
 
 
 def test_todos_los_vehiculos_y_todo_lo_que_se_hace_con_ellos(robot):
