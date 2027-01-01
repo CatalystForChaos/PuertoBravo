@@ -181,6 +181,15 @@ def test_hablar_de_lo_vuestro_desde_la_banda(robot):
     assert p.relacion(pers["id"])["afinidad"] < medio
 
 
+def test_de_lejos_no_se_habla_de_lo_vuestro(robot):
+    p, pers, s = _en_la_banda(robot, vida_en_persona=True)
+    p.acompanante = None
+    p.j.x, p.j.y = p.j.x + 900, p.j.y + 900
+    alto = len(robot.app.pila)
+    elegir(robot, "Hablar con ")
+    assert len(robot.app.pila) == alto and "se habla en persona" in robot.dicho()
+
+
 def test_los_recuerdos_son_de_lo_que_habeis_vivido(robot):
     p, pers, s = _juntos(robot)
     sabe = s._sabe(pers)

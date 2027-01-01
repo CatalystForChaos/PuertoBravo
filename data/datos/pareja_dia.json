@@ -112,7 +112,7 @@
     "valores": -1
    },
    "frases": [
-    "{n} se quita los auriculares al ver el arma. «Ya. Y luego el irresponsable soy yo.»",
+    "{n} se quita los auriculares al ver el arma. «Ya. Y luego quien no tiene cabeza soy yo.»",
     "{n} te ve entrar armad[o|a] y niega con la cabeza: «En esta casa no se puede estar tranquil{o}.»"
    ]
   },
@@ -288,7 +288,7 @@
    "chispa": 1,
    "frases": [
     "Hoy no ha salido, y no pasa nada. Mañana lo hacemos mejor.",
-    "Por lo menos hemos vuelto los dos. Lo demás se arregla.",
+    "Por lo menos hemos vuelto. Lo demás se arregla.",
     "Lo de {dato} ha sido un desastre, pero un desastre contigo."
    ]
   },
@@ -465,7 +465,7 @@
    "hecho": "barrio",
    "chispa": 2,
    "frases": [
-    "Un barrio más. Cuando pasamos por la calle, la gente nos mira a los dos.",
+    "Un barrio más. Cuando pasamos por la calle, la gente nos mira.",
     "Hoy hemos hecho historia, aunque sea de la que no sale en los libros."
    ]
   },
@@ -565,7 +565,7 @@
    "peso": 0.6,
    "frases": [
     "Me he calado hasta los huesos a tu lado y no me ha importado.",
-    "Lo de correr los dos bajo la lluvia ha sido lo mejor del día."
+    "Lo de correr contigo bajo la lluvia ha sido lo mejor del día."
    ]
   },
   {
@@ -611,7 +611,7 @@
    "chispa": 3,
    "peso": 2,
    "frases": [
-    "{nino} se ha dormido contento hoy. Se nota cuando estás en casa.",
+    "{nino} se ha dormido con una sonrisa hoy. Se nota cuando estás en casa.",
     "Te he oído reírte con {nino} desde la cocina. He tardado en entrar para no cortaros."
    ]
   },
@@ -623,7 +623,7 @@
    "chispa": -1,
    "peso": 2,
    "frases": [
-    "Hoy, entre tanto disparo, solo pensaba en {nino}. Tenemos que volver los dos, siempre.",
+    "Hoy, entre tanto disparo, solo pensaba en {nino}. Tenemos que volver siempre, tú y yo.",
     "¿Quién le explicaría a {nino} que no volvemos? Mañana, algo tranquilo."
    ]
   },
@@ -656,7 +656,7 @@
    "chispa": 3,
    "peso": 2,
    "frases": [
-    "Hoy, los dos con {nino}, parecíamos una familia de las de los anuncios. Me ha encantado.",
+    "Hoy, tú y yo con {nino}, parecíamos una familia de las de los anuncios. Me ha encantado.",
     "{nino} me ha preguntado cuándo repetimos. Le he dicho que pronto. No me hagas quedar mal.",
     "Te miraba con {nino} y pensaba: esto es lo que quiero proteger."
    ],
@@ -677,7 +677,7 @@
   {
    "id": "planes",
    "nombre": "Hablar de vuestros planes",
-   "ayuda": "Lo que os gustaría hacer juntos, pronto o algún día."
+   "ayuda": "Lo que os gustaría hacer, pronto o algún día."
   },
   {
    "id": "recuerdos",
@@ -692,7 +692,7 @@
   {
    "id": "banda",
    "nombre": "Preguntarle cómo lleva estar en la banda",
-   "ayuda": "Trabajar juntos no es fácil."
+   "ayuda": "Trabajar con tu pareja no es fácil."
   },
   {
    "id": "nosotros",
@@ -713,8 +713,8 @@
    "frases": [
     "«Una casa con ventanas grandes, que entre el sol hasta la cocina. Y tú haciendo el café.»",
     "«Me gustaría ver nevar desde una cama, sin tener que levantarme. Contigo al lado, claro.»",
-    "«De pequeñ{o} quería ser capitana de barco, o capitán, me daba igual. Ahora me conformo con que un día no suene el móvil.»",
-    "«Sueño que nos hacemos viejos discutiendo por quién ha perdido las gafas.»"
+    "«De pequeñ{o} quería vivir en un barco. Ahora me conformo con que un día no suene el móvil.»",
+    "«Sueño que envejecemos discutiendo por quién ha perdido las gafas.»"
    ]
   },
   {
@@ -819,7 +819,7 @@
    "hijos": "si",
    "peso": 2,
    "frases": [
-    "«Que {nino} pague por lo que hacemos nosotros.»"
+    "«Que {nino} pague por lo que hacemos tú y yo.»"
    ]
   },
   {
@@ -827,7 +827,7 @@
    "tema": "planes",
    "frases": [
     "«Un fin de semana sin relojes. Tú eliges el sitio y yo la música.»",
-    "«Apuntarnos a algo los dos. A cocina, o a baile. Algo en lo que seamos igual de malos.»",
+    "«Apuntarnos a algo, tú y yo. A cocina, o a baile. Algo que se nos dé igual de mal.»",
     "«Un perro. O un gato. O los dos, y que manden ellos.»",
     "«Cenar un día con toda nuestra gente en la misma mesa. Sin armas debajo.»"
    ]
@@ -868,7 +868,7 @@
    "casados": "si",
    "peso": 1.5,
    "frases": [
-    "«Repetir la boda, pero solos. Tú, yo y unos bocadillos.»"
+    "«Repetir la boda, pero sin invitados. Tú, yo y unos bocadillos.»"
    ]
   },
   {
@@ -923,7 +923,7 @@
    "recuerdo": "herido",
    "peso": 1.5,
    "frases": [
-    "«{hace} te vi sangrar. No te lo he dicho, pero guardé la camiseta.»"
+    "«Te vi sangrar {hace}. No te lo he dicho, pero guardé la camiseta.»"
    ]
   },
   {

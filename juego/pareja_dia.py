@@ -339,8 +339,14 @@ class ParejaDia(Subsistema):
         if not self.es_pareja(f):
             return []
         pers = self.pareja()
-        return [Opcion(tr("Hablar con {n} de lo vuestro").format(n=pers["nombre"]), lambda: self.menu(pers, hablar),
-                       ayuda=tr("Una conversación de pareja: sueños, miedos, planes, recuerdos, los hijos... Cada tema os acerca una vez al día, tres temas como mucho."))]
+
+        def abrir():
+            if encuentros.cara_a_cara(self.p, pers):
+                self.menu(pers, hablar)
+            else:
+                hablar(tr("De lo vuestro se habla en persona.") + " " + encuentros.donde_txt(self.p, pers))
+        return [Opcion(tr("Hablar con {n} de lo vuestro").format(n=pers["nombre"]), abrir,
+                       ayuda=tr("Una conversación de pareja, en persona: sueños, miedos, planes, recuerdos, los hijos... Cada tema os acerca una vez al día, tres temas como mucho."))]
 
     def menu(self, pers, al_hablar):
         app, s = self.p.app, self._sabe(pers)
