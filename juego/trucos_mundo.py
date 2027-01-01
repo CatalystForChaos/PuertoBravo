@@ -229,29 +229,46 @@ def _aliados(p, dt):
 
 
 # ====================================================================== pilotos del GPS para barcos y aviones
+DIAGONAL = math.sqrt(2.0)
+TIRON = 1.2                          # cuánto más pesa lo que falta que lo andado al buscar una ruta por el agua: más, menos puntos que mirar
+
+
 def _ruta_agua(mundo, desde, hasta, paso=6.0, tope=4000, margen=0.0):
     """Una ruta por el agua (o por donde se pueda pasar en el mar) de desde a hasta, por una rejilla. [] si no hay. Con
-    margen, cada punto deja esos metros de agua a su alrededor (el piloto, para no rozar la costa)."""
+    margen, cada punto deja esos metros de agua a su alrededor (el piloto, para no rozar la costa).
+
+    Es una búsqueda A* que tira hacia el destino (TIRON): en mar abierto mira poco más que los puntos por los que pasa, y
+    llega de una punta a otra del mapa sin gastar el tope. La ruta puede salir algo más larga que la mejor; el piloto la
+    endereza después (piloto_vehiculos._alisar)."""
     import heapq
 
     def agua(x, y):
         if mundo.tipo == "mar":
             return mundo.transitable(x, y)
         return mundo.superficie(x, y) == "agua"
+    libres = {}
 
-    def libre(x, y):
-        return agua(x, y) and (not margen or all(agua(x + a, y + b) for a, b in ((margen, 0), (-margen, 0), (0, margen), (0, -margen))))
-    sx, sy = desde
+    def libre(c):
+        if c not in libres:
+            x, y = c[0] * paso, c[1] * paso
+            libres[c] = agua(x, y) and (not margen or all(agua(x + a, y + b) for a, b in ((margen, 0), (-margen, 0), (0, margen), (0, -margen))))
+        return libres[c]
     gx, gy = hasta
-    ini = (round(sx / paso), round(sy / paso))
+    ini = (round(desde[0] / paso), round(desde[1] / paso))
     fin = (round(gx / paso), round(gy / paso))
+
+    def falta(c):                                                # lo que queda por la rejilla, también en diagonal
+        dx, dy = abs(c[0] - fin[0]), abs(c[1] - fin[1])
+        return max(dx, dy) + (DIAGONAL - 1.0) * min(dx, dy)
     abiertos = [(0.0, ini)]
     de = {ini: None}
     coste = {ini: 0.0}
-    n = 0
-    while abiertos and n < tope:
-        n += 1
+    vistos = set()
+    while abiertos and len(vistos) < tope:
         _, c = heapq.heappop(abiertos)
+        if c in vistos:
+            continue
+        vistos.add(c)
         if abs(c[0] - fin[0]) <= 1 and abs(c[1] - fin[1]) <= 1:
             camino = [(gx, gy)]
             while c is not None and c != ini:
@@ -260,11 +277,12 @@ def _ruta_agua(mundo, desde, hasta, paso=6.0, tope=4000, margen=0.0):
             return list(reversed(camino))
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
             s = (c[0] + dx, c[1] + dy)
-            if s in coste or not libre(s[0] * paso, s[1] * paso):
+            n = coste[c] + (DIAGONAL if dx and dy else 1.0)
+            if n >= coste.get(s, math.inf) or not libre(s):
                 continue
-            coste[s] = coste[c] + math.hypot(dx, dy)
+            coste[s] = n
             de[s] = c
-            heapq.heappush(abiertos, (coste[s] + math.hypot(s[0] - fin[0], s[1] - fin[1]), s))
+            heapq.heappush(abiertos, (n + TIRON * falta(s), s))
     return []
 
 

@@ -36,6 +36,7 @@ LEJOS = 40.0                 # metros desde la ruta a los que ya no la retoma: l
 DANADO = 0.2                 # por debajo de esta salud, en tanto por uno, el barco no sigue solo
 REINTENTO = 2.0              # segundos entre un intento y otro de buscar camino cuando está parado
 MARGEN = 1.5                 # metros de agua que deja a cada lado al acortar la ruta: más cerca de la costa hay poca agua
+CADA = 2.0                   # cada cuántos metros mira si hay agua al comprobar un tramo largo
 ORILLA = 4.0                 # metros de agua que deja, si puede, entre la ruta y la costa
 
 
@@ -74,6 +75,7 @@ class Piloto:
         self.esperado = None             # dónde dejó el barco en el último paso: si está en otro sitio, lo han movido
         self.correcciones = 0            # cuántas veces lo han movido sin él
         self.t_reintento = 0.0
+        self.sin_ruta = None             # (mapa, desde, hasta) de la última búsqueda que no encontró camino: desde el mismo sitio saldría lo mismo
         self.dicho = ""                  # el último estado que se ha dicho, para no repetirlo
         self.ruta_agua = None            # cómo se busca una ruta por el agua (trucos_mundo._ruta_agua), para rehacerla al volver
 
@@ -128,13 +130,21 @@ def _reanudar(p, pil):
 
 
 def _alisar(mundo, aire, desde, ruta):
-    """Quita de la ruta los puntos que sobran: desde cada punto, va derecho al más lejano que se ve sin tocar tierra. La rejilla
-    de la ruta va en escalera, y seguirla punto a punto haría dar al timón un bandazo en cada peldaño."""
+    """Quita de la ruta los puntos que sobran: desde cada punto, va derecho a uno lejano que se ve sin tocar tierra. La rejilla
+    de la ruta va en escalera, y seguirla punto a punto haría dar al timón un bandazo en cada peldaño.
+
+    Prueba primero con el último, que en mar abierto es lo normal, y si no se ve, va partiendo por la mitad: mirar los
+    puntos de uno en uno paraba el juego más de un segundo en una ruta larga."""
     out, x, y, i = [], desde[0], desde[1], 0
     while i < len(ruta):
-        j = i
-        while j + 1 < len(ruta) and _paso_libre(mundo, aire, x, y, ruta[j + 1][0], ruta[j + 1][1], margen=MARGEN):
-            j += 1
+        j, lejos = i, len(ruta)                                  # al de j se llega; el de lejos no se ve (o no existe)
+        prueba = len(ruta) - 1
+        while j < prueba < lejos:
+            if _paso_libre(mundo, aire, x, y, ruta[prueba][0], ruta[prueba][1], cada=CADA, margen=MARGEN):
+                j = prueba
+            else:
+                lejos = prueba
+            prueba = (j + lejos) // 2
         out.append(ruta[j])
         x, y = ruta[j]
         i = j + 1
@@ -145,8 +155,16 @@ def _calcular(p, v, pil, aire, ruta_agua):
     if aire:
         pil.ruta = [pil.destino]
     else:                                                        # lejos de la costa si se puede; si no (un puerto estrecho), como se pueda
-        ruta = ruta_agua(p.mundo, (v.x, v.y), pil.destino, margen=ORILLA) or ruta_agua(p.mundo, (v.x, v.y), pil.destino)
-        pil.ruta = _alisar(p.mundo, aire, (v.x, v.y), list(ruta or []))
+        pil.t_reintento = REINTENTO
+        busca = (p.mundo.id, (round(v.x), round(v.y)), pil.destino)
+        if pil.sin_ruta == busca:                                # el agua no cambia: parado en el mismo sitio, buscar otra vez solo daría un tirón cada dos segundos
+            return False
+        if _paso_libre(p.mundo, aire, v.x, v.y, *pil.destino, cada=CADA, margen=ORILLA):       # todo recto, que en el mar es lo normal
+            pil.ruta = [pil.destino]
+        else:
+            ruta = ruta_agua(p.mundo, (v.x, v.y), pil.destino, margen=ORILLA) or ruta_agua(p.mundo, (v.x, v.y), pil.destino)
+            pil.ruta = _alisar(p.mundo, aire, (v.x, v.y), list(ruta or []))
+        pil.sin_ruta = None if pil.ruta else busca
     pil.t_reintento = REINTENTO
     return bool(pil.ruta)
 
