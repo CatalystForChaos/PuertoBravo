@@ -706,6 +706,8 @@ class Compra:
                  "hambre": round(min(100.0, _num(r, "hambre") * f), 1), "sed": round(_num(r, "sed"), 1),
                  "salud": round(_num(r, "salud") * f * (1.0 + AJ("equipada_salud") / 100.0 if equipada else 1.0), 1),
                  "animo": round(_num(r, "animo") + (AJ("animo_especial") if calidad > 0 else -AJ("animo_quemado") if calidad < 0 else 0), 1)}
+        if calidad:
+            plato["calidad"] = calidad                           # cómo ha salido, para quien te lo encargue (encargos_comida.py)
         raciones = max(1, int(_num(r, "raciones", 1)))
         nivel0 = nivel_cocina(self)
         j.cocina_practica = min(100.0, practica + AJ("practica_plato"))

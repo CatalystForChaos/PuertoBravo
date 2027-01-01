@@ -160,7 +160,7 @@ def mostrador_local(p, l):
         return None
     if c.get("mostrador"):
         return dependiente.mostrador(p, c["mostrador"])
-    return dependiente.mostrador_de(p, l)
+    return dependiente.mostrador_de(p, l) or p.sis.cocina_negocios.mostrador(l)      # un restaurante tuyo: su carta (cocina_negocios.py)
 
 
 def estado(p, l):
@@ -441,16 +441,23 @@ def ingreso(p, l, e=None):
         return max(0, int(bruto))
     if e.get("modo") != "propio":
         return 0
-    bruto = b * (1.0 + (int(e.get("nivel", 1)) - 1) * AJ("mejora_ingreso") / 100.0)
-    bruto *= 1.0 + int(e.get("emp", 0)) * AJ("empleado_rinde") / 100.0
-    bruto *= 1.0 + {"bajos": -AJ("precios_bajos"), "altos": AJ("precios_altos")}.get(e.get("precios"), 0.0) / 100.0
-    if e.get("horario") == "ampliado" and int(e.get("emp", 0)) > 0:
-        bruto *= 1.0 + AJ("horario_ampliado") / 100.0
-    if not e.get("encargado") and p.dia - int(e.get("visto", p.dia)) > AJ("abandono_dias"):
-        bruto *= 1.0 - AJ("abandono_pct") / 100.0
-    if int(e.get("dano", 0)) > 0:
-        bruto *= 1.0 - AJ("sabotaje_pct") / 100.0
+    bruto = b
+    for _, f in factores_ingreso(p, e):
+        bruto *= f
     return max(0, int(bruto) - sueldos(p, l, e))
+
+
+def factores_ingreso(p, e):
+    """[(clave, lo que multiplica)] de lo que da un local tomado que llevas tú (también para su cuenta, cuenta_negocio.py)."""
+    partes = [("nivel", 1.0 + (int(e.get("nivel", 1)) - 1) * AJ("mejora_ingreso") / 100.0), ("empleados", 1.0 + int(e.get("emp", 0)) * AJ("empleado_rinde") / 100.0),
+              ("precios", 1.0 + {"bajos": -AJ("precios_bajos"), "altos": AJ("precios_altos")}.get(e.get("precios"), 0.0) / 100.0)]
+    if e.get("horario") == "ampliado" and int(e.get("emp", 0)) > 0:
+        partes.append(("horario", 1.0 + AJ("horario_ampliado") / 100.0))
+    if not e.get("encargado") and p.dia - int(e.get("visto", p.dia)) > AJ("abandono_dias"):
+        partes.append(("abandono", 1.0 - AJ("abandono_pct") / 100.0))
+    if int(e.get("dano", 0)) > 0:
+        partes.append(("dano", 1.0 - AJ("sabotaje_pct") / 100.0))
+    return partes
 
 
 def rencor_txt(e):
@@ -510,7 +517,7 @@ def dia(p, rng=random):
             p.decir(_frase(AJ, "frases_sabotaje", rng, **kw))
         n = ingreso(p, l, e)
         if e["modo"] == "propio":
-            n = int(n * p.sis.clientela.factor(l))               # lo que se ha vendido de verdad hoy (clientela.py, 1.8.6)
+            n = p.sis.cuenta_negocio.noche(l)                    # lo que se ha vendido de verdad hoy y sus ampliaciones
         if e["modo"] == "tributo":
             tributo += n
         else:
@@ -716,7 +723,7 @@ def mejorar(p, l):
     if int(e.get("nivel", 1)) >= AJ.entero("niveles"):
         p.app.son("menu_borde")
         return p.decir(tr("Ya no se puede mejorar más."), True)
-    if not p.pagar_sin_fiar(coste_mejora(p, l, e)):
+    if not p.sis.pagos.pagar(coste_mejora(p, l, e)):
         return None
     e["nivel"] = int(e.get("nivel", 1)) + 1
     p.son("mision_ok", cat="interfaz")
@@ -793,7 +800,8 @@ def secciones_genero(p, l, e=None):
     mo = mostrador_local(p, l)
     if not mo:
         return []
-    return [(s, arts) for s, arts in dependiente.catalogo(p, l, mo) if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
+    secs = p.sis.cocina_negocios.con_coste(l, dependiente.catalogo(p, l, mo))      # la cocina cuesta lo que sus ingredientes
+    return [(s, arts) for s, arts in secs if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
 
 
 def _positivo(x, k):
@@ -1413,6 +1421,7 @@ def menu_local(p, l):
                           Opcion(lambda: tr("Encargar género: {euros} euros. Tienes {g}").format(euros=coste_genero(p, l, estado(p, l)), g=genero_txt(p, l, estado(p, l))), h(encargar_genero), callado=True,
                                  ayuda=tr("Llena los estantes de lo que vendes. Sin género no hay qué vender.")),
                           Opcion(tr("Elegir qué vendes"), lambda: menu_vendes(p, l), ayuda=tr("Las secciones que tiene abiertas tu local."))]
+            lista += p.sis.cuenta_negocio.opciones_negocio(l) + p.sis.ampliaciones.opciones_negocio(l)
             lista += [Opcion(lambda: tr("Encargado: sí") if estado(p, l).get("encargado") else tr("Encargado: no"), h(encargado), callado=True,
                              ayuda=tr("Lleva el local por ti cuando no estás: cobra un sueldo al día, pero el local no se descuida.")),
                       Opcion(lambda: tr("Contratar a un empleado. Tienes {n}").format(n=estado(p, l).get("emp", 0)), h(empleado, 1), callado=True,
@@ -1530,7 +1539,7 @@ def opciones_negocio(p, l, refrescar):
     if not p.en_servidor and (clase_de(p, l) or {}).get("concesionario"):
         return [Opcion(tr("La exposición: comprar coches, traer robados, el margen y atender"), lambda: menu_concesionario(p, l),
                        ayuda=tr("Todo lo del concesionario, y atenderlo en persona."))]
-    if p.en_servidor or clase_de(p, l) is None or mostrador_local(p, l) is None:
+    if p.en_servidor or (clase_de(p, l) is None and not p.sis.cocina_negocios.lleva(l)) or mostrador_local(p, l) is None:
         return []
     from . import talleres
     if (clase_de(p, l) or {}).get("id") == "taller" and talleres.activo(p):     # un taller comprado (issue 72, menus_taller.py)

@@ -385,9 +385,7 @@ class Honrado:
             return
         h["control_dia"] = self.dia
         if random.random() * 100 < AJ("control_prob") * self.hon_f():
-            self.reloj += AJ("control_minutos")
-            self.son("emisora", cat="interfaz", vol=0.5)
-            self.decir(AJ.frase("frases_control"))
+            self.sis.cara_tapada.control_rutina(AJ("control_minutos"), AJ.frase("frases_control"))      # con la cara tapada, antes te la piden
 
     # ------------------------------------------------------------------ antecedentes penales
     def hon_antecedentes(self):
@@ -512,8 +510,8 @@ class Honrado:
     def hon_titulo(self, ident):
         t = next((t for t in self.datos.get("titulos", []) if t.get("id") == ident), None)
         if t is None:                                            # un grado de la universidad (universidad.py)
-            from . import universidad
-            t = universidad.carrera(ident)
+            from . import cursos, universidad
+            t = cursos.titulo() if ident == cursos.TITULO else universidad.carrera(ident)
         return t
 
     def hon_titulo_nombre(self, ident):
@@ -547,7 +545,7 @@ class Honrado:
         self.hon()["estudio_dia"] = self.dia
         e = j.titulos.setdefault(t["id"], {"s": 0, "ok": 0})
         e["s"] += 1
-        horas, total = int(_n(t, "horas", 3)), int(_n(t, "sesiones", 4))
+        horas, total = int(_n(t, "horas", 3)), self.sis.cursos.sesiones(t)
         self.pasar_horas(horas)
         if e["s"] < total:
             self.son("diploma", cat="interfaz")
@@ -644,7 +642,7 @@ class Honrado:
                 k = 1
             h["cartas"] = []
         j.contrato = {"empleo": c["id"], "puesto": k, "jefe": jefe, "caracter": caracter, "desde": self.dia, "fin": self.dia + AJ.entero("periodo_dias"),
-                      "turnos": 0, "calidad": [], "avisos": 0, "meritos": 0, "periodos": 0}
+                      "turnos": 0, "calidad": [], "avisos": 0, "meritos": self.sis.cursos.merito_inicial(), "periodos": 0}
         p = c["puestos"][k]
         self._hon_sv_contrato("firmar", empleo=c["id"], puesto=k)       # en un servidor, la nómina la paga él: que lo sepa
         self.son("mision_ok", cat="interfaz")
@@ -824,14 +822,13 @@ class Honrado:
             return
         cupo = max(1, int(_n(p, "cupo", 3)))
         quedan = ct["fin"] - self.dia
-        if quedan == 2 and ct["turnos"] < cupo and ct.get("avisado") != ct["fin"]:
+        if quedan == 2 and (faltan := self.sis.vacaciones.faltan(ct, cupo)) > 0 and ct.get("avisado") != ct["fin"]:
             ct["avisado"] = ct["fin"]
-            self.hon_decir(AJ.frase("frases_falta_turnos", jefe=ct["jefe"], dias=quedan, faltan=cupo - ct["turnos"]), "notificacion")
+            self.hon_decir(AJ.frase("frases_falta_turnos", jefe=ct["jefe"], dias=quedan, faltan=faltan), "notificacion")
         if quedan > 0:
             return
         # fin del periodo: la evaluación
-        cumplimiento = min(1.0, ct["turnos"] / cupo)
-        calidad = sum(ct["calidad"]) / len(ct["calidad"]) if ct["calidad"] else 0.0
+        cumplimiento, calidad = self.sis.vacaciones.evaluar(ct, cupo)      # los días de vacaciones cubren su parte (vacaciones.py)
         nota = 60.0 * cumplimiento + 0.4 * calidad
         duro = 5 if ct["caracter"].startswith("exigente") else -5 if ct["caracter"].startswith("paciente") else 0
         from . import universidad
@@ -893,7 +890,7 @@ class Honrado:
         ct, c = j.contrato, self.hon_empleo()
         if not ct:
             return
-        j.contrato = {}
+        self.sis.vacaciones.dejar_contrato(ct)                   # te pagan los días que te quedaban
         self._hon_sv_contrato("dejar")
         if c:
             h["vetos"][c["id"]] = self.dia + AJ.entero("veto_dias")
@@ -908,7 +905,7 @@ class Honrado:
         ct, c = j.contrato, self.hon_empleo()
         if not ct:
             return
-        j.contrato = {}
+        self.sis.vacaciones.dejar_contrato(ct)                   # te pagan los días que te quedaban
         self._hon_sv_contrato("dejar")
         empresa = c["empresa"] if c else tr("la empresa")
         self.decir(AJ.frase("frases_dimision", jefe=ct["jefe"], empresa=empresa), True)
@@ -958,24 +955,8 @@ class Honrado:
         return 1.0 + (d if d >= 0 else d * self.hon_f())
 
     def ingreso_negocio(self, l, detalle=False):
-        """Lo que da un negocio tuyo al día: la base de los datos por sus mejoras, su gente, su nombre y tus decisiones."""
-        base = 0 if self.sis.licitaciones.precintado(l) else int(l.get("ingresos", 0))     # precintado tras un concurso amañado (licitaciones.py)
-        if self.en_servidor or l.id not in self.j.empresa:
-            return (base, 0) if detalle else base
-        e = self.hon_emp(l)
-        m = self.hon_mejora(int(e["nivel"]))
-        bruto = base * (1.0 + (_n(m, "ingresos") if m else 0.0) / 100.0)
-        bruto *= 1.0 + e["emp"] * AJ("empleado_rinde") / 100.0
-        bruto *= self.hon_rep_factor(e)
-        bruto *= 1.0 + {"bajos": -AJ("precios_bajos_ingreso"), "altos": AJ("precios_altos_ingreso")}.get(e["precios"], 0.0) / 100.0
-        if e["horario"] == "ampliado" and e["emp"]:
-            bruto *= 1.0 + AJ("horario_ingreso") / 100.0
-        if e.get("dano", 0) > 0:
-            bruto *= 1.0 - AJ("extorsion_dano") / 100.0
-        sueldos = int(e["emp"] * base * AJ("empleado_sueldo") / 100.0)
-        if e.get("encargado"):
-            sueldos += int(base * AJ("encargado_sueldo") / 100.0)
-        neto = max(0, int(bruto) - sueldos)
+        """Lo que da un negocio tuyo al día, ya con sus sueldos pagados; con detalle, también los sueldos (cuenta_negocio.py)."""
+        neto, sueldos = self.sis.cuenta_negocio.neto(l)
         return (neto, sueldos) if detalle else neto
 
     def hon_negocio_txt(self, l):
@@ -1038,7 +1019,7 @@ class Honrado:
             self.app.son("error")
             return self.decir(motivo, True)
         m = self.hon_mejora(int(e["nivel"]) + 1)
-        if not self.pagar_sin_fiar(self.hon_mejora_coste(l, m)):
+        if not self.sis.pagos.pagar(self.hon_mejora_coste(l, m)):
             return None
         e["nivel"] = int(e["nivel"]) + 1
         self.j.stats["mejoras_negocio"] = self.j.stats.get("mejoras_negocio", 0) + 1
@@ -1191,13 +1172,8 @@ class Honrado:
         return tr('Próximo cobro, dentro de {quedan} {v}: unos {total} euros. ').format(quedan=(quedan), v=(tr('día') if quedan == 1 else tr('días')), total=(total)) + "; ".join(f"{c}, {n}" for c, n in partes).capitalize()
 
     def hon_cobrar_de_cuentas(self, n):
-        """Cobra primero del banco y luego del bolsillo. Devuelve lo que no se ha podido cobrar."""
-        j = self.j
-        del_banco = min(j.banco, n)
-        j.banco -= del_banco
-        del_bolsillo = min(j.dinero, n - del_banco)
-        j.dinero -= del_bolsillo
-        return n - del_banco - del_bolsillo
+        """Cobra del banco y del bolsillo, en el orden de la opción (pagar_de.py). Devuelve lo que no se ha podido cobrar."""
+        return self.sis.pagos.cobrar_noche(n)
 
     def _hon_dia_cobro(self):
         j, h = self.j, self.hon()
@@ -1566,7 +1542,7 @@ class Honrado:
                 clave = "pagar"
             if clave == "sobornar":
                 soborno = int(int(l.get("precio", 0)) * AJ("soborno_pct") / 100.0) if l else a["euros"] // 2
-                if not self.pagar_sin_fiar(soborno):
+                if not self.sis.pagos.pagar_soborno(soborno):
                     return
                 prob = max(15, min(90, AJ("soborno_prob") + j.reputacion / 4.0 - 10 * (self.hon_nivel() - 2)))
                 if random.random() * 100 < prob:

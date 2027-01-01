@@ -1030,7 +1030,7 @@ class Estilos(Subsistema):
             b = p.mundo.barrio(*p.pos())
             if b and b.get("id") == st.barrio.get("id"):
                 st.visita = p.dia
-                if not st.fuente:
+                if not st.fuente and not p.sis.cara_tapada.no_te_conocen():
                     st.fuente = True
                     p.son("murmullo", cat="ambiente", vol=0.5)
                     p.decir(_may(AJ.frase("frases_fuente_vuelve", barrio=st.barrio.get("nombre", ""))))

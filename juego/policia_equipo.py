@@ -638,7 +638,7 @@ class PoliciaEquipo(Subsistema):
     def _denuncia_paso(self):
         p = self.p
         d = (p.trabajo or {}).get("denuncia")
-        if not d or p.t < d["t"] or len(p.app.pila) > 1 and p.app.pila[-1] is not p:
+        if not d or p.t < d["t"] or len(p.app.pila) > 1 and p.app.pila[-1] is not p or (d["chantaje"] and p.sis.cara_tapada.no_te_conocen()):
             return
         p.trabajo.pop("denuncia", None)
         self.resolver_denuncia(d)

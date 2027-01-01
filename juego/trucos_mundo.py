@@ -288,7 +288,7 @@ def usar_arma(p, a):
     j = p.j
     tipo = a.get("truco")
     truco = {"mina": "minas", "lanzallamas": "armas_incendio", "extintor": "armas_incendio"}.get(tipo)
-    if not p.truco(truco):
+    if not p.truco(truco) and not (tipo == "extintor" and p.sis.fuego_vecino.activo()):
         p.app.son("error")
         p.decir(tr("{nombre} solo funciona con su truco puesto.").format(nombre=a["nombre"]), True)
         j.t_ataque = 0.5
@@ -479,7 +479,7 @@ def _extintor(p, a):
 
 
 def armeria(p, Opcion, comprar, factor, refrescar):
-    """Lo que se vende en la armería con los trucos de las minas y de las armas de fuego."""
+    """Lo que se vende en la armería con los trucos de las minas y de las armas de fuego. El extintor, también con el fuego que se extiende."""
     from .combate import ayuda_arma, ficha_corta
     from .combate import unidad
     j = p.j
@@ -487,7 +487,7 @@ def armeria(p, Opcion, comprar, factor, refrescar):
     for a in ARMAS:
         a = p.armas_d.get(a["id"], a)
         truco = "minas" if a["truco"] == "mina" else "armas_incendio"
-        if not p.truco(truco):
+        if not p.truco(truco) and not (a["truco"] == "extintor" and p.sis.fuego_vecino.activo()):
             continue
         if a["id"] not in j.armas:
             ops.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=a['nombre'], int=int(a['precio'] * factor), capitalize=ficha_corta(a).capitalize()),
@@ -526,9 +526,11 @@ def prender(p, x, y, nombre):
 
 
 def explosion(p, x, y):
-    """Una explosión, con el truco de los incendios: prende fuego donde estalla."""
+    """Una explosión: con el truco de los incendios, prende fuego donde estalla; sin él, lo que diga la opción."""
     if p.truco("fuego_propagable"):
         prender(p, x, y, tr("el fuego de una explosión"))
+    else:
+        p.sis.fuego_vecino.explosion(x, y)                       # con la opción «fuego_extiende», a veces (fuego_vecino.py)
 
 
 def _fuego(p, dt):

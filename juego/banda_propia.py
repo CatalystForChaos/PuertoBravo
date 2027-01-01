@@ -334,13 +334,12 @@ class BandaPropia:
         return sum(self.bp_sueldo(f) for f in self.banda_fichas())
 
     def bp_pagar_nomina(self, total):
-        """Paga primero de la caja y lo que falte de tu bolsillo. Devuelve (pagado, de la caja) o None si no llega."""
-        bp, j = self.bp(), self.j
+        """Paga primero de la caja y lo que falte de tu dinero (pagar_de.py). Devuelve (pagado, de la caja) o None si no llega."""
+        bp = self.bp()
         de_caja = min(bp["caja"], total)
-        if j.dinero < total - de_caja:
+        if not self.sis.pagos.pagar_noche(total - de_caja):
             return None
         bp["caja"] -= de_caja
-        j.dinero -= total - de_caja
         return total, de_caja
 
     def bp_invertir(self, euros):
@@ -659,7 +658,11 @@ class BandaPropia:
                 bp = self.bp()
                 de_caja = min(bp["caja"], m)
                 bp["caja"] -= de_caja
-                j.dinero = max(0, j.dinero - (m - de_caja))
+                resto = m - de_caja
+                if self.sis.pagos.modo_medianoche() == "antes":
+                    j.dinero = max(0, j.dinero - resto)
+                else:
+                    self.sis.pagos.cobrar_noche(resto)
         for t in avisos:
             if t:
                 self.decir(t)

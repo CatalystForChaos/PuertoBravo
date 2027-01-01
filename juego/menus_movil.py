@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import antiguo_dueno, decisiones_pendientes, gato_casa, menus_campo, menus_clasificaciones, menus_gestion_locales, perfil_juego, vida_honrada
+from . import antiguo_dueno, decisiones_pendientes, gato_casa, menus_campo, menus_clasificaciones, menus_cocina_negocios, menus_gestion_locales, perfil_juego, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -355,14 +355,17 @@ def movil(p, aparato="movil", enchufe=None):
                  *decisiones_pendientes.opciones_movil(p),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
                  *menus_gestion_locales.opciones_movil(p),              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
+                 *menus_cocina_negocios.opciones_movil(p), *p.sis.encargos_comida.opciones_movil(Opcion),      # las cocinas de tus negocios y los encargos de comida
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.desgaste.opciones_movil(Opcion),                # las casas y negocios con una avería por arreglar (desgaste.py)
                  *p.sis.llamar_encargado.opciones_movil(Opcion),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)
+                 *p.sis.ataudes_distancia.opciones_movil(Opcion),       # encargar ataúdes y flores para tu funeraria (ataudes_distancia.py)
                  *p.sis.mercado_precios.opciones_movil(Opcion),         # el mercado: precios, lo que da cada cosa y seguirlos (mercado_precios.py)
                  *p.sis.banda_negocios.opciones_movil(Opcion),
                  *p.sis.banda_viva.opciones_movil(Opcion),
                  *p.sis.metas.opciones_movil(Opcion),                   # tus metas de vida y los resúmenes (metas.py, issue 141)
                  *p.sis.familia_prota.opciones_movil(Opcion),           # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
+                 *p.sis.oficios_oido.opciones_movil(Opcion),            # los oficios de oído y tu empresa (oficios_oido.py)
                  *p.sis.oficios.opciones_movil(Opcion),                 # trabajos turbios sin sitio fijo (oficios_jugados.py, issue 143)
                  *p.sis.historia_mas.opciones_movil(Opcion),            # tu origen, tus relaciones, casos e historias (historia_mas.py, issue 145)
                  *p.sis.sonido_mas.opciones_movil(Opcion),              # enciclopedia de sonidos, grabadora y silbar (sonido_mas.py, issue 144)

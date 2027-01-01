@@ -496,6 +496,8 @@ ESQUEMAS = {
         c("genero", tr("Le hablan"), "opcion", tr("Si lo dejas sin valor, quien juega elige al empezar si le hablan en masculino o en femenino. Ponlo solo si el personaje tiene que ser él o ella. "
           "En los textos, lo que cambia se escribe entre corchetes con las dos formas: Bienvenid[o|a], [el sobrino|la sobrina]."),
           ops=[("h", tr("En masculino")), ("m", tr("En femenino"))]),
+        c("voz", tr("Con qué voz habla"), "opcion", tr("La de uno de los cuatro protagonistas que tienen sus frases grabadas. Sin valor, la de Dani."),
+          ops=[("dani", tr("la de Dani")), ("alex", tr("la de Álex")), ("sam", tr("la de Sam")), ("cris", tr("la de Cris"))]),
         c("desc", tr("Descripción"), "largo", tr("Se lee en el menú de elegir personaje. Cuenta sus ventajas."), req=True),
         c("historia", tr("Historia propia"), ayuda=tr("Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.")),
         c("inicio", tr("Dónde empieza"), "objeto", sub="inicio_personaje", ayuda=tr("Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.")),
@@ -1627,7 +1629,8 @@ ESQUEMAS = {
         c("rendicion_salud", tr("Tanto por ciento de salud con el que un sospechoso se rinde"), "entero", tr("Vale también para los objetivos de los contratos a los que solo hay que asustar."), minimo=1, maximo=95, defecto=45, grupo=tr("Avisos")),
         c("alto_prob", tr("De cada cien veces que das el alto, cuántas obedecen"), "entero", minimo=0, maximo=100, defecto=45, grupo=tr("Avisos")),
         c("alto_arma", tr("Y cuántas más si empuñas un arma de fuego"), "entero", minimo=0, maximo=100, defecto=20, grupo=tr("Avisos")),
-        c("pelea_alto_prob", tr("De cada cien peleas, cuántas se acaban con dar el alto"), "entero", minimo=0, maximo=100, defecto=60, grupo=tr("Avisos")),
+        c("pelea_alto_prob", tr("De cada cien peleas, cuántas se acaban con dar el alto"), "entero", minimo=0, maximo=100, defecto=60, grupo=tr("Avisos")), c("pelea_queda_entrega", tr("Si a uno de la pelea se lo llevan, de cada cien veces, cuántas se entrega el otro"), "entero", minimo=0, maximo=100, defecto=45, grupo=tr("Avisos")),
+        c("pelea_queda_huye", tr("Y cuántas echa a correr (el resto, te planta cara)"), "entero", minimo=0, maximo=100, defecto=35, grupo=tr("Avisos")),
         c("temerario_obedece", tr("De cada cien conductores temerarios, cuántos paran con la sirena"), "entero", minimo=0, maximo=100, defecto=70, grupo=tr("Tráfico")),
         c("temerario_segundos", tr("Segundos detrás de él con la sirena para que pare"), "entero", minimo=1, maximo=60, defecto=3, grupo=tr("Tráfico")),
         c("persecucion_salud", tr("Tanto por ciento de estado del vehículo con el que se rinde"), "entero", minimo=1, maximo=95, defecto=55, grupo=tr("Tráfico")),
@@ -1667,8 +1670,10 @@ ESQUEMAS = {
         c("frases_abatido", tr("Ha caído"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_escapa", tr("Se escapa"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("frases_pelea_calma", tr("La pelea se acaba por las buenas"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
-        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
-        c("refuerzos_max", tr("Veces que se pueden pedir refuerzos en un aviso"), "entero", tr("Con la opción «De servicio, pedir refuerzos por la emisora»."), minimo=1, maximo=10, defecto=2, grupo=tr("Refuerzos")),
+        c("frases_pelea_bronca", tr("Uno se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_pelea_calma_uno", tr("La pelea se acaba por las buenas, cuando queda uno"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
+        c("frases_pelea_bronca_uno", tr("El que queda se revuelve contra ti"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_pelea_separados", tr("Se llevan a uno y se acaba la pelea"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
+        c("refuerzos_max", tr("Veces que se pueden pedir refuerzos en un aviso"), "entero", tr("Con la opción «De servicio, pedir refuerzos por la emisora»."), minimo=1, maximo=10, defecto=2, grupo=tr("Refuerzos")), c("choque_leve_vel", tr("De servicio, a cuánto tiene que ir el golpe contra otra patrulla para que cuente como falta"), "real", tr("En metros por segundo: 8 son unos 29 kilómetros por hora. En una persecución, acudiendo con la sirena o llevando detenidos no cuenta nunca."), minimo=0, maximo=100, defecto=8, grupo=tr("Avisos")),
+        c("choque_aviso_cada", tr("Segundos entre una frase y otra de esos golpes que no cuentan"), "entero", minimo=0, maximo=3600, defecto=30, grupo=tr("Avisos")),
         c("refuerzos_llegada", tr("Segundos que tardan en llegar los refuerzos"), "entero", minimo=1, maximo=120, defecto=10, grupo=tr("Refuerzos")),
         c("refuerzos_agentes", tr("Agentes que se bajan de cada patrulla de refuerzo"), "entero", minimo=1, maximo=6, defecto=2, grupo=tr("Refuerzos")),
         c("refuerzos_vel", tr("Velocidad de los agentes de refuerzo, en metros por segundo"), "decimal", tr("Quien huye corre a unos 4,6."), minimo=1, maximo=15, defecto=6.2, grupo=tr("Refuerzos")),
@@ -1678,7 +1683,7 @@ ESQUEMAS = {
         c("frases_refuerzos_pedidos", tr("La central manda refuerzos"), "textos", tr("Una por línea, con {segundos}."), grupo=tr("Refuerzos")),
         c("frases_refuerzos_no", tr("Ya no quedan refuerzos para el aviso"), "textos", tr("Una por línea, con {n}, las veces que se pueden pedir."), grupo=tr("Refuerzos")),
         c("frases_refuerzos_llegan", tr("Llegan los refuerzos"), "textos", tr("Una por línea, con {n}, los agentes, y {situar}, dónde están."), grupo=tr("Refuerzos")),
-        c("frases_refuerzos_detienen", tr("Un agente de refuerzo detiene a un sospechoso"), "textos", tr("Una por línea, con {agente} y {nombre}."), grupo=tr("Refuerzos")),
+        c("frases_refuerzos_detienen", tr("Un agente de refuerzo detiene a un sospechoso"), "textos", tr("Una por línea, con {agente} y {nombre}."), grupo=tr("Refuerzos")), c("frases_choque_leve", tr("Un roce con otra patrulla que no cuenta"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")), c("frases_choque_urgente", tr("Un golpe con otra patrulla en plena urgencia"), "textos", tr("Una por línea."), grupo=tr("Frases con sospechosos")),
         c("aturdido_rinde", tr("De cada cien sospechosos rociados o aturdidos, cuántos se rinden"), "entero", tr("De servicio, con el espray o la pistola aturdidora."), minimo=0, maximo=100, defecto=90, grupo=tr("Avisos")),
         c("frases_aturdido_rinde", tr("Un sospechoso aturdido se rinde"), "textos", tr("Una por línea, con {nombre}."), grupo=tr("Frases con sospechosos")),
         c("traslado_plazas", tr("Detenidos que caben en el asiento de atrás"), "entero", tr("Con la opción «De agente, los detenidos: los llevas tú»."), minimo=1, maximo=8, defecto=3, grupo=tr("Traslado de los detenidos")),
@@ -1928,12 +1933,20 @@ from . import esquema_estilos  # noqa: E402  (los estilos de juego: tu banda, la
 esquema_estilos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_almacenes  # noqa: E402  (la gestión de stock: almacenes, políticas, repartos y plantas que producen)
 esquema_almacenes.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_cocina  # noqa: E402  (las cocinas de tus negocios y los encargos de comida)
+esquema_cocina.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_negocios_ampliar  # noqa: E402  (ampliar tus negocios, la cabina de pintura, la cuenta de la noche, de dónde se paga y los ataúdes por teléfono)
+esquema_negocios_ampliar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo con tu pareja, tus conocidos y los padrinos de tus ceremonias)
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402
 esquema_avisos_movil.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final de una cita y la vida en casa)
 esquema_vida_comun.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_cursos_vacaciones  # noqa: E402  (las vacaciones del trabajo, el colegio y el instituto por cursos y los viajes en familia)
+esquema_cursos_vacaciones.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_familia_mas  # noqa: E402  (la niñera fija, los nietos, los abuelos que cuidan y con qué te quedas al heredar)
+esquema_familia_mas.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_banda_ajena  # noqa: E402  (entrar en una banda que ya existe: rangos, encargos, compañeros y el golpe al jefe)
 esquema_banda_ajena.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
@@ -1946,6 +1959,10 @@ from . import esquema_proteccion  # noqa: E402  (los chalecos, los cascos y las 
 esquema_proteccion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_calle_cielo  # noqa: E402  (los avisos a medias, el helicóptero que dispara, el cielo, los nombres de los peatones y cruzarte con quien conoces)
 esquema_calle_cielo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_comisaria  # noqa: E402  (del coche patrulla a la celda y los turnos en el mostrador)
+esquema_comisaria.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_fuego_temblores  # noqa: E402  (el fuego que se extiende y los temblores de tierra)
+esquema_fuego_temblores.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)
@@ -1977,6 +1994,10 @@ from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calza
 esquema_tiendas_casa.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_turnos  # noqa: E402  (los turnos de cocinero y de camarero: la carta, la clientela y los números)
 esquema_turnos.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_oficios_oido  # noqa: E402  (los oficios que se trabajan de oído y la empresa propia)
+esquema_oficios_oido.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_localidades  # noqa: E402  (las localidades ocultas hasta una misión y con cuáles conecta cada una)
+esquema_localidades.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)

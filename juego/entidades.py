@@ -20,6 +20,8 @@ from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
 from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios, EstadoPeriodismo
 from .estado_estilos import EstadoEstilos
+from .estado_cursos_vacaciones import EstadoCursos, EstadoVacaciones, EstadoViajesFamilia
+from .estado_familia_mas import EstadoAbuelos, EstadoNietos, EstadoNineraFija
 from .estado_vida_comun import EstadoPrisionFuera, EstadoVidaEnCasa
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
@@ -28,21 +30,26 @@ from .estado_campo_vida import EstadoCampoVida
 from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
+from .estado_temblores import EstadoTemblores
 from .estado_asociacion import EstadoAsociacion
 from .estado_banda_ajena import EstadoBandaAjena
 from .estado_almacenes import EstadoAlmacenes
+from .estado_ampliar import EstadoAmpliaciones, EstadoAtaudes, EstadoCabina, EstadoCuentaNegocio
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
 from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoAguaCampo, EstadoCertificacionCampo, EstadoHuerto, EstadoRegistroProductos, EstadoSanidadCultivos
 from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
+from .estado_oficios_oido import EstadoEmpresaOficio, EstadoOficiosOido
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .alarma_golpes import EstadoAlarmaGolpes
+from .localidades_mods import EstadoLocalidades
 from .aspecto_vehiculos import EstadoAspecto
 from .estado_acuicultura import EstadoAcuicultura
+from .estado_cocina_negocios import EstadoCocinaNegocios, EstadoEncargosComida
 from .estado_conservera import EstadoConservera
 from .estado_litoral import EstadoLitoral
 from .estado_bosque import EstadoBosque
@@ -57,6 +64,7 @@ from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .estado_reglas import EstadoAccionesLugar, EstadoSucesosFases
 from .estado_calle_cielo import EstadoCaptura, EstadoMascaras
+from .estado_comisaria import EstadoTurnoComisaria
 from .estado_tiendas_casa import EstadoPatioCasa, EstadoTiendasCasa
 from .estado_proteccion import EstadoProteccion
 from .subsistemas import Estado
@@ -105,6 +113,9 @@ class Jugador:
         self.seguridad = EstadoSeguridad()   # la seguridad contratada y los almacenes ampliados (seguridad_privada.py, 1.8.5)
         self.talentos = EstadoTalentos()     # los talentos de tus habilidades (habilidades_mas.py, 1.8.5)
         self.mascotas_mas = EstadoMascotasMas()   # tu perro que espera o vigila, su salud y tu gato (mascotas_mas.py)
+        self.ninera_fija = EstadoNineraFija()     # la niñera que viene cada día, lo que le debes y lo que te pide (ninera_fija.py)
+        self.nietos = EstadoNietos()              # los hijos de tus hijos, los que cuidas y lo que te piden (nietos.py)
+        self.abuelos = EstadoAbuelos()            # quién se ha quedado con tus hijos unos días (abuelos_cuidan.py)
         self.casa_hijos = EstadoCasaHijos()       # las casas que les has dado a tus hijos mayores (casa_hijos.py)
         self.desgaste = EstadoDesgaste()     # armas sucias y averías de tus locales (desgaste.py)
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)
@@ -113,11 +124,14 @@ class Jugador:
         self.patio_casa = EstadoPatioCasa()       # el patio de cada casa tuya (patio_casa.py)
         self.tiendas_casa = EstadoTiendasCasa()   # el calzado que se gasta y lo sucias que están tus casas (estado_tiendas_casa.py)
         self.mascaras = EstadoMascaras()          # con qué te tapas la cara (mascaras.py)
+        self.turno_comisaria = EstadoTurnoComisaria()     # tus turnos dentro de la comisaría (turno_comisaria.py)
+        self.temblores = EstadoTemblores()        # el último temblor de tierra, el que viene, las réplicas y los daños (temblores.py)
         self.captura = EstadoCaptura()            # si te tiene una banda, y lo que te quitó (captura.py)
         self.plazos_fijos = EstadoPlazosFijos()   # tus plazos fijos del banco (plazos_fijos.py, issue 258)
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)
         self.negocios_vida = EstadoNegocios()  # la plantilla, la especialidad y quién falta (negocios_vida.py)
         self.mundo_abierto = EstadoMundoAbierto()  # las localidades que ya se han abierto (mundo_abierto.py)
+        self.localidades = EstadoLocalidades()  # las localidades de los mods que has descubierto (localidades_mods.py)
         self.deterioro = EstadoDeterioro()  # el último nivel de deterioro que se te ha dicho (estado_deterioro.py, issue 122)
         self.adultos_ciudad = EstadoAdultosCiudad()   # despedidas y noches para adultos (adultos_ciudad.py, issue 141)
         self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)
@@ -140,6 +154,8 @@ class Jugador:
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
+        self.cocina_negocios = EstadoCocinaNegocios()  # el género por ingredientes de tus negocios de comida (cocina_negocios.py)
+        self.encargos_comida = EstadoEncargosComida()  # las raciones que te piden otros (encargos_comida.py)
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
         self.litoral = EstadoLitoral()                # el permiso de marisqueo, lo sacado del litoral y las eras de la salina (litoral.py)
@@ -181,6 +197,7 @@ class Jugador:
         self.contrabando = EstadoContrabando()  # la mercancía escondida en el tráiler, las deudas con las bandas y las trastiendas (contrabando_pesado.py)
         self.contenido = EstadoContenido()  # las liquidaciones, la escena privada y los negocios propios en línea (contenido_red.py)
         self.suenos_noche = EstadoSuenosNoche()  # qué has soñado y cuándo, y tu diario de sueños (suenos_noche.py)
+        self.ampliaciones, self.cabina, self.ataudes_distancia, self.cuenta_negocio = EstadoAmpliaciones(), EstadoCabina(), EstadoAtaudes(), EstadoCuentaNegocio()  # tus negocios: lo que montas, la cabina, lo encargado y la cuenta (estado_ampliar.py)
         self.funeraria = EstadoFuneraria()  # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria (issue 168)
         self.tratos_hampa = EstadoTratosHampa()  # tu infiltrado en la comisaría, el abogado de la banda y el casino (tratos_hampa.py)
         self.marli = EstadoMarli()  # Marli, la curandera de Fuentefría, sus protecciones y su historia (marli.py)
@@ -188,6 +205,8 @@ class Jugador:
         self.ficha_partida = EstadoFichaPartida()  # la nota de la partida guardada (ficha_partida.py)
         self.licitaciones = EstadoLicitaciones()  # los concursos grandes de tu empresa (licitaciones.py)
         self.charla_pasajeros = EstadoCharlaPasajeros()  # lo que oyes trabajando de taxista o de repartidor (charla_pasajeros.py)
+        self.oficios_oido = EstadoOficiosOido()      # los oficios que se trabajan de oído (oficios_oido.py)
+        self.empresa_oficio = EstadoEmpresaOficio()  # tu empresa de uno de ellos (empresa_oficio.py)
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)
         self.policia_equipo = EstadoPoliciaEquipo()  # de agente: quién patrulla contigo, la cámara corporal, informes y denuncias (policia_equipo.py)
         self.policia_pruebas = EstadoPoliciaPruebas()      # de agente: las pruebas que llevas para entregar en la comisaría (policia_pruebas.py)
@@ -204,6 +223,9 @@ class Jugador:
         self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
         self.prision_fuera = EstadoPrisionFuera()  # cómo estaba lo tuyo al entrar en la cárcel (prision_fuera.py)
         self.vida_en_casa = EstadoVidaEnCasa()    # lo que pasa en casa con tus hijos, los antojos y las invitaciones de tu pareja (vida_en_casa.py)
+        self.vacaciones = EstadoVacaciones()      # los días de vacaciones de tu contrato fijo (vacaciones.py)
+        self.cursos = EstadoCursos()              # tus cursos del instituto para adultos (cursos_adultos.py)
+        self.viajes_familia = EstadoViajesFamilia()   # los viajes con tu pareja y tus hijos (viaje_familia.py)
         self.naturaleza = EstadoNaturaleza()  # tu cuaderno de campo y tus paseos por la naturaleza (naturaleza.py)
         self.encargos_caza = EstadoEncargosCaza()  # el encargo del coto, su avance y la patrulla contra furtivos (encargos_caza.py)
         self.rastreo_caza = EstadoRastreoCaza()  # la pieza localizada para hoy y los rastros de sangre (rastreo_caza.py)

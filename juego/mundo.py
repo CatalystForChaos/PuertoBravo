@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import ambito, campos_mods, categorias_lugar, choques_mods, ficha_mod, formato, policia_mapa, registro, reparto, rutas, salida_agua, tipos_lugar, venta_lugares
+from . import ambito, campos_mods, categorias_lugar, choques_mods, conexiones_localidades, ficha_mod, formato, policia_mapa, registro, reparto, rutas, salida_agua, tipos_lugar, venta_lugares
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -106,7 +106,7 @@ SECCIONES_VEHICULOS_CALLE = ("vehiculos_calle", "masas_vehiculo", "lesiones")
 SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
 # El estadio, la universidad y la biblioteca (estadio_universidad.json, estadio.py, universidad.py y biblioteca.py, 1.8.1): los
 # números y las frases de cada uno, las ligas del Atlético Bravo, las carreras y los libros
-SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
+SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "tambor_grada", "partido_parado", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
 # Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry",
@@ -149,7 +149,10 @@ SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehic
 # La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
 SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios",
-                         "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas")
+                         "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas", "aviso_112", "cara_tapada", "fuego_vecino", "temblores")
+# La comisaría por dentro (comisaria.json, 1.8.11): llevar a los detenidos hasta la celda (calabozo.py), con cómo es cada uno y sus
+# antecedentes, y los turnos en el mostrador con sus casos (turno_comisaria.py)
+SECCIONES_COMISARIA = ("comisaria_calabozo", "comisaria_turno", "comisaria_caracteres", "comisaria_antecedentes", "comisaria_casos")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -238,7 +241,7 @@ SECCIONES_PORTATIL = ("portatil", "modelos_portatil", "tiendas_portatil")
 # sueño (cafeina.py) y vender una casa tuya (venta_casa.py); desde la 1.8.5 (foro 976), las ventanillas (ventanillas.py) y desarmar (desarme.py)
 SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventanillas", "desarme", "noqueo", "votar", "bano", "muelle_gente",
                             "persona_esquiva", "perfiles_esquiva", "escenas_esquiva",       # la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
-                            "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
+                            "aspecto_gente", "detalle_gente")                                 # cómo es la gente (aspecto_gente.py y detalle_gente.py)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
 SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos",
@@ -255,6 +258,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
                        "coche_funebre", "sepulturero", "tareas_cementerio", "carpinteria", "maderas_ataud", "pasos_carpinteria", "piezas_carpinteria",
                        "funeraria_propia",      # el trabajo en la funeraria (issue 168)      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
+                       "localidades_mods",      # lo que se dice al descubrir una localidad de un mod (localidades_mods.py)
                        "moneda",      # cómo se dice el dinero, en cada localidad o época (formato.py, issue 186)
                        "venta_lugares")      # lo que les hace falta a los lugares de compra para venderse (venta_lugares.py, issue 178)
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
@@ -284,6 +288,12 @@ SECCIONES_ESTILOS = ("ajuste_estilos", "estilos")
 # La gestión de stock de tus negocios (almacenes.json; almacenes_locales.py, gestion_locales.py, lotes_almacenes.py y
 # produccion_legal.py): los números de los almacenes, las políticas y los repartos, y las plantas que producen
 SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
+# Las cocinas de tus negocios de comida y los encargos de comida (cocina_negocios.json; cocina_negocios.py y encargos_comida.py)
+SECCIONES_COCINA = ("ajuste_cocina_negocios", "ingredientes_cocina", "platos_cocina", "proveedores_cocina", "ajuste_encargos_comida", "clientes_encargo")
+# Ampliar y llevar tus negocios (negocios_ampliar.json; ampliar_negocios.py, cabina_pintura.py, cuenta_negocio.py, pagar_de.py,
+# ataudes_distancia.py, encargos_taller.py y gasolinera_propia.py)
+SECCIONES_AMPLIAR = ("ajuste_ampliaciones", "ampliaciones_negocio", "ajuste_cabina", "pasos_cabina", "encargos_cabina", "ajuste_cuenta_negocio", "ajuste_pagos",
+                     "ajuste_ataudes_distancia", "ajuste_encargos_taller", "ajuste_gasolinera_propia")
 # Las relaciones que se tuercen o se estrechan (relaciones.json; adicciones_pareja.py, pareja_complice.py, conocidos_mas.py y
 # padrinos.py): las adicciones, el lado malo con tu pareja, más formas de tratar a tus conocidos y los padrinos de tus ceremonias
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
@@ -295,6 +305,14 @@ SECCIONES_AVISOS_MOVIL = ("ajuste_movimientos", "conceptos_dinero", "ajuste_avis
 # La vida con los tuyos (vida_comun.json, 1.8.9): lo tuyo mientras estás en la cárcel (prision_fuera.py), cómo acaba una cita
 # (fin_cita.py) y la vida en casa, con sus escenas, los antojos y los cuidados del embarazo (vida_en_casa.py)
 SECCIONES_VIDA_COMUN = ("prision_fuera", "fin_cita", "vida_en_casa", "escenas_casa", "antojos_embarazo", "cuidados_embarazo")
+# El tiempo que pasa con los tuyos y contigo (cursos_vacaciones.json): las vacaciones del trabajo (vacaciones.py), el colegio y el
+# instituto por cursos, con sus preguntas (cursos.py), y los viajes en familia (viaje_familia.py)
+SECCIONES_CURSOS_VACACIONES = ("vacaciones_trabajo", "cursos_escolares", "cursos_escuela", "preguntas_curso", "viaje_familia", "destinos_familia",
+                               "transportes_viaje", "planes_viaje", "sucesos_viaje")
+# Más de la familia (familia_mas.json): la niñera fija y quien busca trabajo (ninera_fija.py), los nietos, el tiempo que te los dejan y
+# los ratos con ellos (nietos.py), los abuelos que cuidan (abuelos_cuidan.py), con qué te quedas al heredar (herencia_eleccion.py) y los
+# textos de la historia para quien tiene a su padre vivo (padre_vivo.py)
+SECCIONES_FAMILIA_MAS = ("ninera_fija", "nineras_fijas", "nietos", "tiempos_nietos", "ratos_nietos", "abuelos_cuidan", "herencia_eleccion", "textos_padre_vivo")
 # Entrar en una banda que ya existe (banda_ajena.json, banda_ajena.py): los números y las frases, los rangos, los encargos, los
 # caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
 SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
@@ -330,6 +348,10 @@ ARCHIVOS_PRIVADOS = (("escenas_privadas.json", ("escenas_privadas", "acuerdos_pr
 SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in claves)
 # Las tiendas y la casa (tiendas_casa.json): la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, los sitios
 # que no te dejan entrar con mala pinta y la comida por la ventanilla del coche
+# Los oficios que se trabajan de oído (oficios_oido.json; oido_datos.py, oficios_oido.py y empresa_oficio.py): los números y las frases, cada
+# oficio, lo que trae cada turno y las empresas que se pueden abrir
+SECCIONES_OFICIOS_OIDO = ("ajuste_oficios_oido", "ajuste_empresa_oficio", "oficios_oido", "averias_electricas", "casos_cerrajero", "pacientes_veterinario",
+                          "males_animales", "llamadas_emergencia", "tramos_radio", "empresas_oficio")
 SECCIONES_TIENDAS_CASA = ("cesta_ropa", "calzado_gasto", "cocina_pasos", "casa_limpia", "tareas_casa", "patio_casa", "puerta_sucio", "ventanilla_comida")
 # Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
 SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren", "ajuste_sucesos_tren")
@@ -488,6 +510,7 @@ def cargar_datos(con_mods=True, traducir=True):
     d["misiones"] = mis["misiones"]
     d["capitulos"] = mis["capitulos"]
     d["errores_mods"] = []
+    d["mapas_de_mod"] = {}                                     # {localidad nueva: el mod que la trae}
     d["solo_sin_conexion"] = {}                                  # lo de los mods que solo se juegan sin conexión: no va al servidor ni a la huella
     d["requiere_capacidades"] = {}                               # y lo que de eso se juega en un servidor con esas capacidades
     d["ciudad"].setdefault("id", "puerto_bravo")
@@ -554,6 +577,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "golpes_oficios.json", SECCIONES_GOLPES_OFICIOS)      # unos datos antiguos, sin el archivo: los golpes, oficios y encargos valen lo de serie
     _secciones(d, "mudanza.json", SECCIONES_MUDANZA)      # unos datos antiguos, sin el archivo: mudarte a casa de tu pareja vale lo de serie
     _secciones(d, "familia_peligro.json", SECCIONES_FAMILIA_PELIGRO)      # unos datos antiguos, sin el archivo: tu familia en peligro vale lo de serie
+    _secciones(d, "familia_mas.json", SECCIONES_FAMILIA_MAS)      # unos datos antiguos, sin el archivo: lo de serie
     _secciones(d, "familia_vida.json", SECCIONES_FAMILIA_VIDA)      # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
     _secciones(d, "social_foro.json", SECCIONES_SOCIAL_FORO)      # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
     _secciones(d, "foro_banda.json", SECCIONES_FORO_BANDA)      # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
@@ -572,14 +596,19 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "carreteras.json", SECCIONES_CARRETERA)      # unos datos antiguos, sin el archivo: las carreteras valen lo de serie
     _secciones(d, "suenos_noche.json", SECCIONES_SUENOS_NOCHE)      # unos datos antiguos, sin el archivo: sin sueños, y la voluntad y el tiempo real de serie
     _secciones(d, "marli.json", SECCIONES_MARLI)      # unos datos antiguos, sin el archivo: Marli con lo de serie y sin protecciones
+    _secciones(d, "oficios_oido.json", SECCIONES_OFICIOS_OIDO)      # unos datos antiguos, sin el archivo: no hay oficios de oído
     _secciones(d, "vida_honrada.json", SECCIONES_VIDA_HONRADA)      # unos datos antiguos, sin el archivo: los números de serie, sin rasgos ni concursos
     _secciones(d, "vida_civica.json", SECCIONES_VIDA_CIVICA)      # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
+    _secciones(d, "comisaria.json", SECCIONES_COMISARIA)      # unos datos antiguos, sin el archivo: el calabozo con lo de serie y sin turnos dentro
     _secciones(d, "estilos.json", SECCIONES_ESTILOS)      # unos datos antiguos, sin el archivo: sin estilos que elegir
+    _secciones(d, "cursos_vacaciones.json", SECCIONES_CURSOS_VACACIONES)      # unos datos antiguos, sin el archivo: sin preguntas ni destinos
     _secciones(d, "avisos_movil.json", SECCIONES_AVISOS_MOVIL)      # unos datos antiguos, sin el archivo: los números y las frases de serie
     _secciones(d, "banda_ajena.json", SECCIONES_BANDA_AJENA)      # unos datos antiguos, sin el archivo: todo vale lo de serie
     _secciones(d, "naturaleza.json", SECCIONES_NATURALEZA)      # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
     _secciones(d, "reglas_mundo.json", SECCIONES_REGLAS_MUNDO)      # unos datos antiguos, sin el archivo: ni sucesos por fases ni acciones de los sitios
     _secciones(d, "almacenes.json", SECCIONES_ALMACENES)      # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
+    _secciones(d, "cocina_negocios.json", SECCIONES_COCINA)      # unos datos antiguos, sin el archivo: ningún plato lleva ingredientes
+    _secciones(d, "negocios_ampliar.json", SECCIONES_AMPLIAR)      # unos datos antiguos, sin el archivo: los números de serie, sin ampliaciones ni pasos de cabina
     _secciones(d, "relaciones.json", SECCIONES_RELACIONES)      # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
     try:
         vco = _leer_json(os.path.join(rutas.DATOS, "vida_comun.json"))
@@ -631,7 +660,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES + SECCIONES_FAMILIA_MAS
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -715,6 +744,7 @@ def cargar_datos(con_mods=True, traducir=True):
                     choques.lugar(nuevo.get("id"), l.get("id") if isinstance(l, dict) else None)
                 if pos is None:
                     d["mapas"].append(nuevo)
+                    d["mapas_de_mod"][str(nuevo.get("id"))] = nombre      # para las conexiones «solo con las del mismo mod» (conexiones_localidades.py)
                 elif "avenidas" not in nuevo and "islas" not in nuevo:
                     d["mapas"][pos] = mezclar_mapa(d["mapas"][pos], nuevo)      # solo trae cambios: se mezclan
                 else:
@@ -860,15 +890,21 @@ def configurar_modulos(d):
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado, turnos_base      # noqa: F401  (apuntan sus ajustes al cargarse)
     turnos_base.configurar(d)                                  # la carta y la clientela de los turnos de cocinero y de camarero
+    from . import empresa_oficio, oido_datos                   # noqa: F401  (empresa_oficio apunta sus ajustes al cargarse)
+    oido_datos.configurar(d)                                   # los oficios que se trabajan de oído y lo que trae cada turno
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
-    from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
+    from . import localidades_mods, mundo_abierto, novatos, calle_ausencia       # noqa: F401  (localidades_mods y calle_ausencia apuntan sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
     from . import casa_hijos, gato_casa
     gato_casa.configurar(d)                                    # los juegos y los trucos del gato
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, dinero_movimientos, avisar, perfil_juego, por_contestar, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva, vida_en_casa      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import cocina_negocios, encargos_comida             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, acuicultura, conservera, bosque, silvicultura, litoral, maquinaria_campo, criptas, ring_calle, ciudad_mas, vida_mas, mundo_vida, ganaderia, ganado_aprovecha, apicultura, riesgos_campo, campo_vida, campo_conflictos, campo_crimen, servicios_rurales, emergencias_campo, farmacia_clinica, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
+    from . import cursos, vacaciones, viaje_familia              # noqa: F401  (vacaciones apunta sus ajustes al cargarse)
+    cursos.configurar(d)                                       # los cursos y las preguntas de los exámenes
+    viaje_familia.configurar(d)                                # los destinos, los planes y los imprevistos de los viajes en familia
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
-    from . import prestigio_vivo, enfermedades_cronicas, grada        # noqa: F401  (prestigio_vivo y grada apuntan sus ajustes al cargarse)
+    from . import prestigio_vivo, enfermedades_cronicas, grada, tambor_grada, partido_parado        # noqa: F401  (prestigio_vivo y los de la grada apuntan sus ajustes al cargarse)
     enfermedades_cronicas.configurar(d)                        # las enfermedades crónicas y lo que pesa cada causa
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
     metas.configurar(d)                                        # las metas de vida (1.8.6, issue 141)
@@ -904,10 +940,14 @@ def configurar_modulos(d):
     from . import familia_peligro                              # noqa: F401  (tu familia en peligro, issue 83: apunta sus ajustes al cargarse)
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
+    from . import ampliar_negocios, ataudes_distancia, cabina_pintura, cuenta_negocio, encargos_taller, gasolinera_propia, pagar_de      # noqa: F401  (tus negocios: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
-    from . import ambiente_barrios, ambiente_interiores, transporte, asaltos, aviso_pendientes, captura, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import ambiente_barrios, ambiente_interiores, transporte, asaltos, aviso_112, aviso_pendientes, captura, cara_tapada, cielo_ambiente, fuego_vecino, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente, temblores      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import calabozo, turno_comisaria                    # la comisaría por dentro: apuntan sus ajustes al cargarse
     ajustes.configurar_todos(d)
+    calabozo.configurar(d)                                     # cómo es cada detenido y sus antecedentes
+    turno_comisaria.configurar(d)                              # los casos del mostrador
     mascaras.configurar(d)                                     # con qué taparse la cara
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
@@ -923,6 +963,7 @@ def configurar_modulos(d):
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
     litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
+    cocina_negocios.configurar(d)                              # los ingredientes, los platos y los proveedores de tus cocinas
     despensa_campo.configurar(d)                               # qué producto de la granja entra en la cesta de casa
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     silvicultura.configurar(d)                                 # los aprovechamientos del bosque y sus recetas
@@ -950,7 +991,9 @@ def configurar_modulos(d):
     mudanza.configurar(d)                                      # mudarte a casa de tu pareja: números, frases, viviendas y normas (1.8.3, issue 83)
     from . import familia_peligro
     familia_peligro.configurar(d)                              # los avisos de la escalada cuando tu familia está en peligro (1.8.3, issue 83)
-    from . import familia_vida
+    from . import familia_vida, nietos, ninera_fija, padre_vivo
+    for modulo in (ninera_fija, nietos, padre_vivo):
+        modulo.configurar(d)                                   # quien busca trabajo de niñera, los nietos y los textos del padre vivo
     familia_vida.configurar(d)                                 # las salidas en familia y la vida de los hijos adultos (1.8.4, issue 96)
     suenos.configurar(d)                                       # los sueños de la gente (1.8.3, social_foro.json)
     dormir_calle.configurar(d)                                 # los sitios donde se duerme en la calle (1.8.3, social_foro.json)
@@ -1134,6 +1177,7 @@ def crear_mapas(datos):
     for c in datos["mapas"]:
         try:
             m = Mar(c) if c.get("tipo") == "mar" else Mundo(c)
+            m.de_mod = datos.get("mapas_de_mod", {}).get(m.id)
             mapas[m.id] = m
         except (KeyError, ValueError, TypeError, IndexError) as e:
             datos["errores_mods"].append(tr('mapa {get}: {e}').format(get=(c.get('id', '?')), e=(e)))
@@ -1154,10 +1198,14 @@ def ambiente_general(c):
 
 
 class Mundo:
+    ocultos = frozenset()        # los lugares que no están ahora: llevan a una localidad oculta o a una con la que no se conecta (localidades_mods.py)
+    de_mod = None                # el mod que trae esta localidad; None, las del juego
+
     def __init__(self, c):
         if "ciudad" in c and "avenidas" not in c:
             c = c["ciudad"]
         self.id = c.get("id", "puerto_bravo")
+        self.reglas = conexiones_localidades.Reglas(c)      # hasta cuándo está oculta y con qué localidades conecta
         self.tipo = c.get("tipo", "ciudad")
         self.trafico = int(c.get("trafico", 7))
         self.peatones = int(c.get("peatones", 7))
@@ -1380,8 +1428,8 @@ class Mundo:
         return (i * B + (ACERA - 1.0) * (1 if x >= i * B else -1), y)
 
     def filtrar(self, adultos):
-        """Oculta o muestra los lugares marcados como contenido para adultos."""
-        self.lugares = {k: l for k, l in self.lugares_todos.items() if adultos or not l.get("adultos")}
+        """Oculta o muestra los lugares marcados como contenido para adultos, y los que no están ahora (`ocultos`)."""
+        self.lugares = {k: l for k, l in self.lugares_todos.items() if k not in self.ocultos and (adultos or not l.get("adultos"))}
 
     # --------------------------------------------------------------- geometría
     def _idx(self, v, n):
@@ -1596,6 +1644,7 @@ class Mar(Mundo):
 
     def __init__(self, c):
         self.id = c["id"]
+        self.reglas = conexiones_localidades.SIN_REGLAS      # un mar no es una localidad: ni se oculta ni elige conexiones
         self.tipo = "mar"
         self.trafico = int(c.get("trafico", 4))
         self.peatones = 0

@@ -205,7 +205,7 @@ class Vigilancia:
         self.vg_bajar(AJ("baja_quieto") if quieto else AJ("baja_dia"))
 
     def vg_sobornar(self):
-        if not self.pagar(AJ.entero("soborno_euros")):
+        if not self.sis.pagos.pagar_soborno(AJ.entero("soborno_euros")):
             return False
         if random.random() * 100 < AJ("soborno_ok"):
             self.vg_bajar(AJ("soborno_baja"))

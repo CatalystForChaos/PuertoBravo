@@ -23,7 +23,7 @@ data/datos/familia.json (secciones familia, etapas_familia y momentos_familia), 
 """
 from . import contenido
 from .i18n import tr
-from . import presente_pausa
+from . import familia_tope, presente_pausa
 import random
 import re
 import zlib
@@ -202,7 +202,7 @@ def configurar(datos):
             MOMENTOS.append({"id": str(d["id"]), "nombre": str(d["nombre"]), "especial": str(d.get("especial") or ""), "etapas": _lista(d.get("etapas")),
                              "minutos": max(0, int(_n(d.get("minutos"), 20))), "cuidado": _n(d.get("cuidado"), 0), "carino": _n(d.get("carino"), 0),
                              "coste": max(0, int(_n(d.get("coste"), 0))), "sonido": str(d.get("sonido") or ""), "ayuda": str(d.get("ayuda") or ""),
-                             "opciones": _lista(d.get("opciones")), "frases": _lista(d.get("frases")), "finales": _lista(d.get("finales"))})
+                             "opciones": _lista(d.get("opciones")), "frases": _lista(d.get("frases")), "finales": _lista(d.get("finales")), "extra": bool(d.get("extra"))})
     if not MOMENTOS:
         MOMENTOS.extend({"especial": "", "coste": 0, "opciones": [], **x} for x in _MOMENTOS_SERIE)
 
@@ -327,9 +327,7 @@ class Familia:
             return tr("Para tener hijos, primero tenéis que vivir juntos.")
         if f.get("embarazo") or f.get("adopcion"):
             return tr("Ya estáis esperando un hijo.")
-        if len(self.fam_hijos()) >= AJ.entero("max_hijos"):
-            return tr("Ya tenéis una familia grande: no queréis más hijos.")
-        return ""
+        return familia_tope.motivo(self, AJ.entero("max_hijos"))      # el tope, y dónde se cambia (familia_tope.py)
 
     def fam_hablar(self, pers):
         """Le hablas de tener un hijo. Devuelve (de acuerdo, frase)."""
@@ -634,6 +632,8 @@ class Familia:
             return False
         if getattr(self, "fp_fuera", None) and self.fp_fuera(h):   # la mandaste fuera unos días (familia_peligro.py)
             return False
+        if self.sis.abuelos.fuera(h):                            # duerme unos días con los abuelos (abuelos_cuidan.py)
+            return False
         if self.fp_retenido("hijo", h.get("id")):                # se lo han llevado: sigue secuestrado (familia_peligro.py)
             return False
         c = self.fam_custodia(h)
@@ -687,7 +687,7 @@ class Familia:
         lectivo = dia_semana(self) < 5
         out = []
         for m in MOMENTOS:
-            if e["id"] not in m["etapas"]:
+            if e["id"] not in m["etapas"] or (m.get("extra") and self.cfg["momentos_hijos"] == "basicos"):
                 continue
             esp = m["especial"]
             motivo = ""
@@ -986,7 +986,8 @@ class Familia:
                 if self.fam_contigo(h):                          # se celebra en casa, contigo; si hoy no está contigo, ni aviso ni olvido
                     h["cumple_hoy"] = self.dia
                     self.son("cumple_fiesta", cat="interfaz", vol=0.5)
-                    self.decir(frase("frases_cumple", h, anios=tr("{a} años").format(a=anios) if anios != 1 else tr("un año")))
+                    if h["id"] not in self.sis.viaje_familia.fuera:                  # de viaje con los tuyos se celebra allí (viaje_familia.py)
+                        self.decir(frase("frases_cumple", h, anios=tr("{a} años").format(a=anios) if anios != 1 else tr("un año")))
                 else:
                     h["cumple"] = anios
             c = self.fam_custodia(h)

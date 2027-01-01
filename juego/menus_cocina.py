@@ -183,6 +183,7 @@ def menu_cocina(p, casa, de_siempre=None, aviso_extra=""):
                         ayuda=tr("Lo fresco y lo que has cocinado. Desde aquí comes, te llevas algo encima o tiras lo que sobre. Lo caducado se tira solo al abrirla, avisando.")),
                  Opcion(lambda: tr('Despensa: {_total} de {sitio_capacidad}').format(_total=(p._total(p.de_sitio(casa, 'despensa'))), sitio_capacidad=(p.sitio_capacidad(casa, 'despensa'))), lambda: menu_sitio(p, casa, "despensa"),
                         ayuda=tr("Lo que no necesita frío: latas, pasta, arroz, legumbres, patatas, pan y fruta."))]
+        lista += p.sis.encargos_comida.opciones_cocina(casa, lambda: m.refrescar(False))      # apartar raciones para un encargo (encargos_comida.py)
         if p.encima():
             lista.append(Opcion(lambda: tr('Guardar lo que llevas encima: {_cuantos}').format(_cuantos=(_cuantos(p._total(p.encima()), 'cosa', 'cosas'))), guardar, callado=True,
                                 ayuda=tr("Lo fresco va a la nevera y lo demás a la despensa, hasta donde quepa. Lo que no quepa se queda contigo.")))

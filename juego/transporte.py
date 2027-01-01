@@ -288,7 +288,7 @@ def _paso_tren(p, dt, x, y):
         if por_delante < 4.0 and not p.transicion:
             p.son("choque", xy=(tx, ty), vol=1.0)
             ax, ay = m.fuera_de_la_via(x, y)
-            if j.veh and p.mt_tren(j.veh, ax, ay, (tx, ty), VEL_TREN, tr("¡Te ha arrollado el tren! Sales despedido fuera de las vías.")):
+            if j.veh and p.mt_tren(j.veh, ax, ay, (tx, ty), VEL_TREN, tr("¡Te ha arrollado el tren! Sales despedid[o|a] fuera de las vías.")):
                 pass                                             # con los choques realistas, según lo que pesa (motos.py)
             elif j.veh:
                 p.danar_vehiculo(j.veh, 50)
@@ -302,6 +302,6 @@ def _paso_tren(p, dt, x, y):
                 j.x, j.y = ax, ay
                 p.danar_jugador(60, (tx, ty))
                 p.app.vibrar(1.0, 1.0, 500)
-                p.decir(tr("¡Te ha arrollado el tren! Sales despedido fuera de las vías."))
+                p.decir(tr("¡Te ha arrollado el tren! Sales despedid[o|a] fuera de las vías."))
     else:
         t["avisado"] = False

@@ -654,12 +654,16 @@ class Carretera(Subsistema):
         if azar.random() * 100 >= AJT("control_pct"):
             return False
         enc["saltadas"] = 0
-        p.son("emisora", vol=0.5)
-        p.decir(AJ.frase("frases_control"))
-        p.multar(tr("saltarte una báscula abierta"), AJT.entero("multa_bascula"), AJT.entero("puntos_bascula"))
-        if self.peso_total() > AJT("peso_max"):
-            p.multar(tr("circular con sobrepeso"), AJT.entero("multa_sobrepeso"), AJT.entero("puntos_sobrepeso"))
-        p.sis.contrabando.al_control(azar)                       # y puede mirar la caja (contrabando_pesado.py)
+
+        def seguir():
+            p.son("emisora", vol=0.5)
+            p.decir(AJ.frase("frases_control"))
+            p.multar(tr("saltarte una báscula abierta"), AJT.entero("multa_bascula"), AJT.entero("puntos_bascula"))
+            if self.peso_total() > AJT("peso_max"):
+                p.multar(tr("circular con sobrepeso"), AJT.entero("multa_sobrepeso"), AJT.entero("puntos_sobrepeso"))
+            p.sis.contrabando.al_control(azar)                   # y puede mirar la caja (contrabando_pesado.py)
+        if not p.sis.cara_tapada.en_control(seguir):             # con la cara tapada, primero te la piden
+            seguir()
         return True
 
 

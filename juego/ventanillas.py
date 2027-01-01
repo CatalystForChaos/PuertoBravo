@@ -335,12 +335,16 @@ class Ventanillas(Subsistema):
         c["t"] -= dt
         if bajadas(v) and _kmh(v) < 2:
             self.control = None
-            if (getattr(p.j, "carne_puntos", 1) <= 0 or p.sis.carnes.sin_carne(v)) and p.normas_activas():
-                p.decir(AJ.frase("frases_control_sin_carne"), True)
-                p.delito(2, p.sis.carnes.frase_delito(v), siempre=True)
-            else:
-                p.son("menu_ok", cat="interfaz", vol=0.4)
-                p.decir(AJ.frase("frases_control_ok"), True)
+
+            def seguir():
+                if (getattr(p.j, "carne_puntos", 1) <= 0 or p.sis.carnes.sin_carne(v)) and p.normas_activas():
+                    p.decir(AJ.frase("frases_control_sin_carne"), True)
+                    p.delito(2, p.sis.carnes.frase_delito(v), siempre=True)
+                else:
+                    p.son("menu_ok", cat="interfaz", vol=0.4)
+                    p.decir(AJ.frase("frases_control_ok"), True)
+            if not p.sis.cara_tapada.en_control(seguir):         # con la cara tapada, primero te la piden
+                seguir()
         elif c["t"] <= 0:
             self.control = None
             p.decir(AJ.frase("frases_control_huye"), True)

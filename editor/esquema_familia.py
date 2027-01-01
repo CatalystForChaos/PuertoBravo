@@ -176,6 +176,7 @@ ESQUEMAS = {
                             c("opciones", tr("Lo que se elige antes"), "textos", tr("Uno por línea: a qué jugáis, qué cuento o qué regalo. Va en {opcion}. Vacío, no se elige nada.")),
                             c("frases", tr("Cómo empieza"), "textos", tr("Una por línea; se dice una al azar. Huecos: ") + _H.replace("{y}", tr("y")) + tr(" y {opcion}.")),
                             c("finales", tr("Cómo acaba"), "textos", tr("Una por línea; se dice una al azar. Huecos: ") + _H.replace("{y}", tr("y")) + tr(" y {opcion}.")),
+                            c("extra", tr("De los que se pueden quitar"), "si_no", tr("Con la opción «Cosas que hacer con tus hijos» en solo las de cada día, no sale en el menú.")),
                         ]},
 }
 SECCIONES = [("familia", tr("Los hijos: números, frases y nombres"), "ajuste_familia"),

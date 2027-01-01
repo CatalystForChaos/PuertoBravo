@@ -249,7 +249,7 @@ class Conduccion:
         return random.choice(ops)
 
     def _decidir_policia(self, v, i, j):
-        px, py = self.pos()
+        px, py = self.auxilio_destino(v)
         ops = self._validas(v, i, j)
         return min(ops, key=lambda d: abs((i + M.DIRS[d][0]) * M.B - px) + abs((j + M.DIRS[d][1]) * M.B - py) + random.uniform(0, 20))
 
@@ -1335,7 +1335,7 @@ class Conduccion:
                 self.mt_tirar(v, o, imp)                         # quien va en moto o en bici sale por los aires (motos.py)
                 self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * pv * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
                 self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4) * po)
-                if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
+                if self.mt_caida(v, imp, vehiculo=True):         # en moto, sales despedid[o|a] (motos.py)
                     pass
                 elif imp * pj > 14:
                     self.danar_jugador(imp * 0.4 * fg * pj, None)
@@ -1348,7 +1348,8 @@ class Conduccion:
                 if o.ia == "trafico":
                     self.son(o.modelo.get("claxon", "claxon"), xy=(o.x, o.y))
                 if o.ia == "policia" and (delante > 0.3 or o.vel < 0.5):       # si es la patrulla la que te da por detrás, no es culpa tuya
-                    self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
+                    if not self.sis.policia_servicio.choque_perdonado(imp):      # de servicio, ni un roce ni los gajes de una persecución
+                        self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
                 return
         if abs(v.vel) > 3:
             for p in self.personas:
@@ -1691,7 +1692,7 @@ class Conduccion:
         j = self.j
         if j.estrellas == 0:                                     # no te buscan: hace su ronda, o acude a una pelea (calle.py)
             return self.patrulla_sin_busqueda(v, d, dt)
-        v.auxilio = None
+        v.auxilio = v.auxilio_xy = None
         if v.sirena is None:
             # Con varias patrullas, cada sirena suena más floja: juntas no deben tapar ni saturar todo lo demás.
             otras = sum(1 for o in self.vehiculos if o is not v and o.sirena is not None)

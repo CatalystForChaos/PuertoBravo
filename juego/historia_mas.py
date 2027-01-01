@@ -184,7 +184,7 @@ class HistoriaMas(Subsistema):
                 if self._vida_de(h):
                     que = tr("{h}, otra de tus vidas").format(h=que)
                 lineas.append(tr("{n}: {h}").format(n=h["nombre"], h=que))
-        return lineas
+        return lineas + p.sis.nietos.arbol()
 
     def _vida_de(self, h):
         """Si esa hija o ese hijo es otra de tus vidas (llevar_vida), su identificador de protagonista; si no, vacío."""
@@ -226,6 +226,7 @@ class HistoriaMas(Subsistema):
         yo = {"id": "vida_" + p.vp_prot_id(), "nombre": f"{j.nombre} {j.apellido}".strip(), "genero": j.genero}
         hermanos = [x for x in p.fam_hijos() if x is not h and x.get("nombre") and not x.get("tutela")]
         carino = int(max(0, min(100, float(h.get("carino", 60) or 60))))
+        suyos = [dict(n) for n in p.sis.nietos.lista(h)]
 
         def ajustar():
             d = p.mv()
@@ -238,9 +239,12 @@ class HistoriaMas(Subsistema):
                           "parentesco": parentesco_txt("progenitor", yo["genero"]), "lugar": "",
                           "desc": tr("Otra de tus vidas. Desde el móvil, en Protagonistas, vuelves a llevarla cuando quieras.")})
             stf.gente[yo["id"]] = {"carino": carino, "llamada": -1, "visita": -1, "ultimo": p.dia}
+            for n in suyos:                                      # sus hijos, que son tus nietos: en su vida, son sus hijos
+                p.fam()["hijos"].append(p.sis.nietos.como_hijo(n))
             for x in hermanos:
                 extra.append(fp._de_hijo(x, "hermano", parentesco_txt("hermano", x.get("genero"))))
             stf.extra = extra
+            p.sis.cursos.heredar_titulo(h)
         o, texto = p.vp_crear({"id": PROPIO, "nombre": h["nombre"], "apellido": j.apellido, "genero": "m" if h.get("genero") == "m" else "h",
                                "voz": voz}, ajustar=ajustar)
         if o is not None:
@@ -254,6 +258,7 @@ class HistoriaMas(Subsistema):
         p, st, j = self.p, self.st(), self.j
         h = next((h for h in p.fam_hijos() if h.get("id") == c.get("id")), None)
         yo = {"nombre": f"{j.nombre} {j.apellido}".strip(), "genero": j.genero, "carino": h.get("carino", 60) if h else 60}
+        familia = []
         if h is not None:
             p.fam()["hijos"].remove(h)
             p.sis.casa_hijos.heredar(h.get("id"))                # la casa que le diste es ahora la tuya
@@ -267,6 +272,7 @@ class HistoriaMas(Subsistema):
                 j.pareja = ""
             fp = p.sis.familia_prota
             fp.al_relevo("hijo")
+            familia = p.sis.nietos.al_relevo("hijo", h)          # sus hijos, que eran tus nietos, ahora son los tuyos
             j.personaje = "propio"
             mid = fp._nuevo_id("retirado")                       # quien pasa el testigo no muere: se retira y es tu madre o tu padre (1.8.9)
             extra = [x for x in fp.st().extra if isinstance(x, dict)] if isinstance(fp.st().extra, list) else []
@@ -286,7 +292,7 @@ class HistoriaMas(Subsistema):
         st.heredero = ""
         if h is not None:
             self._ser_otra_persona(h)
-        return AJ.frase("frases_heredero", nombre=c["nombre"])
+        return " ".join([AJ.frase("frases_heredero", nombre=c["nombre"])] + familia)
 
     def _ser_otra_persona(self, h):
         """Quien toma el testigo es otra persona (1.8.9): con su edad y su aspecto, su voz, su ropa, su cuerpo y su historial,
@@ -309,6 +315,7 @@ class HistoriaMas(Subsistema):
         d = p.mv()
         d.update(edad=edad, edad_dia=p.dia, edad_frac=0.0, edad_visto=p.dia, pens={}, habitos={}, afronta={}, secuelas={},
                  testamento=None, ropa={}, cotilleos=[], hoy_citas=[])
+        p.sis.cursos.heredar_titulo(h)                           # el título de instituto que se sacó de joven
         genero.poner(j.genero)
         p._vs_aspecto_nuevo(aspecto, edad)
         try:
@@ -338,7 +345,9 @@ class HistoriaMas(Subsistema):
                 app.cerrar(m)
                 if app.pila and app.pila[-1] is not None and getattr(app.pila[-1], "titulo", "") == tr("Tu árbol de familia"):
                     app.cerrar(app.pila[-1])
+                antes = p.j.nombre
                 app.decir(self.pasar_testigo(c), True)
+                p.sis.herencia.preguntar(antes)                  # con qué te quedas de lo que era tuyo (herencia_eleccion.py)
             conf = Menu(app, tr("Pasar el testigo a {n} no se deshace: dejas de jugar como quien eres y sigues como {n}, con lo tuyo menos el impuesto. "
                                 "Quien eres ahora no será otra de tus vidas: queda en su familia, retirad[o|a]. ¿Seguir?").format(n=n), [
                 Opcion(tr("Sí, pasar el testigo"), si, ayuda=tr("No se deshace. Si te arrepientes, solo te queda cargar una partida guardada de antes.")),
