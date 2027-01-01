@@ -28,6 +28,7 @@ import pygame
 from . import ferrocarril_sucesos as SUC, mundo as M, rutas_localidades
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
+from .transporte import _callar_tren
 
 AJ = Ajustes("ferrocarril", {
     # la vía entre estaciones
@@ -1893,7 +1894,6 @@ def robar_cercano(p, cerca_veh=None):
     linea, ruta = rng.choice(linea_ruta)
     ruta = ruta[:2]
     R = recorrido_tren(p, linea, ruta, "robo", rng)
-    from .transporte import _callar_tren
     _callar_tren(t)
     p.tren = None
     p.delito(AJ("robo_puntos"), tr("robo de un tren"), siempre=True)
