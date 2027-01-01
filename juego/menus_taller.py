@@ -1609,8 +1609,25 @@ def menu_montar_mejora(p, l, v):
             app.abrir(m2)
         return f
 
+    def recargar():
+        faltan = tuneo.cargas_totales(v) - tuneo.cargas(v)
+        if faltan <= 0:
+            app.son("menu_borde")
+            return app.decir(tr("El nitro está lleno."), True)
+        if not p.pagar_sin_fiar(faltan * precio_carga):
+            return None
+        mej = dict(getattr(v, "mejoras", {}))
+        mej.pop("nitro_usado", None)
+        sistemas.poner(v, mej)
+        p.son("nitro", cat="interfaz", vol=0.5)
+        app.decir(tr("Nitro recargado: {n} cargas.").format(n=tuneo.cargas(v)), True)
+        m.refrescar(False)
+
+    precio_carga = int(tuneo.AJ.entero("nitro_recarga") * AJ("mejora_piezas_pct") / 100.0)   # como en un taller, a precio de piezas
+
     def ops():
         lista = []
+        tras_nitro = None
         valen = set(tuneo.ofrecidas(p, v.modelo))                # a lo que vuela, solo lo que vale para aeronaves; sin robos, ni alarma
         for a in T.AVERIAS:
             mejora = a["mejora"]
@@ -1618,6 +1635,8 @@ def menu_montar_mejora(p, l, v):
                 continue
             n, tope = sistemas.nivel(v, mejora), sistemas.niveles(mejora)
             nombre = tr(sistemas.MEJORAS[mejora]["nombre"])
+            if sistemas.MEJORAS[mejora]["efecto"] == "nitro":
+                tras_nitro = len(lista) + 1                      # la recarga va justo debajo de su línea
             if sistemas.MEJORAS[mejora]["efecto"] == "claxon":
                 c = tuneo.claxon_elegido(v)
                 lista.append(Opcion(tr("{m}: elegirlo de oído. Llevas: {c}").format(m=nombre, c=c["nombre"] if c else tr("el de serie")), claxon(a, mejora),
@@ -1629,6 +1648,11 @@ def menu_montar_mejora(p, l, v):
             coste = int(sistemas.precio(v, mejora) * AJ("mejora_piezas_pct") / 100.0)
             lista.append(Opcion(tr("{m}, nivel {n} de {tope}: {euros} de piezas").format(m=nombre, n=n + 1, tope=tope, euros=euros(coste)), montar(a, mejora), callado=True,
                                 ayuda=tr(sistemas.MEJORAS[mejora].get("desc", "")) + " " + tr("La montas tú, paso a paso.")))
+        if tras_nitro is not None and tuneo.cargas_totales(v) > 0:
+            faltan = tuneo.cargas_totales(v) - tuneo.cargas(v)
+            lista.insert(tras_nitro, Opcion(tr("Recargar tú el nitro: {c} de {t} cargas, {euros} de piezas").format(
+                c=tuneo.cargas(v), t=tuneo.cargas_totales(v), euros=euros(faltan * precio_carga)), recargar, callado=True,
+                ayuda=tr("Llenas tú las botellas: solo pagas las cargas que faltan, a precio de piezas.")))
         return lista or [Opcion(tr("No hay mejoras que montar"), ayuda=tr("En estos datos no hay trabajos de tuneo."))]
     m = Menu(app, tr("Montar tú una mejora en {coche}").format(coche=v.nombre), ops)
     app.abrir(m)

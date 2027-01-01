@@ -116183,6 +116183,9 @@
 "juego/despensa_campo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"Llenas tú las botellas: solo pagas las cargas que faltan, a precio de piezas.": [
+"juego/menus_taller.py"
+],
 "Lleno a mediodía.": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json",
@@ -168797,6 +168800,9 @@
 ],
 "Recargar el nitro: {c} de {t} cargas. Cada una, {precio} euros": [
 "juego/tuneo.py"
+],
+"Recargar tú el nitro: {c} de {t} cargas, {euros} de piezas": [
+"juego/menus_taller.py"
 ],
 "Recargas el arma.": [
 "juego/catalogo_sonidos.py"
