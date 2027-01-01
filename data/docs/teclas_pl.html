@@ -46,7 +46,7 @@ li { margin-bottom: .3em; }
 <p>Wsiadanie i wysiadanie, gaz i hamulec, jazda wspomagana lub swobodna, tempomat, nitro, syrena, szyby, silnik i radio.</p>
 <ul>
 <li>W każdej chwili. <kbd>F</kbd>: wsiąść do pojazdu albo z niego wysiąść. Także do tramwaju stojącego na przystanku albo do pociągu stojącego na stacji, żeby go zabrać.</li>
-<li>W każdej chwili. <kbd>Shift+F</kbd>: na serwerze: wyciągnij innego gracza z pojazdu i go zabierz; musi jechać powoli i być obok ciebie.</li>
+<li>W każdej chwili. <kbd>Shift+F</kbd>: na serwerze wyciągnąć innego gracza z pojazdu i go zabrać: musi jechać powoli i być obok ciebie. Gdy siedzisz w pojeździe innego gracza, miejsca: kto siedzi na którym i przesiadka przy zatrzymanym pojeździe.</li>
 <li>W każdej chwili. <kbd>P</kbd>: na morzu zarzuca wędkę, żeby łowić; gdy usłyszysz, że bierze, naciśnij Spację. W pojazdach uprzywilejowanych, a w swoim samochodzie podczas specjalnego zlecenia z rezerwatu, włącza syrenę.</li>
 <li>W każdej chwili. <kbd>F2</kbd>: przełącza między jazdą wspomaganą a swobodną.</li>
 <li>Za kierownicą. <kbd>Strzałka w górę</kbd>: przyspiesz.</li>
@@ -54,6 +54,7 @@ li { margin-bottom: .3em; }
 <li>Za kierownicą. <kbd>Spacja</kbd>: hamulec ręczny.</li>
 <li>Za kierownicą. <kbd>Strzałki w lewo i w prawo</kbd>: w jeździe wspomaganej włączają kierunkowskaz: samochód sam skręci na najbliższym skrzyżowaniu. W jeździe swobodnej obracają kierownicę.</li>
 <li>Za kierownicą. <kbd>A i D</kbd>: w jeździe wspomaganej przytrzymaj, żeby zmienić pas: A zjeżdża na przeciwny pas, żeby wyprzedzić, a D zbliża cię do krawężnika. Gdy pilotujesz helikopter albo awionetkę przy prawdziwym lataniu, D wznosi, a A obniża.</li>
+<li>Za kierownicą. <kbd>Shift+F</kbd>: przy zatrzymanym pojeździe parkuje przy krawężniku, przy celu z GPS, jeśli jest blisko, a ty zostajesz w środku. Trwa to kilka sekund; dowolna strzałka przerywa. Z policją na karku albo z przyczepą się nie da. Zmienia się w Opcjach, Ruch i jazda.</li>
 <li>Za kierownicą. <kbd>U</kbd>: zawracanie, przy prawie zatrzymanym samochodzie. Autopilot GPS zawraca sam, gdy cel zostaje za tobą.</li>
 <li>Za kierownicą. <kbd>E</kbd>: w jeździe swobodnej prostuje samochód na najbliższą stronę świata.</li>
 <li>Za kierownicą. <kbd>W</kbd>: obecna prędkość; w locie także wysokość.</li>
@@ -63,8 +64,6 @@ li { margin-bottom: .3em; }
 <li>Za kierownicą. <kbd>S</kbd>: nitro, jeśli twój pojazd je ma: krótki zastrzyk mocy, z własnym dźwiękiem, który zużywa jeden ładunek. Ładunki montuje się i uzupełnia w warsztacie.</li>
 <li>Za kierownicą. <kbd>Shift+S</kbd>: lecąc na dobrej wysokości helikopterem albo awionetką i mając kupiony spadochron, wyskoczyć: trzeba nacisnąć dwa razy, bo maszyna przepada. To też wyjście z maszyny w tarapatach.</li>
 <li>Za kierownicą. <kbd>Shift+W</kbd>: stan pojazdu: jak się trzyma, jego ulepszenia, paliwo i awarie; w locie także wysokość.</li>
-<li>Za kierownicą. <kbd>Shift F</kbd>: przy stojącym pojeździe, zaparkować przy chodniku: przy chodniku celu GPS, jeśli jest blisko, a jeśli nie, przy najbliższym krawężniku; zostajesz w środku. Trwa to kilka sekund, a dowolna strzałka to przerywa.</li>
-<li>Na siedzeniu w pojeździe innego gracza. <kbd>Shift F</kbd>: siedzenia i kto na którym siedzi; przy stojącym pojeździe <kbd>Enter</kbd> na wolnym przesiada cię na nie.</li>
 <li>Za kierownicą. <kbd>Shift+P</kbd>: podnieść albo opuścić szyby. Podniesione: ulica brzmi stłumiona, a przy przyciemnianych szybach nie widać twojej twarzy; opuszczone: J rozmawia z tym, kto jest przy samochodzie.</li>
 <li>Za kierownicą. <kbd>Shift+E</kbd>: uruchomienie albo wyłączenie silnika. Wyłącza się go, gdy pojazd stoi: nie zużywa paliwa, nie jedzie i nie słychać go, żeby czekać w ciszy albo słuchać radia na postoju. Ponownie go uruchamia, jeśli zostało paliwo; gdy pojazd jest bardzo uszkodzony, może nie zapalić od razu.</li>
 <li>Za kierownicą. <kbd>H</kbd>: klakson. W helikopterze albo awionetce radio z wieżą kontroli: pozwolenie na start i na lądowanie, prognoza pogody, ogłoszenie sytuacji awaryjnej i gdzie jesteś. W Opcje, Ruch i jazda, można z powrotem ustawić klakson.</li>
@@ -98,16 +97,17 @@ li { margin-bottom: .3em; }
 <li>W każdej chwili. <kbd>Shift+L</kbd>: gdzie jest pojazd, z którego wysiadł[eś|aś]: mówi i ustawia go w GPS. Jeśli jechał[eś|aś] gdzie indziej, po dotarciu do pojazdu GPS sam wraca do tamtego celu. Jeśli masz więcej pojazdów, mówi ile: są w telefonie, w Moich pojazdach.</li>
 <li>W każdej chwili. <kbd>B</kbd>: ustawia GPS i latarnię na to, co ostatnio powiedział radar. Jeśli już dokądś jechał[eś|aś], to objazd: gdy wsiądziesz do tego pojazdu, dojdziesz do tej osoby, dotrzesz do tego przedmiotu albo go podniesiesz, albo dotrzesz do tego miejsca, GPS sam wraca do poprzedniego celu i o tym mówi.</li>
 <li>W każdej chwili. <kbd>L</kbd>: lista miejsc w mieście, żeby zaznaczyć cel. W grupie Tab zmienia kolejność: alfabetycznie albo od najbliższego do najdalszego. Przy godzinach otwarcia lokali F2 podaje godziny otwarcia miejsca i czy jest teraz otwarte; F1 też to mówi, po opisie.</li>
-<li>W każdej chwili. <kbd>G</kbd>: powtarza wskazówkę GPS. W misji bez ustawionego celu znów ustawia to, czego wymaga misja; bez misji przywraca ostatni usunięty cel.</li>
+<li>W każdej chwili. <kbd>G</kbd>: powtarza wskazówkę GPS. W misji bez ustawionego celu ponownie zaznacza to, czego wymaga misja; bez misji przywraca ostatni usunięty cel. Jeśli GPS czeka na koniec objazdu, idzie dalej.</li>
 <li>W każdej chwili. <kbd>Shift+G</kbd>: usuwa cel z GPS. Jeśli był[eś|aś] na objeździe, GPS wraca do poprzedniego celu; kolejne naciśnięcie usuwa też ten.</li>
 <li>W każdej chwili. <kbd>Ctrl+G</kbd>: przywraca ostatni cel albo objazd usunięty skrótem Shift+G, bez szukania go od nowa. Jeśli teraz jedziesz gdzie indziej, wchodzi jako objazd.</li>
+<li>W każdej chwili. <kbd>Alt B</kbd>: twoja banda albo grupa: otwiera jej opcje bez przechodzenia przez telefon. Jeśli jesteś w cudzej bandzie, otwiera jej opcje; jeśli nie masz żadnej, mówi, jak zebrać ludzi.</li>
 <li>W każdej chwili. <kbd>Page Up i Page Down</kbd>: przeglądają wcześniejsze komunikaty. Kropka powtarza ostatni.</li>
 <li>W każdej chwili. <kbd>Shift+Page Up i Shift+Page Down</kbd>: przeglądają tylko wiadomości od innych graczy i serwera, osobno od całej reszty: czat, komunikaty i kto wchodzi i wychodzi. Shift i kropka podają ostatnią. Działają też w menu.</li>
 <li>W każdej chwili. <kbd>F4</kbd>: włącza albo wyłącza latarnię dźwiękową GPS.</li>
 <li>Pieszo. <kbd>Alt+kropka i Alt+przecinek</kbd>: przy słuchawkach założonych w Mojej muzyce przechodzą do następnej i poprzedniej piosenki.</li>
 <li>Pieszo. <kbd>Y</kbd>: jeśli masz psa, prosisz go, żeby wywęszył najbliższy przedmiot.</li>
 <li>Pieszo. <kbd>Shift+Y</kbd>: menu twojego psa: jak się czuje, głaskanie, karmienie, odesłanie do domu albo przywołanie.</li>
-<li>Pieszo. <kbd>U</kbd>: autochodzenie: gdy masz cel w GPS, postać sama idzie trasą aż do celu. Przytrzymaj Shift, żeby biegła. Dowolna strzałka albo ponowne U ją zatrzymuje.</li>
+<li>Pieszo. <kbd>U</kbd>: chodzenie samemu: z celem ustawionym w GPS postać sama idzie trasą aż do końca, omija budynki na drodze i czeka na krawężniku, jeśli ktoś nadjeżdża. Przytrzymaj Shift, żeby biegła. Dowolna strzałka albo ponownie U ją zatrzymuje.</li>
 <li>Za kierownicą. <kbd>Y</kbd>: autopilot GPS: samochód sam jedzie do ustawionego celu; przyspiesza, hamuje, skręca, czeka na światłach i zatrzymuje się na miejscu.</li>
 <li>Za kierownicą. <kbd>Shift+Y</kbd>: jak jeździ autopilot GPS: normalnie; w pośpiechu, czyli szybciej, ale staje na czerwonym; w wielkim pośpiechu, pełną prędkością i bez zatrzymywania na światłach, żeby uciec policji; albo brawurowo, czyli dodatkowo bez hamowania przed tym, kto jedzie przed nim. Jako pasażer prosisz osobę, która cię wiezie, żeby jechała spokojnie, szybciej albo pełną prędkością: tryb autopilota nie liczy się, gdy prowadzi ktoś inny.</li>
 <li>Za kierownicą. <kbd>Alt+kropka i Alt+przecinek</kbd>: w Mojej muzyce przechodzą do następnej i poprzedniej piosenki.</li>
@@ -117,9 +117,8 @@ li { margin-bottom: .3em; }
 <ul>
 <li>W każdej chwili. <kbd>Q</kbd>: namierza najbliższego wroga; naciśnij jeszcze raz, żeby przejść do następnego. Shift+Q namierza kogokolwiek.</li>
 <li>W każdej chwili. <kbd>Alt+Q</kbd>: zmienia, kogo namierza Q: wszystkich wrogów, tylko bandy, tylko policję albo tylko przechodniów. Shift+Q nadal namierza każdego.</li>
-<li>W każdej chwili. <kbd>Alt B</kbd>: twoja banda albo grupa, bez przechodzenia przez telefon. Jeśli należysz do cudzej bandy, otwiera jej opcje; jeśli nie masz żadnej, mówi, jak zdobyć ludzi.</li>
 <li>W każdej chwili. <kbd>Home</kbd>: stan namierzonego wroga: nietknięty, trafiony, ciężko ranny, bliski upadku albo ucieka, i w jakiej jest odległości.</li>
-<li>W każdej chwili. <kbd>Cyfry od 1 do 9</kbd>: wybierają broń. Przecinek przechodzi do następnej, a Shift+przecinek do poprzedniej.</li>
+<li>W każdej chwili. <kbd>Cyfry od 1 do 9</kbd>: wybierają broń: która jest pod którym numerem, zmienia się na liście broni, pod I. Przecinek przechodzi do następnej, a Shift przecinek do poprzedniej.</li>
 <li>W każdej chwili. <kbd>0</kbd>: chowa broń, którą trzymasz w ręce, i zostajesz z pięściami, nie tracąc jej: dzięki temu nikt nie pyta o nią podczas rozmowy. Kolejne naciśnięcie znów ją wyciąga.</li>
 <li>W każdej chwili. <kbd>I</kbd>: otwiera listę twojej broni, żeby wybrać jedną.</li>
 <li>W każdej chwili. <kbd>Z</kbd>: używa apteczki, także gdy biegniesz z Shiftem. Przy pełnym zdrowiu leczy jedną z twoich osób, która stoi obok.</li>
@@ -363,10 +362,10 @@ li { margin-bottom: .3em; }
 </ul>
 <h3>Na meczu, z trybun Stadionu Miejskiego: te same klawisze, a do tego</h3>
 <ul>
-<li><kbd>Spacja</kbd>: uderzenie w bęben, jeśli go masz; przy golu Atlético werbel. Bez bębna przechodzi do następnej chwili, jak <kbd>Enter</kbd>.</li>
-<li><kbd>T</kbd>: zacząć rytm na bębnie z trybunami, jeśli go masz. Gdy trwa, <kbd>Spacja</kbd> daje każde uderzenie, <kbd>Tab</kbd> mówi, ile masz w tempo, <kbd>N</kbd> mówi rytm słowami (uderzenia krótkie i długie) i zaczyna go od nowa, a <kbd>Escape</kbd> go przerywa.</li>
+<li><kbd>Spacja</kbd>: uderzenie w bęben, jeśli go masz: przy golu Atlético werbel. Bez bębna przechodzi do następnej chwili, jak Enter.</li>
+<li><kbd>T</kbd>: zacząć rytm bębna z trybuną, jeśli masz bęben: posłuchaj i powtórz Spacją. Także w menu trybuny.</li>
 <li><kbd>V</kbd>: dęcie w wuwuzelę, jeśli kupił[eś|aś] ją przy wejściu na stadion.</li>
-<li><kbd>G</kbd>: menu trybun: dąć w wuwuzelę albo grać na bębnie, rzucić coś na boisko albo wszcząć awanturę.</li>
+<li><kbd>G</kbd>: menu trybuny: zagrać na wuwuzeli albo bębnie, rzucić coś na boisko albo wywołać zadymę.</li>
 </ul>
 <h3>W pracach w kopalni, na wsi i na promie</h3>
 <ul>
@@ -446,7 +445,6 @@ li { margin-bottom: .3em; }
 <li>Autochodzenie po trasie GPS: pieszo, przytrzymując przycisk View, plus A.</li>
 <li>Podaj prędkość, a w locie wysokość: za kierownicą, przytrzymując przycisk View, plus B.</li>
 <li>Stan pojazdu: jaki jest, jego ulepszenia, paliwo i usterki: bez własnego przycisku; jest w menu akcji.</li>
-<li>Zaparkować tuż przy krawężniku, przy celu GPS, jeśli jest blisko: bez własnego przycisku; jest w menu akcji.</li>
 <li>Spadochron: wyskoczyć z maszyny w locie albo otworzyć go w swobodnym spadaniu: bez własnego przycisku; jest w menu akcji.</li>
 <li>Rozpocznij albo zakończ pracę z pojazdem: za kierownicą, wciśnięcie prawej gałki.</li>
 <li>Łowienie na morzu albo syrena w pojazdach ratunkowych: bez własnego przycisku; jest w menu akcji.</li>
@@ -466,6 +464,15 @@ li { margin-bottom: .3em; }
 <li>Gritar: bez własnego przycisku; jest w menu akcji.</li>
 <li>Strzał z pojazdu: za kierownicą, RB.</li>
 <li>Poddaj się policji: podnieś ręce: pieszo, przytrzymując przycisk View, plus lewy spust; za kierownicą, przytrzymując przycisk View, plus lewy spust.</li>
+<li>Wyjąć broń z numerem 1: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 2: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 3: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 4: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 5: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 6: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 7: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 8: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
+<li>Wyjąć broń z numerem 9: bez przycisku; przypisz go w Opcjach, Klawisze i pad.</li>
 </ul>
 <h3>Pad: Gdzie jesteś i co jest wokół</h3>
 <p>Gdzie jesteś, twój stan, radar, godzina, kurs, skrzyżowanie i twoje potrzeby.</p>
@@ -502,6 +509,11 @@ li { margin-bottom: .3em; }
 <li>Menu pauzy: pieszo, przycisk Menu; za kierownicą, przycisk Menu.</li>
 <li>Pomoc: klawisze i przyciski: pieszo, przytrzymując przycisk View, plus przycisk Menu; za kierownicą, przytrzymując przycisk View, plus przycisk Menu.</li>
 <li>Menu akcji: wszystko, co nie ma własnego przycisku, jak wezwanie do zatrzymania, krzyk, rabunek, ukrycie, spowolnienie czasu, kanały fabularne albo twój pies: pieszo, przytrzymując przycisk View, plus prawy spust; za kierownicą, przytrzymując przycisk View, plus prawy spust.</li>
+</ul>
+<h3>Pad: Inne akcje</h3>
+<p>Te, które nie pasują do żadnego innego bloku.</p>
+<ul>
+<li>Zaparkować tuż przy krawężniku, przy celu GPS, jeśli jest blisko: bez własnego przycisku; jest w menu akcji.</li>
 </ul>
 <h3>Pad: Gałki</h3>
 <p>Co robią obie gałki pieszo i za kierownicą: chodzenie, skaner, kierownica, pas ruchu, radio i nitro.</p>
@@ -546,8 +558,8 @@ li { margin-bottom: .3em; }
 <li>Opisz, co robi twoja postać.</li>
 <li>Napisz wiadomość do innych graczy.</li>
 <li>Rozmowa i rozkazy dla tych, którzy idą z tobą pieszo, albo jak jest ubrany gracz obok. Tylko pieszo.</li>
+<li>Miejsca w pojeździe, którym jedziesz: kto siedzi na którym i przesiadka. Tylko pieszo.</li>
 <li>Wyciągnij innego gracza z pojazdu. Tylko pieszo.</li>
-<li>Siedzenia pojazdu, którym jedziesz: kto na którym siedzi i przesiadka. W pojeździe innego gracza, ze znajomymi albo na serwerze. Żeby się przesiąść, pojazd musi stać.</li>
 <li>Obrabować przechodnia obok albo rozbroić tego, kto cię atakuje. Tylko pieszo.</li>
 <li>Schowaj się albo wyjdź z ukrycia. Tylko pieszo.</li>
 <li>Spowolnienie czasu: włącz albo wyłącz.</li>
@@ -607,7 +619,7 @@ li { margin-bottom: .3em; }
 <li>Moja muzyka: następna piosenka.</li>
 <li>Moja muzyka: poprzednia piosenka.</li>
 <li>Zmienić, kogo się namierza: wszystkich, bandy, policję czy przechodniów.</li>
-<li>Twoja banda albo grupa.</li>
+<li>Twoja banda lub grupa.</li>
 </ul>
 <h2>W panelu serwera</h2>
 <p>Panel to okno do prowadzenia własnego serwera sieciowego. Jest w folderze servidor gry.</p>

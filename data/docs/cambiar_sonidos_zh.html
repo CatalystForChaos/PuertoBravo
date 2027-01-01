@@ -172,10 +172,10 @@ li { margin-bottom: .3em; }
 <li>内心的声音、压力、喜好与遗嘱：16个音效。</li>
 <li>抢劫、行当与委托：26个音效。</li>
 <li>环境音与天气：37个音效。</li>
-<li>El tambor de la grada：5个音效。</li>
-<li>Oficios de oído：11个音效。</li>
-<li>El mal tiempo y los temblores：10个音效。</li>
-<li>Dentro de los sitios：18个音效。</li>
+<li>看台的鼓：5个音效。</li>
+<li>听声手艺：11个音效。</li>
+<li>恶劣天气和地震：10个音效。</li>
+<li>场所内部：18个音效。</li>
 <li>恋爱关系（仅开启成人向内容时可用）：12个音效。</li>
 <li>违禁品与地下交易，仅在开启成人内容时可用：20个音效。</li>
 </ol>
@@ -382,18 +382,16 @@ li { margin-bottom: .3em; }
 <h3>船只、直升机、火车、有轨电车与飞机</h3>
 <p>共34个音效。 火车、有轨电车和飞机驾驶舱的声音与发动机一样循环播放。</p>
 <ul>
-<li><code>tren_ralenti</code>: El tren parado en la estación. El motor grande de la locomotora al ralentí, con el compresor y el aire de los frenos que se escapa: hay un tren parado en el andén, a punto de salir. 循环播放。 持续8.00秒。</li>
-<li><code>tren_pasa</code>: El tren que pasa por la vía. Un tren visto desde la calle: el motor de la locomotora, el golpeteo de las ruedas en las juntas del raíl y el retumbo de los vagones. Crece cuando viene y se pierde cuando se va: no te quedes en las vías. 循环播放。 持续8.00秒。</li>
-<li><code>radiobaliza_mar</code>: Radiobaliza de la costa. Dos pitidos de radio, uno grave y otro agudo, que llegan desde donde queda la costa cuando estás en alta mar: síguelos y vuelves. 持续0.80秒。</li>
-<li><code>bulto_flota</code>: Un bulto flotando. Una caja que cabecea en el agua: golpes huecos de madera contra las olas. Suena donde está, para ir hacia ella. 持续1.40秒。</li>
 <li><code>aviso_senal</code>: 信号灯提示. 驾驶火车或有轨电车播报前方信号时的双音提示：绿灯高音，黄灯中音，红灯或故障为低音。 持续0.34秒。</li>
+<li><code>tren_ralenti</code>: 停在车站的火车. 机车大引擎怠速，压缩机和刹车漏气声：站台上停着一列即将出发的火车。 循环播放。 持续8.00秒。</li>
 <li><code>puertas_cerrar</code>: 关门声. 驾驶火车或有轨电车关闭车门：四声关门警示音、气动声与车门合拢的闷响。 持续2.20秒。</li>
 <li><code>motor_locomotora</code>: 内燃机车. 驾驶货运列车：机车大功率发动机的轰鸣脉冲，音调随车速升高。 循环播放。 持续2.00秒。</li>
-<li><code>freno_tren</code>: 列车制动系统. Conduciendo un tren o un tranvía, el chirrido de las zapatas y el soplido del aire mientras frenas: cuanto más fuerte frenas, más se oye. A pie, un tren que llega a la estación y se para. 循环播放。 持续1.50秒。</li>
+<li><code>freno_tren</code>: 列车制动系统. 驾驶火车或有轨电车时，刹车时闸瓦的尖啸和放气声：刹得越猛越响。步行时，是列车进站停靠。 循环播放。 持续1.50秒。</li>
 <li><code>megafonia_tren</code>: 列车广播. 播报提示前的三声上行铃音：列车内播报下一站时响起，站台上的音调则会低沉一些。 持续1.90秒。</li>
 <li><code>avion</code>: 客机. 你正在乘飞机旅行：机舱里传来飞行时的嗡嗡声。 循环播放。 持续3.00秒。</li>
 <li><code>nc_sirena_vapor</code>: 客轮汽笛. 两声悠长深沉的汽笛，在港口回荡：1929年，一艘客轮驶入新卡尔德。 持续7.80秒。</li>
 <li><code>tono_alineacion</code>: 对准提示音. 手动驾驶飞机时，两声咔哒提示音会从你需要转向的一侧响起。声音处于正中且音调较高时，说明航向对准了。 持续0.11秒。</li>
+<li><code>radiobaliza_mar</code>: 岸上的无线电信标. 两声无线电哔声，一低一高，在公海时从岸边方向传来：跟着它就能回去。 持续0.80秒。</li>
 <li><code>paso_nivel</code>: 平交道口. 驾驶火车时前方平交道口的警示铃声：越近越响。通过道口前请鸣笛。 循环播放。 持续1.20秒。</li>
 <li><code>puertas_abrir</code>: 开门声. 驾驶火车或有轨电车在站台打开车门：两声上扬提示音与气阀放气声。 持续1.40秒。</li>
 <li><code>motor_lancha</code>: 快艇发动机. 快艇或其他高速水上载具的发动机声。 循环播放。 持续1.00秒。</li>
@@ -401,8 +399,10 @@ li { margin-bottom: .3em; }
 <li><code>tranvia</code>: 有轨电车. 你正乘坐在有轨电车上：铁轨上传来电流的嗡鸣声。 循环播放。 持续2.00秒。</li>
 <li><code>tranvia_campana</code>: 有轨电车铃声. 有轨电车启动：叮当两声铃响。驾驶电车时，这就是车铃。 持续0.90秒。</li>
 <li><code>turbulencia</code>: 气流颠簸. 飞行器剧烈颠簸：遇到了气流，或者正在穿过暴风雨。 持续1.30秒。</li>
+<li><code>tren_pasa</code>: 沿铁轨驶过的火车. 从街上看到的列车：机车引擎、车轮碾过钢轨接缝的哐当声和车厢的轰鸣。来时渐强，走时渐远：别待在铁轨上。 循环播放。 持续8.00秒。</li>
 <li><code>barco_deriva</code>: 漂流的船. 木头船壳随着每一道浪嘎吱作响，缆绳拍打着船舷，水哗哗地响：一条无人掌舵的漂流船。声音来自它所在的位置。 持续2.60秒。</li>
-<li><code>tren</code>: 火车. Vas de viaje en tren: el vagón por dentro, en marcha, con el traqueteo de los raíles. 循环播放。 持续4.00秒。</li>
+<li><code>bulto_flota</code>: 漂浮的货件. 在水面上起伏的箱子：木头撞浪的空洞响声。声音来自它所在的位置，便于靠近。 持续1.40秒。</li>
+<li><code>tren</code>: 火车. 你乘火车出行：行驶中的车厢内部，伴着铁轨的哐当声。 循环播放。 持续4.00秒。</li>
 <li><code>tren_silbato</code>: 火车汽笛. 列车离站鸣笛或警示行人离开铁轨；驾驶火车时即为你鸣响的汽笛。 持续1.60秒。</li>
 <li><code>abordaje</code>: 登船劫掠. 两只铁钩落在船舷上，缆绳绷紧，有人跳上甲板：海盗正在登船劫掠。声音来自事发位置。 持续2.00秒。</li>
 <li><code>motor_helicoptero</code>: 直升机. 你所乘坐的直升机的旋翼声。 循环播放。 持续1.00秒。</li>
@@ -914,7 +914,6 @@ li { margin-bottom: .3em; }
 <h3>体育场、剧院、音乐会、大学和图书馆</h3>
 <p>共42个音效。 市立体育场的足球、剧院和音乐会、大学的课与考试，还有图书馆阅览室。体育场和场馆的观众声、教室和图书馆阅览室要无缝循环：结尾必须接上开头。</p>
 <ul>
-<li><code>estadio_silencio</code>: El estadio callado. El estadio entero guarda silencio por un jugador lesionado: solo viento, alguna tos y voces sueltas muy lejos. 循环播放。 持续8.00秒。</li>
 <li><code>po_secreto</code>: 一个秘密. 一张纸滑动，两个很靠近的低音：你发现了有权势者的秘密，或用上了它。 持续0.90秒。</li>
 <li><code>po_favor</code>: 一个要收的人情. 纸上一记橡皮图章，两个上行的音：你用掉了一个别人欠你的人情。 持续0.60秒。</li>
 <li><code>concierto_rock</code>: 一场摇滚音乐会. 架子鼓、贝斯，加上失真的吉他：摇滚响起来了。 持续4.00秒。</li>
@@ -932,6 +931,7 @@ li { margin-bottom: .3em; }
 <li><code>biblioteca_sala</code>: 图书馆阅览室. 几乎万籁俱寂：翻书声、挪椅子声、远处脚步声，还有一声捂住嘴的轻咳。你身处市立图书馆。 循环播放。 持续8.80秒。</li>
 <li><code>aula_clase</code>: 在教室内. 教室里的嘈杂：椅子声、一声咳嗽和圆珠笔声。你在大学或警察学院里。 循环播放。 持续7.80秒。</li>
 <li><code>publico_sala</code>: 场内的观众. 座椅的低语、咳嗽和有人翻开节目单：你等着开演。无缝循环。 持续7.80秒。</li>
+<li><code>estadio_silencio</code>: 寂静的体育场. 全场为一名受伤球员保持安静：只有风声、几声咳嗽和远处零星的说话声。 循环播放。 持续8.00秒。</li>
 <li><code>estadio_tarjeta_rival</code>: 对手吃牌. 看台齐声高喊“下——去！下——去！”，跟着节拍拍手：裁判给对手球员出示了牌。 持续2.60秒。</li>
 <li><code>estadio_gol_rival</code>: 对手进球. 体育场突然安静下来，只剩低沉失望的嘟囔声，远处一小撮客队球迷在庆祝：对手进球了。 持续3.20秒。</li>
 <li><code>estadio_ocasion_rival</code>: 对手错失良机. 看台上屏住呼吸又猛地松了口气，有几声口哨，也有人为门将鼓掌：对手差点进球，但没进。松了口气。 持续2.30秒。</li>
@@ -1129,8 +1129,6 @@ li { margin-bottom: .3em; }
 <h3>家庭与孩子</h3>
 <p>共31个音效。 跟你孩子有关的声音：婴儿哭或咿呀、孩子的笑、超声波、摇篮曲、摇铃、故事、学校、生日和出生时第一声哭。超声波的心跳无缝循环：结尾要接上开头。</p>
 <ul>
-<li><code>manualidades</code>: Hacer manualidades. Haces manualidades con tus hijos: tijeras que cortan cartulina y papel que se pega. 持续2.50秒。</li>
-<li><code>cabana_salon</code>: Montar una cabaña con cojines. Montáis una cabaña en el salón: cojines que caen y una sábana que se extiende. 持续3.00秒。</li>
 <li><code>fp_coche_sigue</code>: 一辆跟着你们的车. 一台低沉的发动机慢慢靠近，停在怠速：一辆车跟着你伴侣，或在门口等着。一个警告。 持续3.00秒。</li>
 <li><code>fp_reencuentro</code>: 他们回家了. 一个温暖上行的和弦展开：你的亲人平安回到你身边。 持续2.00秒。</li>
 <li><code>fp_soltado</code>: 他们放了他. 一辆厢式货车刹车开走，一阵不稳的脚步：期限到了，他们把你的亲人放了，没伤着。 持续2.40秒。</li>
@@ -1139,6 +1137,7 @@ li { margin-bottom: .3em; }
 <li><code>fp_fuera</code>: 你的家人外出. 一个带轮子的行李箱远去，一扇门：你家人离开城里几天。 持续2.20秒。</li>
 <li><code>fp_aviso</code>: 你的线人提醒你. 两个始终不肯解决的低音：有人在针对你的家人做准备，或是一道比之前更清楚的警告。 持续1.30秒。</li>
 <li><code>fp_rehen</code>: 你被关起来的亲属. 门后一声闷住的声音，两下敲，然后静了：从营救时关着你亲人的那个单独房间循环响。朝声音走，按回车。 持续3.00秒。</li>
+<li><code>manualidades</code>: 做手工. 你和孩子一起做手工：剪刀剪卡纸，纸张粘贴。 持续2.50秒。</li>
 <li><code>nana_cajita</code>: 八音盒里的摇篮曲. 一段金属片琴的慢旋律：你把宝宝哄睡了。 持续5.96秒。</li>
 <li><code>fp_denuncia</code>: 到警察局报案. 纸上一记盖章和一台打字机：你举报了那些威胁，或为绑架报了警。 持续1.40秒。</li>
 <li><code>fp_llamada</code>: 威胁你家人的人打来的电话. 两声急促的电话铃：威胁你家人的人打来了，或者绑走他们的人打来了。 持续2.40秒。</li>
@@ -1154,6 +1153,7 @@ li { margin-bottom: .3em; }
 <li><code>fp_rondando</code>: 有人在你家附近转悠. 碎石上缓慢的脚步声，停下又回来：有人在你的房子周围转。你在附近的话，声音就从那儿传来。 持续4.00秒。</li>
 <li><code>fp_proteger</code>: 有人守着你的房子. 一辆车停下，一扇门，一声低口哨：你帮里的人在看守你家。 持续1.60秒。</li>
 <li><code>cumple_fiesta</code>: 生日派对. 吹卷、吹蜡烛的声音和几下掌声：你孩子的生日。 持续2.80秒。</li>
+<li><code>cabana_salon</code>: 用靠垫搭小屋. 你们在客厅搭一间小屋：靠垫落下，床单铺开。 持续3.00秒。</li>
 <li><code>fp_voz</code>: 电话里的一个声音. 一声短促失真的低语，像过了变声器：抓着你亲人的人在说话。他说什么，你的读屏念出来。 持续1.10秒。</li>
 <li><code>recien_nacido</code>: 第一声哭. 一声细而尖的哭：你的儿子或女儿刚出生。 持续2.00秒。</li>
 <li><code>bano_nino</code>: 给孩子洗澡. 浴缸里的拍水声和一声轻笑：有人在给你的孩子洗澡。 持续2.60秒。</li>
@@ -1252,65 +1252,65 @@ li { margin-bottom: .3em; }
 <li><code>viento_playa</code>: 风力. 乘坐直升机时扑面而来的呼啸风声。 持续8.70秒。</li>
 <li><code>pajaro</code>: 鸟. 鸟鸣声，出现在公园和安静的街区。 持续0.90秒。</li>
 </ul>
-<h3>El tambor de la grada</h3>
-<p>共5个音效。 Lo que suena al tocar el tambor en el estadio. Se toca a ritmo: el golpe tiene que empezar en el primer instante, sin silencio delante. Tu tambor, la grada que marca el ritmo y el aviso de que te toca deben distinguirse sin dudar.</p>
+<h3>看台的鼓</h3>
+<p>共5个音效。 在体育场打鼓时的声音。按节奏敲击：声音要在第一瞬间就响，前面没有空白。你的鼓、看台打出的节奏和轮到你的提示必须能清楚区分。</p>
 <ul>
-<li><code>tambor_guia</code>: La grada marca el ritmo. La grada da una palmada con un golpe de bombo lejano: el golpe que tienes que repetir con tu tambor. 持续0.30秒。</li>
-<li><code>tambor_redoble</code>: Redoble del gol. Un redoble de tu tambor que acaba en un golpe fuerte: celebras un gol del Atlético. 持续2.00秒。</li>
-<li><code>tambor_turno</code>: Te toca a ti con el tambor. Dos toques secos de madera: la grada calla y te toca repetir el ritmo. 持续0.35秒。</li>
-<li><code>tambor_grada</code>: Tu tambor. Un golpe de tu tambor en la grada. 持续0.35秒。</li>
-<li><code>tambor_ronda</code>: Un ritmo de tambor con la grada. Tu tambor y las palmas de la grada, a la vez, durante un ritmo entero. 持续5.00秒。</li>
+<li><code>tambor_grada</code>: 你的鼓. 看台上你的鼓敲一下。 持续0.35秒。</li>
+<li><code>tambor_ronda</code>: 和看台一起打鼓点. 你的鼓和看台掌声同时响起，持续整段节奏。 持续5.00秒。</li>
+<li><code>tambor_guia</code>: 看台打出节奏. 看台一声拍掌伴着远处的大鼓：这就是你要用鼓重复的那一下。 持续0.30秒。</li>
+<li><code>tambor_turno</code>: 轮到你打鼓. 两下清脆的敲木声：看台安静下来，轮到你重复节奏。 持续0.35秒。</li>
+<li><code>tambor_redoble</code>: 进球滚奏. 你的鼓一阵滚奏后重重一击：庆祝布拉沃竞技进球。 持续2.00秒。</li>
 </ul>
-<h3>Oficios de oído</h3>
-<p>共11个音效。 El cuadro eléctrico, la cerradura, la consulta del veterinario y la cabina del locutor: el sonido es la pista. El juego cambia el tono de algunos para decir que algo va mal. El zumbido del circuito se repite sin corte: el final debe empalmar con el principio.</p>
+<h3>听声手艺</h3>
+<p>共11个音效。 配电箱、锁、兽医诊室和主播间：声音就是线索。游戏会改变其中一些音调来表示哪里不对。电路的嗡嗡声无缝循环：结尾要接得上开头。</p>
 <ul>
-<li><code>caricia_animal</code>: Acaricias a un animal. Una mano que pasa por el pelo y un resoplido tranquilo. 持续1.10秒。</li>
-<li><code>interruptor_cuadro</code>: El interruptor del cuadro. Un golpe seco de palanca: la corriente se corta o vuelve. 持续0.25秒。</li>
-<li><code>cerradura_abre</code>: La cerradura gira. La llave da la vuelta y el pestillo se retira. 持续0.90秒。</li>
-<li><code>cerradura_rota</code>: La cerradura se parte. Un crujido de metal y piezas que caen. 持续1.00秒。</li>
-<li><code>animal_tripas</code>: Las tripas de un animal. El gorgoteo normal de una barriga. 持续1.10秒。</li>
-<li><code>animal_respira</code>: Un animal que respira bien. El aire entra y sale limpio, oído con el fonendo. 持续1.90秒。</li>
-<li><code>animal_silbido</code>: Un animal que silba al respirar. La respiración con un silbido: los pulmones no van bien. 持续1.60秒。</li>
-<li><code>circuito_zumbido</code>: Un circuito que zumba. El zumbido parejo de un circuito eléctrico sano. Más agudo, está sobrecargado; más grave y ronco, pierde corriente. 循环播放。 持续2.00秒。</li>
-<li><code>latido_soplo</code>: Un latido con soplo. El corazón de un animal con un soplido entre latido y latido. 持续0.90秒。</li>
-<li><code>cerradura_pin</code>: Un pin en su sitio. El clic limpio de un pin de la cerradura que encaja. 持续0.15秒。</li>
-<li><code>luz_roja</code>: 在空中. El micrófono de la radio se abre. 持续0.35秒。</li>
+<li><code>caricia_animal</code>: 你抚摸一只动物. 一只手抚过毛发，一声安详的呼气。 持续1.10秒。</li>
+<li><code>animal_tripas</code>: 动物的肠胃. 肚子正常的咕噜声。 持续1.10秒。</li>
+<li><code>animal_silbido</code>: 呼吸带哨音的动物. 带哨音的呼吸：肺有问题。 持续1.60秒。</li>
+<li><code>animal_respira</code>: 呼吸正常的动物. 空气顺畅进出，通过听诊器听到。 持续1.90秒。</li>
+<li><code>circuito_zumbido</code>: 嗡嗡作响的电路. 完好电路平稳的嗡嗡声。声调偏高说明过载；偏低且沙哑说明漏电。 循环播放。 持续2.00秒。</li>
+<li><code>luz_roja</code>: 在空中. 电台麦克风打开。 持续0.35秒。</li>
+<li><code>latido_soplo</code>: 带杂音的心跳. 动物的心跳，两次跳动之间带着杂音。 持续0.90秒。</li>
+<li><code>cerradura_pin</code>: 弹子归位. 锁芯弹子归位时清脆的咔嗒声。 持续0.15秒。</li>
+<li><code>interruptor_cuadro</code>: 配电箱开关. 扳动开关的脆响：电路断开或接通。 持续0.25秒。</li>
+<li><code>cerradura_rota</code>: 锁断了. 金属断裂声和零件掉落声。 持续1.00秒。</li>
+<li><code>cerradura_abre</code>: 锁转动了. 钥匙转了一圈，门闩缩回。 持续0.90秒。</li>
 </ul>
-<h3>El mal tiempo y los temblores</h3>
-<p>共10个音效。 La niebla, el levante, el calor, el temporal, la gota fría, el apagón y los temblores de tierra. El tiempo y el temblor se repiten sin corte: el final debe empalmar con el principio.</p>
+<h3>恶劣天气和地震</h3>
+<p>共10个音效。 大雾、东风、酷热、风暴、冷涡、停电和地震。天气和地震声无缝循环：结尾要接得上开头。</p>
 <ul>
-<li><code>temblor_aviso</code>: Aviso de un temblor. Un zumbido muy grave que sube desde el suelo: en unos segundos va a temblar la tierra. 持续3.00秒。</li>
-<li><code>temblor</code>: Tiembla la tierra. El suelo ruge y todo lo que hay alrededor traquetea, cristales y persianas incluidos, mientras dura el temblor. 循环播放。 持续4.00秒。</li>
 <li><code>temporal_ola</code>: 一个浪打到你的船上. 一声空响和水打在甲板上：风暴中，每个浪都伤船。 持续1.80秒。</li>
 <li><code>tiempo_levante</code>: 东风. 楼房之间呼啸的阵风：在刮东风。打鱼、高尔夫、跳伞和飞行都感觉得到。 循环播放。 持续7.70秒。</li>
 <li><code>apagon</code>: 停电. 电网断电的嗡鸣，接着啪的一声：一个街区停电了。 持续1.60秒。</li>
 <li><code>tiempo_gota_fria</code>: 冷涡. 一场倾盆大雨，街道像河一样流，咕嘟作响：冷涡。车熄了火，水把店里的货冲走。 循环播放。 持续6.70秒。</li>
+<li><code>temblor_aviso</code>: 地震预警. 从地面升起的低沉嗡鸣：几秒后大地就要震动。 持续3.00秒。</li>
+<li><code>temblor</code>: 大地在震动. 地震期间地面轰鸣，周围一切都在震动，包括玻璃和卷帘门。 循环播放。 持续4.00秒。</li>
 <li><code>tiempo_niebla</code>: 大雾. 空气静止发闷，屋檐滴水：起雾了。警察和证人看得更少。 循环播放。 持续7.70秒。</li>
 <li><code>tiempo_temporal</code>: 沿岸风暴. 浪每隔几秒拍上防波堤，轰轰作响：有风暴。渡轮不开，出海危险。 循环播放。 持续7.80秒。</li>
 <li><code>tiempo_calor</code>: 炎热. 知了断断续续地叫：热浪压下来了。开启真实生活后，更容易口渴。 循环播放。 持续5.70秒。</li>
 <li><code>niebla_sirena</code>: 雾里渡轮的汽笛. 海那边一声长而低的号吼：起雾时，船用这个报位置。 持续3.00秒。</li>
 </ul>
-<h3>Dentro de los sitios</h3>
-<p>共18个音效。 El fondo que suena en bucle mientras estás dentro de una estación, un bar, una comisaría, una tienda o una casa. Van en estéreo en los packs. Deben dejar oír los menús y las voces.</p>
+<h3>场所内部</h3>
+<p>共18个音效。 在车站、酒吧、警局、商店或住宅里时循环播放的背景声。音效包中为立体声。应当能让人听清菜单和语音。</p>
 <ul>
-<li><code>amb_dentro_armeria</code>: Dentro de la armería. Un local pequeño: un cerrojo que corre, cargadores que encajan, la vitrina y algún disparo en la galería del sótano. 循环播放。 持续12.00秒。</li>
-<li><code>amb_dentro_comisaria</code>: Dentro de la comisaría. Teléfonos, teclados, la radio de la policía que se abre y se cierra y, al fondo, una puerta de celda. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_autobuses</code>: Dentro de la estación de autobuses. El motor de un autobús en la dársena, sus puertas de aire, la máquina de los billetes y la cola. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_tren</code>: Dentro de la estación de tren. El vestíbulo de la estación de tren: techos altos, gente que pasa, maletas con ruedas, un aviso por megafonía y un tren parado al fondo. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_lonja</code>: Dentro de la pescadería. Hielo que se echa a paladas, el cuchillo en la tabla, agua y gente que pide. 循环播放。 持续12.00秒。</li>
-<li><code>amb_dentro_animales</code>: Dentro de la protectora. Perros que ladran en las jaulas, uno que gime, los cuencos de metal y la manguera. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_almacen</code>: Dentro de un almacén o un local escondido. Una nave fría que retumba: una gota, cajas que se arrastran, una carretilla y pasos. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_comedor</code>: Dentro de un sitio de comidas. Cubiertos y platos, conversaciones en las mesas y, detrás, la plancha de la cocina y una campanilla. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_casa</code>: Dentro de una casa. La nevera, el reloj de pared, una gota en el fregadero y la calle muy apagada detrás de la ventana. 循环播放。 持续12.00秒。</li>
-<li><code>amb_dentro_oficina</code>: Dentro de una oficina. Teclados, la impresora, un teléfono discreto y hojas que pasan: el banco, el periódico o la oficina de empleo. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_tienda</code>: Dentro de una tienda. La caja que pita y se abre, bolsas, perchas, la campanilla de la puerta y una cámara que zumba. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_terminal</code>: Dentro del aeropuerto. La terminal: aire acondicionado, mucha gente lejos, maletas, el aviso de un vuelo y un avión fuera. 循环播放。 持续16.00秒。</li>
-<li><code>amb_dentro_bar</code>: Dentro del bar. La barra: vasos, la cafetera que echa vapor y gente que habla y se ríe. 循环播放。 持续16.00秒。</li>
-<li><code>amb_dentro_casino</code>: Dentro del casino. Las tragaperras, la bola en la ruleta, las fichas y la gente alrededor de las mesas. 循环播放。 持续16.00秒。</li>
-<li><code>amb_dentro_cine</code>: Dentro del cine. El vestíbulo: las palomitas que saltan, la cola y la película que retumba detrás de la puerta. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_gimnasio</code>: Dentro del gimnasio. Discos de hierro, alguien que corre en la cinta, un saco que recibe golpes y resoplidos. 循环播放。 持续12.00秒。</li>
-<li><code>amb_dentro_clinica</code>: Dentro del hospital o de la farmacia. Un pasillo largo: un monitor que pita a su ritmo, una camilla que rueda, pasos de suela de goma y una llamada por megafonía. 循环播放。 持续14.00秒。</li>
-<li><code>amb_dentro_hotel</code>: Dentro del hotel. El vestíbulo: la campanilla del mostrador, el ascensor que llega, una fuente y pasos en el mármol. 循环播放。 持续16.00秒。</li>
+<li><code>amb_dentro_almacen</code>: 仓库或隐蔽场所内部. 阴冷空旷的仓库：水滴声、拖动箱子、叉车和脚步声。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_casa</code>: 住宅内部. 冰箱、挂钟、水槽里的滴水声，窗外隐约的街声。 循环播放。 持续12.00秒。</li>
+<li><code>amb_dentro_gimnasio</code>: 健身房内部. 铁片杠铃、有人在跑步机上跑、沙袋挨打和喘气声。 循环播放。 持续12.00秒。</li>
+<li><code>amb_dentro_oficina</code>: 办公室内部. 键盘、打印机、轻声的电话和翻页声：银行、报社或职业介绍所。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_animales</code>: 动物收容所内部. 笼子里狗吠、一只在哀叫、金属食盆和水管。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_clinica</code>: 医院或药房内部. 长走廊：按节奏哔哔的监护仪、滚过的担架、胶底鞋脚步和广播呼叫。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_tienda</code>: 商店内部. 哔哔作响并弹开的收银机、袋子、衣架、门铃和嗡嗡的冷柜。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_terminal</code>: 机场内部. 航站楼：空调、远处人群、行李箱、航班广播和外面的飞机。 循环播放。 持续16.00秒。</li>
+<li><code>amb_dentro_armeria</code>: 枪械店内部. 一家小店：滑动的门栓、插入的弹匣、玻璃柜台和地下室靶场偶尔的枪声。 循环播放。 持续12.00秒。</li>
+<li><code>amb_dentro_tren</code>: 火车站内部. 火车站候车大厅：高高的天花板、过往行人、拖轮行李箱、广播通知和远处停着的列车。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_cine</code>: 电影院内部. 影院大厅：爆米花噼啪、排队和门后轰响的电影声。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_comisaria</code>: 警局内部. 电话、键盘、开合的警用电台，深处还有牢房门声。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_casino</code>: 赌场内部. 老虎机、轮盘里的球、筹码和围着赌桌的人。 循环播放。 持续16.00秒。</li>
+<li><code>amb_dentro_bar</code>: 酒吧内部. 吧台：杯子声、喷着蒸汽的咖啡机，以及说笑的人群。 循环播放。 持续16.00秒。</li>
+<li><code>amb_dentro_hotel</code>: 酒店内部. 大堂：前台铃声、电梯到达、喷泉和大理石上的脚步声。 循环播放。 持续16.00秒。</li>
+<li><code>amb_dentro_autobuses</code>: 长途汽车站内部. 停靠站台的客车引擎、气动车门、售票机和排队的人。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_comedor</code>: 餐饮场所内部. 餐具碰盘子、各桌谈话声，后面是厨房的铁板和铃铛。 循环播放。 持续14.00秒。</li>
+<li><code>amb_dentro_lonja</code>: 鱼店内部. 一铲一铲倒冰、刀落在砧板上、水声和要货的人声。 循环播放。 持续12.00秒。</li>
 </ul>
 <h3>恋爱关系（仅开启成人向内容时可用）</h3>
 <p>共12个音效。 感情生活。</p>

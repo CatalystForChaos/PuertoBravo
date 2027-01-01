@@ -157,6 +157,7 @@ def test_preguntar_y_seguir_como_el_heredero(robot):
     p = _partida(robot)
     _con_pareja(p)
     _vida_dura(p)
+    p.cfg["herencia_elegir"] = "todo"                         # con qué te quedas se pregunta desde la 1.8.11: lo prueba test_1811_familia
     m = _menu_muerte(robot, p)
     textos = [o.texto for o in m.opciones]
     edad = p.persona_social("lucia")["edad"]

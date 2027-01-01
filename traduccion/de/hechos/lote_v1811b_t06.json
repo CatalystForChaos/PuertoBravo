@@ -895,7 +895,7 @@
  "Elige qué parte del mod quieres editar. Flecha derecha abre un grupo y flecha izquierda lo cierra o sube a él; asterisco del teclado numérico abre todo lo que tiene dentro. Intro abre o cierra un grupo y, en una sección, lleva a sus elementos. Control más F busca una sección por su nombre.": "Wähle, welchen Teil des Mods du bearbeiten willst. Pfeil rechts öffnet eine Gruppe, Pfeil links schließt sie oder geht eine Ebene höher; das Sternchen auf dem Ziffernblock öffnet alles, was darin ist. Enter öffnet oder schließt eine Gruppe und führt bei einem Abschnitt zu dessen Elementen. Strg plus F sucht einen Abschnitt nach seinem Namen.",
  "Escribe una o varias palabras del nombre de la sección o de su grupo, con o sin tildes. Con flecha abajo pasas a la lista de las encontradas; Intro va a la que esté elegida.": "Gib ein oder mehrere Wörter aus dem Namen des Abschnitts oder seiner Gruppe ein, mit oder ohne Akzente. Mit Pfeil nach unten gehst du zur Liste der Treffer; Enter springt zum ausgewählten.",
  "Ir a la sección": "Zum Abschnitt springen",
- "Las secciones que tienen lo que has escrito, con su grupo. Intro va a la elegida.": "Die Abschnitte, die deine Eingabe enthalten, mit ihrer Gruppe. Enter springt zum ausgewählten.",
+ "Las secciones que tienen lo que has escrito, con su grupo. Intro va a la elegida.": "Die Abschnitte, die zu deinem Suchtext passen, mit ihrer Gruppe. Enter springt zum ausgewählten.",
  "Ninguna sección con ese nombre": "Kein Abschnitt mit diesem Namen",
  "Secciones encontradas": "Gefundene Abschnitte",
  "{n} encontradas. La primera, {nombre}": "{n} gefunden. Der erste: {nombre}",

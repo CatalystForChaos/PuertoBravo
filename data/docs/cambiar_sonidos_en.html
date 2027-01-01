@@ -172,10 +172,10 @@ li { margin-bottom: .3em; }
 <li>Inner voices, stress, tastes and will: 16 sounds.</li>
 <li>Heists, trades and jobs: 26 sounds.</li>
 <li>Ambience and weather: 37 sounds.</li>
-<li>El tambor de la grada: 5 sounds.</li>
-<li>Oficios de oído: 11 sounds.</li>
-<li>El mal tiempo y los temblores: 10 sounds.</li>
-<li>Dentro de los sitios: 18 sounds.</li>
+<li>The stands drum: 5 sounds.</li>
+<li>By-ear trades: 11 sounds.</li>
+<li>Bad weather and tremors: 10 sounds.</li>
+<li>Inside places: 18 sounds.</li>
 <li>Relationships, only with adult content: 12 sounds.</li>
 <li>Substances and dealing, only with adult content: 20 sounds.</li>
 </ol>
@@ -382,6 +382,7 @@ li { margin-bottom: .3em; }
 <h3>Boats, helicopters, train, tram and plane</h3>
 <p>34 sounds. The train, the tram and the plane cockpit play in a loop, just like the engines.</p>
 <ul>
+<li><code>bulto_flota</code>: A floating package. A box bobbing in the water: hollow wooden knocks against the waves. It sounds where it is, so you can head toward it. It lasts 1.40 seconds.</li>
 <li><code>avion_cielo</code>: A plane crossing the sky. A low, wide rumble arriving from high above, passing and fading away: a passenger or cargo plane crosses the sky. It&#x27;s just ambience. It plays in a loop. It lasts 8.00 seconds.</li>
 <li><code>tono_alineacion</code>: Alignment tone. While flying without autopilot, two clicks that sound on the side you need to steer toward. In the center and higher pitched, you are well lined up. It lasts 0.11 seconds.</li>
 <li><code>tono_altitud</code>: Altitude tone. While flying, a note that sounds every time your altitude changes: the higher the pitch, the higher you fly. It lasts 0.13 seconds.</li>
@@ -389,13 +390,12 @@ li { margin-bottom: .3em; }
 <li><code>barco_deriva</code>: Boat adrift. A wooden hull creaking with every wave, a rope slapping the gunwale and splashing water: a boat adrift, with nobody at the helm. It sounds where it is. It lasts 2.60 seconds.</li>
 <li><code>motor_barco</code>: Boat engine. The engine of a large boat: a fishing boat, a sailboat or a yacht. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>naufrago_silbato</code>: Castaway&#x27;s whistle. Three trilling whistle blasts, with water all around: someone in the water is calling for help. It sounds where they are: follow it. It lasts 2.20 seconds.</li>
+<li><code>radiobaliza_mar</code>: Coast radio beacon. Two radio beeps, one low and one high, coming from where the coast is when you&#x27;re on the open sea: follow them and you get back. It lasts 0.80 seconds.</li>
 <li><code>alarma_cabina</code>: Cockpit alarm. When flying, four urgent beeps: very little fuel left, there&#x27;s an obstacle or traffic ahead, or the engine has stalled. Driving a train or a tram, you&#x27;re over the speed limit. It lasts 0.62 seconds.</li>
 <li><code>motor_locomotora</code>: Diesel locomotive. You drive a freight train: the locomotive&#x27;s big engine, chugging. It rises in pitch with speed. It plays in a loop. It lasts 2.00 seconds.</li>
 <li><code>mar_socorro</code>: Distress call on the radio. A click, static and a two-tone alarm over the boat&#x27;s radio speaker: out at sea, someone is calling for help. Listen for where and go. It lasts 2.20 seconds.</li>
 <li><code>puertas_cerrar</code>: Doors closing. Driving a train or a tram, you close the doors: four warning beeps, the air and the thud of the doors. It lasts 2.20 seconds.</li>
 <li><code>puertas_abrir</code>: Doors opening. Driving a train or a tram, you open the doors at the platform: two rising notes and the hiss of air. It lasts 1.40 seconds.</li>
-<li><code>tren_ralenti</code>: El tren parado en la estación. El motor grande de la locomotora al ralentí, con el compresor y el aire de los frenos que se escapa: hay un tren parado en el andén, a punto de salir. It plays in a loop. It lasts 8.00 seconds.</li>
-<li><code>tren_pasa</code>: El tren que pasa por la vía. Un tren visto desde la calle: el motor de la locomotora, el golpeteo de las ruedas en las juntas del raíl y el retumbo de los vagones. Crece cuando viene y se pierde cuando se va: no te quedes en las vías. It plays in a loop. It lasts 8.00 seconds.</li>
 <li><code>motor_helicoptero</code>: Helicopter. The blades of a helicopter you are riding in. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>aterrizaje</code>: Landing. The aircraft touches down: a thump, the screech of the wheels and the roll fading out. It lasts 1.25 seconds.</li>
 <li><code>paso_nivel</code>: Level crossing. Driving a train, the bells of the level crossing ahead: they sound louder the closer it is. Sound the horn before crossing it. It plays in a loop. It lasts 1.20 seconds.</li>
@@ -403,19 +403,19 @@ li { margin-bottom: .3em; }
 <li><code>avion</code>: Passenger plane. You are on a plane trip: the hum of the cabin in flight. It plays in a loop. It lasts 3.00 seconds.</li>
 <li><code>nc_sirena_vapor</code>: Passenger steamer whistle. Two long, very deep blasts, echoing around the port: a passenger steamer is coming into New Calder, in 1929. It lasts 7.80 seconds.</li>
 <li><code>avion_despegue</code>: Plane takeoff. The plane accelerates down the runway and takes off. It lasts 4.00 seconds.</li>
-<li><code>radiobaliza_mar</code>: Radiobaliza de la costa. Dos pitidos de radio, uno grave y otro agudo, que llegan desde donde queda la costa cuando estás en alta mar: síguelos y vuelves. It lasts 0.80 seconds.</li>
 <li><code>sirena_barco</code>: Ship horn. A ship sets sail. At sea, it also marks nightfall. It lasts 1.80 seconds.</li>
 <li><code>aviso_senal</code>: Signal warning. Driving a train or a tram, two tones when announcing a signal: high if it&#x27;s green, middle if it&#x27;s yellow and low if it&#x27;s red or faulty. It lasts 0.34 seconds.</li>
 <li><code>motor_lancha</code>: Speedboat engine. The engine of a speedboat or another fast watercraft. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>silbato_anden</code>: Station master&#x27;s whistle. Driving a train, the stationmaster blows the whistle from the platform: departure is cleared. It lasts 1.30 seconds.</li>
-<li><code>tren</code>: Train. Vas de viaje en tren: el vagón por dentro, en marcha, con el traqueteo de los raíles. It plays in a loop. It lasts 4.00 seconds.</li>
+<li><code>tren_pasa</code>: The train going by on the track. A train seen from the street: the locomotive engine, the wheels clacking on the rail joints and the rumble of the cars. It grows as it comes and fades as it leaves: don&#x27;t stay on the tracks. It plays in a loop. It lasts 8.00 seconds.</li>
+<li><code>tren_ralenti</code>: The train stopped at the station. The big locomotive engine idling, with the compressor and air leaking from the brakes: there&#x27;s a train stopped at the platform, about to leave. It plays in a loop. It lasts 8.00 seconds.</li>
+<li><code>tren</code>: Train. You&#x27;re traveling by train: the inside of the car, on the move, with the clatter of the rails. It plays in a loop. It lasts 4.00 seconds.</li>
 <li><code>megafonia_tren</code>: Train announcements. Three rising chime notes before an announcement: inside the train when you announce the next station, and a bit lower on the platform. It lasts 1.90 seconds.</li>
-<li><code>freno_tren</code>: Train brakes. Conduciendo un tren o un tranvía, el chirrido de las zapatas y el soplido del aire mientras frenas: cuanto más fuerte frenas, más se oye. A pie, un tren que llega a la estación y se para. It plays in a loop. It lasts 1.50 seconds.</li>
+<li><code>freno_tren</code>: Train brakes. Driving a train or a tram, the screech of the brake shoes and the hiss of air while you brake: the harder you brake, the more you hear. On foot, a train arriving at the station and stopping. It plays in a loop. It lasts 1.50 seconds.</li>
 <li><code>tren_silbato</code>: Train whistle. The train leaves the station, or honks for you to clear the track. Driving a train, it&#x27;s its horn. It lasts 1.60 seconds.</li>
 <li><code>tranvia</code>: Tram. You are on a tram: an electric hum over rails. It plays in a loop. It lasts 2.00 seconds.</li>
 <li><code>tranvia_campana</code>: Tram bell. The tram starts moving: two rings of the bell. Driving a tram, it&#x27;s its bell. It lasts 0.90 seconds.</li>
 <li><code>turbulencia</code>: Turbulence. The aircraft shakes: there is turbulence, or you are flying through a storm. It lasts 1.30 seconds.</li>
-<li><code>bulto_flota</code>: Un bulto flotando. Una caja que cabecea en el agua: golpes huecos de madera contra las olas. Suena donde está, para ir hacia ella. It lasts 1.40 seconds.</li>
 </ul>
 <h3>Tuning, jumps, parachute and diving</h3>
 <p>27 sounds. What you hear with the tuning shop parts, on the ramps, when parachuting and when diving by the sunken ships. The sports exhaust, the free fall, the gliding and the scooter loop seamlessly: the end must join up with the beginning.</p>
@@ -930,7 +930,6 @@ li { margin-bottom: .3em; }
 <li><code>estadio_canticos</code>: Chants from the stands. The stands chant &quot;A-tlé-ti-co!&quot; twice, with the bass drum on every beat: the teams come out or the fans get fired up. It lasts 4.20 seconds.</li>
 <li><code>timbre_clase</code>: Class bell. An electric bell that rings for a second: a class starts or ends. It lasts 1.60 seconds.</li>
 <li><code>musica_clasica</code>: Classical music. Strings playing a phrase in a hall with an echo: a classical music concert. It lasts 5.50 seconds.</li>
-<li><code>estadio_silencio</code>: El estadio callado. El estadio entero guarda silencio por un jugador lesionado: solo viento, alguna tos y voces sueltas muy lejos. It plays in a loop. It lasts 8.00 seconds.</li>
 <li><code>examen_suspenso</code>: Failed. Two soft falling notes: you&#x27;ve failed an exam. You can retake it. It lasts 1.10 seconds.</li>
 <li><code>flamenco_palmas</code>: Flamenco. Guitar strumming, handclaps in time and a cajón beat: flamenco is playing. It lasts 4.20 seconds.</li>
 <li><code>estadio_gol</code>: Goal. The whole stadium roars at once, with the bass drum and a horn: an Atlético goal. It lasts 3.60 seconds.</li>
@@ -952,6 +951,7 @@ li { margin-bottom: .3em; }
 <li><code>afinar_orquesta</code>: The orchestra tunes up. The oboe&#x27;s A and every instrument on top: a concert or a musical is about to begin. It lasts 4.50 seconds.</li>
 <li><code>po_mazo</code>: The plenary gavel. Two wooden knocks in a room with an echo: the city council plenary votes on an ordinance. It lasts 1.00 seconds.</li>
 <li><code>estadio_ocasion_rival</code>: The rival misses a chance. The stands hold their breath and let it out all at once, with some whistles and a bit of applause for the keeper: the rival nearly scored and it didn&#x27;t go in. Relief. It lasts 2.30 seconds.</li>
+<li><code>estadio_silencio</code>: The silent stadium. The whole stadium goes silent for an injured player: only wind, a cough or two and scattered voices very far off. It plays in a loop. It lasts 8.00 seconds.</li>
 <li><code>urna</code>: The vote at the ballot box. You voted in the elections: the envelope brushing the slot and dropping into the ballot box. It lasts 0.90 seconds.</li>
 <li><code>pasar_pagina</code>: Turning a page. Paper lifting and falling: you study a lesson or move on to the next part. It lasts 0.60 seconds.</li>
 <li><code>vuvuzela</code>: Vuvuzela. A deep, buzzing plastic honk that wobbles with your breath: you blow the vuvuzela in the stands. If you overdo it, the people next to you complain. It lasts 1.60 seconds.</li>
@@ -1132,16 +1132,16 @@ li { margin-bottom: .3em; }
 <li><code>fp_coche_sigue</code>: A car following you. A low engine slowly approaching and idling: a car is following your partner or waiting at the door. A warning. It lasts 3.00 seconds.</li>
 <li><code>fp_voz</code>: A voice on the phone. A short, distorted murmur, as if through a voice changer: the person holding your family member is speaking. Your screen reader reads what they say. It lasts 1.10 seconds.</li>
 <li><code>cumple_fiesta</code>: Birthday party. The party blower, the candles being blown out and some clapping: your child&#x27;s birthday. It lasts 2.80 seconds.</li>
+<li><code>cabana_salon</code>: Build a pillow fort. You build a fort in the living room: falling cushions and a sheet being spread out. It lasts 3.00 seconds.</li>
 <li><code>fp_llamada</code>: Call from whoever threatens your family. Two insistent phone rings: the people threatening your family are calling you, or the ones who took them. It lasts 2.40 seconds.</li>
 <li><code>nino_risa</code>: Child&#x27;s laughter. Laughter that won&#x27;t stop: you&#x27;re playing, or your child comes home happy. It lasts 1.60 seconds.</li>
 <li><code>bebe_llanto</code>: Crying baby. Your baby is crying: they need you to look after them, feed them or get them to sleep. It lasts 3.20 seconds.</li>
+<li><code>manualidades</code>: Do crafts. You do crafts with your children: scissors cutting cardstock and paper being glued. It lasts 2.50 seconds.</li>
 <li><code>fp_sobre</code>: Envelope under the door. Paper brushing against wood and sliding: someone has left an envelope under your door. A warning. It lasts 0.90 seconds.</li>
 <li><code>recien_nacido</code>: First cry. A thin, high cry: your son or daughter has just been born. It lasts 2.00 seconds.</li>
-<li><code>manualidades</code>: Hacer manualidades. Haces manualidades con tus hijos: tijeras que cortan cartulina y papel que se pega. It lasts 2.50 seconds.</li>
 <li><code>bebe_balbuceo</code>: Happy baby. Babbling and cooing: your baby is happy with you. It lasts 1.80 seconds.</li>
 <li><code>ecografia_latido</code>: Heartbeat on the ultrasound. A fast gallop over the hiss of the ultrasound machine: your baby&#x27;s heart, at the pregnancy visits. It lasts 2.48 seconds.</li>
 <li><code>nana_cajita</code>: Lullaby on the music box. A slow melody on metal tines: you put your baby to sleep. It lasts 5.96 seconds.</li>
-<li><code>cabana_salon</code>: Montar una cabaña con cojines. Montáis una cabaña en el salón: cojines que caen y una sábana que se extiende. It lasts 3.00 seconds.</li>
 <li><code>sonajero</code>: Rattle. Little beads inside plastic: you play with your baby. It lasts 1.30 seconds.</li>
 <li><code>fp_denuncia</code>: Report at the police station. A stamp on paper and a typewriter: you report the threats, or call the police about the kidnapping. It lasts 1.40 seconds.</li>
 <li><code>colegio_timbre</code>: School bell. The electric bell and the children going in: you take your child to school or go to pick them up. It lasts 3.40 seconds.</li>
@@ -1252,65 +1252,65 @@ li { margin-bottom: .3em; }
 <li><code>trueno</code>: Thunder. Thunder, when it rains. It lasts 3.50 seconds.</li>
 <li><code>viento_playa</code>: Wind. Wind in your face, when you are in a helicopter. It lasts 8.70 seconds.</li>
 </ul>
-<h3>El tambor de la grada</h3>
-<p>5 sounds. Lo que suena al tocar el tambor en el estadio. Se toca a ritmo: el golpe tiene que empezar en el primer instante, sin silencio delante. Tu tambor, la grada que marca el ritmo y el aviso de que te toca deben distinguirse sin dudar.</p>
+<h3>The stands drum</h3>
+<p>5 sounds. What you hear when playing the drum at the stadium. It&#x27;s played to a rhythm: the beat has to start at the very first instant, with no silence before it. Your drum, the stands setting the rhythm and the cue that it&#x27;s your turn must be told apart without a doubt.</p>
 <ul>
-<li><code>tambor_guia</code>: La grada marca el ritmo. La grada da una palmada con un golpe de bombo lejano: el golpe que tienes que repetir con tu tambor. It lasts 0.30 seconds.</li>
-<li><code>tambor_redoble</code>: Redoble del gol. Un redoble de tu tambor que acaba en un golpe fuerte: celebras un gol del Atlético. It lasts 2.00 seconds.</li>
-<li><code>tambor_turno</code>: Te toca a ti con el tambor. Dos toques secos de madera: la grada calla y te toca repetir el ritmo. It lasts 0.35 seconds.</li>
-<li><code>tambor_grada</code>: Tu tambor. Un golpe de tu tambor en la grada. It lasts 0.35 seconds.</li>
-<li><code>tambor_ronda</code>: Un ritmo de tambor con la grada. Tu tambor y las palmas de la grada, a la vez, durante un ritmo entero. It lasts 5.00 seconds.</li>
+<li><code>tambor_ronda</code>: A drum rhythm with the stands. Your drum and the stands clapping, together, through a whole rhythm. It lasts 5.00 seconds.</li>
+<li><code>tambor_redoble</code>: Goal drum roll. A drum roll ending in a loud beat: you&#x27;re celebrating an Atlético goal. It lasts 2.00 seconds.</li>
+<li><code>tambor_guia</code>: The stands set the rhythm. The stands clap with a distant bass drum beat: the beat you have to repeat with your drum. It lasts 0.30 seconds.</li>
+<li><code>tambor_grada</code>: Your drum. A beat of your drum in the stands. It lasts 0.35 seconds.</li>
+<li><code>tambor_turno</code>: Your turn with the drum. Two sharp wooden knocks: the stands go quiet and it&#x27;s your turn to repeat the rhythm. It lasts 0.35 seconds.</li>
 </ul>
-<h3>Oficios de oído</h3>
-<p>11 sounds. El cuadro eléctrico, la cerradura, la consulta del veterinario y la cabina del locutor: el sonido es la pista. El juego cambia el tono de algunos para decir que algo va mal. El zumbido del circuito se repite sin corte: el final debe empalmar con el principio.</p>
+<h3>By-ear trades</h3>
+<p>11 sounds. The breaker panel, the lock, the vet&#x27;s office and the radio host&#x27;s booth: the sound is the clue. The game changes the pitch of some to say something is wrong. The circuit&#x27;s hum loops with no cut: the end must join the beginning.</p>
 <ul>
-<li><code>caricia_animal</code>: Acaricias a un animal. Una mano que pasa por el pelo y un resoplido tranquilo. It lasts 1.10 seconds.</li>
-<li><code>interruptor_cuadro</code>: El interruptor del cuadro. Un golpe seco de palanca: la corriente se corta o vuelve. It lasts 0.25 seconds.</li>
-<li><code>luz_roja</code>: In the air. El micrófono de la radio se abre. It lasts 0.35 seconds.</li>
-<li><code>cerradura_abre</code>: La cerradura gira. La llave da la vuelta y el pestillo se retira. It lasts 0.90 seconds.</li>
-<li><code>cerradura_rota</code>: La cerradura se parte. Un crujido de metal y piezas que caen. It lasts 1.00 seconds.</li>
-<li><code>animal_tripas</code>: Las tripas de un animal. El gorgoteo normal de una barriga. It lasts 1.10 seconds.</li>
-<li><code>animal_respira</code>: Un animal que respira bien. El aire entra y sale limpio, oído con el fonendo. It lasts 1.90 seconds.</li>
-<li><code>animal_silbido</code>: Un animal que silba al respirar. La respiración con un silbido: los pulmones no van bien. It lasts 1.60 seconds.</li>
-<li><code>circuito_zumbido</code>: Un circuito que zumba. El zumbido parejo de un circuito eléctrico sano. Más agudo, está sobrecargado; más grave y ronco, pierde corriente. It plays in a loop. It lasts 2.00 seconds.</li>
-<li><code>latido_soplo</code>: Un latido con soplo. El corazón de un animal con un soplido entre latido y latido. It lasts 0.90 seconds.</li>
-<li><code>cerradura_pin</code>: Un pin en su sitio. El clic limpio de un pin de la cerradura que encaja. It lasts 0.15 seconds.</li>
+<li><code>latido_soplo</code>: A heartbeat with a murmur. An animal&#x27;s heart with a murmur between one beat and the next. It lasts 0.90 seconds.</li>
+<li><code>circuito_zumbido</code>: A humming circuit. The even hum of a healthy electric circuit. Higher, it&#x27;s overloaded; lower and rougher, it&#x27;s leaking current. It plays in a loop. It lasts 2.00 seconds.</li>
+<li><code>cerradura_pin</code>: A pin in place. The clean click of a lock pin setting. It lasts 0.15 seconds.</li>
+<li><code>animal_respira</code>: An animal breathing well. Air goes in and out clean, heard through the stethoscope. It lasts 1.90 seconds.</li>
+<li><code>animal_silbido</code>: An animal that wheezes when breathing. Breathing with a wheeze: the lungs aren&#x27;t doing well. It lasts 1.60 seconds.</li>
+<li><code>animal_tripas</code>: An animal&#x27;s guts. The normal gurgle of a belly. It lasts 1.10 seconds.</li>
+<li><code>luz_roja</code>: In the air. The radio microphone opens. It lasts 0.35 seconds.</li>
+<li><code>cerradura_rota</code>: The lock breaks. A crunch of metal and falling pieces. It lasts 1.00 seconds.</li>
+<li><code>cerradura_abre</code>: The lock turns. The key turns and the bolt slides back. It lasts 0.90 seconds.</li>
+<li><code>interruptor_cuadro</code>: The panel switch. A sharp lever clunk: the power cuts off or comes back. It lasts 0.25 seconds.</li>
+<li><code>caricia_animal</code>: You pet an animal. A hand running through fur and a calm huff. It lasts 1.10 seconds.</li>
 </ul>
-<h3>El mal tiempo y los temblores</h3>
-<p>10 sounds. La niebla, el levante, el calor, el temporal, la gota fría, el apagón y los temblores de tierra. El tiempo y el temblor se repiten sin corte: el final debe empalmar con el principio.</p>
+<h3>Bad weather and tremors</h3>
+<p>10 sounds. The fog, the levante wind, the heat, the storm, the flash flood, the blackout and the earthquakes. The weather and the tremor loop with no cut: the end must join the beginning.</p>
 <ul>
 <li><code>temporal_ola</code>: A wave hits your boat. A hollow thud and water falling on the deck: in a storm, each wave damages the boat. It lasts 1.80 seconds.</li>
-<li><code>temblor_aviso</code>: Aviso de un temblor. Un zumbido muy grave que sube desde el suelo: en unos segundos va a temblar la tierra. It lasts 3.00 seconds.</li>
 <li><code>apagon</code>: Blackout. The hum of the grid going down and a snap: a neighborhood has lost power. It lasts 1.60 seconds.</li>
 <li><code>tiempo_temporal</code>: Coastal storm. Waves breaking against the breakwater every few seconds, with their rumble: there is a storm. The ferry does not sail and navigating is dangerous. It plays in a loop. It lasts 7.80 seconds.</li>
+<li><code>temblor_aviso</code>: Earthquake warning. A very deep hum rising from the ground: in a few seconds the earth will shake. It lasts 3.00 seconds.</li>
 <li><code>tiempo_gota_fria</code>: Flash flood. A downpour and streets running like rivers, with gurgling: flash flood. Cars stall and the water sweeps away goods from the shops. It plays in a loop. It lasts 6.70 seconds.</li>
 <li><code>tiempo_niebla</code>: Fog. Still, muffled air, with drops falling from the eaves: it is foggy. The police and witnesses see less. It plays in a loop. It lasts 7.70 seconds.</li>
 <li><code>tiempo_calor</code>: Heat. Cicadas that screech now and then: the heat is bearing down. With realistic life, you get thirstier. It plays in a loop. It lasts 5.70 seconds.</li>
 <li><code>tiempo_levante</code>: Levante wind. Gusts of wind whistling between the buildings: the levante is blowing. It shows in fishing, golf, parachuting and flying. It plays in a loop. It lasts 7.70 seconds.</li>
 <li><code>niebla_sirena</code>: The ferry horn in the fog. A long, low bellow from the sea side: in fog, ships signal where they are. It lasts 3.00 seconds.</li>
-<li><code>temblor</code>: Tiembla la tierra. El suelo ruge y todo lo que hay alrededor traquetea, cristales y persianas incluidos, mientras dura el temblor. It plays in a loop. It lasts 4.00 seconds.</li>
+<li><code>temblor</code>: The ground shakes. The ground roars and everything around rattles, windows and shutters included, while the tremor lasts. It plays in a loop. It lasts 4.00 seconds.</li>
 </ul>
-<h3>Dentro de los sitios</h3>
-<p>18 sounds. El fondo que suena en bucle mientras estás dentro de una estación, un bar, una comisaría, una tienda o una casa. Van en estéreo en los packs. Deben dejar oír los menús y las voces.</p>
+<h3>Inside places</h3>
+<p>18 sounds. The background that loops while you&#x27;re inside a station, a bar, a police station, a store or a house. They&#x27;re in stereo in the packs. They must let you hear the menus and voices.</p>
 <ul>
-<li><code>amb_dentro_armeria</code>: Dentro de la armería. Un local pequeño: un cerrojo que corre, cargadores que encajan, la vitrina y algún disparo en la galería del sótano. It plays in a loop. It lasts 12.00 seconds.</li>
-<li><code>amb_dentro_comisaria</code>: Dentro de la comisaría. Teléfonos, teclados, la radio de la policía que se abre y se cierra y, al fondo, una puerta de celda. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_autobuses</code>: Dentro de la estación de autobuses. El motor de un autobús en la dársena, sus puertas de aire, la máquina de los billetes y la cola. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_tren</code>: Dentro de la estación de tren. El vestíbulo de la estación de tren: techos altos, gente que pasa, maletas con ruedas, un aviso por megafonía y un tren parado al fondo. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_lonja</code>: Dentro de la pescadería. Hielo que se echa a paladas, el cuchillo en la tabla, agua y gente que pide. It plays in a loop. It lasts 12.00 seconds.</li>
-<li><code>amb_dentro_animales</code>: Dentro de la protectora. Perros que ladran en las jaulas, uno que gime, los cuencos de metal y la manguera. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_almacen</code>: Dentro de un almacén o un local escondido. Una nave fría que retumba: una gota, cajas que se arrastran, una carretilla y pasos. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_comedor</code>: Dentro de un sitio de comidas. Cubiertos y platos, conversaciones en las mesas y, detrás, la plancha de la cocina y una campanilla. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_casa</code>: Dentro de una casa. La nevera, el reloj de pared, una gota en el fregadero y la calle muy apagada detrás de la ventana. It plays in a loop. It lasts 12.00 seconds.</li>
-<li><code>amb_dentro_oficina</code>: Dentro de una oficina. Teclados, la impresora, un teléfono discreto y hojas que pasan: el banco, el periódico o la oficina de empleo. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_tienda</code>: Dentro de una tienda. La caja que pita y se abre, bolsas, perchas, la campanilla de la puerta y una cámara que zumba. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_terminal</code>: Dentro del aeropuerto. La terminal: aire acondicionado, mucha gente lejos, maletas, el aviso de un vuelo y un avión fuera. It plays in a loop. It lasts 16.00 seconds.</li>
-<li><code>amb_dentro_bar</code>: Dentro del bar. La barra: vasos, la cafetera que echa vapor y gente que habla y se ríe. It plays in a loop. It lasts 16.00 seconds.</li>
-<li><code>amb_dentro_casino</code>: Dentro del casino. Las tragaperras, la bola en la ruleta, las fichas y la gente alrededor de las mesas. It plays in a loop. It lasts 16.00 seconds.</li>
-<li><code>amb_dentro_cine</code>: Dentro del cine. El vestíbulo: las palomitas que saltan, la cola y la película que retumba detrás de la puerta. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_gimnasio</code>: Dentro del gimnasio. Discos de hierro, alguien que corre en la cinta, un saco que recibe golpes y resoplidos. It plays in a loop. It lasts 12.00 seconds.</li>
-<li><code>amb_dentro_clinica</code>: Dentro del hospital o de la farmacia. Un pasillo largo: un monitor que pita a su ritmo, una camilla que rueda, pasos de suela de goma y una llamada por megafonía. It plays in a loop. It lasts 14.00 seconds.</li>
-<li><code>amb_dentro_hotel</code>: Dentro del hotel. El vestíbulo: la campanilla del mostrador, el ascensor que llega, una fuente y pasos en el mármol. It plays in a loop. It lasts 16.00 seconds.</li>
+<li><code>amb_dentro_casa</code>: Inside a house. The fridge, the wall clock, a drip in the sink and the street very muffled behind the window. It plays in a loop. It lasts 12.00 seconds.</li>
+<li><code>amb_dentro_tienda</code>: Inside a store. The register beeping and opening, bags, hangers, the door bell and a humming refrigerator case. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_almacen</code>: Inside a warehouse or a hidden venue. A cold, echoing warehouse: a drip, boxes being dragged, a hand truck and footsteps. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_comedor</code>: Inside an eating place. Cutlery and plates, conversations at the tables and, behind, the kitchen grill and a little bell. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_oficina</code>: Inside an office. Keyboards, the printer, a quiet phone and pages turning: the bank, the newspaper or the job center. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_terminal</code>: Inside the airport. The terminal: air conditioning, lots of people far off, suitcases, a flight announcement and a plane outside. It plays in a loop. It lasts 16.00 seconds.</li>
+<li><code>amb_dentro_animales</code>: Inside the animal shelter. Dogs barking in the cages, one whimpering, metal bowls and the hose. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_bar</code>: Inside the bar. The counter: glasses, the coffee machine hissing steam and people talking and laughing. It plays in a loop. It lasts 16.00 seconds.</li>
+<li><code>amb_dentro_autobuses</code>: Inside the bus station. A bus engine in the bay, its air doors, the ticket machine and the line. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_casino</code>: Inside the casino. The slot machines, the ball on the roulette wheel, the chips and people around the tables. It plays in a loop. It lasts 16.00 seconds.</li>
+<li><code>amb_dentro_lonja</code>: Inside the fish shop. Ice shoveled in, the knife on the board, water and people ordering. It plays in a loop. It lasts 12.00 seconds.</li>
+<li><code>amb_dentro_armeria</code>: Inside the gun shop. A small shop: a bolt sliding, magazines clicking in, the display case and a shot or two at the basement range. It plays in a loop. It lasts 12.00 seconds.</li>
+<li><code>amb_dentro_gimnasio</code>: Inside the gym. Iron plates, someone running on the treadmill, a punching bag taking hits and heavy breathing. It plays in a loop. It lasts 12.00 seconds.</li>
+<li><code>amb_dentro_clinica</code>: Inside the hospital or the pharmacy. A long hallway: a monitor beeping steadily, a rolling gurney, rubber-soled footsteps and a PA call. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_hotel</code>: Inside the hotel. The lobby: the desk bell, the elevator arriving, a fountain and footsteps on marble. It plays in a loop. It lasts 16.00 seconds.</li>
+<li><code>amb_dentro_cine</code>: Inside the movie theater. The lobby: popcorn popping, the line and the movie booming behind the door. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_comisaria</code>: Inside the police station. Phones, keyboards, the police radio opening and closing and, in the background, a cell door. It plays in a loop. It lasts 14.00 seconds.</li>
+<li><code>amb_dentro_tren</code>: Inside the train station. The train station lobby: high ceilings, people passing, rolling suitcases, an announcement on the PA and a train stopped at the back. It plays in a loop. It lasts 14.00 seconds.</li>
 </ul>
 <h3>Relationships, only with adult content</h3>
 <p>12 sounds. Love life.</p>

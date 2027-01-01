@@ -1020,7 +1020,7 @@ class Estilos(Subsistema):
         p, st, j = self.p, self.st, self.j
         if not self.activo():
             return
-        if not st.avisado and self.vigente("banda") and self.elegido("banda") is None and p.app.pila and p.app.pila[-1] is p:
+        if not st.avisado and self.j.banda and self.vigente("banda") and self.elegido("banda") is None and p.app.pila and p.app.pila[-1] is p:
             st.avisado = True
             p.son("notificacion", cat="interfaz", vol=0.5)
             p.decir(_may(AJ.frase("frases_aviso_banda")))
