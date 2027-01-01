@@ -631,6 +631,9 @@ POR_DEFECTO = {
     "estadio_lados": True,         # la grada suena distinto con el Atlético y con el rival (grada.py)
     "estadio_aficion": True,       # la camiseta, la bufanda y la gorra del Atlético en las tiendas de ropa, y que se note (grada.py)
     "estadio_vuvuzela": "normal",  # la vuvuzela en la grada: normal | tolerante | estricta | no (grada.py)
+    "estadio_tambor": "normal",    # el tambor en la grada: suave | normal | exigente | solo | no (tambor_grada.py)
+    "estadio_lesiones": "normales",  # lesiones graves que paran el partido: no | pocas | normales | muchas (partido_parado.py)
+    "estadio_lluvia": "todo",      # la lluvia en el estadio: no | paradas | todo (partido_parado.py)
     "estadio_broncas": "normales", # lanzar cosas al campo y los altercados en la grada: normales | leves | duras | no (grada.py)
     "vida_universidad": True,      # la universidad (1.8.1): carreras, clases, exámenes y títulos que abren mejores trabajos (universidad.py)
     "vida_biblioteca": True,       # la biblioteca (1.8.1): audiolibros, libros para aprender y préstamos (biblioteca.py)
@@ -1018,6 +1021,9 @@ OPCIONES = {
     "noche_casa_pareja": ["nunca", "riesgo"],
     "cafeina": ["normal", "suave", "fuerte", "apagado"],
     "estadio_vuvuzela": ["normal", "tolerante", "estricta", "no"],
+    "estadio_tambor": ["suave", "normal", "exigente", "solo", "no"],
+    "estadio_lesiones": ["no", "pocas", "normales", "muchas"],
+    "estadio_lluvia": ["no", "paradas", "todo"],
     "estadio_broncas": ["normales", "leves", "duras", "no"],
     "venta_casas": ["normal", "barata", "cara", "no"],
     "inquilinos_trato": ["normal", "tranquilo", "animado", "apagado"],

@@ -7,7 +7,7 @@ from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquilere
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia, dependiente, sucesos_volante      # cuánta gente entra en tus negocios y los eventos; la paciencia de tus clientes; pararse al volante ante un suceso
-from . import taller_restaurar, fuego_vecino, temblores      # el encargado vende los coches restaurados; el fuego que se extiende; los temblores
+from . import taller_restaurar, fuego_vecino, temblores, tambor_grada, partido_parado      # el encargado vende los coches restaurados; el fuego que se extiende; los temblores
 from . import tratos_hampa, criptas, ring_calle      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía; las criptas y el ring clandestino
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
@@ -1665,7 +1665,7 @@ def opciones(app, abrir=True, construir=False):
                      "taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. "
                      "En un servidor en línea de la versión 1.8.1 o posterior la temporada la lleva el servidor, la misma para todos, y las apuestas las cobra y "
                      "las paga él; en uno anterior la entrada es gratis y no se apuesta.")),
-            *grada.opciones(si_no, lista_p, D),      # la grada: los sonidos de cada lado, la ropa del equipo, la vuvuzela y las broncas
+            *grada.opciones(si_no, lista_p, D), *tambor_grada.opciones(lista_p, D), *partido_parado.opciones(lista_p, D),      # la grada, el tambor, las lesiones y la lluvia
             si_no("vida_universidad", tr("La universidad"),
                   tr("Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a "
                      "clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su "
