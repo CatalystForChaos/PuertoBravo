@@ -150,13 +150,14 @@ ACCIONES = {
     "ventanillas": (tr("subir o bajar las ventanillas del vehículo"), K.K_p, S, False),
     "menu_acciones": (tr("menú de acciones: todo lo que no tiene botón propio, como dar el alto, gritar, atracar, cubrirte, el tiempo lento, los canales de rol o tu perro"), None, 0, False),
 }
+ACCIONES.update({f"arma_{n}": (tr("empuñar el arma del número {n}").format(n=n), K.K_0 + n, 0, False) for n in range(1, 10)})      # qué arma es cada una se elige en la lista de armas
 # Las acciones por bloques (1.8.5, foro 976): al elegir qué hace un botón, primero el bloque y luego la acción, con su F1.
 CATEGORIAS = (
     (tr("Moverse y vehículos"), tr("Subir y bajar, acelerar, frenar, el motor, el nitro, las ventanillas, la radio y el piloto del GPS."),
      ("vehiculo", "acelerar", "frenar", "freno_mano", "motor", "nitro", "ventanillas", "media_vuelta", "agacharse", "crucero", "claxon", "radio", "radio_off",
       "walkman", "piloto", "piloto_estilo", "paseo", "velocidad", "estado_vehiculo", "paracaidas", "trabajo", "especial")),
     (tr("Armas y combate"), tr("Atacar, fijar, recargar, cambiar de arma, curarte, desarmar, atracar, gritar y rendirte."),
-     ("atacar", "fijar", "estado_fijado", "recargar", "arma_sig", "arma_ant", "armas", "botiquin", "atracar", "gritar", "disparar_veh", "rendirse")),
+     ("atacar", "fijar", "estado_fijado", "recargar", "arma_sig", "arma_ant", "armas", "botiquin", "atracar", "gritar", "disparar_veh", "rendirse", *(f"arma_{n}" for n in range(1, 10)))),
     (tr("Saber dónde estás y qué hay"), tr("Dónde estás, tu estado, el radar, la hora, el rumbo, el cruce y tus necesidades."),
      ("donde", "estado", "radar_sig", "radar_ant", "describir", "rumbo", "hora", "cruce", "necesidades")),
     (tr("Destinos y GPS"), tr("El GPS, el objetivo, la lista de lugares, el explorador de mapa y dónde está tu vehículo."),
@@ -354,7 +355,7 @@ MENU_ACCIONES = [
 # Lo que sale en la ayuda de teclas y no necesita botón, con el porqué. Lo vigila una prueba: una tecla nueva tiene que
 # tener botón, combinación o sitio en el menú de acciones, o estar aquí con su razón.
 SIN_BOTON = {
-    "Números del 1 al 9": tr("las armas se eligen con arma siguiente y arma anterior, o en la lista de armas"),
+    "Números del 1 al 9": tr("las armas se eligen con arma siguiente y arma anterior, o en la lista de armas; y si quieres, cada número se puede poner en un botón, en Opciones, Teclas y mando"),
     "Re Pág y Av Pág": tr("los mensajes anteriores se repasan con LB y RB, o L1 y R1, dentro de cualquier menú, también en el de acciones"),
     "Frenada automática": tr("no es una tecla: es una ayuda de la conducción asistida"),
     "Control F1": tr("el modo para aprender las teclas es del teclado; con mando, la ayuda de teclas y botones dice lo que hace cada botón"),

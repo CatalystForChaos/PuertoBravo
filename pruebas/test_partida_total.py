@@ -259,6 +259,7 @@ def test_todas_las_armas_y_todos_los_objetos(robot):
     arm = p.lugares["armeria_centro"]
     t.ir("puerto_bravo", arm.x, arm.y)
     t.sano()
+    p.cfg["armas_categorias"] = False                      # todo seguido; por categorías, en test_armas_por_categorias.py
     menus_juego._armeria(p, arm)
     m = app.pila[-1]
     for _ in range(60):

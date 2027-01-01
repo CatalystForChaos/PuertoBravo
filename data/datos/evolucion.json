@@ -96,6 +96,8 @@
       "historial": 30,
       "cargadores_lleva": 3,
       "recarga_seg": 1.8,
+      "comprar_pct": 110,
+      "prot_para_pct": 60,
       "tipos": [
         "fuego",
         "cuerpo"
@@ -128,6 +130,9 @@
       "frases_recarga_armero": [
         "{n} recarga del armero de la banda: {b} balas de {arma}. En el armero quedan {q}.",
         "{n}: «¡Me quedo sin balas, tiro del armero!». Coge {b} de {arma}; quedan {q}."
+      ],
+      "frases_prot_rota": [
+        "A {n} se le ha roto la protección: {pieza}."
       ]
     }
   ],
@@ -423,6 +428,18 @@
       "corta": 7,
       "normal": 14,
       "larga": 21
+    }
+  ],
+  "bolsas_compra": [
+    {
+      "id": "general",
+      "poco_pct": 50,
+      "mucho_pct": 200,
+      "muchisimo_pct": 500,
+      "bolsa_cabe": 8,
+      "bolsas_max": 2,
+      "bolsa_precio": 3,
+      "mochila_grande_mas": 10
     }
   ],
   "avisos_juego": [

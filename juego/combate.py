@@ -133,8 +133,8 @@ class Combate:
         j = self.j
         if ident not in j.armas:
             j.armas[ident] = {"cargador": a.get("cargador", 0), "reserva": 0}
-            n = self.orden_armas.index(ident) + 1
-            self.decir(tr('Consigues: {nombre}.').format(nombre=(a['nombre'])) + (tr(' Es el arma número {n}.').format(n=(n)) if n <= 9 else tr(" Elígela con la coma o con la tecla I.")))
+            n = self.sis.numeros_armas.numero(ident)
+            self.decir(tr('Consigues: {nombre}.').format(nombre=(a['nombre'])) + (tr(' Es el arma número {n}.').format(n=(n)) if n else tr(" Elígela con la coma o con la tecla I.")))
             j.arma = ident
         if a["tipo"] in ("fuego", "explosivo"):
             j.armas[ident]["reserva"] += balas
@@ -151,9 +151,9 @@ class Combate:
             mias = [a for a in self.orden_armas if a in j.armas]
             j.arma = mias[(mias.index(j.arma) + paso) % len(mias)]
         else:
-            if idx >= len(self.orden_armas):
+            ident = self.sis.numeros_armas.arma_de(idx)          # de serie, el orden de siempre (numeros_armas.py)
+            if ident is None:
                 return
-            ident = self.orden_armas[idx]
             if ident not in j.armas:
                 self.decir(tr('No tienes {nombre}.').format(nombre=(self.armas_d[ident]['nombre'])), True)
                 return

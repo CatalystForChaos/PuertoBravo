@@ -330,7 +330,8 @@ def menu_armas(p):
             elif a["tipo"] == "defensa":
                 from .combate import municion_txt
                 t += ", " + municion_txt(a, j.armas[ident])
-            ops.append(Opcion(t + ", " + ficha_corta(a) + (tr(", en la mano") if ident == j.arma else ""), elegir(ident), ayuda=ayuda_arma(a)))
+            ops.append(Opcion(t + p.sis.numeros_armas.txt(ident) + ", " + ficha_corta(a) + (tr(", en la mano") if ident == j.arma else ""), elegir(ident), ayuda=ayuda_arma(a)))
+    ops.append(p.sis.numeros_armas.opcion())                     # también con mando: esta lista está en su menú de acciones
     m = Menu(app, tr("Tus armas"), ops, intro=tr("Intro para empuñar. F1 describe el arma: daño, alcance, cadencia y precisión"))
     m.i = next((k for k, i in enumerate([i for i in p.orden_armas if i in j.armas]) if i == j.arma), 0)
     app.abrir(m)

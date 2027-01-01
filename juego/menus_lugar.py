@@ -9,6 +9,7 @@ from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
 from .suenos import regalado_a
 from . import recuperar_regalo
+from . import armas_categorias, trucos_mundo
 from . import oficios_jugados
 from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
@@ -719,7 +720,7 @@ def _armeria(p, l):
                 if mk.confirmar(aid, n) and p.pagar(n):
                     p.dar_arma(a["id"], a.get("balas", 0))
                     p.son("dinero", cat="interfaz")
-                    m.refrescar(False)
+                    grupos.refrescar()
             else:
                 if p.pagar(int(a["precio_balas"] * factor)):
                     j.armas[a["id"]]["reserva"] += a["balas"]
@@ -735,45 +736,52 @@ def _armeria(p, l):
                     j.armas[a["id"]].pop("silenciador_usos", None)       # uno nuevo, sin gastar (heridas.py)
                 p.son("recarga", cat="interfaz")
                 app.decir(tr('{v} montado en {nombre}.').format(v=(tr('Silenciador') if cual == 'silenciador' else tr('Cargador ampliado')), nombre=(a['nombre'])), True)
-                m.refrescar(False)
+                grupos.refrescar()
         return f
 
-    def ops():
-        lista = []
+    def bloques():
+        """Lo de cada categoría (armas_categorias.py); con la lista de siempre, todo seguido y en este orden."""
+        armas, mias, municion, accesorios = [], [], [], []
         for a in p.datos["armas"]:
             if a["precio"] <= 0:
                 continue
             if a["id"] not in j.armas:
-                if not se_vende_en(a, "armeria"):                # esa se compra en otro tipo de local; aquí, solo su munición
-                    continue
-                if a.get("opcion") and p.cfg.v.get(a["opcion"], True) in (False, "no"):      # un arma que va con su opción (la aturdidora, 1.8.6)
-                    continue
-                if not __import__("juego.epocas", fromlist=["x"]).se_vende_aqui(p, a, "arma"):      # cada armería, lo de su época (1.8.4)
+                if not armas_categorias.en_venta(p, a):          # la de otro tipo de local, la de su opción o la de otra época
                     continue
                 n, aid = precio_arma(a)
-                lista.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(mk.visto(aid, n)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
-            elif a["tipo"] in ("fuego", "explosivo"):
+                armas.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(mk.visto(aid, n)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
+                continue
+            if a["tipo"] in ("fuego", "explosivo"):
                 from .combate import unidad
-                lista.append(Opcion(tr('Munición para {nombre}, {balas} {unidad}: {int} euros. Tienes {reserva} de reserva').format(nombre=(a['nombre']), balas=(a['balas']), unidad=(unidad(a, a['balas'])), int=(int(a['precio_balas'] * factor)), reserva=(j.armas[a['id']]['reserva'])), comprar(a), ayuda=ayuda_arma(a)))
+                municion.append(Opcion(tr('Munición para {nombre}, {balas} {unidad}: {int} euros. Tienes {reserva} de reserva').format(nombre=(a['nombre']), balas=(a['balas']), unidad=(unidad(a, a['balas'])), int=(int(a['precio_balas'] * factor)), reserva=(j.armas[a['id']]['reserva'])), comprar(a), ayuda=ayuda_arma(a)))
+            if armas_categorias.activo(p):                       # por categorías, también lo que ya llevas, para no olvidarlo
+                mias.append(Opcion(tr("{nombre}: ya la tienes").format(nombre=a["nombre"]) + p.sis.numeros_armas.txt(a["id"]), ayuda=ayuda_arma(a)))
         for a in p.datos["armas"]:                              # mejoras para las armas de fuego que ya tienes
             if a["id"] in j.armas and a["tipo"] == "fuego":
                 mio = j.armas[a["id"]]
                 gastado = mio.get("silenciador") and int(mio.get("silenciador_usos", heridas.AJ.entero("silenciador_usos"))) <= heridas.AJ.entero("silenciador_aviso")
                 if gastado:                                      # el tuyo está muy gastado: uno nuevo, sin esperar a que se rompa
-                    lista.append(Opcion(tr('Silenciador nuevo para {nombre}, que el tuyo está gastado: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
+                    accesorios.append(Opcion(tr('Silenciador nuevo para {nombre}, que el tuyo está gastado: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
                                         ayuda=tr("Cambia el silenciador gastado por uno nuevo, que vuelve a aguantar todos sus disparos.")))
                 if not mio.get("silenciador") and a.get("ruido", 2) > 0 and a["id"] not in SIN_SILENCIADOR and not a.get("sin_silenciador"):
-                    lista.append(Opcion(tr('Silenciador para {nombre}: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
+                    accesorios.append(Opcion(tr('Silenciador para {nombre}: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
                                         ayuda=tr("Los disparos dejan de oírse desde lejos: la gente no huye y nadie llama a la policía por el ruido. Lo que hagas a la vista de alguien se sigue viendo. Se pierde con el arma si te detienen.")))
                 if not mio.get("ampliado") and a.get("cargador", 0) > 1:
-                    lista.append(Opcion(tr('Cargador ampliado para {nombre}, de {cargador} a {int} balas: {int2} euros').format(nombre=(a['nombre']), cargador=(a['cargador']), int=(int(a['cargador'] * 1.5)), int2=(int(p.precio('cargador_ampliado', 600) * factor))), mejorar(a, "ampliado", p.precio("cargador_ampliado", 600)),
+                    accesorios.append(Opcion(tr('Cargador ampliado para {nombre}, de {cargador} a {int} balas: {int2} euros').format(nombre=(a['nombre']), cargador=(a['cargador']), int=(int(a['cargador'] * 1.5)), int2=(int(p.precio('cargador_ampliado', 600) * factor))), mejorar(a, "ampliado", p.precio("cargador_ampliado", 600)),
                                         ayuda=tr("Caben la mitad más de balas, así que recargas menos veces. Se pierde con el arma si te detienen.")))
-        lista += p.sis.proteccion.opciones_armeria(factor, lambda: m.refrescar(False))      # chalecos, cascos y reparaciones (proteccion_piezas.py)
-        lista.append(_comprar_objeto(p, "ganzua"))
-        lista += __import__("juego.trucos_mundo", fromlist=["x"]).armeria(p, Opcion, comprar, factor, lambda: m.refrescar(False))      # las minas, el lanzallamas y el extintor (trucos)
-        lista += p.sis.heridas.opciones_armeria(Opcion, factor, lambda: m.refrescar(False))      # munición especial (heridas.py, issue 143)
-        lista.append(Opcion(tr('Galería de tiro: {precio} euros la tanda').format(precio=(p.precio('galeria_tiro', 20))), tiro, ayuda=tr("Diez dianas que suenan a la izquierda, al centro o a la derecha. Mejora tu puntería y da premio con siete aciertos.")))
-        return lista
+        armas += trucos_mundo.armeria(p, Opcion, comprar, factor, grupos.refrescar)      # las minas, el lanzallamas y el extintor, y sus cargas
+        municion += trucos_mundo.armeria(p, Opcion, comprar, factor, grupos.refrescar, municion=True)
+        pr = p.sis.proteccion                                    # por categorías, sin un menú más en medio
+        protecciones = (pr.lista_armeria if armas_categorias.activo(p) and pr.piezas() else pr.opciones_armeria)(factor, grupos.refrescar)
+        return [(armas_categorias.ARMAS, tr("Las armas que se venden aquí y, detrás, las que ya tienes."), armas + mias),
+                (armas_categorias.MUNICION, tr("Balas para tus armas y, si la usas, munición especial."), municion + p.sis.heridas.opciones_armeria(Opcion, factor, grupos.refrescar)),
+                (armas_categorias.PROTECCIONES, tr("Chalecos, cascos y protecciones, y reparar los tuyos."), protecciones),
+                (armas_categorias.ACCESORIOS, tr("Silenciadores y cargadores ampliados para las armas de fuego que tienes, y ganzúas."), accesorios + [_comprar_objeto(p, "ganzua")])]
+
+    def ops():
+        return grupos.opciones() + [
+            Opcion(tr('Galería de tiro: {precio} euros la tanda').format(precio=(p.precio('galeria_tiro', 20))), tiro, ayuda=tr("Diez dianas que suenan a la izquierda, al centro o a la derecha. Mejora tu puntería y da premio con siete aciertos.")),
+            p.sis.numeros_armas.opcion()]
 
     def tiro():
         if p.pagar(p.precio("galeria_tiro", 20)):
@@ -781,7 +789,8 @@ def _armeria(p, l):
             while len(app.pila) > 1 and app.pila[-1] is not p:
                 app.pila.pop()
             app.abrir(TiroAlBlanco(app, p))
-    m = _menu_lugar(p, l, ops, tr("F1 describe cada arma"))
+    grupos = armas_categorias.Grupos(p, bloques)
+    grupos.menus.append(_menu_lugar(p, l, ops, tr("F1 describe cada arma")))
 
 
 def tiene_surtidor_rueda(p, l):

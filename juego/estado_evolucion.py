@@ -16,8 +16,20 @@ class EstadoArsenal(Estado):
     """j.arsenal (arsenal_banda.py): el armero de tu banda y el equipo de cada miembro."""
     CAMPOS = (("armas", "ars_armas", {}),             # {id del arma: cuántas}
               ("municion", "ars_municion", {}),       # {id del arma: balas}
-              ("equipo", "ars_equipo", {}),           # {id del miembro: {"pri": id, "sec": id, "balas": n}}
-              ("historial", "ars_historial", []))     # los últimos movimientos: [texto]
+              ("equipo", "ars_equipo", {}),           # {id del miembro: {"pri": id, "sec": id, "municion": {...}, "prot": prenda, "amp": [id]}}
+              ("historial", "ars_historial", []),     # los últimos movimientos: [texto]
+              ("protecciones", "ars_protecciones", []),      # chalecos, cascos...: las prendas de estado_proteccion.py
+              ("accesorios", "ars_accesorios", {}))   # {"silenciador" o "ampliado": {id del arma: [disparos que le quedan, o -1 si está nuevo]}}
+
+
+class EstadoNumerosArmas(Estado):
+    """j.numeros_armas (numeros_armas.py): las armas de los números del 1 al 9, o vacío si son las de serie."""
+    CAMPOS = (("orden", "numeros_armas", []),)
+
+
+class EstadoBolsasCompra(Estado):
+    """j.bolsas_compra (bolsas_compra.py): las bolsas de tela que tienes para la compra."""
+    CAMPOS = (("bolsas", "bolsas_compra", 0),)
 
 
 class EstadoTallerArmas(Estado):

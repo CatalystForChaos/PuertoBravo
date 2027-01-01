@@ -5,7 +5,7 @@ banco (banco_intereses.py)."""
 from juego.i18n import tr
 from juego import (apagones, casa_hijos, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
                    mundo_abierto, negocios_vida, ninera, instituto, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia, llamar_encargado, mercado_precios, afluencia, tratos_hampa,
-                   coaliciones, asociacion_bandas, plazos_fijos, riesgo_banco, semaforos)
+                   coaliciones, asociacion_bandas, plazos_fijos, riesgo_banco, semaforos, bolsas_compra)
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -40,7 +40,9 @@ _NUMEROS = {
         "cuerpo_cerca": (tr("Metros a los que va a por alguien con un arma de cuerpo a cuerpo"), "", 0, 50), "aviso_cada": (tr("Minutos entre dos avisos de sin balas"), "", 0, 600),
         "historial": (tr("Movimientos del armero que se recuerdan"), "", 1, 200),
         "cargadores_lleva": (tr("Cargadores de más que se lleva cada uno al darle un arma, y al recargar del armero"), tr("Además del cargador lleno."), 0, 50),
-        "recarga_seg": (tr("Segundos que tarda uno de los tuyos en recargar"), "", 0, 30)},
+        "recarga_seg": (tr("Segundos que tarda uno de los tuyos en recargar"), "", 0, 30),
+        "comprar_pct": (tr("Lo que cuesta encargar algo para el armero, por ciento del precio de la armería"), "", 1, 1000),
+        "prot_para_pct": (tr("Lo que para una prenda de protección de cada golpe a uno de los tuyos"), _PCT, 0, 100)},
     "taller_modelos": {
         "horas_noche": (tr("Horas de banco cada noche, sin mejoras"), "", 1, 100), "calidad_pct": (tr("Lo que sube el precio cada punto de calidad"), _PCT, 0, 100),
         "fiel_pct": (tr("Lo que sube el precio cada pedido cumplido a la misma banda"), _PCT, 0, 100), "fiel_max": (tr("Y como mucho"), _PCT, 0, 100),
@@ -76,6 +78,11 @@ _NUMEROS = {
         "retencion_pct": (tr("Retención de los intereses para Hacienda"), _PCT, 0, 100),
         "generosos_pct": (tr("Interés con «generosos», por ciento del de serie"), "", 1, 1000),
         "generosos_penalizacion_pct": (tr("Penalización con «generosos», por ciento de la de serie"), "", 0, 100)},
+    "bolsas_compra": {
+        "poco_pct": (tr("Lo que cabe con «poca», por ciento de lo normal"), tr("Lo normal está en la cocina: cosas de comida que el jugador puede llevar encima."), 1, 1000),
+        "mucho_pct": (tr("Con «mucha», por ciento"), "", 1, 1000), "muchisimo_pct": (tr("Con «muchísima», por ciento"), "", 1, 5000),
+        "bolsa_cabe": (tr("Cosas de más que caben en cada bolsa de tela"), tr("Con 0, no se venden."), 0, 200), "bolsas_max": (tr("Bolsas que se pueden llevar"), tr("Con 0, no se venden."), 0, 50),
+        "bolsa_precio": (tr("Precio de una bolsa, en euros"), "", 0, 100000), "mochila_grande_mas": (tr("Cosas de más que caben con la mochila grande"), "", 0, 200)},
     "semaforos": {"corta": (tr("Segundos de cada luz con «poco»"), tr("Menos de cuatro cuentan como cuatro."), 4, 120), "normal": (tr("Con «lo normal»"), "", 4, 120),
                   "larga": (tr("Con «mucho»"), "", 4, 120)},
     "riesgo_banco": {
@@ -753,14 +760,14 @@ _NUMEROS["calle_ausencia"] = {"horas_min": (tr("Horas que tienen que pasar para 
                               "acecho_min": (tr("Metros de la puerta a los que te espera quien te buscaba, como poco"), "", 1, 50),
                               "acecho_max": (tr("Y como mucho"), "", 1, 80),
                               "acecho_espera": (tr("Segundos que te da al salir antes de atacar"), "", 0, 30)}
-_MODULOS = {"calle_ausencia": calle_ausencia, "casa_hijos": casa_hijos, "joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses, "plazos_fijos": plazos_fijos, "riesgo_banco": riesgo_banco, "semaforos": semaforos,
+_MODULOS = {"calle_ausencia": calle_ausencia, "casa_hijos": casa_hijos, "joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses, "plazos_fijos": plazos_fijos, "riesgo_banco": riesgo_banco, "semaforos": semaforos, "bolsas_compra": bolsas_compra,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "instituto": instituto, "ropa_hijos": ropa_hijos, "clientela": clientela, "afluencia": afluencia, "tratos_hampa": tratos_hampa, "coaliciones_bandas": coaliciones, "asociacion_bandas": asociacion_bandas, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
             "llamar_encargado": llamar_encargado, "mercado_precios": mercado_precios, "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
 _TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién se va y quién te espera"),
             "joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
-            "intereses_banco": tr("Los intereses del banco"), "plazos_fijos": tr("Los plazos fijos del banco"), "riesgo_banco": tr("Los problemas del banco: probabilidades, garantía y noticias"), "semaforos": tr("Cuánto duran los semáforos"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
+            "intereses_banco": tr("Los intereses del banco"), "plazos_fijos": tr("Los plazos fijos del banco"), "riesgo_banco": tr("Los problemas del banco: probabilidades, garantía y noticias"), "semaforos": tr("Cuánto duran los semáforos"), "bolsas_compra": tr("La compra que llevas encima: la opción, las bolsas y la mochila grande"), "avisos_juego": tr("Los avisos, el parte de la noche y los retos: números y frases"),
             "apagones": tr("Los apagones y tus negocios con el mundo"), "sedes_mapa": tr("Las sedes de tu banda en el mapa"),
             "seguridad_privada": tr("La seguridad contratada y los almacenes: números y frases"),
             "habilidades_mas": tr("Los niveles con nombre y el ritmo de la experiencia"), "mascotas_mas": tr("Tus animales: el perro, el gato, dónde viven, los que guardan, el rastreo y el vecino"),
@@ -1100,6 +1107,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("plazos_fijos", _TITULOS["plazos_fijos"], "ajuste_plazos_fijos"),
              ("riesgo_banco", _TITULOS["riesgo_banco"], "ajuste_riesgo_banco"),
              ("semaforos", _TITULOS["semaforos"], "ajuste_semaforos"),
+             ("bolsas_compra", _TITULOS["bolsas_compra"], "ajuste_bolsas_compra"),
              ("avisos_juego", _TITULOS["avisos_juego"], "ajuste_avisos_juego"),
              ("retos_semana", tr("Los retos de la semana"), "reto_semana"),
              ("apagones", _TITULOS["apagones"], "ajuste_apagones"),

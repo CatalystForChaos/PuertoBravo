@@ -484,13 +484,17 @@ class Compra:
         return self._sanear(self.j.encima)
 
     def encima_cabe(self):
-        return max(0, AJ.entero("capacidad_encima") - self._total(self.encima()))
+        return max(0, self.encima_max() - self._total(self.encima()))
+
+    def encima_max(self):
+        """Lo que puedes cargar: la opción, tus bolsas y la mochila grande (bolsas_compra.py)."""
+        return self.sis.bolsas_compra.capacidad()
 
     def encima_txt(self):
         lotes = self.encima()
         if not lotes:
             return tr("No llevas comida ni compra encima.")
-        return tr('Llevas encima {_cuantos} de comida, de {entero} que puedes cargar: ').format(_cuantos=(_cuantos(self._total(lotes), 'cosa', 'cosas')), entero=(AJ.entero('capacidad_encima'))) + "; ".join(self.lote_txt(x) for x in lotes) + "."
+        return tr('Llevas encima {_cuantos} de comida, de {entero} que puedes cargar: ').format(_cuantos=(_cuantos(self._total(lotes), 'cosa', 'cosas')), entero=(self.encima_max())) + "; ".join(self.lote_txt(x) for x in lotes) + "."
 
     def compra_total(self, l, cosas):
         return sum(self.precio_producto(l, self.producto(pid)) * n for pid, n in cosas.items() if self.producto(pid) is not None)
@@ -503,7 +507,7 @@ class Compra:
         n = sum(cosas.values())
         if n > self.encima_cabe():
             self.app.son("error")
-            self.decir(tr('No puedes cargar con tanto: llevas {_total} cosas y caben {entero}. Guarda antes la compra en la cocina de una casa tuya.').format(_total=(self._total(self.encima())), entero=(AJ.entero('capacidad_encima'))), True)
+            self.decir(tr('No puedes cargar con tanto: llevas {_total} cosas y caben {entero}. Guarda antes la compra en la cocina de una casa tuya.').format(_total=(self._total(self.encima())), entero=(self.encima_max())), True)
             return False
         total = self.compra_total(l, cosas)
         if self.j.dinero < total:
@@ -797,7 +801,7 @@ class Tienda(sistemas.Local):
                 return False
             if self.n_cesta() + 1 > p.encima_cabe():
                 app.son("error")
-                app.decir(tr('No puedes cargar con más: llevas encima {_total} cosas, en la cesta {n_cesta}, y caben {entero}.').format(_total=(p._total(p.encima())), n_cesta=(self.n_cesta()), entero=(AJ.entero('capacidad_encima'))), True)
+                app.decir(tr('No puedes cargar con más: llevas encima {_total} cosas, en la cesta {n_cesta}, y caben {entero}.').format(_total=(p._total(p.encima())), n_cesta=(self.n_cesta()), entero=(p.encima_max())), True)
                 return False
             self.cesta[pid] = self.cesta.get(pid, 0) + 1
             app.son("cesta")
