@@ -205,11 +205,11 @@ def _callar_tren(t):
             t[k] = None
 
 
-def _marcha_tren(m, t):
+def _marcha_tren(m, t, dt):
     """Qué parte de su velocidad lleva: frena al llegar al andén y coge velocidad al salir, para que se le oiga hacerlo."""
-    falta = abs(t["s"] - m.tren_parada)
-    empuje = AJT("acelera") if t["ha_parado"] else AJT("frena")
-    return min(1.0, max(LENTO, math.sqrt(2 * empuje * falta) / VEL_TREN))
+    if t["ha_parado"]:
+        return min(1.0, max(LENTO, t["marcha"] + AJT("acelera") * dt / VEL_TREN))
+    return min(1.0, max(LENTO, math.sqrt(2 * AJT("frena") * abs(t["s"] - m.tren_parada)) / VEL_TREN))
 
 
 def _sonar_tren(p, t, tx, ty):
@@ -252,7 +252,7 @@ def _paso_tren(p, dt, x, y):
                 p.son("tren_silbato", xy=(tx, ty), ref=25, maxd=oir, vol=0.9)          # sale de la estación
     else:
         antes = t["s"]
-        t["marcha"] = _marcha_tren(m, t)
+        t["marcha"] = _marcha_tren(m, t, dt)
         t["s"] += VEL_TREN * t["marcha"] * dt * t["sentido"]
         if not t["ha_parado"] and t["marcha"] < 0.5 and not t.get("frenando"):
             t["frenando"] = True
