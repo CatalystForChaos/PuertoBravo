@@ -82,7 +82,7 @@ def test_las_cuentas_y_los_creditos_de_cada_pack_cuadran_con_sus_archivos():
             estereo = [n for n, a in _audios(carpeta) if sf.info(os.path.join(rutas.PACKS, carpeta, a)).channels == 2]
             assert meta["ambientes_en_estereo"] == len(estereo)
             for n in estereo:
-                assert re.search(rf"^{n}: .+ Licencia CC0 .*https://", texto, re.M), f"{carpeta}: {n} sin crédito"
+                assert re.search(rf"^{n}: (.+ Licencia CC0 .*https://|el sonido del juego en estéreo, hecho por síntesis)", texto, re.M), f"{carpeta}: {n} sin crédito"
             for n in GRABADOS_171:
                 assert re.search(rf"^{n}: .+Licencia CC0 \(dominio público\)\. https://bigsoundbank\.com/", texto, re.M), f"{carpeta}: {n} sin crédito"
             continue

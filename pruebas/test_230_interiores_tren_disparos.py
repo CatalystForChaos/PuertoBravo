@@ -186,3 +186,46 @@ def test_las_opciones_estan_en_el_menu(robot):
     partida(robot)
     for clave in ("ambiente_interiores", "disparos_estereo"):
         cambiar_opcion(robot, clave)
+
+
+def _packs():
+    """Las carpetas de los packs que lleven este juego: los de data y los componentes, si están en el repositorio."""
+    extra = os.path.join(rutas.base(), "componentes_extra")
+    todas = [os.path.join(rutas.PACKS, p) for p in ("realista", "alternativo", "retro", "envolvente")]
+    todas += [os.path.join(extra, c, "pack") for c in ("sonidos_genny", "sonidos_modelado_fisico", "sonidos_alquimia")]
+    return [c for c in todas if os.path.isdir(c)]
+
+
+def test_los_packs_traen_los_interiores_en_estereo_y_el_tren_de_la_calle():
+    import soundfile as sf
+    assert len(_packs()) >= 4
+    for carpeta in _packs():
+        for nombre in sintesis_interiores.INTERIORES:
+            d, sr = sf.read(os.path.join(carpeta, nombre + sintesis.FORMATO), always_2d=True)
+            assert d.shape[1] == 2 and abs(d[:, 0] - d[:, 1]).max() > 0.01, (carpeta, nombre)
+            assert abs(len(d) / sr - sf.info(os.path.join(rutas.PACKS, "por_defecto", nombre + sintesis.FORMATO)).duration) < 1, (carpeta, nombre)        # genny acorta la vuelta lo que funde en la costura
+        for nombre in ("tren_pasa", "tren_ralenti"):
+            assert sf.info(os.path.join(carpeta, nombre + sintesis.FORMATO)).duration > 7, (carpeta, nombre)
+
+
+def test_los_disparos_de_modelado_fisico_tienen_cuerpo_y_van_en_estereo():
+    """Sonaban a palomitas: casi todo por encima de 1500 Hz. Ahora el golpe grave pesa, hay cola y cada arma es distinta."""
+    import numpy as np
+    import soundfile as sf
+    carpeta = os.path.join(rutas.base(), "componentes_extra", "sonidos_modelado_fisico", "pack")
+    if not os.path.isdir(carpeta):
+        pytest.skip("el componente no está en esta copia")
+    centros = {}
+    for archivo in sorted(os.listdir(carpeta)):
+        arma = os.path.splitext(archivo)[0]
+        if not arma.startswith("disparo_") or arma.endswith(("_lejos", "_interior")):
+            continue
+        d, sr = sf.read(os.path.join(carpeta, archivo), always_2d=True)
+        assert d.shape[1] == 2 and abs(d[:, 0] - d[:, 1]).max() > 0.01, arma
+        m = d.mean(axis=1)
+        esp, f = np.abs(np.fft.rfft(m)) ** 2, np.fft.rfftfreq(len(m), 1 / sr)
+        assert esp[f < 400].sum() / esp.sum() > 0.35, arma                 # antes, entre el 0 y el 47 por ciento
+        assert esp[f > 1500].sum() / esp.sum() < 0.30, arma                # antes, hasta el 98
+        assert len(d) / sr > 0.3, arma
+        centros[arma] = (round(float((esp * f).sum() / esp.sum())), len(d))
+    assert len(centros) >= 12 and len(set(centros.values())) == len(centros)

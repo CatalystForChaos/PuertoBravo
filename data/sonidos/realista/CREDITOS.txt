@@ -111,19 +111,19 @@ QUÉ SONIDO SALE DE DÓNDE
   amartillar.flac: metalLatch.ogg, de 50 RPG sound effects, de Kenney. Dura 0,16 segundos.
   amb_campo.flac: Forest Birds 2.wav, de forest bird sounds. Dura 4,50 segundos.
   amb_ciudad.flac: calle_1713.wav, de BigSoundBank.com y LaSonotheque.org. Dura 9,00 segundos.
-  amb_dentro_autobuses.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con motor_camion_1442, de BigSoundBank.com y LaSonotheque.org. Dura 14,00 segundos.
-  amb_dentro_bar.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 16,00 segundos.
-  amb_dentro_casa.flac: nevera_motor_0034.wav, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Dura 12,00 segundos.
-  amb_dentro_casino.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 16,00 segundos.
-  amb_dentro_cine.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 14,00 segundos.
-  amb_dentro_clinica.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 14,00 segundos.
-  amb_dentro_comedor.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con sarten_0144, «Frying pan #2», de Joseph SARDIN. Dura 14,00 segundos.
-  amb_dentro_comisaria.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 14,00 segundos.
-  amb_dentro_hotel.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con water_flowing, de 30 CC0 SFX loops. Dura 16,00 segundos.
-  amb_dentro_lonja.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con water_flowing, de 30 CC0 SFX loops; nevera_motor_0034, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Dura 12,00 segundos.
-  amb_dentro_terminal.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con avion, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 16,00 segundos.
-  amb_dentro_tienda.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con nevera_motor_0034, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Dura 14,00 segundos.
-  amb_dentro_tren.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con tren, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 14,00 segundos.
+  amb_dentro_autobuses.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con motor_camion_1442, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_bar.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 16,00 segundos.
+  amb_dentro_casa.flac: nevera_motor_0034.wav, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Suena debajo del sonido del juego. Dura 12,00 segundos.
+  amb_dentro_casino.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 16,00 segundos.
+  amb_dentro_cine.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_clinica.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_comedor.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con sarten_0144, «Frying pan #2», de Joseph SARDIN. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_comisaria.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_hotel.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con water_flowing, de 30 CC0 SFX loops. Suena debajo del sonido del juego. Dura 16,00 segundos.
+  amb_dentro_lonja.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con water_flowing, de 30 CC0 SFX loops; nevera_motor_0034, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Suena debajo del sonido del juego. Dura 12,00 segundos.
+  amb_dentro_terminal.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con avion, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Suena debajo del sonido del juego. Dura 16,00 segundos.
+  amb_dentro_tienda.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con nevera_motor_0034, de BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1. Suena debajo del sonido del juego. Dura 14,00 segundos.
+  amb_dentro_tren.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Mezclada con tren, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Suena debajo del sonido del juego. Dura 14,00 segundos.
   amb_industrial.flac: sfx100v2_loop_construction_site.ogg, de 100 CC0 SFX #2. Dura 9,00 segundos.
   amb_mar.flac: wave_02_cc0-18363__jasinski__alkaibeach.flac, de beach ocean waves. Dura 2,10 segundos.
   amb_montana.flac: Hollow Wind.wav, de random sfx. Dura 8,00 segundos.
@@ -382,8 +382,8 @@ QUÉ SONIDO SALE DE DÓNDE
   tranvia_campana.flac: tranvia_campana.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 1,47 segundos.
   trato.flac: handleCoins2.ogg, de 50 RPG sound effects, de Kenney. Dura 0,28 segundos.
   tren.flac: tren.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
-  tren_pasa.flac: tren.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Mezclada con motor_camion_1442, de BigSoundBank.com y LaSonotheque.org. Dura 8,00 segundos.
-  tren_ralenti.flac: motor_camion_1442.wav, de BigSoundBank.com y LaSonotheque.org. Dura 8,00 segundos.
+  tren_pasa.flac: tren.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Mezclada con motor_camion_1442, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 8,00 segundos.
+  tren_ralenti.flac: motor_camion_1442.wav, de BigSoundBank.com y LaSonotheque.org. Suena debajo del sonido del juego. Dura 8,00 segundos.
   tren_silbato.flac: tren_silbato.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 3,00 segundos.
   trueno.flac: sfx100v2_thunder_01.ogg, de 100 CC0 SFX #2. Dura 4,04 segundos.
   tunel_boca.flac: qubodup-megaswosh2.wav, «Wind Hit Time Morph», de qubodup. Licencia CC0 (dominio público). https://opengameart.org/content/wind-hit-time-morph. Dura 0,49 segundos.

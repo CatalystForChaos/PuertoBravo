@@ -590,9 +590,10 @@ def mezcladas(col, archivo, op):
     return lista
 
 
-def credito(sonido, col, archivo, dur, encima=()):
+def credito(sonido, col, archivo, dur, encima=(), juego=False):
     """La línea de CREDITOS.txt de una grabación. Si el archivo está en DETALLE, con su título, autor, licencia y página.
-    `encima` son las que se le han mezclado (mezcladas): también se dice de dónde sale cada una."""
+    `encima` son las que se le han mezclado (mezcladas): también se dice de dónde sale cada una. Con `juego`,
+    la grabación va debajo del sonido del juego (ambiente)."""
     det = DETALLE.get(os.path.splitext(archivo)[0])
     de = f"«{det[0]}», de {det[1]}. Licencia CC0 (dominio público). {det[2]}" if det else f"de {info(col)[1]}"
     if encima:
@@ -601,6 +602,8 @@ def credito(sonido, col, archivo, dur, encima=()):
             d = DETALLE.get(a.split("/")[-1])
             otras.append(a.split("/")[-1] + (f", «{d[0]}», de {d[1]}" if d else f", de {info(c)[1]}"))
         de += ". Mezclada con " + "; ".join(otras)
+    if juego:
+        de += ". Suena debajo del sonido del juego"
     return f"  {sonido}{sintesis.FORMATO}: {archivo}, {de}. Dura " + f"{dur:.2f}".replace(".", ",") + " segundos."
 
 
@@ -750,7 +753,7 @@ def montar(clave, pack):
             continue
         sintesis.escribir_audio(os.path.join(dest, sonido), d)
         encima = mezcladas(col, nombre, op)
-        hechos.append((sonido, col, os.path.basename(ruta), len(d) / SR, encima))
+        hechos.append((sonido, col, os.path.basename(ruta), len(d) / SR, encima, "juego" in op))
         usadas.update({c: True for c in [col] + [c for c, _a in encima]})
     # el pack queda completo: los sonidos para los que no hay grabación llevan el sonido original del juego
     originales = []
@@ -824,6 +827,21 @@ def reescribir_creditos(dest, nuevas=None, colecciones=()):
 
 
 MARCA_171 = "SONIDOS DE LA VERSIÓN 1.7.1, LOS MISMOS DEL PACK REALISTA"
+MARCA_1811 = "EL AMBIENTE DE DENTRO DE CADA SITIO, EL MISMO DEL PACK REALISTA"
+
+
+def credito_interior(sonido):
+    """Del ambiente de dentro de un sitio, de dónde sale: las grabaciones que lleva debajo, con su página, o que es solo síntesis."""
+    origen = PACKS["realista"]["sonidos"].get(sonido)
+    if not origen:
+        return f"{sonido}: el sonido del juego en estéreo, hecho por síntesis, sin grabaciones."
+    partes = [f"{a.split('/')[-1]}, de {info(c)[1]}. Licencia CC0 (dominio público). {info(c)[2]}" for c, a in [origen[:2], *mezcladas(*origen)]]
+    return f"{sonido}: el sonido del juego en estéreo y, debajo, " + "; ".join(partes)
+
+
+def cuantos_en_estereo(carpeta):
+    import soundfile as sf
+    return sum(1 for ruta in sintesis.archivos_de(carpeta).values() if sf.info(ruta).channels == 2)
 
 
 def creditos_envolvente(env, real):
@@ -834,12 +852,15 @@ def creditos_envolvente(env, real):
     ruta = os.path.join(env, "CREDITOS.txt")
     with open(ruta, encoding="utf-8-sig") as f:
         lineas = f.read().splitlines()
-    if MARCA_171 in lineas:
-        lineas = lineas[:lineas.index(MARCA_171)]
+    for m in (MARCA_171, MARCA_1811):
+        if m in lineas:
+            lineas = lineas[:lineas.index(m)]
     while lineas and not lineas[-1].strip():
         lineas.pop()
     if suyas:
         lineas += ["", MARCA_171] + [linea.replace(marca, ": ", 1) for linea in suyas]
+    from juego import sintesis_interiores as si
+    lineas += ["", MARCA_1811] + [credito_interior(n) for n in sorted(si.INTERIORES) if os.path.exists(os.path.join(env, n + sintesis.FORMATO))]
     with open(ruta, "w", encoding="utf-8-sig", newline="\r\n") as f:
         f.write("\n".join(lineas) + "\n")
     return len(suyas)
@@ -863,7 +884,7 @@ def anadir(sonidos):
                 d = sacar(sonido, ruta, origen[2] if len(origen) > 2 else {})
                 sintesis.escribir_audio(os.path.join(dest, sonido), d)
                 encima = mezcladas(*origen) if len(origen) > 2 else []
-                lineas[sonido] = credito(sonido, origen[0], os.path.basename(ruta), len(d) / SR, encima)
+                lineas[sonido] = credito(sonido, origen[0], os.path.basename(ruta), len(d) / SR, encima, "juego" in (origen[2] if len(origen) > 2 else {}))
                 usadas += [origen[0]] + [c for c, _a in encima]
             else:
                 sintesis.escribir_audio(os.path.join(dest, sonido), original(sonido))
@@ -891,7 +912,7 @@ def anadir(sonidos):
             creditos_envolvente(env, real)
             with open(os.path.join(env, "pack.json"), encoding="utf-8") as f:
                 meta = json.load(f)
-            meta["sonidos"] = len(sintesis.archivos_de(env))
+            meta["sonidos"], meta["ambientes_en_estereo"] = len(sintesis.archivos_de(env)), cuantos_en_estereo(env)
             with open(os.path.join(env, "pack.json"), "w", encoding="utf-8", newline="\n") as f:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
         except (OSError, ValueError):
