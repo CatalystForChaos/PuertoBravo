@@ -37,6 +37,7 @@ AJ = Ajustes("vehiculos_mas", {
     "localizador_pct": 35, "corte_segundos": 45, "buscar_minutos": 10,
     "registro_pct": 40, "registro_busqueda": 3,
     "marea_deriva": 0.6,
+    "aparcar_metros": 80, "aparcar_vel": 1.5, "aparcar_hueco": 6,
 }, {
     "frases_marcha": [tr("{n}.")],
     "frases_ahoga": [tr("El motor se ahoga: baja una marcha.")],
@@ -50,6 +51,11 @@ AJ = Ajustes("vehiculos_mas", {
     "frases_registro_limpio": [tr("«Abra el maletero, por favor.» Miran, no encuentran nada y te dejan ir.")],
     "frases_ancla": [tr("Echas el ancla. La cadena corre y el barco se queda quieto.")],
     "frases_levar": [tr("Levas el ancla.")],
+    "frases_aparcas_en": [tr("Aparcas pegado a la acera de {lugar}.")],
+    "frases_aparcas": [tr("Aparcas pegado a la acera.")],
+    "frases_aparcar_rapido": [tr("Para primero: en marcha no se aparca.")],
+    "frases_aparcar_no": [tr("Aquí no hay acera donde aparcar.")],
+    "frases_aparcar_lleno": [tr("No hay ningún hueco libre junto a la acera.")],
 }, cero=("localizador_pct", "registro_pct", "suciedad_lluvia", "suciedad_tierra", "marea_deriva"))
 MARCHAS = [tr("Primera"), tr("Segunda"), tr("Tercera"), tr("Cuarta"), tr("Quinta"), tr("Sexta")]
 _AZAR = random.Random()                                         # sus tiradas no tocan el azar del resto del juego
@@ -150,6 +156,9 @@ class VehiculosMas(Subsistema):
     def _al_tiempo(self, minutos, dt=0.0, azar=_AZAR):
         p, j = self.p, self.j
         v = j.veh
+        g = getattr(p, "gps", None)
+        if g:                                                    # al llegar, el GPS quita el destino: se recuerda para aparcar en su acera
+            self._dest_reciente = (tuple(g["dest"]), g.get("nombre"), g.get("mapa"))
         if not dt or v is None or getattr(p, "en_servidor", False):
             self._xy = None
             return
@@ -203,6 +212,51 @@ class VehiculosMas(Subsistema):
     def a_mano(self):
         """El vehículo que llevas o, a pie, el tuyo más cerca: el que se lava en una gasolinera o en un lavadero."""
         return self.j.veh or self._ultimo()
+
+    def aparcar(self):
+        """Mayúsculas F al volante (partida.py): deja el vehículo pegado al bordillo. Con un destino en el GPS a menos de
+        aparcar_metros, en la acera de ese sitio, delante de él (también si el GPS ya lo ha quitado al llegar: el último
+        destino se recuerda); si no, en el bordillo más cercano. Si el hueco está ocupado, el siguiente libre a lo largo de
+        la calle. Sigues dentro."""
+        p, v = self.p, self.j.veh
+        if v is None:
+            return False
+        m = p.mundo
+        if v.modelo.get("barco") or v.modelo.get("vuela") or not hasattr(m, "plaza_en") or getattr(m, "tipo", "") == "mar":
+            p.app.son("error")
+            return p.decir(AJ.frase("frases_aparcar_no"), True) or True
+        if abs(v.vel) > AJ("aparcar_vel"):
+            p.app.son("error")
+            return p.decir(AJ.frase("frases_aparcar_rapido"), True) or True
+        g, lugar = p.gps, None
+        dest = (tuple(g["dest"]), g.get("nombre"), g.get("mapa")) if g else getattr(self, "_dest_reciente", None)
+        if dest and dest[2] == m.id and math.hypot(dest[0][0] - v.x, dest[0][1] - v.y) <= AJ("aparcar_metros"):
+            x, y, d = m.plaza_en(*dest[0])
+            lugar = dest[1]
+        else:
+            x, y, d = m.plaza_en(v.x, v.y)
+        hueco = self._hueco(x, y, d)
+        if hueco is None:
+            p.app.son("error")
+            return p.decir(AJ.frase("frases_aparcar_lleno"), True) or True
+        v.x, v.y = hueco
+        v.dir, v.rumbo, v.vel = d, d * 90.0, 0.0
+        p.son("intermitente", vol=0.5)
+        p.decir(AJ.frase("frases_aparcas_en", lugar=lugar) if lugar else AJ.frase("frases_aparcas"), True)
+        return True
+
+    def _hueco(self, x, y, d):
+        """La plaza (x, y) o, si hay otro vehículo, la siguiente libre a lo largo de la calle, a un lado y a otro."""
+        p, v = self.p, self.j.veh
+        dx, dy = (0, 1, 0, -1)[d % 4], (1, 0, -1, 0)[d % 4]
+        paso = AJ("aparcar_hueco")
+        for k in (0, 1, -1, 2, -2, 3, -3):
+            hx, hy = x + dx * paso * k, y + dy * paso * k
+            if not p.mundo.transitable(hx, hy):
+                continue
+            if all(o is v or o.muerto or o.dist(hx, hy) >= paso * 0.8 for o in p.vehiculos):
+                return hx, hy
+        return None
 
     def lavar(self, a_mano=True):
         p, v = self.p, self.a_mano()
