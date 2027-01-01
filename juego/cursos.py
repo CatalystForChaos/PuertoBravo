@@ -199,7 +199,8 @@ class Cursos(Subsistema):
             self.dar_titulo()
 
     def _vale(self):
-        return not self.p.en_servidor and self.tengo_titulo()
+        """Lo que da el título es para quien se lo ha sacado: una carrera ya tiene sus propias ventajas (universidad.py)."""
+        return not self.p.en_servidor and TITULO in self.j.titulos and self.tengo_titulo()
 
     def sesiones(self, t):
         """Las sesiones de un título de academia, con las que te ahorra el instituto."""
