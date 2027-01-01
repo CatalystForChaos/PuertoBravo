@@ -148,7 +148,7 @@ def _pintar(robot, buena=True):
 def test_la_cabina_pide_el_titulo_y_luego_se_pinta_para_clientes(robot):
     p, l = _taller(robot, "cabina")
     cab = p.sis.cabina
-    assert cab.hay(l) and not cab.sabe() and "academia" in cab.motivo(l)
+    assert cab.hay(l) and not cab.sabe() and "academia" in cab.motivo(l) and "academia" in p.sis.avisos.ideas_txt()
     x = cab.encargos_hoy(l)[0]
     cab.encargo(l, x)
     assert cab.quedan_hoy() == CP.AJ.entero("encargos_dia")       # sin saber, no se hace
@@ -214,6 +214,7 @@ def test_ampliar_un_negocio_sube_lo_que_da_y_se_averia(robot):
     p.dia += 1
     amp._al_dia(p.dia, rng=Mala())
     assert amp.factor(l) == 1.0 and amp._mias(l)[x["id"]]["averia"] > 0
+    assert "avería por arreglar" in p.sis.avisos.ideas_txt()
     assert amp.arreglar(l, x) and amp.factor(l) == pytest.approx(factor)
     p.cfg["ampliar_negocios"] = "no"
     assert amp.factor(l) == 1.0 and amp.neto(l) == 0 and amp.opciones_negocio(l) == []

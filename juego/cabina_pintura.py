@@ -261,6 +261,15 @@ class Cabina(Subsistema):
             self.p.son("carga_cajas", cat="interfaz", vol=0.4)
             self.p.decir(tr("Tienes {n} mascarillas.").format(n=self.j.cabina.mascarillas), True)
 
+    def idea(self):
+        """Para «Qué puedo hacer ahora» (avisos_juego.py)."""
+        l = next((l for l in T.mios(self.p) if self.hay(l)), None) if self.modo() != "no" else None
+        if l is None or self.p.tal_precintado(l):
+            return ""
+        if not self.sabe():
+            return tr("Tienes una cabina de pintura y no sabes manejarla: el título se saca en la academia.")
+        return tr("En la cabina de {taller} hay encargos de pintura para hoy.").format(taller=l.nombre) if self.quedan_hoy() and not self.motivo(l) else ""
+
     def menu(self, l):
         app = self.p.app
 

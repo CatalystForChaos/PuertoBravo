@@ -218,6 +218,15 @@ class Ampliaciones(Subsistema):
         return [Opcion(lambda: tr("Ampliar el negocio: máquinas e instalaciones. Tienes {n} de {total}").format(n=sum(1 for x in cat if x["id"] in self._mias(l)), total=len(cat)),
                        lambda: self.menu(l), ayuda=tr("Lo que puedes montar en este negocio para que dé más, gaste menos o saque encargos. Cada cosa tiene su precio y su mantenimiento."))]
 
+    def idea(self):
+        """Para «Qué puedo hacer ahora» (avisos_juego.py): una máquina averiada que espera arreglo."""
+        for lid, suyas in self.j.ampliaciones.negocios.items() if self.activo() else ():
+            l = self.p.lugares.get(lid)
+            x = next((x for x in self.catalogo(l) if (suyas.get(x["id"]) or {}).get("averia")), None) if l is not None else None
+            if x:
+                return tr("En {local} hay una avería por arreglar: {cosa}.").format(local=l.nombre, cosa=self._nombre(x))
+        return ""
+
     def menu(self, l):
         app = self.p.app
 
