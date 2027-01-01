@@ -16876,6 +16876,9 @@
 "Atornillar las botellas": [
 "data/datos/talleres.json"
 ],
+"Atornillar las matrículas nuevas": [
+"data/datos/talleres.json"
+],
 "Atraca": [
 "juego/partida.py"
 ],
@@ -46891,6 +46894,9 @@
 ],
 "De nuevo en {nombre_via}. Conducción asistida.": [
 "juego/conduccion.py"
+],
+"De otro color y con matrículas nuevas, paso a paso: solo pagas la pintura. Como en cualquier taller, la policía deja de buscarte y de buscar este vehículo. No se puede con agentes o una patrulla cerca.": [
+"juego/menus_taller.py"
 ],
 "De pago: unos céntimos por cada mil frases. Intro para escribir o borrar la clave.": [
 "juego/menus_charla.py",
@@ -114565,6 +114571,9 @@
 "Lijar el rayón": [
 "data/datos/talleres.json"
 ],
+"Lijar la pintura vieja": [
+"data/datos/talleres.json"
+],
 "Lijar la zona": [
 "data/datos/talleres.json"
 ],
@@ -117701,6 +117710,9 @@
 "Lo dejas a medias. Esta lección no cuenta.": [
 "juego/biblioteca.py"
 ],
+"Lo dejas a medias. La pintura ya la habías pagado.": [
+"juego/menus_taller.py"
+],
 "Lo dejas a medias. La tanda se ha echado a perder.": [
 "juego/laboratorio.py"
 ],
@@ -118905,6 +118917,9 @@
 "Lo piensas mejor y dejas la cesta en el suelo, llena.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Lo pintas tú de otro color y le pones matrículas nuevas.": [
+"data/datos/talleres.json"
 ],
 "Lo pone en el mod que estás editando. No se guarda en el disco hasta que uses Guardar.": [
 "editor/dialogo_copiar_mod.py"
@@ -155607,6 +155622,9 @@
 "data/datos/talleres.json",
 "data/datos/talleres.json"
 ],
+"Pintar el color nuevo": [
+"data/datos/talleres.json"
+],
 "Pintar el lateral": [
 "data/datos/talleres.json"
 ],
@@ -155625,11 +155643,20 @@
 "Pintarlo entero": [
 "data/datos/talleres.json"
 ],
+"Pintarlo tú y cambiarle las matrículas: {euros} de piezas": [
+"juego/menus_taller.py"
+],
+"Pintarlo y cambiarle las matrículas": [
+"data/datos/talleres.json"
+],
 "Pintura nueva y matrículas nuevas. La policía ya no busca este vehículo.": [
 "juego/menus_lugar.py"
 ],
 "Pintura y barniz": [
 "data/datos/talleres.json",
+"data/datos/talleres.json"
+],
+"Pintura y matrículas nuevas": [
 "data/datos/talleres.json"
 ],
 "Pintura y matrículas nuevas: la policía deja de buscarte y de buscar este vehículo. No se puede con agentes o una patrulla cerca.": [
@@ -166963,6 +166990,9 @@
 ],
 "Quitar las hojas y pasar un trapo.": [
 "juego/menus_museo.py"
+],
+"Quitar las matrículas": [
+"data/datos/talleres.json"
 ],
 "Quitar las noches para adultos": [
 "juego/adultos_ciudad.py"
@@ -256767,6 +256797,9 @@
 ],
 "{coche}, a la venta por {euros} euros": [
 "juego/locales.py"
+],
+"{coche}, pintado por ti y con matrículas nuevas. La policía ya no busca este vehículo.": [
+"juego/menus_taller.py"
 ],
 "{coche}: la chapa, abollada.": [
 "juego/caos.py",
