@@ -1948,6 +1948,8 @@ from . import esquema_proteccion  # noqa: E402  (los chalecos, los cascos y las 
 esquema_proteccion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_calle_cielo  # noqa: E402  (los avisos a medias, el helicóptero que dispara, el cielo, los nombres de los peatones y cruzarte con quien conoces)
 esquema_calle_cielo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_comisaria  # noqa: E402  (del coche patrulla a la celda y los turnos en el mostrador)
+esquema_comisaria.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)

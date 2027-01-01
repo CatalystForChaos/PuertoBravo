@@ -824,6 +824,10 @@ POR_DEFECTO = {
     "policia_aviso_plazo": "normal",   # cerrar solo un aviso con sospechosos que no avanza: no | largo | normal | corto (aviso_pendientes.py, foro)
     "policia_refuerzos": True,     # de servicio, pedir refuerzos por la emisora (agente_servicio.py)
     "policia_traslado": "unidad",  # los detenidos: unidad (se los lleva una unidad) | tu (los llevas tú a comisaría)
+    "policia_calabozo": "entero",  # si los llevas tú, al llegar: entero (bajarles y hasta la celda) | corto (bajarles y a la puerta) | no (se entregan al parar) (calabozo.py, foro)
+    "policia_fugas": "normal",     # los detenidos que se escapan al bajarles: normal | pocas | muchas | no (calabozo.py, foro)
+    "policia_turno_dentro": "normal",  # turnos en el mostrador de la comisaría: no | corto | normal | largo (turno_comisaria.py, foro)
+    "policia_decisiones": "cuentan",   # lo que decides en ellos: cuentan | suave | no (turno_comisaria.py, foro)
     "policia_taquilla": True,      # la taquilla de la comisaría: uniforme y dotación del turno
     "policia_companero": "no",     # patrullar con compañero: no | al_azar | companero | companera (policia_equipo.py)
     "policia_rango": True,         # lo que da el rango: patrulla fija, equipo, escuadrón, detenidos vivos e informe (policia_equipo.py)
@@ -943,6 +947,10 @@ OPCIONES = {
     "policia_caducan": ["nunca", "lento", "normal", "rapido"],
     "policia_rigor": ["normal", "estricto", "tolerante"],
     "policia_traslado": ["unidad", "tu"],
+    "policia_calabozo": ["entero", "corto", "no"],
+    "policia_fugas": ["normal", "pocas", "muchas", "no"],
+    "policia_turno_dentro": ["no", "corto", "normal", "largo"],
+    "policia_decisiones": ["cuentan", "suave", "no"],
     "policia_companero": ["no", "al_azar", "companero", "companera"],
     "policia_companero_ayuda": ["ayuda", "defiende", "no"],
     "policia_arma_servicio": ["reserva", "cargador", "no"],

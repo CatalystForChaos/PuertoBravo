@@ -626,6 +626,7 @@ class Agente:
              "limite": AJ("llegada_base") + dist * AJ("llegada_por_metro"), "plazo": AJ("llegada_base") + dist * AJ("llegada_por_metro"), "t0": self.t, "detenidos": 0, "abatidos": 0, "escapados": 0, "excesos": 0, "extra": 0, "pacifico": False}
         t["aviso"] = a
         self.pol_progreso(a)                                    # los avisos suben de dificultad y de paga (reserva_policia.py, 1.8.3)
+        self.sis.turno_comisaria.al_aviso(a)                    # lo que decidiste en el mostrador: un soplo, o alguien que te la guarda
         frases = [str(f) for f in (d.get("frases") or []) if str(f).strip()] or [tr("Central a patrulla: aviso en {lugar}.")]
         texto = random.choice(frases).replace("{lugar}", l.nombre).replace("{modelo}", self.modelos[modelo]["nombre"])
         t["texto"] = f"{d.get('nombre', tr('Aviso'))}: {l.nombre}."
@@ -635,6 +636,8 @@ class Agente:
         else:
             self.gps_a_lugar(l, auto=True, callar=True)
         self.decir(texto + tr(' {situar}. Tienes {int} segundos para llegar.').format(situar=(self.situar(l.x, l.y, tr('Está'))), int=(int(a['limite']))), canal="policia")
+        if a.get("nota_comisaria"):
+            self.decir(a["nota_comisaria"], canal="policia")
         if d["tipo"] == "temerario":
             self.agente_como_temerario()
         if self.gps:
@@ -1274,6 +1277,7 @@ def opciones_comisaria(p, l, Menu, Opcion, refrescar=None):
                           ayuda=tr("Te dan un coche patrulla, que te espera en la puerta. La emisora te pasa avisos: acude antes de que se acabe el tiempo. A pie, la H da el alto; "
                                 "a quien se resista, redúcele sin matarle, y cuando se rinda, Intro para detenerle. Al conductor temerario se le para poniéndose detrás con la sirena, que es la P, "
                                 "unos segundos y sin embestirle; cuando para, Intro a su lado para multarle. La O dice en todo momento cómo vas.")))
+    ops += p.sis.turno_comisaria.opciones_comisaria(l)           # un turno en el mostrador, con sus casos (turno_comisaria.py)
     ops += p.sis.policia_servicio.opciones_comisaria(l, Menu, Opcion, refrescar)      # tu taquilla y entregar a los detenidos
     ops += p.sis.policia_equipo.opciones_comisaria()             # tus informes de bajas y la cámara corporal
     ops += p.sis.policia_pruebas.opciones_comisaria(Opcion, refrescar)      # entregar lo que soltaron los caídos (policia_pruebas.py)

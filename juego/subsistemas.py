@@ -51,7 +51,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "dinero_movimientos",      # los últimos movimientos de tu dinero
            "avisar", "por_contestar", "donde_tengo",      # los niveles de los avisos del móvil, lo que espera tu respuesta y dónde tienes cada cosa
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor
-           "huida_agua", "asaltos", "aviso_112", "mascaras", "cara_tapada", "captura",      # huir a nado, los asaltos a casas y comercios, taparse la cara y que te secuestre una banda
+           "huida_agua", "asaltos", "aviso_112", "mascaras", "cara_tapada", "calabozo", "turno_comisaria", "captura",      # huir a nado, los asaltos a casas y comercios, taparse la cara y que te secuestre una banda
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
            "casa_hijos",      # la casa que les das a tus hijos mayores
