@@ -529,9 +529,9 @@ class Calle:
                 return
             cap = int(a.get("cargador", 0) or 0)
             j.armas[a["id"]] = {"cargador": min(cap, n), "reserva": max(0, n - cap)}
-            num = self.orden_armas.index(a["id"]) + 1
+            num = self.sis.numeros_armas.numero(a["id"])
             self.decir(tr('Recoges del suelo: {nombre}').format(nombre=(a['nombre'])) + (tr(", con una bala") if n == 1 else tr(', con {n} balas').format(n=(n)) if n else "") + "."
-                       + (tr(' Es el arma número {num}.').format(num=(num)) if num <= 9 else tr(" Elígela con la coma o con la tecla I.")))
+                       + (tr(' Es el arma número {num}.').format(num=(num)) if num else tr(" Elígela con la coma o con la tecla I.")))
         elif n and self.truco_botin(a, n):                       # con la munición infinita, se cobra en dinero (trucos.py)
             return
         elif n:

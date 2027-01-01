@@ -1485,7 +1485,7 @@ class Conduccion:
             verde = not m.verde_vertical(idx, m._idx(v.y, m.NY), self.t)
         if not verde:
             return max(0.0, linea) if linea > 0.5 or vel < 3 else None      # ya en la línea y lanzado: mejor despejar el cruce
-        falta = 14.0 - ((self.t + getattr(m, "desfase_luces", 0.0)) % 14.0)
+        falta = m.falta_luz(self.t)
         if vel < 1:
             # Parado ante un verde que se acaba: si no le da tiempo a cruzar entero, espera al siguiente. Antes arrancaba
             # con el último segundo de verde y se quedaba en medio del cruce cuando los de la otra calle ya tenían el suyo.

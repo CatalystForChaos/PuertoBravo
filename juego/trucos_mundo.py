@@ -496,8 +496,9 @@ def _extintor(p, a):
         p.decir(tr("El fuego pierde fuerza. Sigue."))
 
 
-def armeria(p, Opcion, comprar, factor, refrescar):
-    """Lo que se vende en la armería con los trucos de las minas y de las armas de fuego. El extintor, también con el fuego que se extiende."""
+def armeria(p, Opcion, comprar, factor, refrescar, municion=False):
+    """Lo que se vende en la armería con los trucos de las minas y de las armas de fuego: las armas o, con `municion`, sus cargas.
+    El extintor, también con el fuego que se extiende."""
     from .combate import ayuda_arma, ficha_corta
     from .combate import unidad
     j = p.j
@@ -506,6 +507,8 @@ def armeria(p, Opcion, comprar, factor, refrescar):
         a = p.armas_d.get(a["id"], a)
         truco = "minas" if a["truco"] == "mina" else "armas_incendio"
         if not p.truco(truco) and not (a["truco"] == "extintor" and p.sis.fuego_vecino.activo()):
+            continue
+        if municion != (a["id"] in j.armas):
             continue
         if a["id"] not in j.armas:
             ops.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=a['nombre'], int=int(a['precio'] * factor), capitalize=ficha_corta(a).capitalize()),

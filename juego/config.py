@@ -50,6 +50,9 @@ POR_DEFECTO = {
     "sucesos_volante": "despacio",  # en un vehículo, pararse cuando pasa algo cerca: despacio (con el piloto o yendo despacio) | piloto | no (sucesos_volante.py)
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
+    "armas_categorias": True,      # la armería y el armero de tu banda, por categorías (armas_categorias.py)
+    "compra_espacio": "normal",    # cuánta compra cabe encima: poco | normal | mucho | muchisimo (bolsas_compra.py)
+    "semaforos_duracion": "normal",   # cuánto dura cada luz de los semáforos: corta | normal | larga (semaforos.py)
     "frenada_auto": True,
     "piloto_frena": "todos",       # ante quién frena el piloto de tu coche y la frenada automática: todos | policia | nadie (issue 228)
     "motor_al_subir": True,        # al subir a un vehículo, el motor arranca solo; con no, se arranca con Mayúsculas E (issue 61)
@@ -259,6 +262,7 @@ POR_DEFECTO = {
     "intereses_banco": "realistas",      # los intereses del banco: realistas | generosos | no (1.8.5, banco_intereses.py)
     "aviso_intereses": True,             # decir en el parte de la noche lo que te da el banco (banco_intereses.py, issue 163)
     "plazos_fijos": "realistas",         # los plazos fijos del banco: realistas | generosos | no (plazos_fijos.py, issue 258)
+    "riesgo_banco": "raro",              # que el banco pueda tener problemas con tus plazos fijos: raro | a_veces | no (riesgo_banco.py)
     "aviso_a_tiro": True,          # un tono al entrar y salir del alcance de tu arma quien va a por ti (1.8.5, avisos_juego.py)
     "voz_tras_sonido": True,       # en los avisos importantes, la voz espera a que acabe el sonido (avisos_juego.py)
     "parte_noche": "agrupado",     # lo de medianoche: agrupado | resumen | uno_a_uno (avisos_juego.py)
@@ -1299,6 +1303,9 @@ OPCIONES = {
     "ascensos_espera": ["paciencia", "quejas", "se_van"],
     "intereses_banco": ["realistas", "generosos", "no"],
     "plazos_fijos": ["realistas", "generosos", "no"],
+    "riesgo_banco": ["raro", "a_veces", "no"],
+    "compra_espacio": ["poco", "normal", "mucho", "muchisimo"],
+    "semaforos_duracion": ["corta", "normal", "larga"],
     "prestigio_tope": ["sin_tope", "cien"],
     "prestigio_olvido": ["no", "lento", "normal", "rapido"],
     "cronicas_origen": ["causas", "azar"],

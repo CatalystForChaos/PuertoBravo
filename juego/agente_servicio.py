@@ -37,7 +37,7 @@ def opciones(lista_p, si_no):
         si_no("policia_refuerzos", tr("De servicio, pedir refuerzos por la emisora"),
               tr("Con sí, que es lo de serie, durante un aviso con sospechosos a pie puedes pedir refuerzos por la emisora: Mayúsculas J, a pie o al volante, y «Emisora: pedir refuerzos». "
                  "A los {s} segundos llega otra patrulla y sus {n} agentes van a por los que huyen o se resisten, los esposan y se los llevan; mientras están, quien huye no se te pierde tan pronto. "
-                 "Puedes pedirlos {m} veces por aviso, y cada vez el aviso se paga un {d} por ciento menos. Con no, la emisora no manda refuerzos y lo resuelves tú solo. "
+                 "Puedes pedirlos {m} veces por aviso, y cada vez el aviso se paga un {d} por ciento menos. Con no, la emisora no manda refuerzos y lo resuelves por tu cuenta. "
                  "Las cifras se cambian en el editor de mods. Solo jugando en solitario.").format(
                   s=AJ.entero("refuerzos_llegada"), n=AJ.entero("refuerzos_agentes"), m=AJ.entero("refuerzos_max"), d=AJ.entero("refuerzos_descuento")),
               depende="oficio_policia"),
@@ -650,8 +650,8 @@ class PoliciaServicio(Subsistema):
                 recargados.append(a["nombre"])
             else:
                 j.armas[i] = {"cargador": int(a.get("cargador", 0) or 0), "reserva": 0}
-                n = p.orden_armas.index(i) + 1 if i in p.orden_armas else 0
-                dados.append(a["nombre"] + (tr(", arma número {n}").format(n=n) if 0 < n <= 9 else ""))
+                n = p.sis.numeros_armas.numero(i)
+                dados.append(a["nombre"] + (tr(", arma número {n}").format(n=n) if n else ""))
                 t.setdefault("dotacion", []).append(i)
         t["dotacion_recogida"] = True
         j.policia["dotacion"] = list(t.get("dotacion", []))

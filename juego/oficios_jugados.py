@@ -337,6 +337,6 @@ def opciones(si_no):
                      "falsificaciones, furgones blindados, chantajes, trampas en el casino, arte falso y más, cada uno en su sitio o desde el móvil. Cada respuesta tiene "
                      "sus consecuencias: búsqueda de la policía, fama en la calle, antecedentes. Se cobra en negro. Con no, no salen.")),
             si_no("oficios_jugados", tr("Oficios que se juegan"),
-                  tr("Con sí, que es lo de serie, en el hospital, la comisaría, la redacción de El Muelle, la playa, el restaurante, la discoteca, el cuartel y otros "
+                  tr("Con sí, que es lo de serie, en el hospital, la comisaría, la redacción de El Faro, la playa, el restaurante, la discoteca, el cuartel y otros "
                      "sitios puedes trabajar una jornada de enfermero, médico, abogado, periodista, fotógrafo, profesor, socorrista, cocinero, DJ, cartero, guía, "
                      "guardacostas o soldado: casos en los que decides qué haces, y cobras según cómo te vaya. Algunos piden un título o estar en forma. Con no, no salen."))]

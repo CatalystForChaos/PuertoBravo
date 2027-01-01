@@ -136,6 +136,7 @@
       "nombre": "El banco: intereses, plazos fijos y préstamos",
       "modulos": [
         "plazos_fijos",
+        "riesgo_banco",
         "banco_intereses"
       ],
       "funciones": []

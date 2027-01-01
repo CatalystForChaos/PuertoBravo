@@ -96,6 +96,8 @@
       "historial": 30,
       "cargadores_lleva": 3,
       "recarga_seg": 1.8,
+      "comprar_pct": 110,
+      "prot_para_pct": 60,
       "tipos": [
         "fuego",
         "cuerpo"
@@ -128,6 +130,9 @@
       "frases_recarga_armero": [
         "{n} recarga del armero de la banda: {b} balas de {arma}. En el armero quedan {q}.",
         "{n}: «¡Me quedo sin balas, tiro del armero!». Coge {b} de {arma}; quedan {q}."
+      ],
+      "frases_prot_rota": [
+        "A {n} se le ha roto la protección: {pieza}."
       ]
     }
   ],
@@ -336,6 +341,10 @@
       "tasa_por_ano": 0.5,
       "ajuste_mensual": 0.2,
       "ajuste_trimestral": 0.1,
+      "prima_base": 15,
+      "prima_por_ano": 7,
+      "prima_mensual": 4,
+      "prima_trimestral": 2,
       "penalizacion_meses": 6,
       "retencion_pct": 15,
       "generosos_pct": 150,
@@ -364,6 +373,73 @@
       "frases_devueltos": [
         "El banco ya no ofrece plazos fijos: te devuelve a la cuenta {euros}, sin penalización."
       ]
+    }
+  ],
+  "riesgo_banco": [
+    {
+      "id": "general",
+      "raro_dia": 0.05,
+      "a_veces_dia": 0.25,
+      "rumores_min": 3,
+      "rumores_max": 6,
+      "susto_pct": 50,
+      "quiebra_pct": 15,
+      "retencion_min": 5,
+      "retencion_max": 12,
+      "fondo_min": 4,
+      "fondo_max": 9,
+      "garantia": 50000,
+      "quita_min": 10,
+      "quita_max": 30,
+      "descanso": 56,
+      "frases_rumor": [
+        "Corren rumores sobre la salud del banco de la comarca. La dirección dice que todo está en orden.",
+        "Varios clientes sacan sus ahorros del banco tras un informe que pone en duda sus cuentas.",
+        "El banco de la comarca aplaza la presentación de sus cuentas. Los clientes preguntan y nadie contesta."
+      ],
+      "frases_rumor_sigue": [
+        "Sigue habiendo cola en la puerta del banco. Mañana se reúne el consejo.",
+        "El banco pide calma a sus clientes por segunda vez esta semana.",
+        "Un antiguo director dice que el banco prestó más de lo que debía."
+      ],
+      "frases_susto": [
+        "El banco publica sus cuentas y están sanas: los rumores eran eso, rumores."
+      ],
+      "frases_retencion": [
+        "El banco congela los plazos fijos mientras ordena sus cuentas: no se pueden cobrar ni romper hasta el día {dia}. Las cuentas corrientes funcionan."
+      ],
+      "frases_fin_retencion": [
+        "El banco descongela los plazos fijos: vuelven a pagar, con los intereses atrasados."
+      ],
+      "frases_quiebra": [
+        "El banco ha quebrado. Otro banco se queda con sus oficinas y con las cuentas corrientes, que están a salvo. El fondo de garantía devolverá los plazos fijos el día {dia}."
+      ],
+      "frases_devuelto": [
+        "El fondo de garantía te devuelve a la cuenta tus plazos fijos enteros: {euros}."
+      ],
+      "frases_quita": [
+        "El fondo de garantía cubre {garantia} de tus plazos fijos; de lo demás pierdes {perdido}. Vuelven a tu cuenta {euros}."
+      ]
+    }
+  ],
+  "semaforos": [
+    {
+      "id": "general",
+      "corta": 7,
+      "normal": 14,
+      "larga": 21
+    }
+  ],
+  "bolsas_compra": [
+    {
+      "id": "general",
+      "poco_pct": 50,
+      "mucho_pct": 200,
+      "muchisimo_pct": 500,
+      "bolsa_cabe": 8,
+      "bolsas_max": 2,
+      "bolsa_precio": 3,
+      "mochila_grande_mas": 10
     }
   ],
   "avisos_juego": [

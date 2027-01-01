@@ -165,6 +165,7 @@ def test_carretera_autobus_y_mar(robot):
 
 def test_comercios(robot):
     p = robot.nueva_partida()
+    p.cfg["armas_categorias"] = False                       # la armería, todo en una lista: la prueba compra lo que ve
     j = p.j
     j.dinero = 500000
     p.completadas.append("m05")
@@ -459,6 +460,7 @@ def test_encargos_repetibles_sucesos_y_logros(robot):
             p.quitar_vehiculo(v)
         p._fin_persecucion()
     # sucesos callejeros: los de la calle de siempre, uno detrás de otro, con los demás quitados en Opciones
+    p.cfg["asaltos_locales"] = "nunca"                         # desde la 1.8.10 salen también asaltos: aquí se cuentan los tres de siempre
     todos = [s["id"] for s in p.datos["sucesos"]]
     for suceso in ("atraco", "banda", "maletin"):
         p.cfg["sucesos_apagados"] = [s for s in todos if s != suceso]

@@ -275,11 +275,12 @@ def movil(p, aparato="movil", enchufe=None):
         for ident in p.orden_armas:
             if ident in j.armas:
                 a = p.armas_d[ident]
-                t = f"{p.orden_armas.index(ident) + 1}: {a['nombre']}"
+                t = a["nombre"] + p.sis.numeros_armas.txt(ident)
                 if a["tipo"] in ("fuego", "explosivo", "defensa"):
                     from .combate import municion_txt
                     t += ", " + municion_txt(a, j.armas[ident])
                 ops.append(Opcion(t + ", " + ficha_corta(a), ayuda=ayuda_arma(a)))
+        ops.append(p.sis.numeros_armas.opcion())                 # qué arma va en cada número (numeros_armas.py)
         ops += p.sis.heridas.opciones_inventario(Opcion, lambda: app.pila[-1].refrescar(False))      # la munición de cada arma (heridas.py, issue 143)
         ops += p.sis.farmacia_clinica.opciones_inventario(Opcion, lambda: app.pila[-1].refrescar(False))      # el botiquín de casa (farmacia_clinica.py)
         ops.append(Opcion(tr('Botiquines: {get}').format(get=(j.objetos.get('botiquin', 0))), ayuda=desc_obj.get("botiquin")))
