@@ -28,6 +28,7 @@ from .estado_campo_vida import EstadoCampoVida
 from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
+from .estado_temblores import EstadoTemblores
 from .estado_asociacion import EstadoAsociacion
 from .estado_banda_ajena import EstadoBandaAjena
 from .estado_almacenes import EstadoAlmacenes
@@ -116,6 +117,7 @@ class Jugador:
         self.tiendas_casa = EstadoTiendasCasa()   # el calzado que se gasta y lo sucias que están tus casas (estado_tiendas_casa.py)
         self.mascaras = EstadoMascaras()          # con qué te tapas la cara (mascaras.py)
         self.turno_comisaria = EstadoTurnoComisaria()     # tus turnos dentro de la comisaría (turno_comisaria.py)
+        self.temblores = EstadoTemblores()        # el último temblor de tierra, el que viene, las réplicas y los daños (temblores.py)
         self.captura = EstadoCaptura()            # si te tiene una banda, y lo que te quitó (captura.py)
         self.plazos_fijos = EstadoPlazosFijos()   # tus plazos fijos del banco (plazos_fijos.py, issue 258)
         self.banco_intereses = EstadoIntereses()  # lo que te dio el banco la última medianoche (banco_intereses.py, issue 163)

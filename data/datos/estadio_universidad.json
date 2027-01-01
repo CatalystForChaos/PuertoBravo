@@ -349,6 +349,157 @@
       ]
     }
   ],
+  "tambor_grada": [
+    {
+      "id": "general",
+      "precio": 60,
+      "consigna_dias": 30,
+      "pulsos_suave": 80,
+      "pulsos_normal": 100,
+      "pulsos_exigente": 124,
+      "ventana_suave": 0.22,
+      "ventana_normal": 0.16,
+      "ventana_exigente": 0.1,
+      "vueltas": 2,
+      "bien_pct": 75,
+      "mal_pct": 40,
+      "falta_de_mas": 0.5,
+      "animo": 3,
+      "apoyo": 0.25,
+      "afinidad": 2,
+      "silencio_afinidad": 3,
+      "silencio_molestia": 2,
+      "ritmos": [
+        "Atlético, Atlético=x.x.xxx.",
+        "Vamos, equipo=x..xx.x.",
+        "la palmada de la peña=x.x.x.xx",
+        "el bombo del puerto=xx.xx.x."
+      ],
+      "frases_compra": [
+        "El vendedor te cuelga el tambor del hombro: «Con eso se te oye hasta en el campo del rival»."
+      ],
+      "frases_puerta": [
+        "En la puerta, seguridad mira dentro del tambor, le da dos golpes y te deja pasar.",
+        "El de seguridad palpa el tambor por dentro: «Adelante, y dale fuerte»."
+      ],
+      "frases_consigna": [
+        "En la puerta se acuerdan de tu última bronca: el tambor se queda hoy en la consigna. Lo recoges al salir."
+      ],
+      "frases_escucha": [
+        "La grada marca {ritmo}. Escucha, y luego lo tocas tú con Espacio."
+      ],
+      "frases_bien": [
+        "¡Lo clavas! Toda la grada se suma a tu tambor y los jugadores miran hacia arriba.",
+        "Llevas el ritmo como si fueras de la peña de toda la vida. Canta el fondo entero."
+      ],
+      "frases_regular": [
+        "Más o menos. Los de alrededor dan palmas contigo."
+      ],
+      "frases_mal": [
+        "Vas a destiempo. La grada se ríe y sigue a lo suyo.",
+        "El ritmo se te escapa y un chaval te enseña con las palmas cómo va."
+      ],
+      "frases_solo": [
+        "Tocas {ritmo} con la grada y las palmas te acompañan."
+      ],
+      "frases_gol": [
+        "Redoblas el tambor celebrando el gol y todo el fondo salta contigo."
+      ],
+      "frases_silencio": [
+        "«¡Chsss!» La grada entera está callada por el jugador que está en el suelo. Bajas las baquetas."
+      ],
+      "frases_comp": [
+        "{n} da palmas a tu lado, sin perder el compás."
+      ]
+    }
+  ],
+  "partido_parado": [
+    {
+      "id": "general",
+      "lesion_pocas": 8,
+      "lesion_normales": 20,
+      "lesion_muchas": 45,
+      "lesion_propio_pct": 60,
+      "ambulancia_pct": 35,
+      "baja_min": 6,
+      "baja_max": 20,
+      "seg_silencio": 5,
+      "animo_aplauso": 1,
+      "retraso_lluvia": 25,
+      "parada_lluvia": 25,
+      "retraso_tormenta": 30,
+      "parada_tormenta": 40,
+      "suspende_tormenta": 30,
+      "aplaza_tormenta": 20,
+      "retraso_min": 15,
+      "retraso_max": 45,
+      "parada_min": 10,
+      "parada_max": 30,
+      "animo_bailar": 2,
+      "frases_lesion": [
+        "Minuto {minuto}. {jugador} cae tras un choque y no se levanta. El árbitro para el partido y pide las asistencias con los dos brazos.",
+        "Minuto {minuto}. Una entrada muy fea a {jugador}. Se queda en el suelo, sin moverse, y los compañeros llaman al banquillo."
+      ],
+      "frases_silencio": [
+        "El estadio entero se calla. Solo se oyen las voces de los jugadores y las banderas."
+      ],
+      "frases_asistencias": [
+        "Entran las asistencias corriendo, con la camilla. Le ponen un collarín y le hablan.",
+        "El médico se arrodilla a su lado. Despliegan la camilla."
+      ],
+      "frases_ambulancia": [
+        "Por el fondo entra una ambulancia, despacio y con la sirena baja, hasta el borde del área."
+      ],
+      "frases_sale": [
+        "Se lo llevan en la camilla. Levanta una mano, y las dos aficiones le aplauden en pie.",
+        "Sale del campo con el pulgar en alto. El estadio, puesto en pie, le despide con un aplauso enorme."
+      ],
+      "frases_reanuda": [
+        "El árbitro pita y el partido sigue. Habrá que añadir unos minutos."
+      ],
+      "frases_aplaudir": [
+        "Aplaudes con todos hasta que desaparece por el túnel."
+      ],
+      "frases_callar": [
+        "Te quedas en silencio, de pie, como los demás."
+      ],
+      "frases_parte": [
+        "El club da el parte de {jugador}: lesión seria, pero fuera de peligro. Estará de baja unos {dias} días."
+      ],
+      "frases_vuelve": [
+        "{jugador} vuelve a entrenar con el Atlético. Se le espera en el próximo partido."
+      ],
+      "frases_retraso": [
+        "Llueve a cántaros y hay charcos en las bandas. Por megafonía: el partido empezará {minutos} minutos más tarde.",
+        "El árbitro sale con un balón, lo deja caer y no bota. Hay que esperar {minutos} minutos a que drene el césped."
+      ],
+      "frases_parada": [
+        "Minuto {minuto}. Ya no se ve ni el balón: el árbitro manda a los equipos al vestuario. {minutos} minutos de espera bajo la lluvia."
+      ],
+      "frases_sigue": [
+        "Afloja un poco. Los equipos vuelven al campo, entre aplausos, y el partido sigue."
+      ],
+      "frases_suspende": [
+        "Minuto {minuto}. Un trueno encima del estadio y el árbitro no se lo piensa: partido suspendido. Lo que falta se jugará a puerta cerrada."
+      ],
+      "frases_aplaza": [
+        "Por megafonía: la tormenta no deja jugar y el partido se aplaza. Se jugará esta noche, cuando pase, a puerta cerrada."
+      ],
+      "frases_vale": [
+        "Guarda la entrada: te vale para el siguiente partido en casa al que vayas.",
+        "En la salida te sellan la entrada: vale para el próximo partido en casa al que vengas."
+      ],
+      "frases_visera": [
+        "Te apretujas con los demás bajo la visera. Alguien reparte pipas."
+      ],
+      "frases_bailar": [
+        "Cantas bajo la lluvia con los de la peña, empapad[o|a] hasta los huesos y riéndote."
+      ],
+      "frases_comp": [
+        "{n} se pega a ti para taparse con tu chaqueta."
+      ]
+    }
+  ],
   "ligas": [
     {
       "id": "preferente",

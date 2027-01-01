@@ -242,7 +242,7 @@ POR_DEFECTO = {
     "elecciones_votar": "todo",    # votar y ser miembro de mesa en las elecciones: todo | votar | no (1.8.5, issue 114, votar.py)
     "ir_al_bano": "sin_apuros",    # con la vida realista, las ganas de ir al baño: sin_apuros | realista | no (bano.py)
     "muelle_gente": True,          # tu pareja y tus conocidos también publican en El Muelle (1.8.5, foro 979, muelle_gente.py)
-    "aspecto_gente": "completo",   # cómo es la gente: completo | breve | no (1.8.8, issue 213, aspecto_gente.py)
+    "aspecto_gente": "detallado",  # cómo es la gente: detallado | completo | breve | no (issue 213, aspecto_gente.py)
     "social_por_ciudad": "localidad",   # Vida social: gente por conocer de tu localidad | todas (1.8.8, PR 223, menus_adultos.py)
     "atropello_escena": True,   # el atropello deja escena: herido en el suelo, cadáver y botín (1.8.8, PR 226, vehiculos_calle.py)
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
@@ -558,6 +558,9 @@ POR_DEFECTO = {
     "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "bomberos_manguera": True,     # de bombero, o en un camión de bomberos, el fuego al que acudes sigue hasta que lo apagas tú con la manguera (1.8.3)
     "policia_moto": True,          # en los pueblos que lo dicen, la patrulla sale en moto o en cuatrimoto de la policía (policia_mapa.py)
+    "fuego_extiende": "normal",   # el fuego salta a lo que tiene al lado: no | poco | normal | mucho (fuego_vecino.py)
+    "temblores": "no",            # temblores de tierra: no | leves | normales | fuertes (temblores.py)
+    "temblores_danos": True,      # los temblores dejan grietas en tus casas y negocios, que se arreglan (temblores.py)
     "helicoptero_dispara": True,   # ese helicóptero también dispara, avisando antes, según policia_dureza (helicoptero_ataque.py, foro)
     "fijar_filtro": "todos",       # a quién fija la Q: todos | bandas | policia | peatones; Alt Q lo cambia (fijar_filtro.py, foro)
     "cielo_ambiente": "normal",    # aviones y helicópteros que cruzan el cielo, solo de oído: no | pocos | normal | muchos (cielo_ambiente.py, foro)
@@ -628,6 +631,9 @@ POR_DEFECTO = {
     "estadio_lados": True,         # la grada suena distinto con el Atlético y con el rival (grada.py)
     "estadio_aficion": True,       # la camiseta, la bufanda y la gorra del Atlético en las tiendas de ropa, y que se note (grada.py)
     "estadio_vuvuzela": "normal",  # la vuvuzela en la grada: normal | tolerante | estricta | no (grada.py)
+    "estadio_tambor": "normal",    # el tambor en la grada: suave | normal | exigente | solo | no (tambor_grada.py)
+    "estadio_lesiones": "normales",  # lesiones graves que paran el partido: no | pocas | normales | muchas (partido_parado.py)
+    "estadio_lluvia": "todo",      # la lluvia en el estadio: no | paradas | todo (partido_parado.py)
     "estadio_broncas": "normales", # lanzar cosas al campo y los altercados en la grada: normales | leves | duras | no (grada.py)
     "vida_universidad": True,      # la universidad (1.8.1): carreras, clases, exámenes y títulos que abren mejores trabajos (universidad.py)
     "vida_biblioteca": True,       # la biblioteca (1.8.1): audiolibros, libros para aprender y préstamos (biblioteca.py)
@@ -968,6 +974,8 @@ OPCIONES = {
     "cielo_ambiente": ["no", "pocos", "normal", "muchos"],
     "cielo_avisos": ["primera", "siempre", "no"],
     "nombres_peatones": ["no", "pocos", "mitad", "todos"],
+    "fuego_extiende": ["no", "poco", "normal", "mucho"],
+    "temblores": ["no", "leves", "normales", "fuertes"],
     "conocidos_calle": ["no", "pocas", "normal", "muchas"],
     "policia_dureza": ["suave", "normal", "dura", "implacable"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],
@@ -1035,6 +1043,9 @@ OPCIONES = {
     "noche_casa_pareja": ["nunca", "riesgo"],
     "cafeina": ["normal", "suave", "fuerte", "apagado"],
     "estadio_vuvuzela": ["normal", "tolerante", "estricta", "no"],
+    "estadio_tambor": ["suave", "normal", "exigente", "solo", "no"],
+    "estadio_lesiones": ["no", "pocas", "normales", "muchas"],
+    "estadio_lluvia": ["no", "paradas", "todo"],
     "estadio_broncas": ["normales", "leves", "duras", "no"],
     "venta_casas": ["normal", "barata", "cara", "no"],
     "inquilinos_trato": ["normal", "tranquilo", "animado", "apagado"],
@@ -1187,7 +1198,7 @@ OPCIONES = {
     "ir_al_bano": ["sin_apuros", "realista", "no"],
     "ritmo_necesidades": ["suave", "muy_suave", "realista"],
     "persona_esquiva": ["dificil", "muy_dificil", "normal", "no"],
-    "aspecto_gente": ["completo", "breve", "no"],
+    "aspecto_gente": ["detallado", "completo", "breve", "no"],
     "social_por_ciudad": ["localidad", "todas"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],

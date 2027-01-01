@@ -18,7 +18,7 @@ NUEVOS = ("estadio_publico", "estadio_canticos", "silbato_arbitro", "estadio_gol
 
 def _partida(robot, **opciones):
     p = robot.nueva_partida()
-    for k, v in dict(dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada"), **opciones).items():
+    for k, v in dict(dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada", estadio_lesiones="no", estadio_lluvia="no"), **opciones).items():
         p.cfg[k] = v
     p.t_evento = 1e9
     for v in [v for v in p.vehiculos if v is not p.j.veh]:

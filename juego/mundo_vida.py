@@ -136,6 +136,13 @@ class MundoVida(Subsistema):
             self.p.son("trueno", vol=0.8)
         self._aviso(AJ.frase("frases_" + c["fase"], rng=azar, cat=c["cat"]))
 
+    def tras_el_golpe(self, cat):
+        """Un golpe que ya ha pasado, como un temblor fuerte (temblores.py): desde hoy, el rescate, y luego la reconstrucción."""
+        st = self.st()
+        if self.si("catastrofes") and not st.catastrofe:
+            st.catastrofe = {"cat": cat, "fase": "rescate", "dia": self.p.dia, "ayudado": False}
+            self._aviso(AJ.frase("frases_rescate", cat=cat))
+
     def fase(self):
         c = self.st().catastrofe
         return c.get("fase", "") if c else ""

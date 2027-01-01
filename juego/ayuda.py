@@ -357,8 +357,10 @@ TECLAS_ESCENA = [
 ]
 # En un partido desde la grada del Estadio Municipal (menus_grada.py): las de la escena y, además, las de la grada.
 TECLAS_GRADA = TECLAS_ESCENA + [
+    (tr("Espacio"), tr("un golpe de tambor, si lo llevas: en un gol del Atlético, un redoble. Sin tambor, pasa al momento siguiente, como Intro")),
+    ("T", tr("empezar un ritmo de tambor con la grada, si lo llevas: escúchalo y repítelo con Espacio. También en el menú de la grada")),
     ("V", tr("tocar la vuvuzela, si la has comprado en la puerta del estadio")),
-    ("G", tr("el menú de la grada: tocar la vuvuzela, lanzar algo al campo o montar un altercado")),
+    ("G", tr("el menú de la grada: tocar la vuvuzela o el tambor, lanzar algo al campo o montar un altercado")),
 ]
 # Las teclas de los trabajos de la mina, el campo y el ferry (issue 68, faenas.py), y de la travesía en el ferry. Dentro, F1
 # dice las de ese trabajo.

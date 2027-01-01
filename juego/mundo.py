@@ -106,7 +106,7 @@ SECCIONES_VEHICULOS_CALLE = ("vehiculos_calle", "masas_vehiculo", "lesiones")
 SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
 # El estadio, la universidad y la biblioteca (estadio_universidad.json, estadio.py, universidad.py y biblioteca.py, 1.8.1): los
 # números y las frases de cada uno, las ligas del Atlético Bravo, las carreras y los libros
-SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
+SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "tambor_grada", "partido_parado", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
 # Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry",
@@ -149,7 +149,7 @@ SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehic
 # La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
 # aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
 SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida", "ambiente_barrios",
-                         "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas", "aviso_112", "cara_tapada")
+                         "persecucion_agua", "asaltos_locales", "mascaras", "mascaras_tipos", "captura_bandas", "aviso_112", "cara_tapada", "fuego_vecino", "temblores")
 # La comisaría por dentro (comisaria.json, 1.8.11): llevar a los detenidos hasta la celda (calabozo.py), con cómo es cada uno y sus
 # antecedentes, y los turnos en el mostrador con sus casos (turno_comisaria.py)
 SECCIONES_COMISARIA = ("comisaria_calabozo", "comisaria_turno", "comisaria_caracteres", "comisaria_antecedentes", "comisaria_casos")
@@ -241,7 +241,7 @@ SECCIONES_PORTATIL = ("portatil", "modelos_portatil", "tiendas_portatil")
 # sueño (cafeina.py) y vender una casa tuya (venta_casa.py); desde la 1.8.5 (foro 976), las ventanillas (ventanillas.py) y desarmar (desarme.py)
 SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventanillas", "desarme", "noqueo", "votar", "bano", "muelle_gente",
                             "persona_esquiva", "perfiles_esquiva", "escenas_esquiva",       # la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
-                            "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
+                            "aspecto_gente", "detalle_gente")                                 # cómo es la gente (aspecto_gente.py y detalle_gente.py)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
 SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos",
@@ -879,7 +879,7 @@ def configurar_modulos(d):
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, dinero_movimientos, avisar, perfil_juego, por_contestar, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva, vida_en_casa      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, acuicultura, conservera, bosque, silvicultura, litoral, maquinaria_campo, criptas, ring_calle, ciudad_mas, vida_mas, mundo_vida, ganaderia, ganado_aprovecha, apicultura, riesgos_campo, campo_vida, campo_conflictos, campo_crimen, servicios_rurales, emergencias_campo, farmacia_clinica, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
-    from . import prestigio_vivo, enfermedades_cronicas, grada        # noqa: F401  (prestigio_vivo y grada apuntan sus ajustes al cargarse)
+    from . import prestigio_vivo, enfermedades_cronicas, grada, tambor_grada, partido_parado        # noqa: F401  (prestigio_vivo y los de la grada apuntan sus ajustes al cargarse)
     enfermedades_cronicas.configurar(d)                        # las enfermedades crónicas y lo que pesa cada causa
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
     metas.configurar(d)                                        # las metas de vida (1.8.6, issue 141)
@@ -917,7 +917,7 @@ def configurar_modulos(d):
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
-    from . import ambiente_barrios, asaltos, aviso_112, aviso_pendientes, captura, cara_tapada, cielo_ambiente, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
+    from . import ambiente_barrios, asaltos, aviso_112, aviso_pendientes, captura, cara_tapada, cielo_ambiente, fuego_vecino, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente, temblores      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     from . import calabozo, turno_comisaria                    # la comisaría por dentro: apuntan sus ajustes al cargarse
     ajustes.configurar_todos(d)
     calabozo.configurar(d)                                     # cómo es cada detenido y sus antecedentes
