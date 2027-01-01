@@ -338,7 +338,8 @@ def perder(p, l, e, clave, **kw):
     p.j.locales.pop(l.id, None)
     p.j.stats["locales_perdidos"] = p.j.stats.get("locales_perdidos", 0) + 1
     p.son("barrio_perdido", cat="interfaz")
-    p.decir(_frase(AJ, clave, dueno=e.get("dueno", ""), local=l.nombre, **kw))
+    como = p.sis.locales_perdidos.apuntar(l, e, clave, kw.get("banda", ""))      # cómo recuperarlo (locales_perdidos.py)
+    p.decir(_frase(AJ, clave, dueno=e.get("dueno", ""), local=l.nombre, **kw) + (" " + como if como else ""))
 
 
 # ====================================================================== presionar al dueño
@@ -572,7 +573,7 @@ def _blanquear(p, l, e, rng):
 def _represalia(p, l, e, rng):
     from . import gente
     kw = {"dueno": e.get("dueno", ""), "local": l.nombre}
-    opciones = [("policia", AJ("peso_policia") if e.get("como") in A_LA_FUERZA else 0.0), ("banda", AJ("peso_banda")), ("recuperar", AJ("peso_recuperar"))]
+    opciones = [("policia", AJ("peso_policia") if e.get("como") in A_LA_FUERZA else 0.0), ("banda", 0.0 if p.sis.locales_perdidos.bandas() == "no" else AJ("peso_banda")), ("recuperar", AJ("peso_recuperar"))]
     opciones = [(k, w) for k, w in opciones if w > 0]
     if not opciones:
         return
@@ -595,9 +596,12 @@ def _represalia(p, l, e, rng):
         mapa = p.mapas.get(l.mapa)                               # las de la época del local (1.8.4)
         bandas = [b for b in gente.nombres_bandas(getattr(mapa, "epoca", None) or None, getattr(mapa, "id", None)) if b != p.j.banda_nombre] or [tr("una banda")]
         banda = rng.choice(bandas)
-        e["amenaza"] = {"banda": banda, "dia": p.dia + AJ.entero("banda_dias")}
+        dias = p.sis.locales_perdidos.plazo(AJ.entero("banda_dias"))      # con la opción, más días para defenderlo (locales_perdidos.py)
+        e["amenaza"] = {"banda": banda, "dia": p.dia + dias}
         p.son("amenaza_barrio", cat="interfaz")
         if e.get("modo") != "propio" or not p.sis.clientela.llamada_banda(l, banda):      # si lo llevas tú, te llama tu plantilla (1.8.6)
+            if dias > AJ.entero("banda_dias"):
+                return p.decir(p.sis.locales_perdidos.plazo_txt(l, banda, dias))
             p.decir(_frase(AJ, "frases_banda", rng, banda=banda, **kw))
     else:
         euros = int(valor(p, l) * AJ("recuperar_pct") / 100.0)
@@ -1519,6 +1523,7 @@ def opciones_lugar(p, l, menu):
                                     ayuda=tr("Nadie lo reclama: es tuyo sin rencores ni represalias.")))
             extra.append(Opcion(tr("Presionar al dueño para quedarte con el local"), lambda: menu_presionar(p, l),
                                 ayuda=tr("Amenazarle, comprar sus deudas o averiguar algo para chantajearle. Si sale bien, es tuyo sin pagar lo que vale.")))
+            extra[:0] = p.sis.locales_perdidos.opciones_local(l)     # si te lo quitaron, cómo recuperarlo (locales_perdidos.py)
     if not extra:
         return
     fuente = menu._fuente

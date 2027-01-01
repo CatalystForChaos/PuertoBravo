@@ -158,7 +158,7 @@ class BandaViva(Subsistema):
 
     def activo(self):
         p = self.p
-        return _cfg(p, "banda_viva", True) is not False and contenido.permite(p, "banda_viva") and hasattr(p, "bp_activa") and p.bp_activa() and bool(p.j.banda)
+        return _cfg(p, "banda_viva", True) is not False and contenido.permite(p, "banda_viva") and hasattr(p, "bp_activa") and p.bp_de_verdad()
 
     def fichas(self):
         return [f for f in self.p.banda_fichas()]

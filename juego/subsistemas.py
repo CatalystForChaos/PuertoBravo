@@ -40,7 +40,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado", "turnos_hosteleria", "taxi_alquilado",
            "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_banda",
-           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",
+           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "grupo_golpes", "locales_perdidos", "banda_ajena", "prestigio_vivo", "grada", "sucesos_entorno",
            "fuego_vecino", "temblores", "partido_parado",      # el fuego que se extiende, los temblores de tierra y las lesiones del Atlético
            "periodismo", "furgon_blindado", "sucesos_volante", "agresion_social", "policia_pruebas", "patrulla_operacion",
            "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "registro_productos", "certificacion_campo", "agua_campo", "despensa_campo", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",

@@ -1956,6 +1956,8 @@ from . import esquema_familia_mas  # noqa: E402  (la niñera fija, los nietos, l
 esquema_familia_mas.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_banda_ajena  # noqa: E402  (entrar en una banda que ya existe: rangos, encargos, compañeros y el golpe al jefe)
 esquema_banda_ajena.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_grupo_golpes  # noqa: E402  (un grupo pequeño para dar golpes, sus traslados y recuperar un negocio perdido)
+esquema_grupo_golpes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)

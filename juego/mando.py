@@ -350,6 +350,7 @@ MENU_ACCIONES = [
     (tr("Mi música: canción siguiente"), K.K_PERIOD, pygame.KMOD_ALT, "ambos", "radio", tr("Cuando suena Mi música en la radio del vehículo o en los auriculares. El menú no se cierra."), True),
     (tr("Mi música: canción anterior"), K.K_COMMA, pygame.KMOD_ALT, "ambos", "radio", None, True),
     (tr("Cambiar a quién se fija: todos, bandas, policía o peatones"), K.K_q, pygame.KMOD_ALT, "ambos", None, tr("Cada pulsación pasa al siguiente y lo dice. El menú no se cierra."), True),
+    (tr("Tu banda o tu grupo"), K.K_b, pygame.KMOD_ALT, "ambos", None, tr("Abre las opciones de tu banda, de tu grupo o de la banda en la que estés. Si no tienes, te dice cómo tener gente."), False),
 ]
 # Lo que sale en la ayuda de teclas y no necesita botón, con el porqué. Lo vigila una prueba: una tecla nueva tiene que
 # tener botón, combinación o sitio en el menú de acciones, o estar aquí con su razón.

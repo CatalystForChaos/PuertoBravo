@@ -499,6 +499,15 @@ POR_DEFECTO = {
     "coaliciones_bandas": "normales",      # bandas que se alían contra ti cuantos más barrios tienes: normales | raras | frecuentes | no (coaliciones.py)
     "llamada_excepcional": True,   # en un asalto a gran escala acuden más de los tuyos (coaliciones.py)
     "asociacion_bandas": True,     # la asociación de bandas: cuota, congresos y acuerdos (asociacion_bandas.py)
+    "grupo_golpes": True,          # un grupo pequeño para dar golpes, sin barrios (grupo_golpes.py)
+    "grupo_tamano": "normal",      # cuántos caben: pequeno | normal | grande
+    "grupo_crecer": "trabajos",    # trabajos (uno más con cada trabajo que sale bien) | directo
+    "grupo_reparto": "papeles",    # papeles | iguales | generoso | tacano
+    "grupo_lealtad": "trabajos",   # trabajos (solo cambia con ellos) | fija | enfria
+    "grupo_traslados": "avisan",   # avisan | callados | no (grupo_traslados.py)
+    "grupo_sin_barrios": "disuelve",   # una banda que pierde todos sus barrios: disuelve | grupo
+    "locales_bandas": "como_ahora",    # que una banda te quite un local tomado: como_ahora | plazo | no (locales_perdidos.py)
+    "recuperar_locales": "normal",     # recuperar un negocio que te han quitado: normal | facil | dificil | no
     "asociacion_fondo": True,      # su fondo común para sobornar a la policía (asociacion_bandas.py)
     "banda_ajena": "invitaciones",   # entrar en una banda que ya existe: invitaciones | presentarte | no (banda_ajena.py)
     "banda_ajena_ritmo": "normal",   # su dureza: suave | normal | exigente
@@ -909,7 +918,8 @@ POR_DEFECTO = {
     "ataudes_distancia": "plazo",  # encargar ataúdes por teléfono para tu funeraria: plazo | momento | no (ataudes_distancia.py)
     "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
     "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
-    "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
+    "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora | dos_partes (issue 254, menus_movil.por_categorias)
+    "movil_negocios": "ciudad",    # dónde salen tus negocios en el móvil: ciudad | calle (movil_apartados.py)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
     "reconectar": True,            # en un servidor: si se corta o se reinicia, esperar y volver a entrar solo, con la partida tal cual
@@ -1037,7 +1047,8 @@ OPCIONES = {
     "dinero_sin_decir": ["no_dichos", "todos", "no"],
     "avisos_importantes": ["todo", "sonido", "vibracion", "no"],
     "perfil_juego": ["gusto", "accion", "completa"],
-    "movil_categorias": ["lista", "categorias", "categorias_ahora"],
+    "movil_categorias": ["lista", "categorias", "categorias_ahora", "dos_partes"],
+    "movil_negocios": ["ciudad", "calle"],
     "cocina_vacia": ["come", "menu"],
     "oido_dificultad": ["facil", "normal", "dificil"],
     "oido_reloj": ["con_tiempo", "mucho", "sin_prisa"],
@@ -1057,6 +1068,14 @@ OPCIONES = {
     "limpiar_casa": ["no", "suave", "realista"],
     "patio_casa": ["no", "facil", "normal"],
     "limpieza_convive": ["no", "normal", "mucho"],
+    "locales_bandas": ["como_ahora", "plazo", "no"],
+    "recuperar_locales": ["normal", "facil", "dificil", "no"],
+    "grupo_tamano": ["pequeno", "normal", "grande"],
+    "grupo_crecer": ["trabajos", "directo"],
+    "grupo_reparto": ["papeles", "iguales", "generoso", "tacano"],
+    "grupo_lealtad": ["trabajos", "fija", "enfria"],
+    "grupo_traslados": ["avisan", "callados", "no"],
+    "grupo_sin_barrios": ["disuelve", "grupo"],
     "persecucion_agua": ["no", "suave", "normal"],
     "asaltos_locales": ["nunca", "pocos", "normales", "muchos"],
     "mascaras": ["no", "facil", "normal"],

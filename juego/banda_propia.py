@@ -27,7 +27,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import sistemas
+from . import grupo_datos, sistemas
 from .ajustes import Ajustes
 
 AJ = Ajustes("banda_propia", {
@@ -225,9 +225,9 @@ def plazas_fama(j):
 
 def cupo(j):
     """Cuánta gente puede mantener la banda: lo de base, uno (o lo que digan los datos) por cada barrio, lo que quepa en la
-    sede y lo que da la fama, hasta el tope. Sin territorios no hay banda."""
+    sede y lo que da la fama, hasta el tope. Sin territorios no hay banda: como mucho, un grupo (grupo_golpes.py)."""
     if not j.territorios:
-        return 0
+        return grupo_datos.plazas(j)                            # un grupo pequeño no necesita barrios; sin él, cero
     s = sede(j)
     from . import sedes_banda      # sedes_banda importa este módulo en su cabecera
     en_mapa = sedes_banda.plazas(j)      # varias sedes en el mapa: se suman (sedes_banda.py, 1.8.5)
@@ -260,6 +260,10 @@ class BandaPropia:
 
     def bp_activa(self):
         return contenido.permite(self, "banda_propia")
+
+    def bp_de_verdad(self):
+        """¿Tienes gente en una banda de verdad? Un grupo pequeño (grupo_golpes.py) no lleva paga, rangos, tareas ni exigencias."""
+        return self.bp_activa() and bool(self.j.banda) and not grupo_datos.es_grupo(self.j)
 
     # ------------------------------------------------------------------ rangos y mando
     def bp_rangos_cuenta(self):
@@ -545,7 +549,7 @@ class BandaPropia:
         bp, j = self.bp(), self.j
         if c not in bp["candidatos"]:
             return False, tr("Esa persona ya no está esperando.")
-        if not j.territorios:
+        if not self.bp_cupo():
             return False, tr("Para tener banda necesitas un territorio. Conquista un barrio primero.")
         if j.banda >= self.bp_cupo():
             from .sistemas import sin_sitio_en_banda
@@ -646,7 +650,7 @@ class BandaPropia:
         avisos = []
         self._bp_calma(avisos)
         self.dia_detenidos()                                     # los tuyos detenidos: el traslado y los que salen (detenidos.py, 1.8.3)
-        if j.banda:
+        if self.bp_de_verdad():
             self.bp_al_crecer()
             self._bp_tareas_del_dia(avisos)
             self._bp_mando(avisos)
@@ -674,6 +678,10 @@ class BandaPropia:
             return tr("En un servidor la banda la lleva el servidor: se disuelve en el menú de la banda en línea.")
         if not j.banda and not j.territorios and not sede(j):
             return tr("No tienes banda que disolver.")
+        return self.bp_ocupado_motivo()
+
+    def bp_ocupado_motivo(self):
+        """Por qué ahora no se puede deshacer o cambiar lo que tienes, o vacío: estás en algo, o alguno de los tuyos lo está."""
         if self.mision or getattr(self, "guerra", None) or getattr(self, "golpe", None):
             return tr("Termina antes lo que tienes entre manos.")
         ch = getattr(self, "chofer", None)
@@ -683,6 +691,35 @@ class BandaPropia:
 
     def bp_devolucion(self):
         return int(self.bp()["invertido"] * AJ("devolucion_pct") / 100.0)
+
+    def bp_devolver_barrios(self):
+        """Dejas tus barrios: vuelven a quien los tenía o quedan libres, y lo pendiente con ellos se acaba. Devuelve las frases."""
+        j = self.j
+        devueltos = []
+        for bid in list(j.territorios):
+            m, b = self.rec_buscar(bid) if hasattr(self, "rec_buscar") else (None, None)
+            banda = ""
+            if b is not None:
+                st = (j.reconquista.get("barrios") or {}).get(bid) if isinstance(j.reconquista, dict) else None
+                banda = (st or {}).get("de") or b.get("banda") or ""
+            j.territorios.remove(bid)
+            if banda:
+                j.barrios_banda[bid] = banda
+                self.cambiar_rep_banda(banda, AJ("rep_devolver"), hablar=False)
+                devueltos.append(AJ.frase("frases_barrio_devuelto", barrio=_barrio_nombre(self, bid), banda=banda))
+            else:
+                j.barrios_banda.pop(bid, None)
+                devueltos.append(AJ.frase("frases_barrio_libre", barrio=_barrio_nombre(self, bid)))
+        j.amenaza = j.oferta_pacto = j.redada = None
+        j.tributos = {}
+        if isinstance(j.reconquista, dict) and j.reconquista.get("v"):
+            j.reconquista["asalto"] = None
+            j.reconquista["barrios"] = {}
+            j.reconquista["fase"] = ""
+            j.reconquista["informantes"] = 0
+        if not devueltos:
+            return []
+        return [" ".join(devueltos[:6]) + (tr(' Y {k} barrios más.').format(k=len(devueltos) - 6) if len(devueltos) > 6 else "")]
 
     def bp_disolver(self, voluntaria=True):
         """Se acaba la banda: despedidas, barrios devueltos, la caja para ti, una parte de lo invertido y unos días hasta que
@@ -707,32 +744,7 @@ class BandaPropia:
             partes.append(tr('Y así, uno a uno, los otros {k} se despiden y se van.').format(k=len(fichas) - dichas))
         for e in [e for e in self.personas if e.tipo == "aliado" and getattr(e, "de_banda", False)]:
             self.personas.remove(e)
-        # los barrios vuelven a quien los tenía
-        devueltos = []
-        for bid in list(j.territorios):
-            m, b = self.rec_buscar(bid) if hasattr(self, "rec_buscar") else (None, None)
-            banda = ""
-            if b is not None:
-                st = (j.reconquista.get("barrios") or {}).get(bid) if isinstance(j.reconquista, dict) else None
-                banda = (st or {}).get("de") or b.get("banda") or ""
-            j.territorios.remove(bid)
-            if banda:
-                j.barrios_banda[bid] = banda
-                self.cambiar_rep_banda(banda, AJ("rep_devolver"), hablar=False)
-                devueltos.append(AJ.frase("frases_barrio_devuelto", barrio=_barrio_nombre(self, bid), banda=banda))
-            else:
-                j.barrios_banda.pop(bid, None)
-                devueltos.append(AJ.frase("frases_barrio_libre", barrio=_barrio_nombre(self, bid)))
-        if devueltos:
-            partes.append(" ".join(devueltos[:6]) + (tr(' Y {k} barrios más.').format(k=len(devueltos) - 6) if len(devueltos) > 6 else ""))
-        # lo pendiente con los barrios se acaba
-        j.amenaza = j.oferta_pacto = j.redada = None
-        j.tributos = {}
-        if isinstance(j.reconquista, dict) and j.reconquista.get("v"):
-            j.reconquista["asalto"] = None
-            j.reconquista["barrios"] = {}
-            j.reconquista["fase"] = ""
-            j.reconquista["informantes"] = 0
+        partes += self.bp_devolver_barrios()                     # vuelven a quien los tenía, y lo pendiente con ellos se acaba
         # el dinero
         caja = bp["caja"]
         devolucion = self.bp_devolucion()
@@ -753,6 +765,8 @@ class BandaPropia:
         j.banda_gente = []
         j.banda_nombre = ""
         j.banda_paga = "normal"
+        j.grupo.__init__()
+        j.sedes.lista = []                                       # las sedes del mapa también se dejan
         bp.update(sede="", caja=0, invertido=0, candidatos=[], desde=0, maximo=0)
         bp["refundar"] = self.dia + AJ.entero("refundar_dias") if voluntaria else 0      # si te has quedado sin barrios, puedes rehacerla en cuanto tengas otro
         enemigas = [b for b, x in j.rep_bandas.items() if x < 0]
