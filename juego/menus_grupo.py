@@ -1,6 +1,6 @@
 """Los menús de tu grupo pequeño (grupo_golpes.py): el grupo y su gente, planear un golpe, los traslados, el reparto, pasar de
 banda a grupo y de grupo a banda, y el atajo a lo que tengas (Alt B y «Tu banda o tu grupo», en el móvil)."""
-from . import banda_ajena_menus, detenidos, golpes, grupo_datos as GG, grupo_traslados as GT, menus_enlinea, menus_extra, menus_juego, misvehiculos, sistemas
+from . import banda_ajena_menus, detenidos, golpes, grupo_datos as GG, grupo_traslados as GT, menus_enlinea, menus_extra, menus_partidas, misvehiculos, sistemas
 from .i18n import tr
 from .menus import EntradaTexto, Menu, Opcion
 
@@ -321,7 +321,7 @@ def menu_barrio(p):
         def h():
             app.cerrar(m)
             p.decir(f(), True)
-            menus_juego.autoguardar(p)
+            menus_partidas.autoguardar(p)
         return h
     m = Menu(app, tr("Ya tienes un barrio. ¿Os convertís en una banda de verdad?"), [
         Opcion(tr("Sí: {n} pasa a ser una banda").format(n=g.nombre_txt()), hacer(g.hacerse_banda), callado=True,
@@ -372,7 +372,7 @@ def menu_quedarse(p):
         while app.pila and app.pila[-1] is not p:
             app.cerrar(app.pila[-1])
         p.decir(t, True)
-        menus_juego.autoguardar(p)
+        menus_partidas.autoguardar(p)
 
     def ops():
         return [Opcion(lambda f=f: tr("{n}, lealtad {l}. {marca}").format(n=f["n"], l=f["lealtad"], marca=tr("casilla marcada") if f["id"] in marcados else tr("casilla sin marcar")), alternar(f),

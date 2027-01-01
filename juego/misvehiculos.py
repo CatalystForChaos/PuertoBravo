@@ -19,7 +19,7 @@ import math
 import random
 
 from . import mundo as M
-from . import astillero, constructor_carga, furgon_blindado, registro, vehiculo_ajustado
+from . import astillero, constructor_carga, furgon_blindado, llevar_conocido, registro, vehiculo_ajustado
 from .menus import EntradaTexto, Menu, Opcion
 
 AJUSTES = {"tope_calle": 6, "chofer_espera_min": 25, "chofer_espera_max": 75, "chofer_busqueda_max": 2,
@@ -925,8 +925,7 @@ class MisVehiculos:
             if c["intentos"] >= 5:
                 self.chofer = None
                 if c.get("conocido"):                            # quien te iba a llevar en su coche (llevar_conocido.py): no ha cobrado nada
-                    from .llevar_conocido import AJ as AJ_LLEVAR
-                    self.decir(AJ_LLEVAR.frase("frases_no_llega", n=c["nombre"]))
+                    self.decir(llevar_conocido.AJ.frase("frases_no_llega", n=c["nombre"]))
                     return
                 if c.get("pareja"):                              # tu pareja no ha cobrado nada: os veis allí
                     from .recogida import AJ as AJ_RECOGIDA
@@ -998,7 +997,6 @@ class MisVehiculos:
                 from . import recogida
                 recogida.al_subir(self)
             elif c.get("conocido"):                              # alguien de tu vida social te lleva a donde le pediste (llevar_conocido.py)
-                from . import llevar_conocido
                 llevar_conocido.al_subir(self)
             return True
         return False
@@ -1006,7 +1004,6 @@ class MisVehiculos:
     def chofer_texto_subir(self, v):
         c = self.chofer
         if c.get("conocido"):                                    # alguien de tu vida social (llevar_conocido.py)
-            from . import llevar_conocido
             return llevar_conocido.texto_subir(self, v)
         if c.get("pareja"):
             l = self.lug(c.get("lugar"))
@@ -1038,7 +1035,6 @@ class MisVehiculos:
 
     def chofer_espera(self):
         """¿Te espera al bajarte? El de la banda y tu pareja cuando pasa a buscarte, siempre; quien te lleva, según la opción."""
-        from . import llevar_conocido
         return not self.chofer.get("conocido") or llevar_conocido.minutos_espera(self) > 0
 
     def chofer_te_bajas(self):

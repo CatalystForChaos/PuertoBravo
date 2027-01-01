@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados, piratas_datos
+from . import atracos, banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados, piratas_datos
 from .extras import agua_de
 from .formato import euros
 from .menus import Menu, Opcion, pedir_numero
@@ -707,8 +707,7 @@ def banco(p, l):
            Opcion(tr("Bolsa: comprar y vender acciones"), lambda: __import__("juego.menus_extra", fromlist=["x"]).bolsa(p), ayuda=tr("Cinco empresas de la comarca. Los precios cambian cada medianoche.")),
            Opcion(tr("Atracar el banco"), lambda: atracar(), ayuda=tr("Necesitas un arma de fuego. Cinco vigilantes, un botín enorme y cuatro niveles de búsqueda. Una vez al día por banco."))]
     if j.banda and not p.en_servidor:
-        from .atracos import AYUDA_GOLPE, texto_golpe
-        ops.append(Opcion(texto_golpe(p), preparar_golpe, ayuda=AYUDA_GOLPE))
+        ops.append(Opcion(atracos.texto_golpe(p), preparar_golpe, ayuda=atracos.AYUDA_GOLPE))
     ops += p.sis.golpes_red.opciones_local(l, Opcion)        # en un servidor, el golpe grande con tu grupo o tu banda (golpes_red.py)
     if not p.en_servidor:
         from . import menus_honrado as mh

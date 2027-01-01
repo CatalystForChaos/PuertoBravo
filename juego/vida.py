@@ -8,7 +8,7 @@ import math
 import random
 import re
 
-from . import genero, padre_vivo, prestigio_vivo, registro, reparto, vestuario
+from . import genero, habilidades_mas, padre_vivo, prestigio_vivo, registro, reparto, vestuario
 
 PROPIO = "propio"            # el id del personaje que se hace el jugador
 MAX_NOMBRE = 20
@@ -243,7 +243,6 @@ class Vida:
         return t + "." + (self.sis.joyas.aspecto() if hasattr(self, "sis") else "")        # las joyas del joyero que llevas (joyas_puestas.py)
 
     def curso(self, hab):
-        from . import habilidades_mas
         j = self.j
         if j.curso_dia == self.dia:
             self.app.son("error")

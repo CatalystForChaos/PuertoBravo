@@ -13,7 +13,7 @@ no cuenta nada de lo que mueve dinero.
 from .i18n import tr, tr_servidor
 import random
 
-from . import gente as G, prestigio_vivo
+from . import cursos, gente as G, prestigio_vivo, universidad
 from .ajustes import Ajustes
 
 NIVELES = ("apagado", "suave", "normal", "exigente")
@@ -510,7 +510,6 @@ class Honrado:
     def hon_titulo(self, ident):
         t = next((t for t in self.datos.get("titulos", []) if t.get("id") == ident), None)
         if t is None:                                            # un grado de la universidad (universidad.py)
-            from . import cursos, universidad
             t = cursos.titulo() if ident == cursos.TITULO else universidad.carrera(ident)
         return t
 

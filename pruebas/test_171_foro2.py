@@ -1079,7 +1079,7 @@ def test_todos_los_embarcaderos_y_estaciones_dicen_que_hacer_a_pie_y_en_vehiculo
     """La misma vuelta que a las salidas, a lo que no es carretera: en cada embarcadero se zarpa a pie y se vuelve a
     atracar en su muelle; en cada estación se abre la taquilla a pie; y al volante, las dos dicen que hay que bajarse."""
     p = robot.nueva_partida()
-    embarcaderos = _conexiones(p, ("embarcadero",))
+    embarcaderos = [(m, l) for m, l in _conexiones(p, ("embarcadero",)) if not p.lug(l.get("a_lugar")).get("refugio")]      # en la cala de los piratas no atraca cualquiera: test_mar_abierto
     estaciones = [(m, l) for m in p.mapas.values() for l in m.lugares.values() if l.tipo == "estacion"]
     assert len(embarcaderos) >= 5 and len(estaciones) >= 6
     for m, l in embarcaderos:

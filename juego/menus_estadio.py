@@ -9,7 +9,7 @@ un servidor que lleva la liga, el resultado lo da el servidor al empezar el part
 from .i18n import tr
 import random
 
-from . import estadio as E, grada as G, menus_grada as MG, partido_parado as PP, tambor_grada as TG
+from . import encuentros, estadio as E, grada as G, menus_grada as MG, partido_parado as PP, tambor_grada as TG
 from .ciudad_viva import Escena
 from .estadio import AJ, euros, cuota_txt, puesto_txt, hora_txt
 from .menus import Menu, Opcion
@@ -95,7 +95,6 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
         """El plan de ir al fútbol: cuenta como una cita, con lo que pasa al final."""
         if cita is None:
             return
-        from . import encuentros
         pers, act = cita
         texto, c.final = c.final, None
         encuentros.vivir_cita(p, pers, dict(act, precio=0, horas=0), l, cobrar=False, solo_despedida=True, previo=[texto])
@@ -264,7 +263,6 @@ def entrar_al_partido(p, l, k, a, b, previo=None):
 
     def ir(cand):
         def f():
-            from . import encuentros
             if cand is not None:
                 if cand["tipo"] == "pareja" and encuentros.rechaza_por_planton(p, cand["nombre"], p.relacion(cand["pid"])):
                     return

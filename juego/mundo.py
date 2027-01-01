@@ -914,9 +914,8 @@ def configurar_modulos(d):
     from . import casa_hijos, gato_casa
     gato_casa.configurar(d)                                    # los juegos y los trucos del gato
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, dinero_movimientos, avisar, perfil_juego, por_contestar, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva, vida_en_casa      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
-    from . import cocina_negocios, encargos_comida             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, acuicultura, conservera, bosque, silvicultura, litoral, maquinaria_campo, criptas, ring_calle, ciudad_mas, vida_mas, mundo_vida, ganaderia, ganado_aprovecha, apicultura, riesgos_campo, campo_vida, campo_conflictos, campo_crimen, servicios_rurales, emergencias_campo, farmacia_clinica, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
-    from . import cursos, vacaciones, viaje_familia              # noqa: F401  (vacaciones apunta sus ajustes al cargarse)
+    from . import cursos, mar_abierto, pesca_capturas, piratas_datos, vacaciones, viaje_familia      # noqa: F401  (los cursos, los viajes y el mar: lo mismo)
     cursos.configurar(d)                                       # los cursos y las preguntas de los exámenes
     viaje_familia.configurar(d)                                # los destinos, los planes y los imprevistos de los viajes en familia
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
@@ -956,12 +955,11 @@ def configurar_modulos(d):
     from . import familia_peligro                              # noqa: F401  (tu familia en peligro, issue 83: apunta sus ajustes al cargarse)
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
-    from . import ampliar_negocios, ataudes_distancia, cabina_pintura, cuenta_negocio, encargos_taller, gasolinera_propia, pagar_de      # noqa: F401  (tus negocios: apuntan sus ajustes al cargarse)
+    from . import ampliar_negocios, ataudes_distancia, cabina_pintura, cocina_negocios, cuenta_negocio, encargos_comida, encargos_taller, gasolinera_propia, pagar_de      # noqa: F401  (tus negocios: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
     from . import ambiente_barrios, asaltos, aviso_112, aviso_pendientes, captura, cara_tapada, cielo_ambiente, fuego_vecino, gente_conocida, helicoptero_ataque, huida_agua, mascaras, nombres_gente, temblores      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     from . import calabozo, turno_comisaria                    # la comisaría por dentro: apuntan sus ajustes al cargarse
-    from . import mar_abierto, pesca_capturas, piratas_datos   # noqa: F401  (el mar: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     calabozo.configurar(d)                                     # cómo es cada detenido y sus antecedentes
     turno_comisaria.configurar(d)                              # los casos del mostrador
