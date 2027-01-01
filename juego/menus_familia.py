@@ -484,6 +484,10 @@ def visita(p, h, al_acabar=None):
     if (h.get("hoy") or {}).get("visita") == p.dia:
         app.decir(tr("Hoy ya habéis estado juntos."), True)
         return
+    motivo = p.sis.instituto.no_esta(h)
+    if motivo:
+        app.decir(motivo[:1].upper() + motivo[1:] + ".", True)
+        return
     e = _ceremonia(p, tr("Una tarde con {n}").format(n=h.get("nombre") or tr("el bebé")), al_acabar=al_acabar)
     etapa = p.fam_etapa(h)["id"]
     clave = "frases_visita_llegada_" + (etapa if AJ.l.get("frases_visita_llegada_" + etapa) else "nino")
@@ -508,21 +512,38 @@ def opciones_casa(p, l):
     s = p.fp_retenido("hijo")
     if s and p.fp_casa() is not None and p.fp_casa().id == l.id:      # tu hijo, secuestrado: la casa sin él
         ops.append(Opcion(lambda: p.fp_retenido_txt(), ayuda=tr("Mientras no vuelva, ni está en casa ni coge el móvil. Lo que puedes hacer está en el móvil, en La calle y la policía, Los tuyos en peligro.")))
-    aqui = [h for h in p.fam_hijos() if p.fam_en_casa(h, l)]
-    if aqui:
+    viven = [h for h in p.fam_hijos() if p.fam_en_casa(h, l)]
+    aqui = [h for h in viven if not p.sis.instituto.no_esta(h)]
+    if viven:
         bebe_mal = next((h for h in aqui if p.fam_etapa(h)["id"] == "bebe" and F._n(h.get("cuidado"), 50) < AJ("cuidado_bajo")), None)
         if bebe_mal is not None:
             p.son("bebe_llanto", cat="interfaz", vol=0.7)
             p.decir(huecos(tr("Se oye llorar a {n}."), bebe_mal))
         elif any(p.fam_etapa(h)["id"] == "bebe" for h in aqui):
             p.son("bebe_balbuceo", cat="interfaz", vol=0.5)
-        ops.append(Opcion(lambda: tr("Tu familia en casa: {lista}").format(lista=", ".join(h.get("nombre") or tr("el bebé") for h in aqui)), lambda: menu_familia(p, l),
+        ops.append(Opcion(lambda: (tr("Tu familia en casa: {lista}").format(lista=", ".join(h.get("nombre") or tr("el bebé") for h in aqui)) if aqui
+                                   else tr("Tu familia: ahora no hay nadie en casa")), lambda: menu_familia(p, l),
                           ayuda=tr("Cada hijo con lo que necesita hoy: comer, el baño, jugar, un cuento, el colegio o su cumpleaños.")))
+    menores = [h for h in p.fam_hijos() if p.fam_contigo(h)]
+    casa = p.fam_casa_propia()
+    if menores and not p.j.convive and l.id in p.j.propiedades and casa is not None and casa.id != l.id and not p.alquilada(l.id):
+        ops.append(Opcion(tr("Mudarte aquí con {n}").format(n=tr(" y ").join(h.get("nombre") or tr("el bebé") for h in menores)), lambda: _mudarse(p, l),
+                          ayuda=tr("Ahora viven en {casa}. Si os mudáis, es en esta casa donde les cuidas, comen y duermen, y donde salen sus momentos de cada día.").format(
+                              casa=p.nombre_lugar(casa))))
     a = p.fam().get("adopcion") or {}
     if a.get("fase") == "visita" and p.fam_casa_adopcion(l) is not None:         # vuestra casa o, si no tenéis una en común, cualquiera tuya
         ops.append(Opcion(tr("Recibir a la trabajadora social de la adopción"), lambda: visita_social(p, l), callado=True,
                           ayuda=tr("Viene a conoceros y a ver la casa. Si en tu vida hay peligro, el informe no será bueno y la adopción se retrasa.")))
     return ops
+
+
+def _mudarse(p, l):
+    """Tus hijos se vienen a vivir a esta casa: se dice, y el menú de la puerta se vuelve a abrir con ellos dentro."""
+    texto = p.fam_mudar(l)
+    if texto:
+        p.son("puerta_entrar", cat="interfaz", vol=0.6)
+        _volver_al_juego(p)
+        p.app.decir(texto, True)
 
 
 def visita_social(p, l=None):
