@@ -10,7 +10,7 @@ Solo sin conexión: en un servidor los encargos serían de una ciudad que es de 
 guarda, en j.empresa_oficio (estado_oficios_oido.py). Los números y las frases, en oficios_oido.json."""
 import random
 
-from . import contenido, oido_datos as D
+from . import antiguo_dueno, contenido, oido_datos as D
 from .ajustes import Ajustes, quien_es
 from .formato import euros
 from .i18n import tr
@@ -208,7 +208,6 @@ class EmpresaOficio(Subsistema):
 
     def menu(self, ident):
         p = self.p
-        from . import antiguo_dueno
 
         def contratar():
             e = self.mias()[ident]

@@ -20,6 +20,7 @@ from .ajustes import quien_es
 from .formato import euros
 from .i18n import tr
 from .menus import Menu, Opcion
+from .menus_honrado import _ir_a
 from .oido_centralita import TurnoCentralita
 from .oido_cerrajero import TurnoCerrajero
 from .oido_electricista import TurnoElectricista
@@ -315,7 +316,6 @@ class OficiosOido(Subsistema):
         p = self.p
 
         def f():
-            from .menus_honrado import _ir_a
             l = self.sitio(o)
             if l is None:
                 p.app.son("error")
