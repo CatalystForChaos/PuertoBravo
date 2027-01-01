@@ -6934,6 +6934,9 @@
 "data/datos/talleres.json",
 "data/datos/talleres.json"
 ],
+"Aceite, frenos y ruedas, paso a paso: solo pagas las piezas. Arregla también un pinchazo y el motor que hace ruidos raros o falla.": [
+"juego/menus_taller.py"
+],
 "Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo y el motor que hace ruidos raros o falla.": [
 "juego/menus_lugar.py"
 ],
@@ -112918,6 +112921,9 @@
 "Le pasas las fotos de la pizarra al acabar": [
 "data/datos/evolucion.json"
 ],
+"Le pasas tú la revisión: aceite, frenos y ruedas.": [
+"data/datos/talleres.json"
+],
 "Le pasas un sobre al inspector. Mira hacia otro lado mientras pasa el contenedor.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -135466,6 +135472,9 @@
 "Montar tú una mejora en {coche}": [
 "juego/menus_taller.py"
 ],
+"Montar tú una mejora: las mismas que en cualquier taller": [
+"juego/menus_taller.py"
+],
 "Montar tú una mejora: nitro, turbo, escape, ruedas antibalas o doble fondo": [
 "juego/menus_taller.py"
 ],
@@ -152185,6 +152194,9 @@
 ],
 "Pasar por varios lugares, en orden": [
 "editor/esquema.py"
+],
+"Pasar tú la revisión: {euros} de piezas. Lleva {km} kilómetros": [
+"juego/menus_taller.py"
 ],
 "Pasar un rato con {n}": [
 "juego/familia_vida.py"
@@ -171976,6 +171988,9 @@
 "Revisar la grabación de un caso abierto: {t}": [
 "juego/grabaciones.py"
 ],
+"Revisar los frenos y la presión de las ruedas": [
+"data/datos/talleres.json"
+],
 "Revisarla y repararla: {hangar_precio_revision} euros": [
 "juego/vuelo_pantalla.py"
 ],
@@ -171987,6 +172002,15 @@
 ],
 "Revisiones de presos inocentes": [
 "juego/juicios_orales.py"
+],
+"Revisión": [
+"data/datos/talleres.json"
+],
+"Revisión de tu vehículo": [
+"data/datos/talleres.json"
+],
+"Revisión pasada por ti: aceite, frenos y ruedas. {coche} queda como debe.": [
+"juego/menus_taller.py"
 ],
 "Revisión pasada: aceite, frenos y ruedas. {nombre} queda como debe.": [
 "juego/menus_lugar.py"
