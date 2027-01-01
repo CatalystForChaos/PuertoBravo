@@ -34,9 +34,11 @@ def _serie():
 
 
 def _igual_al_de_serie(carpeta, nombre):
-    """El sonido del pack es el de serie (se admite la diferencia de redondeo de haberlo guardado dos veces)."""
+    """El sonido del pack es el de serie (se admite la diferencia de redondeo de haberlo guardado dos veces). Los packs llevan en
+    estéreo el ambiente de dentro de cada sitio: el de serie es la media de sus dos canales."""
     a = sintesis.leer_audio(os.path.join(SERIE, dict(_audios(rutas.POR_DEFECTO))[nombre]))
-    b = sintesis.leer_audio(os.path.join(rutas.PACKS, carpeta, dict(_audios(carpeta))[nombre]))
+    b = sintesis.leer_audio(os.path.join(rutas.PACKS, carpeta, dict(_audios(carpeta))[nombre]), mono=False)
+    b = b.mean(axis=1) if b.ndim == 2 else b
     return len(a) == len(b) and float(np.max(np.abs(a - b))) < 3.0 / 32768
 
 
