@@ -496,5 +496,112 @@
         "Recuperas lo que te quitaron, hasta el último euro."
       ]
     }
+  ],
+  "aviso_112": [
+    {
+      "id": "general",
+      "cerca_metros": 60,
+      "llega_metros": 45,
+      "detienen_pct": 80,
+      "prestigio": 1,
+      "prestigio_nota": 0.5,
+      "nota_segundos": 300,
+      "margen_segundos": 20,
+      "frases_llamas": [
+        "Llamas al 112 y cuentas lo que pasa en {lugar}. «Una patrulla va para allá: llegará en {tiempo}.»"
+      ],
+      "frases_llamas_tuyo": [
+        "Llamas al 112: están asaltando {lugar}, y es tuyo. «Tranquilice a quien esté dentro. Una patrulla va para allá: llegará en {tiempo}.»"
+      ],
+      "frases_llamas_calle": [
+        "Llamas al 112 y das la dirección de lo que está pasando en la calle. «Una patrulla va para allá: llegará en {tiempo}.»"
+      ],
+      "frases_ya": [
+        "Llamas al 112 otra vez. «La patrulla ya va hacia allí: llegará en {tiempo}.»"
+      ],
+      "frases_detienen": [
+        "Te llaman del 112: la patrulla ha llegado a tiempo y se los ha llevado detenidos.",
+        "Del 112: los han detenido allí mismo. Gracias por avisar."
+      ],
+      "frases_escapan": [
+        "Te llaman del 112: cuando ha llegado la patrulla ya se iban. Se les han escapado.",
+        "Del 112: han salido corriendo al oír la sirena. Nadie ha salido herido."
+      ],
+      "frases_tuyo_bien": [
+        "En lo tuyo no falta nada."
+      ],
+      "frases_es_tuyo": [
+        "¡Es tuyo! Ve para allá, o llama al 112 desde el móvil."
+      ],
+      "frases_nota": [
+        "Llamas al 112 y cuentas el asalto de hace un rato. Toman nota y pasarán más por la zona."
+      ],
+      "frases_nota_robo": [
+        "Llamas al 112 y denuncias el robo en {lugar}. Toman nota de lo que falta y te dan un número de denuncia."
+      ]
+    }
+  ],
+  "cara_tapada": [
+    {
+      "id": "general",
+      "comenta_metros": 12,
+      "comenta_min": 45,
+      "comenta_max": 120,
+      "se_aparta_pct": 35,
+      "tregua_segundos": 180,
+      "excusa_pct": 25,
+      "excusa_frio_pct": 70,
+      "se_queda_pct": 15,
+      "se_queda_prestigio": 1,
+      "control_busqueda": 2,
+      "frases_comenta": [
+        "«¿Has visto a [ese|esa]? Va con la cara tapada.»",
+        "Alguien baja la voz al pasar por tu lado: «Con esa pinta, nada bueno».",
+        "«¿Hoy es carnaval o qué?», se oye detrás de ti.",
+        "Una persona te mira la cara tapada y agarra más fuerte sus cosas."
+      ],
+      "frases_comenta_frio": [
+        "«Con este frío, yo también me taparía así.»",
+        "«Anda que no hay que abrigarse», comenta alguien al verte la cara tapada."
+      ],
+      "frases_aparta": [
+        "Alguien te ve venir con la cara tapada y se cambia de acera.",
+        "Una persona te ve la cara tapada y aprieta el paso para alejarse de ti."
+      ],
+      "frases_conocido": [
+        "{nombre} te mira sin saber quién eres: «¿Nos conocemos? Con eso puesto no te veo la cara». Quítatelo, en el móvil, y te reconocerá."
+      ],
+      "frases_agente_pide": [
+        "«Buenas. Descúbrase la cara, por favor.» El agente se ha plantado delante de ti.",
+        "Un agente te corta el paso: «A ver, la cara. Quítese eso»."
+      ],
+      "frases_descubierto": [
+        "El agente te mira la cara, asiente y te deja seguir.",
+        "«Gracias. Vaya con la cara descubierta y no le pararemos.» Sigues tu camino."
+      ],
+      "frases_se_queda": [
+        "El agente te mira la cara un momento de más, como para acordarse de ti, y te deja seguir."
+      ],
+      "frases_excusa_cuela": [
+        "Dices que tienes la garganta fatal. El agente se encoge de hombros: «Cuídese».",
+        "Le hablas del frío. «Ya, ya. Circule.»"
+      ],
+      "frases_excusa_no": [
+        "«Eso se lo cuenta a otro. La cara.»",
+        "El agente no se lo cree ni por un momento: «Que se descubra»."
+      ],
+      "frases_ni_caso": [
+        "Le das la espalda y sigues andando. «¡Eh, usted, alto!»"
+      ],
+      "frases_control": [
+        "Es un control, y vas con la cara tapada. «Antes de nada, descúbrase.»"
+      ],
+      "frases_control_bien": [
+        "Te descubres. El agente te compara con tus papeles y sigue con lo suyo."
+      ],
+      "frases_control_mal": [
+        "Te niegas a enseñar la cara en un control: la policía va a por ti."
+      ]
+    }
   ]
 }

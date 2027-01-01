@@ -249,7 +249,7 @@ class Conduccion:
         return random.choice(ops)
 
     def _decidir_policia(self, v, i, j):
-        px, py = self.pos()
+        px, py = self.auxilio_destino(v)
         ops = self._validas(v, i, j)
         return min(ops, key=lambda d: abs((i + M.DIRS[d][0]) * M.B - px) + abs((j + M.DIRS[d][1]) * M.B - py) + random.uniform(0, 20))
 
@@ -1692,7 +1692,7 @@ class Conduccion:
         j = self.j
         if j.estrellas == 0:                                     # no te buscan: hace su ronda, o acude a una pelea (calle.py)
             return self.patrulla_sin_busqueda(v, d, dt)
-        v.auxilio = None
+        v.auxilio = v.auxilio_xy = None
         if v.sirena is None:
             # Con varias patrullas, cada sirena suena más floja: juntas no deben tapar ni saturar todo lo demás.
             otras = sum(1 for o in self.vehiculos if o is not v and o.sirena is not None)

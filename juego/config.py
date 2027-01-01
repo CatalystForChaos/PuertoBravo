@@ -729,6 +729,8 @@ POR_DEFECTO = {
     "persecucion_agua": "normal",  # que la policía te siga si te tiras al agua: no | suave | normal (huida_agua.py)
     "asaltos_locales": "normales", # los asaltos a casas y comercios: nunca | pocos | normales | muchos (asaltos.py)
     "mascaras": "normal",          # taparse la cara al delinquir: no | facil | normal (mascaras.py)
+    "mascaras_gente": "normal",    # con la cara tapada, la gente: normal (no te reconoce y lo comenta) | callada | no (te saluda igual) (cara_tapada.py, foro)
+    "mascaras_agente": "pide",     # con la cara tapada, los agentes: pide (que te descubras) | busca (sin preguntar) (cara_tapada.py, foro)
     "captura_bandas": "normal",    # que te secuestre una banda que te odia: no | rara | normal | a_menudo (captura.py)
     "captura_trato": "normal",     # y cómo te tratan: suave | normal | duro (captura.py)
     "animales_sueltos": "espaciado",     # lo que suena un animal extraviado: espaciado | solo_cerca | seguido (sucesos_entorno.py)
@@ -990,6 +992,8 @@ OPCIONES = {
     "persecucion_agua": ["no", "suave", "normal"],
     "asaltos_locales": ["nunca", "pocos", "normales", "muchos"],
     "mascaras": ["no", "facil", "normal"],
+    "mascaras_gente": ["normal", "callada", "no"],
+    "mascaras_agente": ["pide", "busca"],
     "captura_bandas": ["no", "rara", "normal", "a_menudo"],
     "captura_trato": ["suave", "normal", "duro"],
     "animales_sueltos": ["espaciado", "solo_cerca", "seguido"],

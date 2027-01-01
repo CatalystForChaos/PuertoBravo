@@ -1074,7 +1074,7 @@ class VidaSigue:
             return 0
 
     def _vs_fans(self, dt):
-        if not fans_activo(self) or self.j.veh or self.j.estrellas or self.mision or self.vs_seguidores() < AJF("seguidores_fans"):
+        if not fans_activo(self) or self.j.veh or self.j.estrellas or self.mision or self.sis.cara_tapada.no_te_conocen() or self.vs_seguidores() < AJF("seguidores_fans"):
             return
         minuto = self.dia * 1440 + self.reloj
         if minuto - int(self.mv().get("fan_min", -10 ** 9)) < AJF("cada_min"):

@@ -160,10 +160,14 @@ class Calle:
                            + ("" if self.sv_policia_comun() else tr(" Si llegan agentes, irán también a por él.")))
         self.pedir_auxilio()
 
-    def pedir_auxilio(self, forzado=False):
+    def auxilio_destino(self, v):
+        """A dónde acude una patrulla: al sitio del que avisaste al 112 (aviso_112.py) o, lo normal, a donde estás tú."""
+        return getattr(v, "auxilio_xy", None) or self.pos()
+
+    def pedir_auxilio(self, forzado=False, donde=None):
         """Alguien avisa a la policía de la pelea: acude la patrulla que ande cerca o, a veces, sale una.
         Con forzado (tu llamada al 112, o al reducir a alguien), sin esperas ni sorteo: la patrulla libre más cercana de todo
-        el mapa o, si no hay, una nueva (noqueo.py dice lo que contestan). Devuelve la patrulla que va, o por qué no va
+        el mapa o, si no hay, una nueva (noqueo.py dice lo que contestan). Con donde, va a ese punto y no a ti. Devuelve la patrulla que va, o por qué no va
         ninguna: "sin_policia", "servidor", "buscado" o "sin_unidades"; None si nadie ha avisado."""
         j = self.j
         if self.cfg["sin_policia"] or not self.mundo.policia or self.mundo.tipo == "mar":
@@ -179,9 +183,11 @@ class Calle:
         ya = next((v for v in self.vehiculos if getattr(v, "auxilio", None) and not v.muerto), None)
         if ya is not None:                                       # ya hay una en camino, o con los agentes fuera
             if forzado:
-                ya.auxilio = max(ya.auxilio, self.t + self.sis.noqueo.plazo_auxilio(ya))
+                if not ya.desplegado:
+                    ya.auxilio_xy = donde                        # la última llamada manda: a ti, si ahora te atacan a ti
+                ya.auxilio = max(ya.auxilio, self.t + self.sis.noqueo.plazo_auxilio(ya, donde))
             return ya
-        x, y = self.pos()
+        x, y = donde or self.pos()
         libres = [v for v in self.vehiculos if v.ia == "policia" and not v.muerto and not v.desplegado and (forzado or v.dist(x, y) < 220)]
         if libres:
             v = min(libres, key=lambda v: v.dist(x, y))
@@ -196,7 +202,8 @@ class Calle:
         else:
             return None
         self.t_auxilio = self.t
-        v.auxilio = self.t + (self.sis.noqueo.plazo_auxilio(v) if forzado else 60.0)
+        v.auxilio = self.t + (self.sis.noqueo.plazo_auxilio(v, donde) if forzado else 60.0)
+        v.auxilio_xy = donde
         v.t_calma = 0.0
         if not forzado:
             self.decir(tr("Alguien ha avisado a la policía: una patrulla viene hacia la pelea."))
@@ -292,7 +299,8 @@ class Calle:
             if self._obstaculo(v) or self._semaforo_rojo(v):     # sin ronda ni aviso, también para en rojo y tras el de delante:
                 return 0.0, self._decidir_trafico               # antes cruzaba en rojo y se llevaba al piloto del GPS por delante
             return 11.0, self._decidir_trafico
-        px, py = self.pos()
+        px, py = self.auxilio_destino(v)
+        d = v.dist(px, py)
         hay = bool(self._agresores(v.x, v.y, 70) or self._agresores(px, py, 60))
         if v.desplegado:
             v.t_calma = 0.0 if hay else getattr(v, "t_calma", 0.0) + dt
@@ -300,7 +308,7 @@ class Calle:
                 self._recoger_agentes(v)
             return 0.0, self._decidir_policia
         if self.t > aux or (not hay and d < 70):                 # ya no hay pelea a la que ir
-            v.auxilio = None
+            v.auxilio = v.auxilio_xy = None
             v.ronda = True
             return v.vel_obj, self._decidir_trafico
         if v.sirena is None:
