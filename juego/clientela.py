@@ -771,7 +771,10 @@ class Clientela(Subsistema):
                 st.averias.remove(l.id)
                 p.son("taller_golpe", cat="interfaz")
                 p.app.decir(tr("Viene un técnico y lo deja como nuevo."), True)
-        return [Opcion(tr("Arreglar la avería del local: {euros}").format(euros=euros(AJ.entero("averia_precio"))), arreglar,
+        def hecho():
+            if l.id in st.averias:
+                st.averias.remove(l.id)
+        return p.sis.oficios_oido.opciones_arreglo(tr("la avería del local"), hecho) + [Opcion(tr("Arreglar la avería del local: {euros}").format(euros=euros(AJ.entero("averia_precio"))), arreglar,
                        ayuda=tr("Mientras no se arregle, el negocio vende algo menos."))]
 
     def _incendio(self, a, bomberos):

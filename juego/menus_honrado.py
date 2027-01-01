@@ -261,6 +261,8 @@ def opciones_ir_a_trabajar(p, c):
         ops.append(Opcion(tr("Ir a hacer un turno en un taller"), taller, ayuda=tr("Marca en el GPS el taller más cercano. Cada turno de mecánico cuenta para tu contrato.")))
     for cl in c.get("cuenta") or []:
         tipo, _, ident = cl.partition(":")
+        if tipo == "oido":                                       # los oficios de oído (oficios_oido.py): se trabaja en su sitio
+            ops += p.sis.oficios_oido.opciones_ir(ident)
         if tipo == "oficio":
             ops.append(Opcion(tr('Ir a hacer un turno de {nombre}').format(nombre=NOMBRE_TRABAJO.get(ident, ident)), oficio(ident),
                               ayuda=tr("Marca en el GPS dónde hay aparcado un vehículo de ese oficio. Tres servicios hacen un turno.")))
@@ -278,6 +280,9 @@ def cuenta_txt(p, c):
         if tipo == "museo":
             partes.append({"visita": tr("visitas guiadas"), "conservacion": tr("turnos de conservación"), "guardia": tr("guardias de noche"),
                            "tasacion": tr("tasaciones")}.get(ident, ident))
+            continue
+        if tipo == "oido":
+            partes.append(p.sis.oficios_oido.turno_txt(ident))
             continue
         if tipo == "taller":
             partes.append(tr("turnos de mecánico en un taller"))
@@ -311,7 +316,7 @@ def menu_empleos(p, l):
     def ops():
         lista = [Opcion(lambda: tr("Tu situación: ") + p.hon_contrato_txt(), lambda: menu_contrato(p),
                         ayuda=tr("Intro abre tu trabajo: el contrato que tienes, tu jefe, el siguiente puesto y la dimisión."))]
-        for c in p.hon_empleos():
+        for c in p.sis.oficios_oido.empleos_visibles(p.hon_empleos()):
             pu = c["puestos"][0]
             lista.append(Opcion(tr('{nombre}, en {empresa}: empiezas de {nombre2}, con {int} euros de nómina por periodo').format(nombre=(c['nombre']), empresa=(c['empresa']), nombre2=(pu['nombre']), int=(int(_n(pu, 'sueldo')))) + (tr(". Empleo de confianza") if c.get("confianza") else ""),
                                 (lambda c=c: ficha(c)), ayuda=c.get("desc")))

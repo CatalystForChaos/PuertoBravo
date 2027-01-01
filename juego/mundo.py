@@ -330,6 +330,10 @@ ARCHIVOS_PRIVADOS = (("escenas_privadas.json", ("escenas_privadas", "acuerdos_pr
 SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in claves)
 # Las tiendas y la casa (tiendas_casa.json): la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, los sitios
 # que no te dejan entrar con mala pinta y la comida por la ventanilla del coche
+# Los oficios que se trabajan de oído (oficios_oido.json; oido_datos.py, oficios_oido.py y empresa_oficio.py): los números y las frases, cada
+# oficio, lo que trae cada turno y las empresas que se pueden abrir
+SECCIONES_OFICIOS_OIDO = ("ajuste_oficios_oido", "ajuste_empresa_oficio", "oficios_oido", "averias_electricas", "casos_cerrajero", "pacientes_veterinario",
+                          "males_animales", "llamadas_emergencia", "tramos_radio", "empresas_oficio")
 SECCIONES_TIENDAS_CASA = ("cesta_ropa", "calzado_gasto", "cocina_pasos", "casa_limpia", "tareas_casa", "patio_casa", "puerta_sucio", "ventanilla_comida")
 # Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
 SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren", "ajuste_sucesos_tren")
@@ -572,6 +576,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "carreteras.json", SECCIONES_CARRETERA)      # unos datos antiguos, sin el archivo: las carreteras valen lo de serie
     _secciones(d, "suenos_noche.json", SECCIONES_SUENOS_NOCHE)      # unos datos antiguos, sin el archivo: sin sueños, y la voluntad y el tiempo real de serie
     _secciones(d, "marli.json", SECCIONES_MARLI)      # unos datos antiguos, sin el archivo: Marli con lo de serie y sin protecciones
+    _secciones(d, "oficios_oido.json", SECCIONES_OFICIOS_OIDO)      # unos datos antiguos, sin el archivo: no hay oficios de oído
     _secciones(d, "vida_honrada.json", SECCIONES_VIDA_HONRADA)      # unos datos antiguos, sin el archivo: los números de serie, sin rasgos ni concursos
     _secciones(d, "vida_civica.json", SECCIONES_VIDA_CIVICA)      # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
     _secciones(d, "estilos.json", SECCIONES_ESTILOS)      # unos datos antiguos, sin el archivo: sin estilos que elegir
@@ -631,7 +636,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -860,6 +865,8 @@ def configurar_modulos(d):
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado, turnos_base      # noqa: F401  (apuntan sus ajustes al cargarse)
     turnos_base.configurar(d)                                  # la carta y la clientela de los turnos de cocinero y de camarero
+    from . import empresa_oficio, oido_datos                   # noqa: F401  (empresa_oficio apunta sus ajustes al cargarse)
+    oido_datos.configurar(d)                                   # los oficios que se trabajan de oído y lo que trae cada turno
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)

@@ -186,7 +186,7 @@ class MundoVida(Subsistema):
         j.salud = j.salud_max
         t = AJ.frase("frases_viaje", rng=azar, destino=destino)
         casas = [x for x in j.propiedades if p.lugares.get(x) is not None and getattr(p.lugares[x], "tipo", "") != "negocio"]
-        if casas and azar.random() * 100 < AJ("robo_casa_pct"):
+        if casas and azar.random() * 100 < AJ("robo_casa_pct") * max(p.sis.oficios_oido.factor_robo(c) for c in casas):      # con cerraduras nuevas en todas, cuesta más
             n = min(int(j.banco), AJ.entero("robo_casa"))
             j.banco -= n
             t += " " + AJ.frase("frases_robo_casa", rng=azar, euros=euros(n))
