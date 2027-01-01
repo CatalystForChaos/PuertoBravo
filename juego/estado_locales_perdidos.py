@@ -5,5 +5,5 @@ from .subsistemas import Estado
 
 
 class EstadoLocalesPerdidos(Estado):
-    # [{lugar, motivo: banda | juez | barrio, banda, barrio, dueno, dia, estado: cómo lo tenías, espera: día del juzgado, intentos: de asalto}]
+    # [{lugar, motivo: banda, juez o barrio, banda, barrio, dueno, dia, estado: cómo lo tenías, espera: día del juzgado, intentos: de asalto}]
     CAMPOS = (("lista", "lp_lista", []),)

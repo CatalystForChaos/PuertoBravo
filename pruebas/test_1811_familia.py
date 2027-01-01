@@ -416,7 +416,7 @@ def _con_todo(p):
 def test_dejar_la_banda_la_fama_las_enemistades_y_los_contactos(robot):
     p = _casa(robot, pid="")
     _con_todo(p)
-    s = p.sis.herencia
+    s = p.sis.herencia                                             # herencia_eleccion.py
     assert set(s.que_hay()) == {"banda", "fama", "enemigos", "contactos"}
     s.azar.random = lambda: 0.0
     dinero = p.j.dinero

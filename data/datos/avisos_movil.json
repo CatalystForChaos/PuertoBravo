@@ -48,7 +48,8 @@
         "cesta_ropa",
         "ventanilla_comida",
         "proteccion_piezas",
-        "acciones_lugar"
+        "acciones_lugar",
+        "bolsas_compra"
       ],
       "funciones": []
     },
@@ -188,7 +189,9 @@
         "carpinteria_ataudes",
         "ceder",
         "constructor",
-        "recuperar_regalo"
+        "recuperar_regalo",
+        "empresa_oficio",
+        "locales_perdidos"
       ],
       "funciones": [
         "_cobrar_negocios",
@@ -228,7 +231,10 @@
         "conservera",
         "litoral",
         "pesca_mas",
-        "limpieza"
+        "limpieza",
+        "mar_abierto",
+        "pesca_capturas",
+        "piratas"
       ],
       "funciones": []
     },
@@ -276,7 +282,9 @@
         "policia_pruebas",
         "reserva_policia",
         "recompensas",
-        "informante"
+        "informante",
+        "oficios_oido",
+        "turno_comisaria"
       ],
       "funciones": []
     },
@@ -368,7 +376,8 @@
         "contactos_carcel",
         "capo",
         "suenos_noche_mundo",
-        "mascaras"
+        "mascaras",
+        "grupo_golpes"
       ],
       "funciones": []
     },
@@ -413,7 +422,8 @@
         "casa_hijos",
         "vida_en_casa",
         "cursos_hijos",
-        "viaje_familia"
+        "viaje_familia",
+        "herencia_eleccion"
       ],
       "funciones": []
     },
@@ -510,7 +520,8 @@
         "grada",
         "espectaculos",
         "biblioteca",
-        "pantallas"
+        "pantallas",
+        "tambor_grada"
       ],
       "funciones": []
     },
@@ -545,7 +556,8 @@
         "vida_sigue",
         "extras",
         "mundo_abierto",
-        "clima"
+        "clima",
+        "constructor_carga"
       ],
       "funciones": []
     },
