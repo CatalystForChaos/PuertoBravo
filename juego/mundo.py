@@ -305,6 +305,10 @@ SECCIONES_AVISOS_MOVIL = ("ajuste_movimientos", "conceptos_dinero", "ajuste_avis
 # La vida con los tuyos (vida_comun.json, 1.8.9): lo tuyo mientras estás en la cárcel (prision_fuera.py), cómo acaba una cita
 # (fin_cita.py) y la vida en casa, con sus escenas, los antojos y los cuidados del embarazo (vida_en_casa.py)
 SECCIONES_VIDA_COMUN = ("prision_fuera", "fin_cita", "vida_en_casa", "escenas_casa", "antojos_embarazo", "cuidados_embarazo")
+# El tiempo que pasa con los tuyos y contigo (cursos_vacaciones.json): las vacaciones del trabajo (vacaciones.py), el colegio y el
+# instituto por cursos, con sus preguntas (cursos.py), y los viajes en familia (viaje_familia.py)
+SECCIONES_CURSOS_VACACIONES = ("vacaciones_trabajo", "cursos_escolares", "cursos_escuela", "preguntas_curso", "viaje_familia", "destinos_familia",
+                               "transportes_viaje", "planes_viaje", "sucesos_viaje")
 # Entrar en una banda que ya existe (banda_ajena.json, banda_ajena.py): los números y las frases, los rangos, los encargos, los
 # caracteres y los apuros de tus compañeros, lo que se prepara antes del golpe al jefe y cómo es cada banda
 SECCIONES_BANDA_AJENA = ("banda_ajena", "banda_ajena_rangos", "banda_ajena_encargos", "banda_ajena_caracteres", "banda_ajena_apuros",
@@ -592,6 +596,7 @@ def cargar_datos(con_mods=True, traducir=True):
     _secciones(d, "vida_civica.json", SECCIONES_VIDA_CIVICA)      # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
     _secciones(d, "comisaria.json", SECCIONES_COMISARIA)      # unos datos antiguos, sin el archivo: el calabozo con lo de serie y sin turnos dentro
     _secciones(d, "estilos.json", SECCIONES_ESTILOS)      # unos datos antiguos, sin el archivo: sin estilos que elegir
+    _secciones(d, "cursos_vacaciones.json", SECCIONES_CURSOS_VACACIONES)      # unos datos antiguos, sin el archivo: sin preguntas ni destinos
     _secciones(d, "avisos_movil.json", SECCIONES_AVISOS_MOVIL)      # unos datos antiguos, sin el archivo: los números y las frases de serie
     _secciones(d, "banda_ajena.json", SECCIONES_BANDA_AJENA)      # unos datos antiguos, sin el archivo: todo vale lo de serie
     _secciones(d, "naturaleza.json", SECCIONES_NATURALEZA)      # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
@@ -650,7 +655,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR
+        secciones_mod += SECCIONES_TIENDAS_CASA + SECCIONES_BANDA_AJENA + SECCIONES_OFICIOS_OIDO + SECCIONES_COMISARIA + SECCIONES_COCINA + SECCIONES_AMPLIAR + SECCIONES_CURSOS_VACACIONES
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
         secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
@@ -890,6 +895,9 @@ def configurar_modulos(d):
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, dinero_movimientos, avisar, perfil_juego, por_contestar, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva, vida_en_casa      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import cocina_negocios, encargos_comida             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, acuicultura, conservera, bosque, silvicultura, litoral, maquinaria_campo, criptas, ring_calle, ciudad_mas, vida_mas, mundo_vida, ganaderia, ganado_aprovecha, apicultura, riesgos_campo, campo_vida, campo_conflictos, campo_crimen, servicios_rurales, emergencias_campo, farmacia_clinica, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
+    from . import cursos, vacaciones, viaje_familia              # noqa: F401  (vacaciones apunta sus ajustes al cargarse)
+    cursos.configurar(d)                                       # los cursos y las preguntas de los exámenes
+    viaje_familia.configurar(d)                                # los destinos, los planes y los imprevistos de los viajes en familia
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     from . import prestigio_vivo, enfermedades_cronicas, grada, tambor_grada, partido_parado        # noqa: F401  (prestigio_vivo y los de la grada apuntan sus ajustes al cargarse)
     enfermedades_cronicas.configurar(d)                        # las enfermedades crónicas y lo que pesa cada causa

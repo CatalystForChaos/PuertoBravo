@@ -56,6 +56,9 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "cesta_ropa", "casa_limpia", "patio_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
            "casa_hijos",      # la casa que les das a tus hijos mayores
+           "vacaciones",      # las vacaciones pagadas de tu contrato fijo
+           "cursos", "cursos_hijos", "cursos_adultos",      # el colegio y el instituto por cursos, de tus hijos y tuyo
+           "viaje_familia",      # irte unos días con tu pareja y tus hijos
            "avisos_voz",      # hablar menos y decir antes lo que importa
            "oficios_oido", "empresa_oficio",      # los oficios que se trabajan de oído y la empresa propia de uno de ellos
            "descarga_obra",      # descargar los materiales en tu obra con la X

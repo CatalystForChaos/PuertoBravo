@@ -241,6 +241,7 @@ class HistoriaMas(Subsistema):
             for x in hermanos:
                 extra.append(fp._de_hijo(x, "hermano", parentesco_txt("hermano", x.get("genero"))))
             stf.extra = extra
+            p.sis.cursos.heredar_titulo(h)
         o, texto = p.vp_crear({"id": PROPIO, "nombre": h["nombre"], "apellido": j.apellido, "genero": "m" if h.get("genero") == "m" else "h",
                                "voz": voz}, ajustar=ajustar)
         if o is not None:
@@ -309,6 +310,7 @@ class HistoriaMas(Subsistema):
         d = p.mv()
         d.update(edad=edad, edad_dia=p.dia, edad_frac=0.0, edad_visto=p.dia, pens={}, habitos={}, afronta={}, secuelas={},
                  testamento=None, ropa={}, cotilleos=[], hoy_citas=[])
+        p.sis.cursos.heredar_titulo(h)                           # el título de instituto que se sacó de joven
         genero.poner(j.genero)
         p._vs_aspecto_nuevo(aspecto, edad)
         try:

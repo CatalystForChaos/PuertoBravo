@@ -242,8 +242,9 @@ def vida(p, h):
         v.setdefault("problema", "")
         v.setdefault("noticias", [])
         return v
+    p.sis.cursos_hijos.al_ser_mayor(h)                           # el título de instituto, que hace falta para algunas (cursos_hijos.py)
     c = crianza(h)
-    cand = [o for o in OCUPACIONES if o.get("inicio") and not o.get("tuyo") and _cumple(o, c)] or [o for o in OCUPACIONES if o.get("inicio") and not o.get("tuyo")] \
+    cand = [o for o in OCUPACIONES if o.get("inicio") and not o.get("tuyo") and _cumple(o, c) and p.sis.cursos_hijos.permite(h, o)] or [o for o in OCUPACIONES if o.get("inicio") and not o.get("tuyo")] \
         or [o for o in OCUPACIONES if not o.get("tuyo")] or OCUPACIONES
     o = _elegir(p, h, cand)
     pa = next((x for x in PAREJAS if x.get("inicio")), PAREJAS[0] if PAREJAS else {"id": "sin_pareja"})
@@ -343,7 +344,7 @@ def avanzar(p, h, avisar=True):
         o = ocupacion(v["ocupacion"])
     elif o and o.get("siguientes") and random.random() * 100 < AJ("avanza_pct"):
         sig = [ocupacion(i) for i in o["siguientes"]]
-        sig = [x for x in sig if x and not x.get("tuyo") and _cumple(x, c)]
+        sig = [x for x in sig if x and not x.get("tuyo") and _cumple(x, c) and p.sis.cursos_hijos.permite(h, x)]
         nuevo = _elegir(p, h, sig)
         if nuevo:
             _poner_ocupacion(p, h, nuevo, avisar)

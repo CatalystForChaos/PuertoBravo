@@ -503,6 +503,11 @@ POR_DEFECTO = {
     "desgaste_armas": "suave",     # las armas se ensucian: suave | realista | no (desgaste.py)
     "ninera": "suave",             # la niñera y la guardería: suave | normal | no (ninera.py, issue 114)
     "instituto": "normal",         # el instituto de tus hijos adolescentes: normal | suave | no (instituto.py, issue 224)
+    "cursos_escolares": "normal",  # el colegio y el instituto de tus hijos, por cursos: normal | suave | exigente | no (cursos_hijos.py)
+    "examenes_hijos": "repaso",    # ayudarles con los exámenes: repaso | jugar | solos (cursos_hijos.py)
+    "cursos_propios": "clases",    # sacarte tú el título de instituto: clases | ano | no (cursos_adultos.py)
+    "viajes_familia": "normal",    # viajes con tu pareja y tus hijos: normal | tranquilos | movidos | no (viaje_familia.py)
+    "vacaciones_trabajo": "normal",   # las vacaciones de tu empleo fijo: normal | generosas | estrictas | no (vacaciones.py)
     "permiso_salir": "normal",     # tus hijos adolescentes te piden permiso para salir: normal | rebeldes | tranquilos | no (instituto.py, issue 224)
     "ropa_hijos": True,            # ropa para tus hijos en las tiendas de ropa (ropa_hijos.py, issue 114)
     "banda_heridos": "noqueados",  # los tuyos reciben en los tiroteos: noqueados | realista | no (banda_heridos.py, foro 1047)
@@ -1255,6 +1260,11 @@ OPCIONES = {
     "abogado_banda": ["normal", "exigente", "no"],
     "tratos_casino": ["normal", "traicionero", "no"],
     "ninera": ["suave", "normal", "no"],
+    "cursos_escolares": ["normal", "suave", "exigente", "no"],
+    "examenes_hijos": ["repaso", "jugar", "solos"],
+    "cursos_propios": ["clases", "ano", "no"],
+    "viajes_familia": ["normal", "tranquilos", "movidos", "no"],
+    "vacaciones_trabajo": ["normal", "generosas", "estrictas", "no"],
     "instituto": ["normal", "suave", "no"],
     "permiso_salir": ["normal", "rebeldes", "tranquilos", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],

@@ -275,13 +275,21 @@ def _fiestas(p, out):
                             nombre + (tr(", en {lugar}").format(lugar=l.nombre) if l else ""), l.id if l else None))
 
 
+def _vacaciones_y_cursos(p, out):
+    """Las vacaciones del trabajo, los exámenes y las recuperaciones: cada subsistema pone lo suyo, con su día."""
+    def entrada(clave, dia, texto, lugar=None):
+        out.append(_entrada(clave, _dia_min(dia), texto, lugar, hora=False))
+    for s in (p.sis.vacaciones, p.sis.cursos_hijos, p.sis.cursos_adultos):
+        s.agenda(entrada)
+
+
 _FALLIDAS = set()                    # las categorías que ya han fallado: se registran una vez por sesión
 def _encargos_comida(p, out):
     for uid, minuto, texto, lugar in p.sis.encargos_comida.agenda():
         out.append(_entrada("encargo_comida:" + uid, minuto, texto, lugar))
 
 
-FUENTES = (_encargos_comida, _quedadas, _iglesia, _estadio, _espectaculos, _trabajo_y_estudios, _justicia, _campo_y_encargos, _dinero, _fiestas)
+FUENTES = (_encargos_comida, _quedadas, _iglesia, _estadio, _espectaculos, _trabajo_y_estudios, _justicia, _campo_y_encargos, _dinero, _fiestas, _vacaciones_y_cursos)
 
 
 class Agenda:

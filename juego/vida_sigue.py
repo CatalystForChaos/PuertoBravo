@@ -813,7 +813,7 @@ class VidaSigue:
     # lo que es de la persona, no de la herencia: quien sigue empieza con lo suyo, que es lo de una partida nueva
     PERSONAL = ("hambre", "sueno", "sed", "suciedad", "its", "efectos", "adiccion", "ultima_dosis", "lesion", "foco", "gimnasio_dia", "cafeina",
                 "proteccion", "agachado", "estrellas", "puntos_busqueda", "antecedentes", "justicia", "carne_puntos", "cargos_helicoptero", "alias",
-                "titulos", "universidad", "biblioteca", "contrato", "policia", "iglesia", "quedadas", "peticion_pareja", "mudanza", "convive_hoy",
+                "titulos", "cursos", "vacaciones", "universidad", "biblioteca", "contrato", "policia", "iglesia", "quedadas", "peticion_pareja", "mudanza", "convive_hoy",
                 "ropa", "calzado", "accesorios", "arma_guardada")
 
     def vs_relevar(self, relevo, t, difunto):
@@ -829,7 +829,7 @@ class VidaSigue:
         antes = {"salud": int(j.salud_max), "edad": self.vs_edad(), "genero": j.genero, "voz": getattr(j, "voz", "dani")}
         nuevo = {"nombre": tr("tu hijo"), "genero": "h"}
         edad = AJV.entero("edad_inicial")
-        aspecto, parentesco = {}, "hijo"
+        aspecto, parentesco, con_titulo = {}, "hijo", False
         superviviente = None
         familia_txt = []
         fp = self.sis.familia_prota
@@ -853,6 +853,7 @@ class VidaSigue:
             if h is not None:
                 nuevo = {"nombre": h.get("nombre") or (tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")), "genero": h.get("genero", "h")}
                 edad = self.fam_anios(h)
+                con_titulo = self.sis.cursos_hijos.tiene_titulo(h)      # el de instituto, que se sacó de joven (cursos_hijos.py)
                 aspecto = h.get("aspecto") if isinstance(h.get("aspecto"), dict) else {}
                 self.fam()["hijos"].remove(h)
                 otro = h.get("pareja")                           # su otra madre o su otro padre, aunque ya no fuera pareja de quien murió (foro 1142)
@@ -932,6 +933,8 @@ class VidaSigue:
         for k in self.PERSONAL:                                  # su propio cuerpo, su ropa, su historial y su vida
             if hasattr(base, k):
                 setattr(j, k, getattr(base, k))
+        if con_titulo:
+            self.sis.cursos.dar_titulo()
         j.tiendas_casa.calzado, j.tiendas_casa.roto_dicho = {}, []      # y su calzado, sin gastar (ropa_usada.py)
         j.salud_max = float(AJV("relevo_salud_max"))
         j.salud = j.salud_max

@@ -1940,6 +1940,8 @@ from . import esquema_avisos_movil  # noqa: E402
 esquema_avisos_movil.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final de una cita y la vida en casa)
 esquema_vida_comun.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_cursos_vacaciones  # noqa: E402  (las vacaciones del trabajo, el colegio y el instituto por cursos y los viajes en familia)
+esquema_cursos_vacaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_banda_ajena  # noqa: E402  (entrar en una banda que ya existe: rangos, encargos, compañeros y el golpe al jefe)
 esquema_banda_ajena.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)

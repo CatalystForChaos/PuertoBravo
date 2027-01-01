@@ -167,6 +167,7 @@ def menu_contrato(p):
                 falta = p.hon_puesto_falta(sig)
                 lista.append(Opcion(tr('Siguiente puesto: {nombre}, {int} euros de nómina').format(nombre=(sig['nombre']), int=(int(_n(sig, 'sueldo')))) + (tr('. Te falta {falta}').format(falta=(falta)) if falta else tr(". Cumples lo que pide")),
                                     ayuda=tr("El puesto al que subes con las evaluaciones buenas. Si pide un título o más prestigio, no asciendes hasta tenerlo.")))
+            lista += p.sis.vacaciones.opciones_contrato(lambda: m.refrescar(False))      # pedir vacaciones (vacaciones.py)
             lista += opciones_ir_a_trabajar(p, c)
         lista.append(Opcion(tr("Presentar la dimisión"), dimitir,
                             ayuda=tr("Te pregunta antes. Al dejarlo te quedas sin contrato y vuelves a trabajar por tu cuenta, cuando quieras.")))
@@ -339,9 +340,10 @@ def menu_estudios(p, l):
 
     def ops():
         lista = [Opcion(lambda: estudios_txt(p), ayuda=tr("Los títulos que ya tienes son tuyos para siempre. Los que estás sacando se terminan sesión a sesión, una al día."))]
+        lista += p.sis.cursos_adultos.opciones_estudios() if l is None else []      # tus cursos del instituto (cursos_adultos.py)
         for t in p.datos.get("titulos", []):
             e = j.titulos.get(t["id"], {})
-            total = int(_n(t, "sesiones", 4))
+            total = p.sis.cursos.sesiones(t)
             if e.get("ok"):
                 estado = tr("ya lo tienes")
             else:

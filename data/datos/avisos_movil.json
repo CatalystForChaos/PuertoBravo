@@ -248,6 +248,7 @@
       "modulos": [
         "trabajos",
         "trabajos_mundo",
+        "vacaciones",
         "menus_trabajos_mundo",
         "faenas",
         "turno_sala",
@@ -406,7 +407,9 @@
         "ninera",
         "ropa_hijos",
         "casa_hijos",
-        "vida_en_casa"
+        "vida_en_casa",
+        "cursos_hijos",
+        "viaje_familia"
       ],
       "funciones": []
     },
@@ -526,6 +529,7 @@
       "nombre": "Cosas de la ciudad",
       "modulos": [
         "ciudad_mas",
+        "cursos_adultos",
         "periodico",
         "extras2",
         "mundo_vida",
@@ -777,6 +781,10 @@
         "pareja_invita: no",
         "vida_en_casa: no",
         "embarazo_mimos: no",
+        "cursos_escolares: no",
+        "examenes_hijos: solos",
+        "cursos_propios: no",
+        "viajes_familia: no",
         "cocina_pasos: no",
         "limpiar_casa: no",
         "puerta_sucio: no"

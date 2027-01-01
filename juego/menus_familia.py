@@ -347,6 +347,7 @@ def menu_familia(p, l=None):
         if F.activo(p):
             lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_familia(p, l, lambda: m.refrescar(False))     # salir en familia (issue 96)
         lista += p.sis.vida_en_casa.opciones_familia(lambda: m.refrescar(False))      # lo de casa, los hermanos y el embarazo (vida_en_casa.py)
+        lista += p.sis.viaje_familia.opciones_menu(lambda: m.refrescar(False)) + p.sis.viaje_familia.opciones_recuerdos()      # viajar juntos (viaje_familia.py)
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return lista
     m = Menu(app, tr("Tu familia"), ops)
@@ -391,6 +392,7 @@ def menu_hijo(p, h, l=None):
         lista += p.sis.ninera.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))          # la niñera y la guardería (issue 114)
         lista += p.sis.casa_hijos.opciones_hijo(h, l, lambda: mh.refrescar(False))            # la casa que le das de mayor (casa_hijos.py)
         lista += p.sis.instituto.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))       # el instituto y el permiso para salir (issue 224)
+        lista += p.sis.cursos_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))    # su curso, las notas y repasar (cursos_hijos.py)
         lista += p.sis.ropa_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))      # vestirle con lo suyo (issue 114)
         lista += p.sis.padrinos.opciones_hijo(h, lambda: mh.refrescar(False))                  # sus padrinos y su bautizo o su fiesta de bienvenida (padrinos.py)
         lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_hijo(p, h, l, lambda: mh.refrescar(False))     # salir juntos y su vida de adulto (issue 96)
