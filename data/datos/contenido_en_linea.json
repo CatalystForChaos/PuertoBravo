@@ -1663,7 +1663,7 @@
    "modulo": "vacaciones",
    "motivo": "la nómina la paga el servidor contando turnos. Las vacaciones están en tu partida, sin conexión.",
    "estado": "offline_by_design",
-   "version": "1.8.10",
+   "version": "1.8.11",
    "entrada": "En el móvil, Tu trabajo",
    "prueba": "pruebas/test_vacaciones_trabajo.py"
   },
@@ -1673,7 +1673,7 @@
    "modulo": "cursos",
    "motivo": "en un servidor no hay hijos, y tus estudios por cursos van con tu partida, sin conexión.",
    "estado": "offline_by_design",
-   "version": "1.8.10",
+   "version": "1.8.11",
    "entrada": "En Tu familia y en las academias",
    "prueba": "pruebas/test_cursos_escolares.py"
   },
@@ -1683,7 +1683,7 @@
    "modulo": "viaje_familia",
    "motivo": "en un servidor no hay familia y el tiempo no se adelanta. Se viaja en tu partida, sin conexión.",
    "estado": "offline_by_design",
-   "version": "1.8.10",
+   "version": "1.8.11",
    "entrada": "En el móvil, Tu familia",
    "prueba": "pruebas/test_viaje_familia.py"
   },
