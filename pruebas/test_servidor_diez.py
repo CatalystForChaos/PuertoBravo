@@ -1926,6 +1926,7 @@ def test_diez_juegos_de_verdad_en_un_servidor_cifrado_con_todo_encendido(diez_ju
         _todos(robots, 8)
         time.sleep(0.2)
         _todos(robots, 4)
+        ps[6].cfg["asiento_en_linea"] = "primero"  # al volante sin preguntar el asiento: test_asientos_enlinea.py
         robots[6].tecla(pygame.K_f)
         assert _hasta(lambda: ps[6].j.veh is copia and coche.muerto, robots), robots[6].dicho()[-300:]
         assert "Jugador7 se ha llevado tu" in robots[5].dicho()
