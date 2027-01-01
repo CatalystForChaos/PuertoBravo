@@ -22,7 +22,10 @@ Formas de recortar:
     ... {"dur": 0.8, "hi": 4500}              sin lo que pasa de esa frecuencia (una grabación con siseo, o algo que se oye de lejos)
     ... {"dur": 0.4, "lo": 200}               sin lo que baja de esa frecuencia (el retumbo de quien sujeta el micrófono)
     ... {"dur": 0.09, "largo": 0.74}          con silencio detrás hasta esa duración exacta (un bucle que lleva su compás)
+    ... {"juego": 1.0, "desde": 40.0, "fuerza": 0.8, "capas": [(col, archivo, {op}, ganancia), ...]}
+                                              un ambiente: el sonido del juego en estéreo y, debajo, grabaciones en bucle de lo mismo que dura
 """
+import functools
 import json
 import os
 import shutil
@@ -35,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from juego import rutas, sintesis          # noqa: E402
 
 SR = sintesis.SR
-FUENTES = os.path.join(rutas.base(), "adjuntos", "fuentes")
+FUENTES = os.environ.get("PUERTOBRAVO_FUENTES") or os.path.join(rutas.base(), "adjuntos", "fuentes")      # en una copia de trabajo (git worktree), las del repositorio
 DESTINO = os.path.join(rutas.base(), "adjuntos", "packs")
 
 # colección: (carpeta dentro de adjuntos/fuentes, nombre, página de origen). Todas con licencia CC0.
@@ -549,6 +552,31 @@ PROPIAS = {
 for _pack in PACKS.values():
     _pack["sonidos"].update(PROPIAS)
 
+# El ambiente de dentro de cada sitio y el tren de la calle (1.8.11): el sonido del juego y, debajo, grabaciones de verdad: la
+# gente que habla, una nevera, un motor diésel... El pack alternativo toma otro trozo de las mismas.
+GENTE, MOTOR = ("BSB", "charla_2968"), ("BSB", "motor_camion_1442")
+INTERIORES = {
+    "amb_dentro_tren": (*GENTE, {"desde": 60.0, "fuerza": 0.7, "hi": 3500, "capas": [("FS162", "tren", {"desde": 12.0, "hi": 900}, 0.25)]}),
+    "amb_dentro_autobuses": (*GENTE, {"desde": 80.0, "fuerza": 0.55, "capas": [(*MOTOR, {"desde": 2.0, "hi": 700}, 0.4)]}),
+    "amb_dentro_terminal": (*GENTE, {"desde": 100.0, "fuerza": 0.65, "hi": 3000, "capas": [("FS162", "avion", {"desde": 10.0, "hi": 600}, 0.25)]}),
+    "amb_dentro_comisaria": (*GENTE, {"desde": 120.0, "fuerza": 0.35, "hi": 3000}),
+    "amb_dentro_bar": (*GENTE, {"desde": 35.0, "fuerza": 0.95}),
+    "amb_dentro_comedor": (*GENTE, {"desde": 140.0, "fuerza": 0.7, "capas": [("B171", "cocina_freir/sarten_0144", {"desde": 1.0, "hi": 6000}, 0.25)]}),
+    "amb_dentro_tienda": (*GENTE, {"desde": 160.0, "fuerza": 0.35, "hi": 4000, "capas": [("B171", "nevera/nevera_motor_0034", {"desde": 0.5}, 0.2)]}),
+    "amb_dentro_clinica": (*GENTE, {"desde": 20.0, "fuerza": 0.25, "hi": 2500}),
+    "amb_dentro_hotel": (*GENTE, {"desde": 180.0, "fuerza": 0.3, "hi": 3000, "capas": [("LOOPS", "water_flowing", {}, 0.18)]}),
+    "amb_dentro_casa": ("B171", "nevera/nevera_motor_0034", {"desde": 0.5, "fuerza": 0.6, "hi": 2500}),
+    "amb_dentro_casino": (*GENTE, {"desde": 50.0, "fuerza": 0.75}),
+    "amb_dentro_lonja": (*GENTE, {"desde": 90.0, "fuerza": 0.55, "capas": [("LOOPS", "water_flowing", {}, 0.2), ("B171", "nevera/nevera_motor_0034", {"desde": 0.5}, 0.25)]}),
+    "amb_dentro_cine": (*GENTE, {"desde": 110.0, "fuerza": 0.55, "hi": 4000}),
+    "tren_pasa": ("FS162", "tren", {"desde": 10.0, "fuerza": 0.7, "capas": [(*MOTOR, {"desde": 3.0, "hi": 1500}, 0.45)]}),
+    "tren_ralenti": (*MOTOR, {"desde": 2.0, "fuerza": 0.75, "hi": 2500}),
+}
+for _clave in ("realista", "alternativo"):
+    for _sonido, (_col, _archivo, _op) in INTERIORES.items():
+        _otro = 9.0 if _clave == "alternativo" and _col != "B171" else 0.0
+        PACKS[_clave]["sonidos"][_sonido] = (_col, _archivo, dict(_op, juego=1.0, desde=_op["desde"] + (_otro if _archivo != MOTOR[1] else _otro / 9)))
+
 # Los sonidos de orientación no se sustituyen nunca: de ellos depende poder jugar sin ver.
 ORIENTACION = ("baliza", "tono_", "semaforo_", "lugar_", "loc_", "radar", "sonar", "cruce", "bordillo", "cursor_mapa")
 
@@ -556,7 +584,7 @@ ORIENTACION = ("baliza", "tono_", "semaforo_", "lugar_", "loc_", "radar", "sonar
 def mezcladas(col, archivo, op):
     """Las otras grabaciones que lleva encima un sonido, cada una una vez: [(colección, archivo)]."""
     lista = []
-    for c, a, *_ in op.get("mezcla", ()):
+    for c, a, *_ in list(op.get("mezcla", ())) + list(op.get("capas", ())):
         if (c, a) != (col, archivo) and (c, a) not in lista:
             lista.append((c, a))
     return lista
@@ -654,6 +682,52 @@ def preparar(d, op):
     return (d * (0.9 / p)).astype(np.float32)
 
 
+def _en_bucle(d, n, op):
+    """Un tramo de una grabación de n muestras que da la vuelta sin corte; si la grabación es corta, se repite."""
+    if "hi" in op or "lo" in op:
+        d = np.stack([sintesis._filtro(d[:, c].astype(np.float64), op.get("lo"), op.get("hi")) for c in range(d.shape[1])], axis=1)
+    x = min(int(0.5 * SR), len(d) // 4)
+    largo = min(n, len(d) - x)
+    sube = np.sin(np.linspace(0, np.pi / 2, x))[:, None]                # a potencia constante: en la costura no se nota un bache
+    cuerpo = d[:largo].copy()
+    cuerpo[:x] = cuerpo[:x] * sube + d[largo:largo + x] * sube[::-1]
+    veces = max(1, round(n / largo))                                    # que quepa un número entero de vueltas
+    if veces * largo != n:
+        pasos = np.linspace(0, largo * veces, n, endpoint=False) % largo
+        cuerpo = np.stack([np.interp(pasos, np.arange(largo + 1), np.append(cuerpo[:, c], cuerpo[0, c])) for c in range(cuerpo.shape[1])], axis=1)
+    return cuerpo
+
+
+def ambiente(sonido, ruta, op):
+    """Un ambiente con grabaciones debajo: el sonido del juego, en estéreo si lo tiene así, y las capas, cada una a la fuerza
+    que dice frente a él."""
+    base = original(sonido)
+    base = base if base.ndim == 2 else base[:, None]
+    fuerza = float(np.sqrt(np.mean(base ** 2)))
+    suma = op["juego"] * base.astype(np.float64)
+    for archivo, suyo, g in [(ruta, op, op.get("fuerza", 0.5))] + [(buscar(c, a), o, g) for c, a, o, g in op.get("capas", ())]:
+        if archivo is None:
+            continue
+        d = sintesis.leer_audio(archivo, mono=False, maximo=len(base) / SR + 1.0, desde=suyo.get("desde", 0.0))      # solo el trozo que se usa
+        d = _en_bucle(d if d.ndim == 2 else d[:, None], len(base), suyo)
+        if base.shape[1] == 1:
+            d = d.mean(axis=1, keepdims=True)
+        suma += d * (g * fuerza / (float(np.sqrt(np.mean(d ** 2))) or 1.0))
+    suma = suma * (0.9 / (float(np.max(np.abs(suma))) or 1.0))
+    return (suma if suma.shape[1] == 2 else suma[:, 0]).astype(np.float32)
+
+
+def sacar(sonido, ruta, op):
+    return ambiente(sonido, ruta, op) if "juego" in op else preparar(sintesis.leer_audio(ruta), op)
+
+
+@functools.cache
+def original(sonido):
+    """El sonido del juego (una sola vez para todos los packs); los ambientes de dentro de un sitio, en estéreo."""
+    from juego import sintesis_interiores as si
+    return si.en_estereo(sonido) if sonido in si.INTERIORES else ORIGINALES[sonido]
+
+
 def montar(clave, pack):
     dest = os.path.join(DESTINO, clave)
     shutil.rmtree(dest, ignore_errors=True)
@@ -667,7 +741,7 @@ def montar(clave, pack):
             faltan.append(f"{sonido}: no se encuentra {info(col)[0]}/{nombre}")
             continue
         try:
-            d = preparar(sintesis.leer_audio(ruta), op)
+            d = sacar(sonido, ruta, op)
         except Exception as e:
             faltan.append(f"{sonido}: {e}")
             continue
@@ -680,9 +754,9 @@ def montar(clave, pack):
         usadas.update({c: True for c in [col] + [c for c, _a in encima]})
     # el pack queda completo: los sonidos para los que no hay grabación llevan el sonido original del juego
     originales = []
-    for sonido, d in sorted(ORIGINALES.items()):
+    for sonido in sorted(ORIGINALES):
         if not os.path.exists(os.path.join(dest, sonido + sintesis.FORMATO)):
-            sintesis.escribir_audio(os.path.join(dest, sonido), d)
+            sintesis.escribir_audio(os.path.join(dest, sonido), original(sonido))
             originales.append(sonido)
     with open(os.path.join(dest, "pack.json"), "w", encoding="utf-8") as f:
         json.dump({"nombre": pack["nombre"], "descripcion": pack["descripcion"], "licencia": "CC0, dominio público",
@@ -786,13 +860,13 @@ def anadir(sonidos):
             origen = pack["sonidos"].get(sonido)
             ruta = buscar(origen[0], origen[1]) if origen else None
             if ruta is not None:
-                d = preparar(sintesis.leer_audio(ruta), origen[2] if len(origen) > 2 else {})
+                d = sacar(sonido, ruta, origen[2] if len(origen) > 2 else {})
                 sintesis.escribir_audio(os.path.join(dest, sonido), d)
                 encima = mezcladas(*origen) if len(origen) > 2 else []
                 lineas[sonido] = credito(sonido, origen[0], os.path.basename(ruta), len(d) / SR, encima)
                 usadas += [origen[0]] + [c for c, _a in encima]
             else:
-                sintesis.escribir_audio(os.path.join(dest, sonido), ORIGINALES[sonido])
+                sintesis.escribir_audio(os.path.join(dest, sonido), original(sonido))
                 lineas[sonido] = f"  {sonido}{sintesis.FORMATO}: sonido original del juego."
             hecho.setdefault(clave, []).append((sonido, ruta is not None))
         try:
@@ -828,9 +902,23 @@ def anadir(sonidos):
 ORIGINALES = {}
 
 
+def de_serie():
+    """Los sonidos del juego. Si los guardados en data/sonidos/por_defecto están al día, se leen de ahí (segundos); si no, se
+    sintetizan todos (minutos)."""
+    carpeta = os.path.join(rutas.PACKS, "por_defecto")
+    try:
+        with open(os.path.join(carpeta, "_version.txt"), encoding="utf-8") as f:
+            al_dia = f.read().strip() == str(sintesis.VERSION_CACHE)
+    except OSError:
+        al_dia = False
+    if not al_dia:
+        return sintesis.generar()
+    return {os.path.splitext(f)[0]: sintesis.leer_audio(os.path.join(carpeta, f)) for f in sorted(os.listdir(carpeta)) if f.endswith(sintesis.FORMATO)}
+
+
 if __name__ == "__main__":
     instalar = "instalar" in sys.argv[1:]
-    ORIGINALES.update(sintesis.generar())
+    ORIGINALES.update(de_serie() if "anadir" in sys.argv[1:] else sintesis.generar())
     if "anadir" in sys.argv[1:]:
         nombres = [a for a in sys.argv[1:] if a != "anadir"]
         desconocidos = [n for n in nombres if n not in ORIGINALES]
