@@ -1932,6 +1932,8 @@ from . import esquema_almacenes  # noqa: E402  (la gestión de stock: almacenes,
 esquema_almacenes.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_cocina  # noqa: E402  (las cocinas de tus negocios y los encargos de comida)
 esquema_cocina.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_negocios_ampliar  # noqa: E402  (ampliar tus negocios, la cabina de pintura, la cuenta de la noche, de dónde se paga y los ataúdes por teléfono)
+esquema_negocios_ampliar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo con tu pareja, tus conocidos y los padrinos de tus ceremonias)
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402

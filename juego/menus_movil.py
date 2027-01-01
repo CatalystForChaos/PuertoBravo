@@ -359,6 +359,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.desgaste.opciones_movil(Opcion),                # las casas y negocios con una avería por arreglar (desgaste.py)
                  *p.sis.llamar_encargado.opciones_movil(Opcion),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)
+                 *p.sis.ataudes_distancia.opciones_movil(Opcion),       # encargar ataúdes y flores para tu funeraria (ataudes_distancia.py)
                  *p.sis.mercado_precios.opciones_movil(Opcion),         # el mercado: precios, lo que da cada cosa y seguirlos (mercado_precios.py)
                  *p.sis.banda_negocios.opciones_movil(Opcion),
                  *p.sis.banda_viva.opciones_movil(Opcion),

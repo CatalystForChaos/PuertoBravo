@@ -14,7 +14,7 @@ from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
 from . import locales, venta_lugares
 from . import taxi_alquilado
-from . import gato_casa, heridas
+from . import gasolinera_propia, gato_casa, heridas
 from . import vehiculos_electricos as EL
 from .formato import euros
 
@@ -815,7 +815,9 @@ def _surtidor(p, l):
     if not (C.tiene_surtidor(l) and p.combustible_activo()):
         return []
     app = p.app
-    pl = C.precio_litro(l)
+    pl = C.precio_litro(l) * gasolinera_propia.factor(p, l, "litro")      # en la tuya, a precio de coste
+    kwh = EL.precio_kwh(l) * gasolinera_propia.factor(p, l, "kwh")
+    bid = max(1, int(round(C.PRECIO_BIDON * gasolinera_propia.factor(p, l, "bidon"))))
 
     def electrico():                                             # el punto de carga de los eléctricos (vehiculos_electricos.py, issue 169)
         v = p.vehiculo_para_repostar()
@@ -829,7 +831,7 @@ def _surtidor(p, l):
                 app.decir(tr("No tienes aquí ningún vehículo que reposte. Ven con él, o déjalo aparcado al lado."), True)
                 return
             el = EL.electrico(v.modelo)
-            precio = EL.precio_kwh(l) if el else pl
+            precio = kwh if el else pl
             n = p.repostar(v, litros, precio=precio)
             if n and el:
                 app.decir(tr('Cargas {kwh} kilovatios hora en {nombre}: {euros}.{combustible_txt}').format(
@@ -841,13 +843,13 @@ def _surtidor(p, l):
         return f
 
     def bidon():
-        if p.pagar(C.PRECIO_BIDON):
+        if p.pagar(bid):
             p.j.objetos["bidon"] = p.j.objetos.get("bidon", 0) + 1
             p.son("dinero", cat="interfaz")
             app.decir(tr('Bidón de gasolina comprado. Llevas {bidon}.').format(bidon=(p.j.objetos['bidon'])), True)
 
     def bidones(n):                                              # Mayúsculas Intro: cuántos (foro 1057)
-        if p.pagar(C.PRECIO_BIDON * n):
+        if p.pagar(bid * n):
             p.j.objetos["bidon"] = p.j.objetos.get("bidon", 0) + n
             p.son("dinero", cat="interfaz")
             app.decir(tr('Compras {n} bidones de gasolina. Llevas {bidon}.').format(n=n, bidon=p.j.objetos['bidon']), True)
@@ -859,19 +861,20 @@ def _surtidor(p, l):
         hueco = C.capacidad(v) - p.litros(v)
         if EL.electrico(v.modelo):
             return tr('Cargar del todo la batería de {nombre} en el punto de carga: {kwh} kilovatios hora, {euros}').format(
-                nombre=v.nombre, kwh=int(round(hueco)), euros=euros(int(round(hueco * EL.precio_kwh(l)))))
+                nombre=v.nombre, kwh=int(round(hueco)), euros=euros(int(round(hueco * kwh))))
         return tr('Llenar el depósito de {nombre}: {int} litros, {int2} euros').format(nombre=(v.nombre), int=(int(round(hueco))), int2=(int(round(hueco * pl))))
 
     def diez():
         if electrico():
-            return tr('Cargar diez kilovatios hora: {euros}').format(euros=euros(int(round(10 * EL.precio_kwh(l)))))
+            return tr('Cargar diez kilovatios hora: {euros}').format(euros=euros(int(round(10 * kwh))))
         return tr('Echar diez litros: {int} euros').format(int=(int(round(10 * pl))))
     return [Opcion(cuanto, echar(None), ayuda=tr("Llena el depósito del vehículo que llevas o del que has dejado aparcado al lado; si es eléctrico, le carga la batería en el punto de carga. Se paga al momento.")),
             Opcion(diez, echar(10),
                    ayuda=tr("Echa diez litros al vehículo que llevas o al que has dejado aparcado al lado, o lo que quepa si falta menos; a uno eléctrico, diez kilovatios hora de batería. Se paga al momento.")),
-            Opcion(lambda: tr('Bidón de gasolina de {LITROS_BIDON} litros: {PRECIO_BIDON} euros. Llevas {get}').format(LITROS_BIDON=(C.LITROS_BIDON), PRECIO_BIDON=(C.PRECIO_BIDON), get=(p.j.objetos.get('bidon', 0))), bidon,
+            Opcion(lambda: tr('Bidón de gasolina de {LITROS_BIDON} litros: {PRECIO_BIDON} euros. Llevas {get}').format(LITROS_BIDON=(C.LITROS_BIDON), PRECIO_BIDON=bid, get=(p.j.objetos.get('bidon', 0))), bidon,
                    ayuda=tr("Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios. Mayúsculas Intro compra varios de una vez: dices cuántos."),
-                   varios=bidones)]
+                   varios=bidones)] + ([Opcion(tr("Es tu gasolinera: pagas a precio de coste"), ayuda=tr("El combustible, la carga y los bidones te salen por lo que te cuestan a ti."))]
+                                       if gasolinera_propia.factor(p, l, "litro") < 1 else [])
 
 
 def _tienda(p, l):
@@ -995,7 +998,7 @@ def _comisaria(p, l):
         if not j.estrellas:
             p.app.decir(tr("No te busca nadie."), True)
             return
-        if p.pagar(p.precio("soborno_estrella", 400) * j.estrellas):
+        if p.sis.pagos.pagar_soborno(p.precio("soborno_estrella", 400) * j.estrellas):
             p._fin_persecucion()
             p.app.decir(tr("Un sobre cambia de manos y tu expediente desaparece. Ya no te buscan."), True)
     from . import agente, recompensas
@@ -1215,6 +1218,8 @@ def _negocio(p, l):
         mm = _menu_lugar(p, l, lambda: (opciones_tienda(p, l) if l.get("como") == "tienda" else []) + [      # tu gasolinera construida (constructor.py)
             Opcion(lambda: tr('Es tuyo. Da {ingreso_negocio} euros cada día, a medianoche').format(ingreso_negocio=(p.ingreso_negocio(l))),
                    ayuda=tr("Lo que te da este negocio cada medianoche, según cómo lo cobres. Puede subir o bajar según lo atiendas.")),
+            *p.sis.cuenta_negocio.opciones_negocio(l),           # de dónde sale esa cifra
+            *p.sis.ampliaciones.opciones_negocio(l),             # máquinas e instalaciones (ampliar_negocios.py)
             Opcion(lambda: tr('Forma de cobro de todos tus negocios: {cobro_txt}').format(cobro_txt=(p.cobro_txt())), lambda: (p.cambiar_cobro(), mm.refrescar(False)),
                    ayuda=tr("Intro cambia entre las tres formas: que te lo traigan en mano cada medianoche, que te lo ingresen en el banco, o venir tú a recogerlo, con un diez por ciento más.")),
         ] + ([Opcion(lambda: tr('Recoger la caja: {int} euros').format(int=(int(j.cajas.get(l.id, 0)))), lambda: (p.recoger_caja(l), mm.refrescar(False)),
@@ -1262,7 +1267,7 @@ def _negocio(p, l):
         if p.sv_sin_sitio_negocio(l):
             return
         n, cual = p.sis.mercado_precios.precio_compra("negocio", l, l.id, venta_lugares.precio_valido(l))      # el de ahora: si ha cambiado, se dice antes
-        if p.sis.mercado_precios.confirmar(cual, n) and p.pagar(n):
+        if p.sis.mercado_precios.confirmar(cual, n) and p.sis.pagos.pagar(n):
             p.sis.mercado_precios.pagado(l, n)
             j.propiedades.append(l.id)
             p.sv_comprado(l)

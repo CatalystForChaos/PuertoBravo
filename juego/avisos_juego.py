@@ -243,7 +243,7 @@ class Avisos(Subsistema):
 
         def temblor():
             return p.sis.temblores.idea()
-        for fn in (pedido, cita, ascenso, joyas, barrio, apagon, temblor, retos):
+        for fn in (pedido, cita, ascenso, joyas, barrio, p.sis.ampliaciones.idea, p.sis.cabina.idea, apagon, temblor, retos):
             probar(fn)
         return out[:max(1, AJ.entero("ideas") + (1 if self.j.avisos.retos else 0))]
 

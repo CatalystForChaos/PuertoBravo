@@ -514,11 +514,11 @@ class Combate:
             fuera(tr('Pagas {multa} euros de multa. El agente te deja ir y ya no te buscan. Conservas tus armas.').format(multa=(multa)))
 
         def sobornar():
-            if j.dinero < soborno:                               # nunca deja el dinero en negativo (issue 122, B8a)
+            if not self.sis.pagos.hay(soborno):                  # nunca deja el dinero en negativo (issue 122, B8a)
                 app.son("error")
                 self.decir(tr('No llevas {soborno} euros para el soborno.').format(soborno=soborno), True)
                 return
-            j.dinero -= soborno
+            self.sis.pagos.pagar_soborno(soborno)
             if random.random() < prob:
                 self.son("dinero", cat="interfaz")
                 self.cambiar_reputacion(1)
@@ -539,7 +539,7 @@ class Combate:
             soborno = int(multa * 1.5)
             prob = max(0.15, prob - 0.2)
             self.decir(mochila.AJ.frase("frases_cacheo", que=lleva))
-        puede_sobornar = j.dinero >= soborno                     # con lo que llevas encima sube: si no te llega, no se ofrece (B8a)
+        puede_sobornar = self.sis.pagos.hay(soborno)             # con lo que llevas encima sube: si no te llega, no se ofrece (B8a)
         if not puede_sobornar:
             self.decir(tr('Con lo que llevas encima, un soborno costaría {soborno} euros, y no los tienes.').format(soborno=soborno))
         menu = Menu(app, tr('Un agente te ha cogido. Búsqueda de nivel {estrellas}. Tienes {dinero} euros').format(estrellas=(j.estrellas), dinero=(j.dinero)),

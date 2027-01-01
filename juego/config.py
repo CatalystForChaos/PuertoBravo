@@ -877,6 +877,16 @@ POR_DEFECTO = {
     "turnos_hosteleria": "pasos",  # los turnos de cocinero y de camarero: pasos (jugados enteros) | casos (como antes) (turnos_hosteleria.py)
     "turnos_dificultad": "normal",  # lo difíciles que son: facil | normal | dificil
     "turnos_reloj": "con_tiempo",  # su reloj: con_tiempo | mucho (el doble) | sin_prisa
+    "cuenta_negocios": "noche",    # de dónde sale lo que da cada negocio: noche (y avisa si da mucho menos) | menu | no (cuenta_negocio.py)
+    "ampliar_negocios": "averias",  # máquinas e instalaciones para tus negocios: averias | sin_averias | no (ampliar_negocios.py)
+    "pagar_negocios": "bolsillo",  # comprar y mejorar negocios y los sobornos: bolsillo | banco (cuál se usa primero) | encima (pagar_de.py)
+    "pagar_medianoche": "banco",   # lo que se cobra solo a medianoche: banco | bolsillo (cuál primero) | antes (pagar_de.py)
+    "gasolinera_coste": True,      # repostar a precio de coste en tu gasolinera (gasolinera_propia.py)
+    "taller_perdidos": "a_veces",  # lo que se pierde en tu taller por no tener una máquina: a_veces | siempre | no (encargos_taller.py)
+    "taller_niveles": True,        # los clientes de tu taller piden piezas mejores y las pagan (encargos_taller.py)
+    "cabina_pintura": "completa",  # la cabina de pintura de tu taller: completa | sencilla | no (cabina_pintura.py)
+    "genero_piezas": True,         # pasar género del mostrador de tu taller a piezas y al revés (genero_piezas.py)
+    "ataudes_distancia": "plazo",  # encargar ataúdes por teléfono para tu funeraria: plazo | momento | no (ataudes_distancia.py)
     "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
     "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
@@ -1015,6 +1025,13 @@ OPCIONES = {
     "turnos_dificultad": ["facil", "normal", "dificil"],
     "turnos_reloj": ["con_tiempo", "mucho", "sin_prisa"],
     "cocina_pasos": ["no", "sencillo", "completo"],
+    "cuenta_negocios": ["noche", "menu", "no"],
+    "ampliar_negocios": ["averias", "sin_averias", "no"],
+    "pagar_negocios": ["bolsillo", "banco", "encima"],
+    "pagar_medianoche": ["banco", "bolsillo", "antes"],
+    "taller_perdidos": ["a_veces", "siempre", "no"],
+    "cabina_pintura": ["completa", "sencilla", "no"],
+    "ataudes_distancia": ["plazo", "momento", "no"],
     "limpiar_casa": ["no", "suave", "realista"],
     "patio_casa": ["no", "facil", "normal"],
     "limpieza_convive": ["no", "normal", "mucho"],
