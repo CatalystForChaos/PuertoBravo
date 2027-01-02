@@ -553,7 +553,7 @@ def test_la_cocina_de_casa_el_menu_la_nevera_y_la_despensa(robot, datos_de_serie
     assert [_texto(x) for x in sub.opciones] == ["Comer una unidad", "Llevarte una encima, para comer fuera", "Tirarlo todo a la basura", "Volver"]
     son.clear()
     _elegir(robot, "Comer una unidad")
-    assert j.hambre == 22.0 and j.salud == 56.0 and "comer" in son and robot.app.pila[-1] is nevera and len(nevera.opciones) == 3
+    assert j.hambre == 22.0 and j.salud == 56.0 and "comer" in son and robot.app.pila[-1] is nevera and len(nevera.opciones) == 4      # dos cosas, llevárselo todo y volver
     assert "Te comes sándwich envasado" in _ultimo(robot)
     # lo que es para cocinar no se come tal cual
     _elegir(robot, "Huevos")
