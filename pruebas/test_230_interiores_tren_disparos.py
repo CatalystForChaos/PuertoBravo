@@ -9,6 +9,7 @@ import math
 import os
 
 import numpy as np
+import pytest
 
 from juego import ambiente_interiores as AI, audio, config, disparos_estereo as DE, menus_juego, packs, rutas, sintesis, sintesis_interiores, tipos_lugar, transporte
 from juego.config import POR_DEFECTO
