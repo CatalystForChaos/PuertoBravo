@@ -210,7 +210,7 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
     def otras_localidades():
         ops = [Opcion(f"{nombre_localidad(m)}. {p.desc_localidad(m)}", (lambda m=m: lista_lugares(p, al_elegir, None, m, False)),
                       ayuda=tr("Abre la lista de lugares de esa localidad. Al elegir uno, el GPS te lleva primero hasta la carretera, la estación o el embarcadero que va allí."))
-               for m in p.mapas.values() if m.id != p.mundo.id and m.tipo != "recinto"]
+               for m in p.mapas.values() if m.id != p.mundo.id and m.tipo != "recinto" and p.sis.mar_abierto.se_ve(m)]
         app.abrir(Menu(app, tr("Otras localidades"), ops, intro=tr("El GPS te guiará hasta la carretera, la estación o el embarcadero que lleva allí")))
 
     aqui = mundo is p.mundo                                      # en otra localidad la distancia no dice nada: siempre alfabético
@@ -278,7 +278,7 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
                         p.gps_a_lugar(l)
                 texto = p.situar(l.x, l.y, l.nombre) if l.mapa == p.mundo.id else l.nombre
                 horario = encuentros.horario_consulta(p, l)
-                op = Opcion(texto + marca, ir, ayuda=(f"{l.desc} {horario}" if horario else l.desc))
+                op = Opcion(texto + marca, ir, ayuda=(f"{p.txt(l.desc)} {horario}" if horario else p.txt(l.desc)))
                 op.lugar = l
                 lista.append(op)
             return lista or [Opcion(tr("No hay ningún lugar en esta lista"), ayuda=tr("En este grupo no hay nada ahora mismo. Prueba con otro grupo o con Todos los lugares."))]
@@ -330,7 +330,8 @@ def menu_armas(p):
             elif a["tipo"] == "defensa":
                 from .combate import municion_txt
                 t += ", " + municion_txt(a, j.armas[ident])
-            ops.append(Opcion(t + ", " + ficha_corta(a) + (tr(", en la mano") if ident == j.arma else ""), elegir(ident), ayuda=ayuda_arma(a)))
+            ops.append(Opcion(t + p.sis.numeros_armas.txt(ident) + ", " + ficha_corta(a) + (tr(", en la mano") if ident == j.arma else ""), elegir(ident), ayuda=ayuda_arma(a)))
+    ops.append(p.sis.numeros_armas.opcion())                     # también con mando: esta lista está en su menú de acciones
     m = Menu(app, tr("Tus armas"), ops, intro=tr("Intro para empuñar. F1 describe el arma: daño, alcance, cadencia y precisión"))
     m.i = next((k for k, i in enumerate([i for i in p.orden_armas if i in j.armas]) if i == j.arma), 0)
     app.abrir(m)

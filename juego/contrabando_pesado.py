@@ -318,7 +318,7 @@ class ContrabandoPesado(Subsistema):
 
     def sobornar(self, n):
         """Pagar al agente y seguir. Devuelve (hecho, texto)."""
-        if not self.p.pagar(n):
+        if not self.p.sis.pagos.pagar_soborno(n):
             return False, ""
         self.p.son("dinero", cat="interfaz", vol=0.5)
         self.st.sobornos = int(self.st.sobornos) + n

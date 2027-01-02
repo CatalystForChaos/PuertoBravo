@@ -159,9 +159,11 @@ def test_los_datos_traen_todo_y_las_opciones_vienen_como_se_pidio():
     jornadas = {"jornada:" + x["id"] for x in d["jornadas"]} | {"jornada:" + k for k in trabajos_mundo.NOMBRE_TRABAJO}     # la mina, el campo y el ferry (1.8.1)
     from juego.trabajos import NOMBRE_TRABAJO
     oficios = {"oficio:" + t for t in NOMBRE_TRABAJO}
-    titulos = {t["id"] for t in d["titulos"]}
+    from juego import oficios_oido
+    oido = {"oido:" + k for k in oficios_oido.TURNOS}
+    titulos = {t["id"] for t in d["titulos"]} | {c["id"] for c in d["carreras_universidad"]}      # un grado también es un título
     for c in d["empleos_fijos"]:
-        assert set(c["cuenta"]) <= jornadas | oficios | {"museo:" + x for x in ("visita", "conservacion", "guardia", "tasacion")} | {"taller:turno"}, c["id"]                # cada turno es un trabajo que existe
+        assert set(c["cuenta"]) <= jornadas | oficios | {"museo:" + x for x in ("visita", "conservacion", "guardia", "tasacion")} | {"taller:turno"} | oido, c["id"]                # cada turno es un trabajo que existe
         assert len(c["puestos"]) == 4 and [p["sueldo"] for p in c["puestos"]] == sorted(p["sueldo"] for p in c["puestos"])
         assert all(not p.get("titulo") or p["titulo"] in titulos for p in c["puestos"])
         assert any(p.get("mando") for p in c["puestos"])                      # arriba hay responsabilidad, no solo más paga
@@ -182,18 +184,19 @@ def test_la_seccion_de_opciones_existe_y_cambia_las_tres_cosas(robot):
     sec = app.pila[-1]
     assert sec is not m and sec.titulo == "Vida, reputación y consecuencias"
     textos = [o.texto for o in sec.opciones]
-    assert textos[0].startswith("Nivel de consecuencias: suave") and textos[1] == "Impuestos y facturas: sí" and textos[2] == "Antecedentes penales: sí"
-    assert all(o.ayuda and len(o.ayuda) > 80 for o in sec.opciones[:4])
-    sec.i = 0
+    c = next(k for k, t in enumerate(textos) if t.startswith("Nivel de consecuencias: suave"))     # delante va «Cómo quieres jugar», desde la 1.8.11
+    assert textos[c + 1] == "Impuestos y facturas: sí" and textos[c + 2] == "Antecedentes penales: sí"
+    assert all(o.ayuda and len(o.ayuda) > 80 for o in sec.opciones[:c + 4])
+    sec.i = c
     vistos = []
     for _ in range(4):
         robot.tecla(pygame.K_RIGHT)
         vistos.append(app.cfg["consecuencias"])
     assert vistos == ["normal", "exigente", "apagado", "suave"]
-    assert "todo como en versiones anteriores" in [robot.tecla(pygame.K_LEFT), sec.opciones[0].texto][1]
+    assert "apagado, casi nada cambia" in [robot.tecla(pygame.K_LEFT), sec.opciones[c].texto][1]
     pareja = next(k for k, o in enumerate(sec.opciones) if o.texto.startswith("Vida sentimental apta para todos"))      # con las relaciones, desde la 1.8.3
     assert len(sec.opciones[pareja].ayuda) > 80
-    for k, clave in ((1, "impuestos_facturas"), (2, "antecedentes"), (pareja, "pareja_familiar")):
+    for k, clave in ((c + 1, "impuestos_facturas"), (c + 2, "antecedentes"), (pareja, "pareja_familiar")):
         sec.i = k
         robot.tecla(pygame.K_RIGHT)
         assert app.cfg[clave] is False
@@ -1960,6 +1963,9 @@ def test_todo_se_hace_con_el_mando(robot, monkeypatch):
     # y la sección de Opciones
     menus_juego.opciones(robot.app)
     md.elegir("Vida, reputación y consecuencias", empieza=True)
+    sec = robot.app.pila[-1]
+    for _ in range(next(k for k, o in enumerate(sec.opciones) if o.texto.startswith("Nivel de consecuencias"))):
+        md.pulsar("abajo")                                       # delante va «Cómo quieres jugar», desde la 1.8.11
     md.pulsar("derecha")
     assert robot.app.cfg["consecuencias"] == "normal"
     md.pulsar("izquierda")

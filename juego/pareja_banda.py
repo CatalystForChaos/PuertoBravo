@@ -134,7 +134,7 @@ class ParejaBanda(Subsistema):
     def proponer(self, pid, pers):
         """Le propones entrar en tu banda. Devuelve lo que se dice."""
         p, j = self.p, self.j
-        if not j.territorios:
+        if not p.bp_cupo():                                      # ni banda ni grupo
             return RC.frase(AJ.lista("frases_sin_banda"), pers)
         if j.banda >= p.bp_cupo():
             return RC.frase(AJ.lista("frases_sin_sitio"), pers)

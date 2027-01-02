@@ -84,6 +84,7 @@ class Heridos(Subsistema):
             if self.modo() == "realista":
                 self._muere(a)
             return
+        dano = p.sis.arsenal.parar_golpe(a, dano)                # la prenda que le has dado del armero (arsenal_banda.py)
         antes = float(a.salud)
         a.salud = antes - dano
         if a.salud <= 0:

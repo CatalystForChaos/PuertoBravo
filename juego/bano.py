@@ -162,5 +162,5 @@ def opciones(lista_p, D):
                        "El juego avisa cuando tienes ganas y cuando tienes muchas. Con ganas, «Ir al baño» sale en el menú de los sitios con servicio: en casa, en el "
                        "baño, y en el hotel, el hospital, las estaciones y los sitios públicos, gratis; en los bares, restaurantes y locales, de dos a cinco euros. "
                        "Con sí, sin apuros, que es lo de serie, solo los avisos: nunca se te escapa. Con realista, si llegas al límite se te escapa: te quedas "
-                       "sucio, de mal humor, y la gente lo nota hasta que te duchas. Con no, nada de esto."),
+                       "suci[o|a], de mal humor, y la gente lo nota hasta que te duchas. Con no, nada de esto."),
                     depende=D("vida_realista"))]

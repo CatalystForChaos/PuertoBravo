@@ -494,7 +494,7 @@ def test_minas_se_compran_se_ponen_y_estallan_con_fuego(robot):
     robot.frames(40)                                               # se arma
     m = minas[0]
     _enemigo(p, m["x"] + 0.5, m["y"], salud=40)
-    robot.frames(3)
+    robot.frames(1)                                                # uno solo: estás encima, y si caes pasan horas y el fuego se apaga
     assert not p.tru()["minas"]
     assert p.vc_fuegos                                             # la explosión prende fuego
 
@@ -652,7 +652,7 @@ def test_entrar_en_los_sitios_sin_bajarte(robot):
 
 def test_piloto_del_gps_para_barcos(robot):
     p = _partida(robot)
-    mar = next(m for m in p.mapas.values() if m.tipo == "mar")
+    mar = next(m for m in p.mapas.values() if m.tipo == "mar" and not m.costero)
     p.cambiar_mapa(mar.id, *mar.punto_libre(mar.ancho / 2, mar.alto / 2))
     barco = next((mo for mo in p.datos["vehiculos"] if mo.get("barco")), None)
     v = p.crear_vehiculo(barco["id"], p.j.x, p.j.y, 0, None)

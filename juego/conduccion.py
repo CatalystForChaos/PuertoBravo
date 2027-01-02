@@ -249,7 +249,7 @@ class Conduccion:
         return random.choice(ops)
 
     def _decidir_policia(self, v, i, j):
-        px, py = self.pos()
+        px, py = self.auxilio_destino(v)
         ops = self._validas(v, i, j)
         return min(ops, key=lambda d: abs((i + M.DIRS[d][0]) * M.B - px) + abs((j + M.DIRS[d][1]) * M.B - py) + random.uniform(0, 20))
 
@@ -742,6 +742,7 @@ class Conduccion:
         elif k == pygame.K_y and mayus:
             self.cambiar_estilo_piloto()
         elif k == pygame.K_y and getattr(self, "piloto_en_pausa", False) and self.cfg["piloto_gps"]:
+            self.sis.rodeos.reanudar(callar=True)
             self.piloto_en_pausa = False                         # el piloto esperaba tras llegar: sigue hacia el destino nuevo (issue 62)
             self.decir(tr('El piloto sigue hacia {nombre}.').format(nombre=(self.gps or {}).get("nombre", tr("el destino"))) if self.gps
                        else tr("Piloto del GPS activado. Marca un destino en el GPS y el coche irá solo."), True)
@@ -981,7 +982,7 @@ class Conduccion:
                     self._piloto_parado = True
                     if self.chofer_conduce():
                         self.son("llegada", cat="interfaz", vol=0.6)
-                        self._chofer_dice("chofer_frases_llegada", tr('{nombre}. Con F te bajas, y te espera.').format(nombre=(self.gps['nombre'])))
+                        self._chofer_dice("chofer_frases_llegada", self.gps["nombre"] + ". " + self.chofer_te_bajas())
                     else:
                         self.decir(tr('El piloto se detiene: has llegado a {nombre}.').format(nombre=(self.gps['nombre'])), canal="gps")
             else:
@@ -1023,6 +1024,8 @@ class Conduccion:
         t = self.app.teclas
         if self.chofer_conduce():                       # conduce tu chófer: los pedales y el volante son suyos
             t = frozenset()
+        if self.sis.aparcado.paso(v, dt, t):                     # la maniobra de aparcar junto a la acera (aparcado.py)
+            return
         if self.truco_pilotar(v, dt, t):                         # el piloto del GPS para barcos y aviones (trucos_mundo.py)
             return
         mo = v.modelo
@@ -1079,13 +1082,14 @@ class Conduccion:
         v.vel = min(v.vel, self.velocidad_maxima(v))
         x0, y0 = v.x, v.y
         if self.modo_asistido():
-            lat = -6.0 if pygame.K_a in t else 2.2 if pygame.K_d in t else 0.0
+            lat = -6.0 if pygame.K_a in t else 2.2 if pygame.K_d in t else self.sis.rodeos.lateral(v, dt, t)      # adelanta solo al que está parado
             if (self.cfg["frenada_auto"] or self.piloto_completo()) and v.vel > 0 and not temerario:
                 self._frenada_auto(v, dt, freno)
             self._aviso_cruce(v)
             if not self.piloto_completo():
                 self._aviso_semaforo(v)
-            self._mover_via(v, dt, lat, self._decidir_jugador)
+            if not self.sis.aparcado.quieto(v, t):
+                self._mover_via(v, dt, lat, self._decidir_jugador)
             if self.mundo.via_cercana(v.x, v.y)[2] > M.ACERA + 2:
                 self.libre_temp = True
         else:
@@ -1240,6 +1244,8 @@ class Conduccion:
             return
         if mar:
             if s != "agua":
+                if self.sis.mar_abierto.borde(v, nx, ny, s):     # por aquí se pasa a alta mar, o se vuelve; y en la costa, las rocas (mar_abierto.py)
+                    return
                 imp = abs(v.vel)
                 if imp > 2:
                     self.son("choque" if imp > 8 else "choque_leve")
@@ -1330,12 +1336,15 @@ class Conduccion:
                 fg = self._golpe(v)
                 self.son("choque" if imp > 8 else "choque_leve", xy=(o.x, o.y), ref=10, vol=0.5 + 0.5 * fg, tono=0.8 + 0.2 * fg)
                 self.app.vibrar(min(1.0, imp / 14.0), 0.5, 300)
-                self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
-                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4))
-                if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
+                # Opciones, Choques entre vehículos (motos.py): con realista, según lo que pesa cada uno; con suave, a ti te duele la mitad
+                pv, po, pj = self.mt_choque(v, o)
+                self.mt_tirar(v, o, imp)                         # quien va en moto o en bici sale por los aires (motos.py)
+                self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * pv * (1 - 0.03 * self.nivel("conduccion")) * (1 - self.sis.habilidades.extra("choques")) * fg)
+                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4) * po)
+                if self.mt_caida(v, imp, vehiculo=True):         # en moto, sales despedid[o|a] (motos.py)
                     pass
-                elif imp > 14:
-                    self.danar_jugador(imp * 0.4 * fg, None)
+                elif imp * pj > 14:
+                    self.danar_jugador(imp * 0.4 * fg * pj, None)
                 atras = -1 if v.vel > 0 else 1
                 v.x += math.sin(rad) * 1.5 * atras
                 v.y += math.cos(rad) * 1.5 * atras
@@ -1345,7 +1354,8 @@ class Conduccion:
                 if o.ia == "trafico":
                     self.son(o.modelo.get("claxon", "claxon"), xy=(o.x, o.y))
                 if o.ia == "policia" and (delante > 0.3 or o.vel < 0.5):       # si es la patrulla la que te da por detrás, no es culpa tuya
-                    self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
+                    if not self.sis.policia_servicio.choque_perdonado(imp):      # de servicio, ni un roce ni los gajes de una persecución
+                        self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
                 return
         if abs(v.vel) > 3:
             for p in self.personas:
@@ -1475,7 +1485,7 @@ class Conduccion:
             verde = not m.verde_vertical(idx, m._idx(v.y, m.NY), self.t)
         if not verde:
             return max(0.0, linea) if linea > 0.5 or vel < 3 else None      # ya en la línea y lanzado: mejor despejar el cruce
-        falta = 14.0 - ((self.t + getattr(m, "desfase_luces", 0.0)) % 14.0)
+        falta = m.falta_luz(self.t)
         if vel < 1:
             # Parado ante un verde que se acaba: si no le da tiempo a cruzar entero, espera al siguiente. Antes arrancaba
             # con el último segundo de verde y se quedaba en medio del cruce cuando los de la otra calle ya tenían el suyo.
@@ -1688,7 +1698,7 @@ class Conduccion:
         j = self.j
         if j.estrellas == 0:                                     # no te buscan: hace su ronda, o acude a una pelea (calle.py)
             return self.patrulla_sin_busqueda(v, d, dt)
-        v.auxilio = None
+        v.auxilio = v.auxilio_xy = None
         if v.sirena is None:
             # Con varias patrullas, cada sirena suena más floja: juntas no deben tapar ni saturar todo lo demás.
             otras = sum(1 for o in self.vehiculos if o is not v and o.sirena is not None)

@@ -98,9 +98,12 @@ class Seguridad(Subsistema):
                 continue
             total += cuota
         if total:
-            pagado = min(p.j.dinero, total)
-            p.j.dinero -= pagado
-            p.j.banco -= total - pagado
+            if p.sis.pagos.modo_medianoche() == "antes":
+                pagado = min(p.j.dinero, total)
+                p.j.dinero -= pagado
+                p.j.banco -= total - pagado
+            else:
+                p.sis.pagos.cobrar_noche(total)
             p.decir(AJ.frase("frases_cuota", euros=total))
 
     # ------------------------------------------------------------------ menús

@@ -47,6 +47,7 @@ def _hacer(robot, pantalla, sal=None, fuego=None, espera=0.0):
 def _abrir(robot, p, casa, r):
     MC.menu_recetas(p, casa)
     elegir(robot, r["nombre"])
+    elegir(robot, "Comer y guardar lo que sobre")                # de serie pregunta si se come o se guarda (cocina_raciones.py)
     return robot.app.pila[-1]
 
 
@@ -200,7 +201,7 @@ def test_la_empresa_de_limpieza_cobra_y_no_sube_el_animo(robot):
 
 
 def test_la_pareja_se_queja_solo_con_realista(robot):
-    p = partida(robot, limpiar_casa="suave")
+    p = partida(robot, limpiar_casa="suave", limpieza_convive="no")      # que no limpie nadie antes: aquí se mide la queja
     casa = _mia(p)
     cl = p.sis.casa_limpia
     pers = p.datos["social"][0] if p.datos.get("social") else None

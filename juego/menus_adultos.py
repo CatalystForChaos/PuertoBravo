@@ -2,7 +2,7 @@
 from .i18n import tr
 import random
 
-from . import aspecto_gente
+from . import aspecto_gente, atracos
 from . import encuentros, suenos
 from .adultos import FASES
 from .menus import Dialogo, Menu, Opcion
@@ -960,8 +960,7 @@ def proveedor(p, l):
                                   "Pero no se les olvida: ese proveedor deja de venderte unos días, o te sube los precios, o manda gente a por ti.")))
         if j.banda and not p.en_servidor:
             from . import golpes
-            from .atracos import AYUDA_GOLPE, TEXTO_GOLPE
-            lista.append(Opcion(TEXTO_GOLPE, lambda: golpes.preparar(p, l, lambda plan: p.asaltar_proveedor(l, plan), tr("el asalto")), ayuda=AYUDA_GOLPE))
+            lista.append(Opcion(atracos.texto_golpe(p), lambda: golpes.preparar(p, l, lambda plan: p.asaltar_proveedor(l, plan), tr("el asalto")), ayuda=atracos.AYUDA_GOLPE))
         lista.append(Opcion(tr('Mochila: {carga} de 100 unidades. En la calle, {reputacion_txt}').format(carga=(p.carga()), reputacion_txt=(p.reputacion_txt())),
                             ayuda=tr("Los precios cambian cada día y en cada localidad: compra donde esté barato y vende donde esté caro, o al menudeo en la calle, que se paga mejor pero es más arriesgado.")))
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar()))

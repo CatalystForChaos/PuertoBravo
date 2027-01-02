@@ -88,7 +88,7 @@ class Combustible:
 
     def gasta(self, v):
         if v is not None and v.modelo.get("barco"):              # tu barco, con el astillero, gasta gasóleo en el mar (astillero.py)
-            return self.combustible_activo() and self.ast_gasta(v)
+            return self.sis.mar_abierto.gasta(v) or self.combustible_activo() and self.ast_gasta(v)      # y en alta mar, cualquiera (mar_abierto.py)
         return self.combustible_activo() and v is not None and not v.tag and deposito(v.modelo) > 0
 
     def gastar_combustible(self, v, dt):

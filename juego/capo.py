@@ -25,6 +25,7 @@ from .i18n import tr
 import math
 import random
 
+from . import grupo_datos
 from .ajustes import Ajustes
 
 AJ = Ajustes("capo", {
@@ -343,6 +344,7 @@ class Capo:
         if not partes and not portatil and not baul:
             return ""
         j.stats["robos_en_casa"] = j.stats.get("robos_en_casa", 0) + 1
+        self.sis.aviso_112.robado(self.nombre_lugar(self.lug(casa_id)))      # el 112 toma nota si llamas
         if not partes and portatil:
             return (AJ.frase("frases_robo_casa", casa=self.nombre_lugar(self.lug(casa_id)), que=tr("tu portátil")) + (" " + baul if baul else "")).strip()
         if not partes:
@@ -355,7 +357,7 @@ class Capo:
             return
         j = self.j
         avisos = []
-        if j.banda:
+        if j.banda and not grupo_datos.es_grupo(j):             # un grupo pequeño no pide nada entre trabajo y trabajo (grupo_golpes.py)
             self._lealtad_del_dia()
             traido = 0
             for f in list(self.banda_fichas()):
@@ -387,7 +389,7 @@ class Capo:
         if con_baul is not None and con_baul.id not in casas_robo:
             casas_robo.append(con_baul.id)
         for casa_id in casas_robo:
-            prob = AJ("robo_casa_prob") * (1 - self._mueble(casa_id, "contra_robos") / 100.0) * (1 - self.sis.seguridad.reduce_robo(casa_id)) * self.sis.marli.hogar()      # la seguridad contratada; El Guardián del Hogar de Marli
+            prob = AJ("robo_casa_prob") * (1 - self._mueble(casa_id, "contra_robos") / 100.0) * (1 - self.sis.seguridad.reduce_robo(casa_id)) * self.sis.marli.hogar() * self.sis.oficios_oido.factor_robo(casa_id)      # la seguridad contratada; El Guardián del Hogar de Marli
             if random.random() * 100 < prob and not self.sis.mascotas.repele("lugar", casa_id):      # un perro que guarda la casa lo puede impedir (perros_guardia.py)
                 t = self._robo_casa(casa_id)
                 if t:

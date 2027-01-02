@@ -133,8 +133,8 @@ class Combate:
         j = self.j
         if ident not in j.armas:
             j.armas[ident] = {"cargador": a.get("cargador", 0), "reserva": 0}
-            n = self.orden_armas.index(ident) + 1
-            self.decir(tr('Consigues: {nombre}.').format(nombre=(a['nombre'])) + (tr(' Es el arma número {n}.').format(n=(n)) if n <= 9 else tr(" Elígela con la coma o con la tecla I.")))
+            n = self.sis.numeros_armas.numero(ident)
+            self.decir(tr('Consigues: {nombre}.').format(nombre=(a['nombre'])) + (tr(' Es el arma número {n}.').format(n=(n)) if n else tr(" Elígela con la coma o con la tecla I.")))
             j.arma = ident
         if a["tipo"] in ("fuego", "explosivo"):
             j.armas[ident]["reserva"] += balas
@@ -151,9 +151,9 @@ class Combate:
             mias = [a for a in self.orden_armas if a in j.armas]
             j.arma = mias[(mias.index(j.arma) + paso) % len(mias)]
         else:
-            if idx >= len(self.orden_armas):
+            ident = self.sis.numeros_armas.arma_de(idx)          # de serie, el orden de siempre (numeros_armas.py)
+            if ident is None:
                 return
-            ident = self.orden_armas[idx]
             if ident not in j.armas:
                 self.decir(tr('No tienes {nombre}.').format(nombre=(self.armas_d[ident]['nombre'])), True)
                 return
@@ -514,11 +514,11 @@ class Combate:
             fuera(tr('Pagas {multa} euros de multa. El agente te deja ir y ya no te buscan. Conservas tus armas.').format(multa=(multa)))
 
         def sobornar():
-            if j.dinero < soborno:                               # nunca deja el dinero en negativo (issue 122, B8a)
+            if not self.sis.pagos.hay(soborno):                  # nunca deja el dinero en negativo (issue 122, B8a)
                 app.son("error")
                 self.decir(tr('No llevas {soborno} euros para el soborno.').format(soborno=soborno), True)
                 return
-            j.dinero -= soborno
+            self.sis.pagos.pagar_soborno(soborno)
             if random.random() < prob:
                 self.son("dinero", cat="interfaz")
                 self.cambiar_reputacion(1)
@@ -539,7 +539,7 @@ class Combate:
             soborno = int(multa * 1.5)
             prob = max(0.15, prob - 0.2)
             self.decir(mochila.AJ.frase("frases_cacheo", que=lleva))
-        puede_sobornar = j.dinero >= soborno                     # con lo que llevas encima sube: si no te llega, no se ofrece (B8a)
+        puede_sobornar = self.sis.pagos.hay(soborno)             # con lo que llevas encima sube: si no te llega, no se ofrece (B8a)
         if not puede_sobornar:
             self.decir(tr('Con lo que llevas encima, un soborno costaría {soborno} euros, y no los tienes.').format(soborno=soborno))
         menu = Menu(app, tr('Un agente te ha cogido. Búsqueda de nivel {estrellas}. Tienes {dinero} euros').format(estrellas=(j.estrellas), dinero=(j.dinero)),
@@ -722,7 +722,7 @@ class Combate:
             for u in (0.75, 0.5, 0.25):
                 if antes > u >= ahora > 0:
                     self.decir(tr('{nombre} al {int} por ciento.').format(nombre=(v.nombre), int=(int(u * 100))), canal="combate", prioridad="secundario")
-        if v.salud <= 0:
+        if v.salud <= 0 and not self.mt_chatarra(v):            # una bici no arde: queda hecha chatarra (motos.py)
             v.salud = 0
             v.ardiendo = 0.4 if v.tag == "objetivo" else 7.0 if v is self.j.veh else 4.5
             v.fuego = self.son("fuego", bucle=True, xy=(v.x, v.y), ref=8, maxd=90)
