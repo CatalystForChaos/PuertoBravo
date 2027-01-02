@@ -780,6 +780,9 @@ POR_DEFECTO = {
     "cesta_ropa": "flechas",       # varias prendas y pagar una vez: flechas (Intro compra al momento; flecha derecha, a la cesta) | siempre | no (cesta_ropa.py)
     "puerta_sucio": "no",          # no dejarte entrar en algunos sitios con mala pinta: no | suave | realista (puerta_sucio.py)
     "patio_casa": "normal",        # el patio de tus casas: no | facil | normal (patio_casa.py)
+    "patio_cria": "normal",        # que haya pollitos en el patio: no | facil | normal (patio_casa.py)
+    "patio_gallo": "normal",       # el canto de tu gallo: no | sin_quejas | normal (patio_casa.py)
+    "establo_casa": "normal",      # el establo de tus casas con terreno: no | facil | normal (establo_casa.py)
     "limpieza_convive": "normal",  # que limpien también quienes viven contigo: no | normal | mucho (casa_limpia.py)
     "persecucion_agua": "normal",  # que la policía te siga si te tiras al agua: no | suave | normal (huida_agua.py)
     "asaltos_locales": "normales", # los asaltos a casas y comercios: nunca | pocos | normales | muchos (asaltos.py)
@@ -1091,6 +1094,9 @@ OPCIONES = {
     "ataudes_distancia": ["plazo", "momento", "no"],
     "limpiar_casa": ["no", "suave", "realista"],
     "patio_casa": ["no", "facil", "normal"],
+    "patio_cria": ["no", "facil", "normal"],
+    "patio_gallo": ["no", "sin_quejas", "normal"],
+    "establo_casa": ["no", "facil", "normal"],
     "limpieza_convive": ["no", "normal", "mucho"],
     "locales_bandas": ["como_ahora", "plazo", "no"],
     "recuperar_locales": ["normal", "facil", "dificil", "no"],

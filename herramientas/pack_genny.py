@@ -1934,6 +1934,19 @@ r("manualidades", [c for i, t in enumerate((0.03, 0.4, 0.75)) for c in (sfx("pap
 r("cabana_salon", [c for i, t in enumerate((0.03, 0.53, 1.03)) for c in (sfx("punch", dur=0.3, at=t, gain=0.9, fx=[lp(260)]), sfx("cloth", dur=0.3, weight=0.9, seed=940 + i, at=t, gain=0.4))]
   + [sfx("cloth", dur=0.45, weight=0.8, seed=944, at=1.5, gain=0.9), sfx("punch", dur=0.25, at=1.82, gain=0.35, fx=[lp(500)]), sfx("cloth", dur=1.1, weight=1.0, seed=945, at=1.88, gain=0.7)], fx=[lp(3600)], dur=3.0)
 
+# Los animales de casa: los pollitos del patio y el establo.
+r("pollitos", [sfx("chirp", start=f * 1.12, end=f * 0.84, dur=0.085, wave="sine", at=t0 + i * 0.145, gain=g, fx=[fade(0.008, 0.03)])
+               for t0, f, g, veces in ((0.02, 3300, 0.8, 3), (0.27, 2900, 0.55, 2), (0.62, 4050, 0.5, 3), (0.78, 3450, 0.75, 2), (1.15, 2950, 0.6, 3), (1.3, 3700, 0.55, 2), (1.62, 3350, 0.7, 2))
+               for i in range(veces)], fx=[lp(8000)], dur=2.0)
+r("ordenar_vaca", [c for i in range(8) for c in (sfx("noise", dur=0.24, color="white", attack=0.02, at=0.08 + 0.37 * i, gain=0.55 - 0.02 * i, fx=[hp(900), lp(5200 - 330 * i), fade(0.01, 0.08)]),
+                  drum("finger_cymbals", tune=820, open=0.1, at=0.08 + 0.37 * i, gain=0.32 * (1 - i / 8) ** 1.5, fx=[lp(3000)]),
+                  sfx("pour", dur=0.26, kind="fuel", seed=950 + i, at=0.08 + 0.37 * i, gain=0.07 * i))], dur=3.2)
+r("cepillar_caballo", [sfx("noise", dur=0.46, color="pink", attack=0.12, at=t, gain=0.7, fx=[hp(700), lp(4200), trem(55.0, 0.35), fade(0.1, 0.16)]) for t in (0.05, 0.62, 1.2)]
+  + [sfx("noise", dur=0.8, color="brown", attack=0.03, at=1.9, gain=1.6, fx=[hp(120), lp(1900), trem(22.0, 0.8), fade(0.02, 0.5)])], dur=2.9)
+r("paja_comedero", [sfx("cloth", dur=0.7, weight=0.3, seed=960, at=0.02, gain=0.8), sfx("noise", dur=0.6, color="white", attack=0.15, gain=0.3, fx=[hp(1500), lp(6500), trem(37.0, 0.9), fade(0.1, 0.3)]),
+                    drum("log_drum", tune=130, decay=0.08, at=0.3, gain=0.5)]
+  + [sfx("noise", dur=0.2, color="pink", attack=0.05, at=t, gain=0.6, fx=[hp(350), lp(2600), trem(48.0, 0.8), fade(0.04, 0.08)]) for t in (1.15, 1.5, 1.87)], fx=[lp(7000)], dur=2.4)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

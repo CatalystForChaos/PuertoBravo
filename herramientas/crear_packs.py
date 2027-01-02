@@ -611,6 +611,11 @@ def _caricia(tela, aire):
     return ("RK", tela, {"lo": 150, "hi": 3500, "veces": (0.0, 0.4), "mezcla": [(*aire, {"hi": 1500, "dur": 0.3, "fundido": 0.15}, 0.78, 0.7)], "largo": 1.1})
 
 
+def _cepillado(tela, aire):
+    """Tres pasadas por el pelo y el resoplido del caballo."""
+    return ("RK", tela, {"lo": 400, "hi": 5000, "dur": 0.5, "veces": (0.0, 0.57, 1.15), "mezcla": [(*aire, {"hi": 1800, "dur": 0.8, "fundido": 0.3}, 1.9, 0.9)], "largo": 2.9})
+
+
 OIDOS = {
     "manualidades": (_tijeras("paper_02", "impactSoft_medium_000"), _tijeras("paper_01", "impactSoft_medium_003")),
     "cabana_salon": (_cojines("impactSoft_heavy_000", "cloth2"), _cojines("impactSoft_heavy_003", "cloth4")),
@@ -619,6 +624,8 @@ OIDOS = {
     "interruptor_cuadro": ((PAPEL, "switch_01", {"dur": 0.2}), ("V2", "sfx100v2_switch_02", {"dur": 0.2, "hi": 7000})),
     "cerradura_abre": ((LLAVE, "accessory/sfx/keyhole-lockbox-turn-05", {"hi": 7000}), (LLAVE, "accessory/sfx/keyhole-lockbox-turn-02", {"hi": 7000})),
     "cerradura_rota": (_rota("metal_hit_03", "impactMetal_light_000"), _rota("metal_hit_04", "impactMetal_light_003")),
+    "cepillar_caballo": (_cepillado("cloth2", ("@80-cc0-creature-sfx", "80-CC0-creature-SFX_0/breath")),
+                         _cepillado("cloth4", ("@80-cc0-creture-sfx-2", "80-CC0-creature-sfx-2/breath_02"))),
     "caricia_animal": (_caricia("cloth1", ("@80-cc0-creature-sfx", "80-CC0-creature-SFX_0/breath")),
                        _caricia("cloth3", ("@80-cc0-creture-sfx-2", "80-CC0-creature-sfx-2/breath_02"))),
 }

@@ -63,7 +63,8 @@
         "casa_encargo",
         "antiguo_dueno",
         "casa_limpia",
-        "patio_casa"
+        "patio_casa",
+        "establo_casa"
       ],
       "funciones": []
     },

@@ -210,6 +210,17 @@ def menu_sitio(p, casa, sitio):
     if sitio == "nevera":
         app.son("nevera")
 
+    def llevarse(lotes):
+        llevas, queda = p.llevar_todo(casa, lotes)
+        if not llevas:
+            app.son("error")
+            app.decir(tr('No puedes cargar con más: llevas {_total} cosas y caben {entero}.').format(_total=(p._total(p.encima())), entero=(p.encima_max())), True)
+            return
+        app.son("cesta", vol=0.7)
+        app.decir(tr("Te llevas {cosas}.").format(cosas=_cuantos(llevas, 'cosa', 'cosas'))
+                  + (" " + tr("No te cabe todo: aquí se quedan {n}.").format(n=queda) if queda else "")
+                  + " " + tr("Llevas encima {n} de {max}.").format(n=p._total(p.encima()), max=p.encima_max()), True)
+
     def acciones(lote):
         def abrir():
             info = p.lote_info(lote)
@@ -234,6 +245,11 @@ def menu_sitio(p, casa, sitio):
                 app.decir(tr('Te llevas {v}{lower}').format(v=(tr('una ración de ') if info['plato'] else ''), lower=(info['nombre'].lower())) + (tr(", en una fiambrera") if info["plato"] else "")
                           + tr('. Aquí quedan {v}. Llevas encima {_total}.').format(v=(lote['n'] if lote in lotes else 0), _total=(p._total(p.encima()))), True)
 
+            def llevar_lote():
+                llevarse([lote])
+                if lote not in lotes:
+                    app.cerrar(sub)
+
             def tirar():
                 if lote in lotes:
                     lotes.remove(lote)
@@ -251,6 +267,9 @@ def menu_sitio(p, casa, sitio):
             else:
                 ops.append(Opcion(tr("Es para cocinar: se usa en las recetas"), ayuda=p.producto_ayuda(p.producto(lote["id"]))))
                 ops.append(Opcion(tr("Llevarte una unidad encima"), llevar, callado=True, ayuda=tr("Para llevarla a la cocina de otra casa tuya.")))
+            if int(lote["n"]) > 1:
+                ops.append(Opcion(lambda: tr("Llevarte todo lo que queda de esto: {n}").format(n=lote["n"] if lote in lotes else 0), llevar_lote, callado=True,
+                                  ayuda=tr("De una vez, hasta donde quepa en lo que llevas encima. Lo que no quepa se queda aquí.")))
             ops.append(Opcion(tr("Tirarlo todo a la basura"), tirar, callado=True, ayuda=tr("Tiras todo lo que queda de esto, de una vez y sin preguntar. No se puede deshacer.")))
             sub = Menu(app, lambda: p.lote_txt(lote) if lote in lotes else info["nombre"], ops)
             app.abrir(sub)
@@ -259,8 +278,13 @@ def menu_sitio(p, casa, sitio):
     def ops():
         lista = [Opcion(lambda lote=lote: p.lote_txt(lote), acciones(lote),
                         ayuda=tr("Con Intro eliges qué hacer con ello: comerlo, si se come tal cual, llevarte una encima o tirarlo.")) for lote in sorted(p.de_sitio(casa, sitio), key=lambda x: (int(x.get("cad") or 10 ** 9), p.lote_info(x)["nombre"]))]
+        if lista:
+            lista.append(Opcion(lambda: tr("Llevártelo todo: {n}").format(n=p._total(p.de_sitio(casa, sitio))), lambda: (llevarse(p.de_sitio(casa, sitio)), m.refrescar(False)), callado=True,
+                                ayuda=tr("Coges de una vez todo lo que hay aquí, hasta donde quepa en lo que llevas encima. Primero, lo que antes caduca. Lo que no quepa se queda. "
+                                         "Sirve para llevarlo a otra casa, y con Guardar lo que llevas encima lo vuelves a dejar.")))
         return lista or [Opcion(tr('{nombre} está vacía').format(nombre=(nombre)), ayuda=tr("Lo que compres para casa en una tienda de comida se guarda desde el menú de la cocina, con Guardar lo que llevas encima."))]
-    app.abrir(Menu(app, lambda: tr('{nombre}: {_total} de {sitio_capacidad}').format(nombre=(nombre), _total=(p._total(p.de_sitio(casa, sitio))), sitio_capacidad=(p.sitio_capacidad(casa, sitio))), ops, intro=aviso or None))
+    m = Menu(app, lambda: tr('{nombre}: {_total} de {sitio_capacidad}').format(nombre=(nombre), _total=(p._total(p.de_sitio(casa, sitio))), sitio_capacidad=(p.sitio_capacidad(casa, sitio))), ops, intro=aviso or None)
+    app.abrir(m)
 
 
 def menu_recetas(p, casa):

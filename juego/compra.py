@@ -642,6 +642,15 @@ class Compra:
             origen.remove(lote)
         return n
 
+    def llevar_todo(self, casa, lotes):
+        """Pasa a lo que llevas encima todo lo de esos lotes de la cocina, hasta donde quepa: primero, lo que antes caduca.
+        Devuelve (te_llevas, se_queda)."""
+        despensa = self.despensa(casa)
+        llevas = 0
+        for lote in sorted((x for x in lotes if x in despensa), key=lambda x: int(x.get("cad") or 10 ** 9)):
+            llevas += self.pasar_lote(despensa, self.j.encima, lote, lote["n"], self.encima_cabe())
+        return llevas, sum(int(x["n"]) for x in lotes if x in despensa)
+
     def guardar_compra(self, casa):
         """Guarda en la cocina lo que llevas encima: lo fresco a la nevera y lo demás a la despensa, hasta donde quepa.
         Devuelve (guardado, se_queda_encima)."""

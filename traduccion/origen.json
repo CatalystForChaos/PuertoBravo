@@ -1676,6 +1676,9 @@
 "juego/vida_protagonista.py",
 "juego/vozgen.py"
 ],
+" y a ": [
+"juego/deportes.py"
+],
 " y de otros sitios": [
 "juego/localidades_mods.py"
 ],
@@ -4842,6 +4845,12 @@
 "; en la cuenta, ese mismo dinero no daría nada.": [
 "juego/plazos_fijos.py"
 ],
+"; gallos, {n}": [
+"juego/patio_casa.py"
+],
+"; pollitos, {n}": [
+"juego/patio_casa.py"
+],
 "; sus últimas notas: un {nota}, {nombre}": [
 "juego/instituto.py"
 ],
@@ -4991,6 +5000,9 @@
 ],
 "A cuántos de los tuyos hay que tumbar para que te echen": [
 "editor/esquema_banda_ajena.py"
+],
+"A cuántos metros de la casa se oye el gallo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "A desconocidos. Esta noche, todos son de la familia.": [
 "juego/nochevieja.py"
@@ -5777,6 +5789,9 @@
 ],
 "A qué edades": [
 "editor/esquema_pareja_dia.py"
+],
+"A qué hora canta el gallo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "A qué puede pasar": [
 "editor/esquema_familia_vida.py",
@@ -10054,6 +10069,9 @@
 "Al amenazar a los rehenes": [
 "editor/esquema_policia_golpes.py"
 ],
+"Al ampliar el gallinero": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al anular": [
 "editor/esquema_carretera.py"
 ],
@@ -10101,6 +10119,9 @@
 ],
 "Al arrancarla": [
 "editor/esquema_golpes_oficios.py"
+],
+"Al arreglar la cuadra": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al arreglar una avería": [
 "editor/esquema_constructor.py"
@@ -10189,6 +10210,9 @@
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
 ],
+"Al cepillar un caballo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al cerrar bien un caso": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -10273,6 +10297,9 @@
 "Al comprar el tráiler": [
 "editor/esquema_carretera.py"
 ],
+"Al comprar un gallo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al comprar un uniforme": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -10284,6 +10311,9 @@
 ],
 "Al comprar una parcela": [
 "editor/esquema_constructor.py"
+],
+"Al comprar una vaca": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al comprar votos": [
 "editor/esquema_alcaldia.py"
@@ -10311,6 +10341,9 @@
 ],
 "Al conseguir una prueba": [
 "editor/esquema_vida_civica.py"
+],
+"Al construir el establo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al consultar {nombre}, respondió con el error {code}.": [
 "juego/actualizador.py"
@@ -10476,6 +10509,9 @@
 "Al descargar con la X, si lo haces tú": [
 "editor/esquema_constructor.py"
 ],
+"Al desmontar el establo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al desmontar el laboratorio": [
 "editor/esquema_vida_cotidiana.py"
 ],
@@ -10625,6 +10661,9 @@
 ],
 "Al día.": [
 "servidor/remota_web.py"
+],
+"Al echar comida": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al echar grano": [
 "editor/esquema_tiendas_casa.py"
@@ -11130,6 +11169,9 @@
 "Al llevar.": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Al llevarlo al hipódromo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al llevarte algo del almacén": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -11205,6 +11247,9 @@
 ],
 "Al observar sin ver nada": [
 "editor/esquema_naturaleza.py"
+],
+"Al ordeñar": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al otro lado de la ventana algo suena tres veces, como un cascabel sin dueño. Marli ni se inmuta.": [
 "data/datos/marli.json"
@@ -11876,6 +11921,9 @@
 "Al trabajar sin título": [
 "editor/esquema_oficios_oido.py"
 ],
+"Al traer un caballo a casa": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al traspasarla": [
 "editor/esquema_oficios_oido.py"
 ],
@@ -11912,6 +11960,9 @@
 ],
 "Al vender una joya robada al perista": [
 "editor/esquema_joyeria.py"
+],
+"Al vender una vaca": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al venderla": [
 "editor/esquema_vida_cotidiana.py"
@@ -12035,6 +12086,10 @@
 ],
 "Alambiques de Saltmarsh": [
 "data/mods/new_calder.json"
+],
+"Alargas el gallinero con más palos y más nidos. Ahora caben {n} aves.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Alargas otra hora porque estás a gusto": [
 "data/datos/evolucion.json"
@@ -14161,6 +14216,9 @@
 "Ampliado: ahora caben {n}.": [
 "juego/seguridad_privada.py"
 ],
+"Ampliar el gallinero: {e}. Hay {n} aves de {max}": [
+"juego/patio_casa.py"
+],
 "Ampliar el negocio: máquinas e instalaciones. Tienes {n} de {total}": [
 "juego/ampliar_negocios.py"
 ],
@@ -14793,6 +14851,7 @@
 "juego/menus_alcaldia_red.py"
 ],
 "Antes te pide que lo confirmes.": [
+"juego/establo_casa.py",
 "juego/inquilinos_trato.py",
 "juego/inquilinos_trato.py"
 ],
@@ -16241,6 +16300,9 @@
 "Aquí no hay sitio para un encargo especial.": [
 "juego/reserva_policia.py"
 ],
+"Aquí no hay sitio para vacas ni caballos. Hace falta una casa de campo o con terreno.": [
+"juego/establo_casa.py"
+],
 "Aquí no hay sucesos callejeros": [
 "editor/esquema.py"
 ],
@@ -16986,6 +17048,12 @@
 "Arreglar la avería del local: {euros}": [
 "juego/clientela.py"
 ],
+"Arreglar la cuadra de una casa que ya la tiene": [
+"editor/esquema_tiendas_casa.py"
+],
+"Arreglar la cuadra para tener animales: {e}": [
+"juego/establo_casa.py"
+],
 "Arreglar la ropa gastada": [
 "juego/ropa_usada.py"
 ],
@@ -17036,6 +17104,10 @@
 ],
 "Arreglas el error, pero quien lo leyó ayer sigue creyendo lo falso.": [
 "data/datos/evolucion.json"
+],
+"Arreglas la cuadra de la casa: comederos nuevos y paja limpia. Ya puedes traer animales.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Arreglas la luz de algo tuyo": [
 "editor/esquema_oficios_oido.py"
@@ -18590,6 +18662,15 @@
 "Averías: pinchazos y revisiones": [
 "juego/menus_opciones.py"
 ],
+"Aves que caben al ampliarlo dos veces": [
+"editor/esquema_tiendas_casa.py"
+],
+"Aves que caben al ampliarlo una vez": [
+"editor/esquema_tiendas_casa.py"
+],
+"Aves que caben en el gallinero recién montado": [
+"editor/esquema_tiendas_casa.py"
+],
 "Aviones de pasajeros a las otras ciudades, avionetas de línea a los pueblos, helicópteros a las islas, y avionetas y helicópteros de alquiler": [
 "juego/menus_lugares.py"
 ],
@@ -18961,8 +19042,17 @@
 "Aviso: las gallinas no tienen grano": [
 "editor/esquema_tiendas_casa.py"
 ],
+"Aviso: los animales no tienen comida": [
+"editor/esquema_tiendas_casa.py"
+],
+"Aviso: los pollitos han crecido": [
+"editor/esquema_tiendas_casa.py"
+],
 "Aviso: mañana llega {cat}. Prepárate.": [
 "juego/mundo_vida.py"
+],
+"Aviso: nacen pollitos": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Aviso: no se ha podido abrir la tarjeta de sonido. El juego funcionará sin audio.": [
 "juego/app.py"
@@ -18976,8 +19066,14 @@
 "Aviso: si usas un truco, esta partida quedará marcada con trucos y ya no ganará logros. Los que ya tienes se quedan. ¿Entrar?": [
 "juego/menus_trucos.py"
 ],
+"Aviso: un caballo lleva días sin salir": [
+"editor/esquema_tiendas_casa.py"
+],
 "Aviso: una banda enemiga te busca": [
 "editor/esquema_banda_ajena.py"
+],
+"Aviso: una gallina clueca": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Avisos": [
 "editor/dialogo_copiar_mod.py",
@@ -19964,6 +20060,10 @@
 ],
 "Baja un rango y cobra menos. Le sienta muy mal: pierde mucha lealtad.": [
 "juego/menus_banda.py"
+],
+"Baja una vaca del camión, olfatea el establo y se pone a comer. Ya son {n}.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Bajada de bandera": [
 "data/mods/noches_de_neon.json"
@@ -21405,6 +21505,9 @@
 ],
 "Bien calmarlo, pero había cosas que pedir enseguida. Un menor no puede quedarse así.": [
 "data/datos/evolucion.json"
+],
+"Bien cuidada.": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Bien dicho. Ojalá todos pensaran así. Gracias por llamar.": [
 "juego/periodico.py",
@@ -23475,6 +23578,9 @@
 "Caballos de carreras": [
 "editor/esquema_ocio.py"
 ],
+"Caballos que puedes tener con un establo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Caballos: carreras al día en cada sitio": [
 "editor/esquema_ocio.py"
 ],
@@ -23542,6 +23648,9 @@
 "Caben {n} vehículos en todo el garaje.": [
 "juego/constructor.py"
 ],
+"Caben {v} vacas, que dan leche para tu nevera, y {c} caballos. Comen de la paja que les eches. Para el ganado en grande está la granja de Villaseca.": [
+"juego/establo_casa.py"
+],
 "Cabeza de Yunque": [
 "data/datos/evolucion.json"
 ],
@@ -23582,6 +23691,9 @@
 ],
 "Cada alcalde hace una rotonda y se va.": [
 "juego/respuestas_datos1.py"
+],
+"Cada animal come una al día.": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Cada arma vendida suma ruido, que se va perdiendo con los días.": [
 "editor/esquema_imperio.py"
@@ -26754,6 +26866,9 @@
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json"
 ],
+"Canta tu gallo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cantan el número y es el tuyo.": [
 "data/datos/suenos_noche.json"
 ],
@@ -27495,6 +27610,9 @@
 "Cariño que gana si vas a recogerle": [
 "editor/esquema_evolucion.py"
 ],
+"Cariño que gana un caballo al cepillarlo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cariño que ganan tus hijos": [
 "editor/esquema_cursos_vacaciones.py"
 ],
@@ -28140,6 +28258,9 @@
 "Casa con nombre": [
 "juego/extras2.py"
 ],
+"Casa con terreno para un establo": [
+"editor/esquema_naturaleza.py"
+],
 "Casa de Comidas El Remolcador": [
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
@@ -28332,6 +28453,9 @@
 "Casas colgadas de la montaña, el parador y el helipuerto.": [
 "data/datos/mapas/monteferro.json",
 "data/datos/mapas/monteferro.json"
+],
+"Casas con terreno, donde se puede construir un establo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Casas donde empieza a vivir un protagonista nuevo, por orden": [
 "editor/esquema_vida_protagonista.py"
@@ -29526,6 +29650,16 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
 ],
+"Cepillar un caballo": [
+"juego/catalogo_sonidos.py"
+],
+"Cepillarlo": [
+"juego/establo_casa.py"
+],
+"Cepillas a {n} despacio, del cuello a la grupa. Resopla, a gusto.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Cepillo y pasta de dientes": [
 "juego/compra.py",
 "data/datos/vida.json",
@@ -30522,6 +30656,9 @@
 "Chorizo curado": [
 "data/datos/trabajos_mundo.json",
 "data/datos/trabajos_mundo.json"
+],
+"Chorros de leche que golpean el cubo y luego la espuma: ordeñas en el establo de tu casa.": [
+"juego/catalogo_sonidos.py"
 ],
 "Chubasquero": [
 "data/datos/vida.json",
@@ -32601,6 +32738,9 @@
 "Coges carrera: mantén flecha arriba hasta que se levante.": [
 "juego/vuelo.py"
 ],
+"Coges de una vez todo lo que hay aquí, hasta donde quepa en lo que llevas encima. Primero, lo que antes caduca. Lo que no quepa se queda. Sirve para llevarlo a otra casa, y con Guardar lo que llevas encima lo vuelves a dejar.": [
+"juego/menus_cocina.py"
+],
 "Coges el coche de otro jugador": [
 "editor/esquema_talleres.py"
 ],
@@ -34181,6 +34321,12 @@
 "Comprar un favor sin secreto. Según su carácter lo acepta o no; si se niega, puede denunciarte.": [
 "juego/menus_poder.py"
 ],
+"Comprar un gallo": [
+"editor/esquema_tiendas_casa.py"
+],
+"Comprar un gallo: {e}. Tienes {n}": [
+"juego/patio_casa.py"
+],
 "Comprar un par nuevo: {e}": [
 "juego/ropa_usada.py"
 ],
@@ -34245,6 +34391,12 @@
 ],
 "Comprar una plaza: {hangar_precio_compra} euros": [
 "juego/vuelo_pantalla.py"
+],
+"Comprar una vaca": [
+"editor/esquema_tiendas_casa.py"
+],
+"Comprar una vaca: {e}. Tienes {n}": [
+"juego/establo_casa.py"
 ],
 "Comprar una vuvuzela al vendedor de la puerta: {euros}": [
 "juego/menus_grada.py"
@@ -37056,6 +37208,9 @@
 "data/datos/pareja_dia.json",
 "data/datos/pareja_dia.json"
 ],
+"Con lo de serie, tu gallo canta de madrugada si estás cerca de su casa, y de vez en cuando se queja un vecino, que te baja un poco el ánimo. Puedes dejar solo el canto, o quitar las dos cosas.": [
+"juego/patio_casa.py"
+],
 "Con lo declarado, este juzgado condena a Bruno Vilar a veintidós años por tráfico de personas y soborno.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
@@ -37551,11 +37706,17 @@
 "Con normal, que es lo de serie, en la oficina de empleo das de alta tus negocios en su bolsa de empleo y cada día te mandan personas: las contratas de plantilla o para cubrir un turno ese día. No son perfectas: hay quien trabaja como nadie (y otro negocio intenta llevárselo), quien llega tarde, quien se lleva género poco a poco y quien no tiene experiencia. Al principio no sabes cómo es cada una; cuando se ve, decides tú: despedir, dar otra oportunidad, formar o subir el sueldo. Se nota en lo que da el negocio. Con suave, casi todo es buena gente; con dura, hay más problemas y más a menudo. Con no, la oficina no manda a nadie. Va con «Tus negocios con gente, especialidad y barrio».": [
 "juego/vida_honrada.py"
 ],
+"Con normal, que es lo de serie, en una casa tuya de campo o con terreno puedes construir un establo para un par de vacas, que dan leche, y para tus caballos: hay que echarles comida, ordeñar y sacarlos a pasear. Con un establo puedes tener dos caballos. Con fácil, comen solos y no pierden nada. Con no, no hay establo, y el que tuvieras se queda como está hasta que vuelvas a ponerlo. Solo sin conexión.": [
+"juego/establo_casa.py"
+],
 "Con normal, que es lo de serie, las hortalizas y la fruta que guardas en tu granja se echan a perder un poco cada día, como en la vida; una cámara frigorífica en la granja lo frena mucho. Lo seco, como el grano del silo, las almendras o el aceite, no se estropea. Con poco, la mitad. Con no, nada se estropea y no hace falta cámara.": [
 "juego/certificacion_campo.py"
 ],
 "Con normal, que es lo de serie, puedes taparte la cara: se compran en las tiendas de ropa y en el almacén de contrabando, y se ponen desde el móvil, en Encargos y oficios, Disfraces y uniformes. Con la cara tapada, muchas veces quien te ve no sabe decir quién eras, y no se habla de ti por la calle; pero las pruebas que dejas siguen ahí, un agente que se te acerque sospecha, y se gastan con el uso. A cara descubierta, a veces te reconoce un vecino y el barrio te mira peor. A los de tu banda se les compra un juego aparte. Con fácil, tapan más, duran el doble y nadie te reconoce de más. Con no, no hay máscaras. Solo sin conexión.": [
 "juego/mascaras.py"
+],
+"Con normal, que es lo de serie, si en el patio de una casa tienes un gallo y alguna gallina, en primavera y en verano alguna se pone clueca y salen pollitos. Necesitan grano y sitio en el gallinero, y al crecer son gallinas o gallos. Con fácil, crían todo el año y más a menudo. Con no, no nacen pollitos; los que ya hubiera crecen igual.": [
+"juego/patio_casa.py"
 ],
 "Con normal, que es lo de serie, si eres policía o trabajas con contrato en algo legal pero arriesgado, como emergencias y salvamento o la mina, tu pareja lo vive a su manera: a quien es recto le enorgullece pero le preocupa; a quien es prudente le quita el sueño y te pide que tengas cuidado (si no lo habláis en su ficha, os aleja); a quien es atrevido le gusta; y a quien es canalla, que seas policía no le hace gracia. Si acabas en el hospital, lo nota. Con suave, la mitad. Con no, nada de esto. En un servidor en línea no está.": [
 "juego/pareja_banda.py"
@@ -39445,6 +39606,9 @@
 "Con sí, se puede tontear, si te atrae.": [
 "editor/esquema_inquilinos.py"
 ],
+"Con sí, si es una casa y es tuya, se puede construir en ella un establo para vacas y caballos.": [
+"editor/esquema_naturaleza.py"
+],
 "Con sí, si has puesto el movimiento en otras teclas, los menús también se recorren con ellas. Sirve, por ejemplo, si tu lector de pantalla se queda con las flechas. Al escribir un texto las teclas son siempre las normales. Si te lías, Restablecer las teclas originales lo deja todo como estaba.": [
 "juego/menus_ajustes.py"
 ],
@@ -39760,6 +39924,15 @@
 ],
 "Con un entorno, es un sitio de naturaleza: en su menú se pasea, se observan animales y se sienta uno a escuchar. Vacío, nada de eso.": [
 "editor/esquema_naturaleza.py"
+],
+"Con un establo puedes tener hasta {n} caballos.": [
+"juego/establo_casa.py"
+],
+"Con un gallo y alguna gallina, en primavera y en verano puede haber pollitos. También come grano, y canta de madrugada.": [
+"juego/patio_casa.py"
+],
+"Con un gallo, grano y sitio, en primavera y en verano. De 0 a 100.": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Con un hijo o una hija ya mayor, además de hablar, sabes de su vida (estudios o trabajo, pareja y problemas), le aconsejas, pasáis un rato juntos y le ayudas con dinero, con tus contactos o con un puesto en uno de tus negocios. Su vida avanza con los días, y el camino que coge depende de cómo le criaste, de lo que te quiere y del azar. Con normal, que es lo de serie, cambia cada pocos días y a veces tiene problemas; con tranquila, menos problemas y menos mal camino; con agitada, más, y cambia más deprisa; con no, solo se habla con él o con ella, como antes.": [
 "juego/menus_opciones.py"
@@ -41338,6 +41511,15 @@
 ],
 "Construcciones Sotomayor denuncia en falso a un obrero que avisó de andamios peligrosos.": [
 "data/datos/vida_civica.json"
+],
+"Construir el establo": [
+"editor/esquema_tiendas_casa.py"
+],
+"Construir un establo: esta casa no tiene terreno": [
+"juego/establo_casa.py"
+],
+"Construir un establo: {e}": [
+"juego/establo_casa.py"
 ],
 "Consuelo": [
 "data/datos/vida_protagonista.json"
@@ -44357,6 +44539,9 @@
 "Cuentan desde que acabas con la caja.": [
 "editor/esquema_golpes.py"
 ],
+"Cuentan las gallinas, los gallos y los pollitos.": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cuentan las piezas entregadas en buen estado: restauradas, si juegas a restaurar. Al completarla ganas prestigio y, si todas se sacaron con permiso, un premio en dinero.": [
 "juego/criptas_museo.py"
 ],
@@ -44592,6 +44777,9 @@
 "Cuidado que gana si vuelve a su hora": [
 "editor/esquema_evolucion.py"
 ],
+"Cuidado que ganan las vacas un día bueno": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cuidado que pierde cada día": [
 "editor/esquema_familia.py"
 ],
@@ -44603,6 +44791,9 @@
 ],
 "Cuidado que pierde si vuelve tarde": [
 "editor/esquema_evolucion.py"
+],
+"Cuidado que pierden las vacas un día con hambre o sin ordeñar": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Cuidado que se pierde desde el tercer día": [
 "editor/esquema_evolucion.py"
@@ -47327,6 +47518,9 @@
 "Cómo suena antes de saltar": [
 "editor/esquema_criptas.py"
 ],
+"Cómo suena cepillar a un caballo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cómo suena cerrarse la ventanilla": [
 "editor/esquema_tiendas_casa.py"
 ],
@@ -47348,6 +47542,9 @@
 "Cómo suena echar el pienso": [
 "editor/esquema_acuicultura.py"
 ],
+"Cómo suena echar paja": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cómo suena echar sal": [
 "editor/esquema_tiendas_casa.py"
 ],
@@ -47356,6 +47553,9 @@
 ],
 "Cómo suena el aviso de la cooperativa": [
 "editor/esquema_emergencias_campo.py"
+],
+"Cómo suena el gallo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Cómo suena el motor al acelerar": [
 "juego/asistente.py"
@@ -47398,6 +47598,9 @@
 "Cómo suena montar la cámara frigorífica": [
 "editor/esquema_cultivos.py"
 ],
+"Cómo suena ordeñar": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cómo suena pagar y que te den la bolsa": [
 "editor/esquema_tiendas_casa.py"
 ],
@@ -47434,6 +47637,9 @@
 "Cómo suena sacarlo": [
 "editor/esquema_litoral.py"
 ],
+"Cómo suena salir a montar": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cómo suena su motor": [
 "editor/esquema_maquinaria_campo.py"
 ],
@@ -47445,6 +47651,9 @@
 ],
 "Cómo suena tratar la plaga": [
 "editor/esquema_cultivos.py"
+],
+"Cómo suena un caballo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Cómo suena un golpe contra un casco": [
 "editor/esquema_proteccion.py"
@@ -47470,6 +47679,9 @@
 "Cómo suena una pieza que se estropea": [
 "editor/esquema_criptas.py"
 ],
+"Cómo suena una vaca": [
+"editor/esquema_tiendas_casa.py"
+],
 "Cómo suena y cómo va: la fase, lo que falta y quién trabaja.": [
 "juego/menus_constructor.py"
 ],
@@ -47487,6 +47699,9 @@
 ],
 "Cómo suenan los arreglos de costura": [
 "editor/esquema_mente_vida.py"
+],
+"Cómo suenan los pollitos": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Cómo te cuenta que le gustaría probarla": [
 "editor/esquema_noches.py"
@@ -47555,6 +47770,9 @@
 ],
 "Cómo te ven: prestigio, fama, bandas, barrios y rivales": [
 "juego/negocios_vida.py"
+],
+"Cómo tener otro caballo": [
+"juego/establo_casa.py"
 ],
 "Cómo va ahora tu vehículo.": [
 "juego/vehiculos_mas.py"
@@ -47718,6 +47936,9 @@
 ],
 "Da la luz con Espacio cuando acabes.": [
 "juego/oido_electricista.py"
+],
+"Da leche cada día. Aquí caben {n}.": [
+"juego/establo_casa.py"
 ],
 "Da media vuelta: frena y pulsa U. ": [
 "juego/partida.py"
@@ -48423,6 +48644,9 @@
 ],
 "Darle un escarmiento hasta que se rinda, sin matarle": [
 "editor/esquema.py"
+],
+"Darle un gallo a un vecino. Tienes {n}": [
+"juego/patio_casa.py"
 ],
 "Darle un grado dentro de su rango": [
 "juego/ascensos.py"
@@ -49306,7 +49530,8 @@
 "editor/esquema_naturaleza.py",
 "editor/esquema_pareja_dia.py",
 "editor/esquema_ring_calle.py",
-"editor/esquema_social_foro.py"
+"editor/esquema_social_foro.py",
+"editor/esquema_tiendas_casa.py"
 ],
 "De 0 a 23. Vacío, la de ahora.": [
 "editor/esquema_suenos_noche.py"
@@ -50823,6 +51048,9 @@
 ],
 "De una punta a la otra. Se puede conducir en los dos sentidos.": [
 "editor/esquema_tren.py"
+],
+"De una vez, hasta donde quepa en lo que llevas encima. Lo que no quepa se queda aquí.": [
+"juego/menus_cocina.py"
 ],
 "De una vez, todos tus vehículos reciben todas las mejoras que les valen en su nivel más alto: los de la calle, los aparcados en otras localidades, los de tus garajes y hangares, y tus barcos, con las del astillero. Se guardan así con la partida.": [
 "data/datos/trucos.json"
@@ -54656,6 +54884,9 @@
 "Desmontando: paso {n} de {total}.": [
 "juego/menus_taller.py"
 ],
+"Desmontar el establo: te dan {e}": [
+"juego/establo_casa.py"
+],
 "Desmontar el laboratorio": [
 "juego/laboratorio.py"
 ],
@@ -54668,6 +54899,10 @@
 "Desmontar las cubiertas viejas": [
 "data/datos/talleres.json",
 "data/datos/talleres.json"
+],
+"Desmontas el establo. Por las vacas y los materiales te dan {euros}.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Desmontas el laboratorio y ventilas el cuarto hasta que no queda ni rastro. Te dan {euros} por el equipo.": [
 "juego/venta_casa.py",
@@ -54984,6 +55219,9 @@
 ],
 "Después baja al muelle y recíbelos como se merecen.": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Después cabrán {n} aves, contando gallinas, gallos y pollitos.": [
+"juego/patio_casa.py"
 ],
 "Después de echar a los que vertían, el agua tarda unos días en bajar limpia. Si la limpias tú, abren antes.": [
 "juego/menus_lugares.py"
@@ -59656,6 +59894,9 @@
 "Días que tarda en caducar una caja": [
 "editor/esquema_farmacia_clinica.py"
 ],
+"Días que tarda en empollar": [
+"editor/esquema_tiendas_casa.py"
+],
 "Días que tarda en estar para cortar": [
 "editor/esquema_bosque.py"
 ],
@@ -59700,6 +59941,9 @@
 ],
 "Días que tarda la policía, como poco": [
 "editor/esquema_foro_banda.py"
+],
+"Días que tarda un pollito en crecer": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Días que tardan en llegar a ración": [
 "editor/esquema_acuicultura.py"
@@ -60251,6 +60495,9 @@
 ],
 "Echar algo a la cesta": [
 "editor/esquema_tiendas_casa.py"
+],
+"Echar comida: {e}. Les queda para {d} días": [
+"juego/establo_casa.py"
 ],
 "Echar diez litros: {int} euros": [
 "juego/menus_lugar.py"
@@ -63320,6 +63567,9 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
 ],
+"El canto de tu gallo": [
+"juego/patio_casa.py"
+],
 "El canto grabado": [
 "data/datos/museos.json",
 "data/datos/museos.json"
@@ -65628,8 +65878,25 @@
 "data/datos/museos.json",
 "data/datos/museos.json"
 ],
+"El establo de tus casas": [
+"juego/establo_casa.py",
+"data/datos/contenido_en_linea.json",
+"data/datos/contenido_en_linea.json"
+],
+"El establo de tus casas: números y frases": [
+"editor/esquema_tiendas_casa.py"
+],
+"El establo de {casa}": [
+"juego/establo_casa.py"
+],
+"El establo necesita una casa con terreno, como la Granja Los Olivos de Villaseca, la Cabaña del bosque de Fuentefría, las casas de Monteferro o una que construyas en suelo de campo.": [
+"juego/establo_casa.py"
+],
 "El establo: los animales": [
 "editor/esquema_constructor.py"
+],
+"El establo: vacas, {v}; caballos, {c}": [
+"juego/establo_casa.py"
 ],
 "El estadio callado": [
 "juego/catalogo_sonidos.py"
@@ -75289,6 +75556,10 @@
 "En el escondite": [
 "editor/esquema_calle_cielo.py"
 ],
+"En el establo de {casa} se han quedado sin comida.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "En el estadio no hay vuvuzelas: está quitado en Opciones.": [
 "juego/menus_grada.py"
 ],
@@ -75322,6 +75593,9 @@
 "En el forro de la chaqueta llevaba {objeto}. Queda apuntado en el parte.": [
 "juego/calabozo.py",
 "data/datos/comisaria.json"
+],
+"En el gallinero no caben más aves.": [
+"juego/patio_casa.py"
 ],
 "En el gallinero no caben más gallinas.": [
 "juego/patio_casa.py"
@@ -75471,6 +75745,9 @@
 ],
 "En el menú de un negocio tuyo": [
 "data/datos/contenido_en_linea.json",
+"data/datos/contenido_en_linea.json"
+],
+"En el menú de una casa tuya con terreno, con la opción El establo de tus casas": [
 "data/datos/contenido_en_linea.json"
 ],
 "En el menú de una casa tuya, con la opción El patio de tus casas": [
@@ -75717,6 +75994,10 @@
 "data/datos/tiendas_casa.json"
 ],
 "En el patio de {casa} se ha secado un bancal: {cultivo}.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
+],
+"En el patio de {casa}, una gallina se ha puesto clueca. Los pollitos saldrán en {dias} días.": [
 "juego/patio_casa.py",
 "data/datos/tiendas_casa.json"
 ],
@@ -76075,6 +76356,12 @@
 "En esta sesión no hay registro: no se ha podido escribir en la carpeta data.": [
 "juego/menus_registro.py"
 ],
+"En este establo no caben más caballos.": [
+"juego/establo_casa.py"
+],
+"En este establo no caben más vacas. Para tener más está la granja de Villaseca.": [
+"juego/establo_casa.py"
+],
 "En este estante no queda nada que caduque hoy. Intro vuelve.": [
 "juego/dependiente.py"
 ],
@@ -76371,6 +76658,13 @@
 "editor/esquema_ring_calle.py",
 "editor/esquema_ring_calle.py",
 "editor/esquema_silvicultura.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py",
@@ -77162,6 +77456,10 @@
 ],
 "En la nevera": [
 "editor/esquema.py"
+],
+"En la nevera no cabe más: quedan litros por guardar, {n}.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "En la nevera no cabe más: te llevas {_cuantos} encima, en una fiambrera.": [
 "juego/compra.py"
@@ -87481,6 +87779,9 @@
 "Está detrás de unas cajas de naranjas. Dentro, el carné de Casilda, una estampa de San Telmo y seiscientos euros en billetes doblados.": [
 "data/datos/misiones_honrada.json"
 ],
+"Está empollando. Si falta grano, tarda más.": [
+"juego/patio_casa.py"
+],
 "Está en casa": [
 "juego/extras3.py"
 ],
@@ -91334,8 +91635,14 @@
 "Forma que dan andar y nadar en un día, como mucho": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Forma que gana un caballo al cepillarlo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Forma que pierde el caballo cada día sin salir": [
 "editor/esquema_evolucion.py"
+],
+"Forma que pierde un caballo un día sin comer": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Forma que se pierde cada día sin moverse": [
 "editor/esquema_vida_protagonista.py"
@@ -93094,9 +93401,6 @@
 "Gallinas escapadas": [
 "data/datos/vida.json",
 "data/datos/vida.json"
-],
-"Gallinas que caben": [
-"editor/esquema_tiendas_casa.py"
 ],
 "Galope de los caballos": [
 "juego/catalogo_sonidos.py"
@@ -97679,6 +97983,10 @@
 "Han robado en la joyería. El dueño, {h1}, dice que el ladrón era alto y con sombrero. La dependienta, {m1}, dice que era bajo y con gorra.": [
 "data/datos/comisaria.json"
 ],
+"Han roto el cascarón en el patio de {casa}. Pollitos nuevos: {n}.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Han roto el escaparate de {local}.": [
 "juego/locales.py"
 ],
@@ -101222,6 +101530,9 @@
 "editor/esquema_litoral.py",
 "editor/esquema_silvicultura.py"
 ],
+"Horas que lleva cepillar a un caballo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Horas que lleva certificar la gestión": [
 "editor/esquema_silvicultura.py"
 ],
@@ -101291,6 +101602,9 @@
 ],
 "Horas que lleva llenar una era": [
 "editor/esquema_litoral.py"
+],
+"Horas que lleva ordeñar": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Horas que lleva plantar": [
 "editor/esquema_tiendas_casa.py"
@@ -102503,6 +102817,9 @@
 "Hoy ya has buscado. Los archivos cierran.": [
 "juego/informante.py",
 "data/datos/vida_civica.json"
+],
+"Hoy ya has cepillado a {n}.": [
+"juego/establo_casa.py"
 ],
 "Hoy ya has cumplido. Mañana habrá más encargos.": [
 "juego/banda_ajena_encargos.py"
@@ -113204,6 +113521,9 @@
 "La lección, parte a parte. Al acabarla aprendes algo que se nota en el juego. Unas pocas lecciones al día.": [
 "juego/biblioteca.py"
 ],
+"La leche va a la nevera de esta casa, hasta donde quepa. Si pasan hambre o no las ordeñas, dan menos; cuidándolas se recuperan.": [
+"juego/establo_casa.py"
+],
 "La leche, los huevos y la lana de estos días. Lo de mejor calidad se paga más, y más aún con prestigio en la cooperativa.": [
 "juego/ganaderia.py"
 ],
@@ -114184,6 +114504,9 @@
 ],
 "La nevera": [
 "juego/menus_cocina.py"
+],
+"La nevera de esta casa está llena. Haz sitio antes de ordeñar.": [
+"juego/establo_casa.py"
 ],
 "La nevera de {casa}": [
 "juego/donde_tengo.py"
@@ -115535,6 +115858,9 @@
 "La primavera: los violines imitan los pájaros y un arroyo. Es como estar en el campo.": [
 "data/datos/foro_183.json"
 ],
+"La primera ampliación del gallinero": [
+"editor/esquema_tiendas_casa.py"
+],
 "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": [
 "data/mods/rocaviva.json"
 ],
@@ -116491,6 +116817,9 @@
 ],
 "La sede: {sede}": [
 "juego/menus_banda.py"
+],
+"La segunda ampliación del gallinero": [
+"editor/esquema_tiendas_casa.py"
 ],
 "La segunda copa sabe a fresa y a verano.": [
 "data/datos/suenos_noche.json"
@@ -123539,6 +123868,10 @@
 "Levantan el control": [
 "editor/esquema_policia.py"
 ],
+"Levantan el establo detrás de la casa: vigas, tejado, comederos y suelo de paja. Ya puedes traer animales.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Levantan la cabeza al verte y vuelven a pastar. Una muge despacio.": [
 "data/datos/carreteras.json"
 ],
@@ -124266,6 +124599,9 @@
 "Litros de gasóleo que gasta cada día de trabajo": [
 "editor/esquema_maquinaria_campo.py"
 ],
+"Litros de leche que da cada vaca al día": [
+"editor/esquema_tiendas_casa.py"
+],
 "Litros de más por cada punto de resistencia del barco": [
 "editor/esquema_foro_183.py"
 ],
@@ -124281,6 +124617,9 @@
 "Litros que caben en el depósito": [
 "editor/esquema.py",
 "editor/esquema_maquinaria_campo.py"
+],
+"Litros que se juntan por vaca sin ordeñar, como mucho": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Litros que se llevan como mucho": [
 "editor/esquema_maquinaria_campo.py"
@@ -125671,6 +126010,10 @@
 "juego/despensa_campo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"Llenas los comederos. Hay comida para unos {dias} días.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Llenas tú las botellas: solo pagas las cargas que faltan, a precio de piezas.": [
 "juego/menus_taller.py"
 ],
@@ -126239,6 +126582,9 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py"
 ],
+"Llevarlo a la cuadra del hipódromo": [
+"juego/establo_casa.py"
+],
 "Llevarlo a {contacto}, en {lugar}": [
 "juego/tactica.py"
 ],
@@ -126297,6 +126643,9 @@
 "Llevarte solo a la chica": [
 "data/datos/marli.json"
 ],
+"Llevarte todo lo que queda de esto: {n}": [
+"juego/menus_cocina.py"
+],
 "Llevarte todo lo que quepa de {cosa}: {n}": [
 "juego/despensa_campo.py"
 ],
@@ -126318,6 +126667,10 @@
 "Llevas a bordo un botín de {valor}. Hay que repartirlo en Isla Ceniza.": [
 "juego/piratas_datos.py",
 "data/datos/mar_abierto.json"
+],
+"Llevas a {n} a la cuadra del hipódromo.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Llevas al grupo a {sala}.": [
 "juego/menus_museo.py"
@@ -126383,6 +126736,9 @@
 ],
 "Llevas encima {_cuantos} de comida, de {entero} que puedes cargar: ": [
 "juego/compra.py"
+],
+"Llevas encima {n} de {max}.": [
+"juego/menus_cocina.py"
 ],
 "Llevas encima: {llevas}.": [
 "juego/epocas.py",
@@ -126646,6 +127002,9 @@
 ],
 "Llevártelo encima": [
 "juego/portatil.py"
+],
+"Llevártelo todo: {n}": [
+"juego/menus_cocina.py"
 ],
 "Llevártelo y venderlo": [
 "data/datos/vida.json"
@@ -134397,6 +134756,7 @@
 "editor/esquema_vida_cotidiana.py"
 ],
 "Lo que te dan al desmontarlo, por ciento de lo que costó": [
+"editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py"
 ],
 "Lo que te dan al traspasar, por ciento": [
@@ -134425,6 +134785,9 @@
 ],
 "Lo que te dan por una parcela vacía, por ciento de su precio": [
 "editor/esquema_constructor.py"
+],
+"Lo que te dan por una vaca, por ciento de lo que cuesta": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Lo que te darían hoy por todas tus acciones, y lo que ganas o pierdes comparado con lo que pagaste por ellas.": [
 "juego/menus_extra.py"
@@ -136283,6 +136646,9 @@
 "data/datos/constructor.json",
 "data/datos/constructor.json"
 ],
+"Los caballos se compran en el hipódromo, con tres clases de equitación dadas. Luego te lo traes desde aquí.": [
+"juego/establo_casa.py"
+],
 "Los caballos se saben el sendero mejor que el guía.": [
 "data/datos/cursos_vacaciones.json",
 "data/datos/cursos_vacaciones.json"
@@ -138005,6 +138371,10 @@
 ],
 "Los policías de Briggs sacan las porras y los revólveres. Abre paso hasta los calabozos.": [
 "data/mods/new_calder.json"
+],
+"Los pollitos del patio de {casa} ya han crecido. Gallinas nuevas: {gallinas}. Gallos nuevos: {gallos}.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Los pone quien lo administra.": [
 "juego/menus_alcaldia_red.py"
@@ -147064,6 +147434,9 @@
 "Montar una cámara frigorífica: {e}": [
 "juego/certificacion_campo.py"
 ],
+"Montar, cepillar o llevarlo a la cuadra del hipódromo.": [
+"juego/establo_casa.py"
+],
 "Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa, una cámara para curar y un banco de taller para la piel, la lana y la cera.": [
 "juego/agroindustria.py",
 "data/datos/trabajos_mundo.json"
@@ -152529,6 +152902,9 @@
 "No gasta combustible.": [
 "juego/ficha_vehiculo.py"
 ],
+"No gastan grano. Al crecer, unos salen gallinas y otros gallos. Con Intro puedes dárselos a una vecina.": [
+"juego/patio_casa.py"
+],
 "No gira: algún pin no está en su sitio. La cerradura se resiente.": [
 "juego/oido_datos.py",
 "data/datos/oficios_oido.json"
@@ -154530,6 +154906,7 @@
 "juego/compra.py"
 ],
 "No puedes cargar con más: llevas {_total} cosas y caben {entero}.": [
+"juego/menus_cocina.py",
 "juego/menus_cocina.py"
 ],
 "No puedes cargar con nada más sin que se rompa. Toca subir.": [
@@ -155168,6 +155545,9 @@
 "No se muestran ni te avisan al arrancar. Cámbialo en Categorías que te interesan, aquí debajo.": [
 "juego/menus_componentes.py"
 ],
+"No se mueve del nido. Mejor no molestarla.": [
+"juego/patio_casa.py"
+],
 "No se oye ningún perro.": [
 "juego/robo_casas.py"
 ],
@@ -155545,6 +155925,9 @@
 ],
 "No te cabe nada más en la mochila.": [
 "juego/ciudad_mas.py"
+],
+"No te cabe todo: aquí se quedan {n}.": [
+"juego/menus_cocina.py"
 ],
 "No te cabe todo: en el bancal quedan {n}.": [
 "juego/patio_casa.py",
@@ -156757,6 +157140,7 @@
 "juego/escenas_privadas.py"
 ],
 "No, déjalo como está": [
+"juego/establo_casa.py",
 "juego/patio_casa.py",
 "juego/venta_casa.py"
 ],
@@ -159888,6 +160272,19 @@
 "data/datos/negocios_ampliar.json",
 "data/datos/negocios_ampliar.json"
 ],
+"Ordeñar las vacas, dar de comer, cepillar y montar a tus caballos, traer más animales o desmontarlo.": [
+"juego/establo_casa.py"
+],
+"Ordeñar una vaca": [
+"juego/catalogo_sonidos.py"
+],
+"Ordeñar: hay {n} litros. Cuidado de las vacas, {c} de 100": [
+"juego/establo_casa.py"
+],
+"Ordeñas a mano, con el cubo entre las rodillas. Litros para la nevera: {n}.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Ordeñas, recoges los huevos y riegas el huerto. Huele a campo.": [
 "juego/mundo_vida.py"
 ],
@@ -161750,6 +162147,12 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
 ],
+"Paja en el comedero": [
+"juego/catalogo_sonidos.py"
+],
+"Paja y pienso, para las vacas y los caballos. Sin comida, las vacas dan menos leche y los caballos pierden forma, pero no se mueren.": [
+"juego/establo_casa.py"
+],
 "Paja, comederos y animales que se mueven y resoplan.": [
 "data/datos/constructor.json",
 "data/datos/constructor.json"
@@ -163276,11 +163679,14 @@
 "juego/misvehiculos.py",
 "juego/misvehiculos.py"
 ],
-"Para tener hasta {n} gallinas, que ponen huevos para tu cocina.": [
+"Para tener hasta {n} gallinas, que ponen huevos para tu cocina. Luego lo puedes ampliar y comprar un gallo.": [
 "juego/patio_casa.py"
 ],
 "Para tener hijos, primero tenéis que vivir juntos.": [
 "juego/familia.py"
+],
+"Para tener otro hace falta un establo en una casa tuya con terreno.": [
+"juego/deportes.py"
 ],
 "Para tener sede necesitas una banda, y para tener banda, un territorio.": [
 "juego/banda_propia.py"
@@ -169656,6 +170062,21 @@
 "data/datos/mapas/san_lucero.json",
 "data/datos/mapas/san_lucero.json"
 ],
+"Pollitos": [
+"juego/catalogo_sonidos.py"
+],
+"Pollitos en el patio": [
+"juego/patio_casa.py"
+],
+"Pollitos que nacen, como mucho": [
+"editor/esquema_tiendas_casa.py"
+],
+"Pollitos que nacen, como poco": [
+"editor/esquema_tiendas_casa.py"
+],
+"Pollitos: {n}. El primero será mayor en {d} días": [
+"juego/patio_casa.py"
+],
 "Pollo a la cerveza": [
 "juego/compra.py",
 "data/datos/vida.json",
@@ -176027,6 +176448,9 @@
 "Probabilidad de que se queje en voz alta": [
 "editor/esquema_foro_banda.py"
 ],
+"Probabilidad de que se queje un vecino cada día": [
+"editor/esquema_tiendas_casa.py"
+],
 "Probabilidad de que se quejen los vecinos de noche": [
 "editor/esquema_evolucion.py"
 ],
@@ -176362,6 +176786,9 @@
 "Probabilidad de que un hijo enferme cada día, en otoño e invierno": [
 "editor/esquema_evolucion.py"
 ],
+"Probabilidad de que un pollito salga gallo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Probabilidad de que un problema se arregle solo": [
 "editor/esquema_familia_vida.py"
 ],
@@ -176409,6 +176836,9 @@
 ],
 "Probabilidad de que una denuncia sin grabación te cueste un apercibimiento, por ciento": [
 "editor/esquema_policia_equipo.py"
+],
+"Probabilidad de que una gallina se ponga clueca cada día": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Probabilidad de que una herida sangre": [
 "editor/esquema_evolucion.py"
@@ -182162,6 +182592,7 @@
 "editor/esquema_evolucion.py"
 ],
 "Raciones que trae un saco": [
+"editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py"
 ],
 "Raciones, como mucho": [
@@ -184113,6 +184544,9 @@
 ],
 "Recuperas una parte de lo que costó y la propiedad vuelve a estar en venta para cualquiera. Saca antes los vehículos del garaje.": [
 "juego/menus_enlinea.py"
+],
+"Recuperas una parte de lo que costó y lo que valen las vacas. Antes te pide que lo confirmes.": [
+"juego/establo_casa.py"
 ],
 "Recuperas {coche}: está a la puerta de {lugar}. {estado}": [
 "juego/robo_vehiculos.py",
@@ -189729,6 +190163,9 @@
 "data/datos/mente_vida.json",
 "data/datos/mente_vida.json"
 ],
+"Salir a montar": [
+"juego/establo_casa.py"
+],
 "Salir a recoger firmas por la calle": [
 "juego/menus_alcaldia.py"
 ],
@@ -192553,6 +192990,7 @@
 "editor/esquema_evolucion.py"
 ],
 "Se hace en el momento, sin volver a preguntar.": [
+"juego/establo_casa.py",
 "juego/patio_casa.py",
 "juego/venta_casa.py"
 ],
@@ -197941,6 +198379,9 @@
 ],
 "Si la izquierda suena a la derecha, tienes los auriculares al revés: la L va en el oído izquierdo y la R en el derecho. Dales la vuelta y prueba otra vez. En el juego, lo de tu izquierda suena por la izquierda.": [
 "juego/asistente.py"
+],
+"Si la leche no cabe en la nevera": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Si la nave tiene sus propias plazas en sus datos, valen esas.": [
 "editor/esquema_imperio.py"
@@ -204440,6 +204881,10 @@
 "Sueltas un coche": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Sueltas un gallo en el patio. Estira el cuello, mira a las gallinas y se sube a lo más alto.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Sueltas una gallina en el patio y se pone a escarbar. Ya son {n}.": [
 "juego/patio_casa.py",
 "data/datos/tiendas_casa.json"
@@ -205368,6 +205813,7 @@
 "juego/menus_grupo.py"
 ],
 "Sí, desmontarlo": [
+"juego/establo_casa.py",
 "juego/patio_casa.py"
 ],
 "Sí, despedirla": [
@@ -205478,6 +205924,9 @@
 "Sí, que se las lleve": [
 "juego/patio_casa.py"
 ],
+"Sí, que se los lleve": [
+"juego/patio_casa.py"
+],
 "Sí, que se vote": [
 "juego/banda_ajena_menus.py"
 ],
@@ -205567,6 +206016,7 @@
 "juego/menus_enlinea.py"
 ],
 "Sí, venderla": [
+"juego/establo_casa.py",
 "juego/venta_casa.py"
 ],
 "Sí, ver los trucos": [
@@ -207561,6 +208011,9 @@
 "Te da algo por ellas. El gallinero se queda, por si quieres otras.": [
 "juego/patio_casa.py"
 ],
+"Te da algo por él. Sin ninguno no hay pollitos, pero tampoco canta nadie de madrugada.": [
+"juego/patio_casa.py"
+],
 "Te da algunos útiles y otros falsos. Ahora tiene algo que contar si le aprietan.": [
 "data/datos/evolucion.json"
 ],
@@ -207892,6 +208345,10 @@
 "Te dejan una mesa con luz, guantes y una pieza delante: {pieza}.": [
 "juego/criptas_museo.py",
 "data/datos/museos.json"
+],
+"Te dejan una nota en la puerta de {casa}: «Ese gallo, a las seis de la mañana, no».": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Te dejas caer al suelo y te quedas ahí.": [
 "juego/voluntad.py",
@@ -209808,6 +210265,9 @@
 ],
 "Te llevas una mochila grande: ahora caben {entero} huecos.": [
 "juego/mochila.py"
+],
+"Te llevas {cosas}.": [
+"juego/menus_cocina.py"
 ],
 "Te llevas {euros}.": [
 "juego/sucesos_entorno.py",
@@ -215109,6 +215569,9 @@
 "Todavía no hay datos que copiar: el servidor no ha arrancado nunca con esta carpeta de datos.": [
 "panel_servidor/ventana.py"
 ],
+"Todavía no hay leche que ordeñar.": [
+"juego/establo_casa.py"
+],
 "Todavía no hay liquidaciones.": [
 "servidor/liquidacion.py"
 ],
@@ -216780,6 +217243,13 @@
 "Traerlos vivos cuenta para tu ascenso.": [
 "data/datos/estilos.json"
 ],
+"Traerte aquí a {n}": [
+"juego/establo_casa.py"
+],
+"Traes a {n} a casa. Da una vuelta por el establo y mete el morro en la paja.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Traes del armero {arma} al armario, con {b} balas.": [
 "juego/arsenal_banda.py"
 ],
@@ -217631,6 +218101,9 @@
 "Tres paquetes, tres puertas y ninguna pregunta. El GPS te lleva de una a otra; no te entretengas.": [
 "juego/banda_ajena_datos.py",
 "data/datos/banda_ajena.json"
+],
+"Tres pasadas largas de cepillo y un resoplido: cuidas a un caballo tuyo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Tres pitidos agudos y cortos: la mina ya está armada.": [
 "juego/catalogo_sonidos.py"
@@ -218841,6 +219314,10 @@
 ],
 "Tu fuerza en la calle: {int} de 100. Tu banda, {banda}; tus barrios, {len}": [
 "juego/pactos.py"
+],
+"Tu gallo canta. Todavía no ha salido el sol.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Tu ganado": [
 "juego/ganaderia.py",
@@ -222377,6 +222854,9 @@
 "Un caballo se mira la barriga, suda y no se oyen sus tripas. ¿Qué se sospecha?": [
 "data/datos/estadio_universidad.json"
 ],
+"Un caballo se queda sin establo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Un caballo viejo del hipódromo de La Colina, una mozo de cuadra y una carrera que nadie esperaba ganar.": [
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
@@ -225477,6 +225957,9 @@
 "Un pasajero mareado en el salón: Intro para atenderle.": [
 "juego/faenas.py"
 ],
+"Un paseo a caballo desde casa: sube tu ánimo y su forma. Si lo dejas días sin salir, la pierde.": [
+"juego/establo_casa.py"
+],
 "Un paseo a caballo: sube tu ánimo y su forma. Si lo dejas días sin salir, la pierde.": [
 "juego/deportes.py"
 ],
@@ -226357,6 +226840,9 @@
 "editor/esquema_silvicultura.py"
 ],
 "Un saco de grano": [
+"editor/esquema_tiendas_casa.py"
+],
+"Un saco de paja y pienso": [
 "editor/esquema_tiendas_casa.py"
 ],
 "Un saco de {kilos}: {euros}": [
@@ -227274,6 +227760,10 @@
 "data/datos/mundo_cuenta.json",
 "data/datos/mundo_cuenta.json"
 ],
+"Un vecino con corral se lleva un gallo. Te da {euros}.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Un vecino de {barrio} te abre su portal sin decir nada: esperas dentro hasta que pasa la policía.": [
 "juego/proteccion_vecinos.py",
 "data/datos/foro_banda.json"
@@ -227283,6 +227773,10 @@
 ],
 "Un vecino de {barrio} te escribe: «Por lo que hiciste por nosotros, te debo esto. No digas de dónde sale.»": [
 "data/datos/vida_civica.json"
+],
+"Un vecino de {casa} se queja del gallo: dice que no hay quien duerma.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Un vecino de {donde} te llama: anoche vio cómo se llevaban {coche}. Te lo han robado.": [
 "juego/robo_vehiculos.py",
@@ -227317,6 +227811,16 @@
 "Un vecino se lleva las gallinas, contento. Te da {euros} por ellas.": [
 "juego/patio_casa.py",
 "data/datos/tiendas_casa.json"
+],
+"Un vecino se lleva un gallo": [
+"editor/esquema_tiendas_casa.py"
+],
+"Un vecino se lleva una vaca. Te da {euros} por ella.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
+"Un vecino se queja del gallo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Un vecino te avisa": [
 "editor/esquema_honrado.py"
@@ -228007,6 +228511,9 @@
 "Una botica pequeña con tarros de cerámica y una boticaria que conoce a todo el valle.": [
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
+],
+"Una brazada de paja que cae en la madera y unos mordiscos: echas de comer en tu establo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Una brocha suave por la cara, el lápiz en los ojos y un toque de color en los labios.": [
 "juego/menus_vida_prot.py"
@@ -229310,6 +229817,9 @@
 "Una galga rescatada": [
 "data/datos/oficios_oido.json",
 "data/datos/oficios_oido.json"
+],
+"Una gallina clueca. Días que faltan: {n}": [
+"juego/patio_casa.py"
 ],
 "Una garrafa con mecha. Se lanza como una granada y deja el suelo ardiendo.": [
 "data/mods/bahia_del_ocaso.json",
@@ -233041,6 +233551,13 @@
 "Una vecina que vuelve del turno de noche te deja una manta: «Para que no te quedes helad[o|a].»": [
 "data/datos/social_foro.json"
 ],
+"Una vecina se lleva los pollitos": [
+"editor/esquema_tiendas_casa.py"
+],
+"Una vecina se lleva los pollitos en una caja con paja. Te da {euros}.": [
+"juego/patio_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "Una vecina se te acerca: «¿Es por {alias}? Le he visto hace un rato {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva.": [
 "juego/recompensas.py",
 "data/datos/vida.json"
@@ -233170,6 +233687,9 @@
 ],
 "Una vez al día. Vas al sitio y eliges de qué hablas; cada sitio tiene su público.": [
 "juego/menus_alcaldia.py"
+],
+"Una vez al día: le sienta bien y te coge cariño.": [
+"juego/establo_casa.py"
 ],
 "Una vez al día; el doble si el plato sale de categoría. Solo con el contenido para adultos y la vida en pareja.": [
 "editor/esquema.py"
@@ -234039,6 +234559,9 @@
 ],
 "Uno por línea, con su identificador. Escribe ninguno si no hay.": [
 "editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py"
+],
+"Uno por línea, con su identificador. También valen las de un entorno de naturaleza, las que lo dicen en su ficha y las construidas en suelo de campo.": [
 "editor/esquema_tiendas_casa.py"
 ],
 "Uno por línea, con su identificador: banco, casino, joyeria...": [
@@ -235236,6 +235759,9 @@
 "Vacaciones: no hay en un servidor en línea": [
 "juego/vacaciones.py"
 ],
+"Vacas que caben": [
+"editor/esquema_tiendas_casa.py"
+],
 "Vaciar el aceite": [
 "data/datos/talleres.json"
 ],
@@ -236041,6 +236567,9 @@
 ],
 "Varios coches al alcance de la grúa: el título de la lista": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Varios pollitos que pían a la vez: han nacido en el patio de tu casa, o se los das a una vecina.": [
+"juego/catalogo_sonidos.py"
 ],
 "Varios protagonistas en la misma partida": [
 "juego/menus_opciones.py"
@@ -237921,6 +238450,9 @@
 "Venderle el plan de la ocupación": [
 "data/mods/rocaviva.json"
 ],
+"Venderle una vaca a un vecino: {e}": [
+"juego/establo_casa.py"
+],
 "Venderlos, perderlos por no entrar y que nadie se quede con todos los negocios.": [
 "servidor/opciones.py"
 ],
@@ -239443,7 +239975,7 @@
 "Vive en ella un inquilino que paga cada medianoche, un poco distinto cada día. A veces hay desperfectos que pagas tú, y alguna vez se retrasa un día. Hace falta el garaje vacío, que no viva aquí tu pareja y tener otra casa libre. Se recupera cuando quieras, devolviendo la fianza: {entero} días de renta. Amueblada se alquila por más: cuanto más valen los muebles, más paga, hasta un tope. Mientras está alquilada, la luz y el agua las paga quien vive en ella; la contribución sigue siendo tuya.": [
 "juego/alquiler.py"
 ],
-"Vive en la cuadra de aquí, se le monta por el campo y hay que pagar su cuadra cada día.": [
+"Vive en la cuadra de aquí, se le monta por el campo y hay que pagar su cuadra cada día. Si tienes un establo en una casa tuya, puedes llevártelo allí.": [
 "juego/deportes.py"
 ],
 "Vive en la otra punta y depende del autobús.": [
@@ -239513,6 +240045,12 @@
 ],
 "Vivirlo": [
 "juego/suenos_noche.py"
+],
+"Vivirá allí, pagando su cuadra cada día. Puedes volver a traerlo cuando quieras.": [
+"juego/establo_casa.py"
+],
+"Vivirá en este establo y dejas de pagar su cuadra cada día. Come de la paja, como las vacas.": [
+"juego/establo_casa.py"
 ],
 "Vivo aquí al lado. Es humilde, pero se está a gusto.": [
 "juego/respuestas_datos2.py"
@@ -239965,6 +240503,9 @@
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/espectaculos.py",
+"juego/establo_casa.py",
+"juego/establo_casa.py",
+"juego/establo_casa.py",
 "juego/estilos_menus.py",
 "juego/estilos_menus.py",
 "juego/estilos_menus.py",
@@ -241166,6 +241707,8 @@
 "juego/banda_encargos.py",
 "juego/banda_encargos.py",
 "juego/banda_encargos.py",
+"juego/establo_casa.py",
+"juego/establo_casa.py",
 "juego/joyas_puestas.py",
 "juego/locales_perdidos.py",
 "juego/menus.py",
@@ -243463,6 +244006,10 @@
 ],
 "Ya no tienes el cargo en esta localidad. Intro cierra este menú.": [
 "juego/menus_alcaldia.py"
+],
+"Ya no tienes el establo. {n} vuelve a la cuadra del hipódromo.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
 ],
 "Ya no tienes este contrato": [
 "juego/vacaciones.py"
@@ -247721,6 +248268,12 @@
 ],
 "cansado": [
 "data/datos/cursos_vacaciones.json"
+],
+"canta sin quejas": [
+"juego/patio_casa.py"
+],
+"canta, y a veces se queja un vecino": [
+"juego/patio_casa.py"
 ],
 "cantar en coro": [
 "data/datos/cursos_vacaciones.json",
@@ -257092,11 +257645,13 @@
 "juego/alcaldia.py",
 "juego/banda_encargos.py",
 "juego/desarme.py",
+"juego/establo_casa.py",
 "juego/locales_perdidos.py",
 "juego/mascaras.py",
 "juego/menus_opciones.py",
 "juego/ocio_mesa.py",
 "juego/oficios_oido.py",
+"juego/patio_casa.py",
 "juego/patio_casa.py",
 "juego/recuperar_regalo.py",
 "juego/turnos_hosteleria.py",
@@ -265455,6 +266010,7 @@
 "juego/encargos_comida.py",
 "juego/epocas.py",
 "juego/esquiva.py",
+"juego/establo_casa.py",
 "juego/fuego_vecino.py",
 "juego/funeraria_comun.py",
 "juego/funeraria_comun.py",
@@ -265556,6 +266112,7 @@
 "juego/partida.py",
 "juego/partido_parado.py",
 "juego/patio_casa.py",
+"juego/patio_casa.py",
 "juego/peinado.py",
 "juego/periodismo.py",
 "juego/piratas_menus.py",
@@ -265641,6 +266198,9 @@
 ],
 "no cambia nunca": [
 "juego/grupo_golpes.py"
+],
+"no canta": [
+"juego/patio_casa.py"
 ],
 "no cuenta": [
 "juego/menus_opciones.py"
@@ -266172,6 +266732,7 @@
 "juego/descarga_obra.py",
 "juego/emergencias_campo.py",
 "juego/esquiva.py",
+"juego/establo_casa.py",
 "juego/fuego_vecino.py",
 "juego/gente_conocida.py",
 "juego/golpes_oficios.py",
@@ -266244,6 +266805,7 @@
 "juego/opciones_pantalla.py",
 "juego/opciones_pantalla.py",
 "juego/pareja_banda.py",
+"juego/patio_casa.py",
 "juego/patio_casa.py",
 "juego/pesca_capturas.py",
 "juego/piratas_menus.py",
@@ -266642,6 +267204,9 @@
 ],
 "orden de administración sin permiso: %s": [
 "servidor/ajustes.py"
+],
+"ordeñar y cepillar pasan su rato, y en un servidor el reloj es de todos. Se juega en tu partida, sin conexión.": [
+"data/datos/contenido_en_linea.json"
 ],
 "orejas=en las orejas": [
 "juego/joyas_puestas.py",
@@ -286848,6 +287413,10 @@
 "juego/casa_hijos.py",
 "data/datos/evolucion.json"
 ],
+"{n} lleva días sin salir del establo: pierde forma. Sácale a pasear.": [
+"juego/establo_casa.py",
+"data/datos/tiendas_casa.json"
+],
 "{n} lleva un rato pasando un posavasos de una mano a otra. Cuando te lo entrega, descubres un dibujo a boli. Sois vosotros dos en la calle, mirándoos mientras todo el mundo espera que cambie el semáforo. Los coches son cajas y el semáforo parece un helado, pero la inclinación de tu cabeza es tan tuya que te reconoces enseguida.": [
 "data/datos/relatos_privados.json"
 ],
@@ -291026,6 +291595,10 @@
 ],
 "{n}. Escucha la base: tras unos pulsos de entrada empiezan las notas. Izquierda, arriba o derecha, según el lado por el que suenen. F1 dice las teclas.": [
 "juego/karaoke.py"
+],
+"{n}. Forma {f} de 100, cariño {c} de 100": [
+"juego/establo_casa.py",
+"juego/establo_casa.py"
 ],
 "{n}. La prenda que ya tienes va {e}": [
 "juego/ropa_usada.py"
@@ -301288,6 +301861,9 @@
 "¿Deshaces {grupo}? Se van los {k}": [
 "juego/menus_grupo.py"
 ],
+"¿Desmontas el establo? Las vacas se venden, y los caballos vuelven al hipódromo": [
+"juego/establo_casa.py"
+],
 "¿Desmontas el laboratorio? Te dan {euros}": [
 "juego/laboratorio.py"
 ],
@@ -301608,6 +302184,9 @@
 "data/datos/misiones_marli.json"
 ],
 "¿Le das todas las gallinas a un vecino?": [
+"juego/patio_casa.py"
+],
+"¿Le das todos los pollitos a una vecina?": [
 "juego/patio_casa.py"
 ],
 "¿Le digo a mi familia a qué me dedico?": [
@@ -302810,6 +303389,9 @@
 "¿Vender {n}? No se puede deshacer.": [
 "juego/menus_constructor.py"
 ],
+"¿Vendes una vaca?": [
+"juego/establo_casa.py"
+],
 "¿Vendes {casa} por {euros} euros{destino}? No se puede deshacer": [
 "juego/venta_casa.py"
 ],
@@ -303349,6 +303931,9 @@
 ],
 "Ánimo que quita la lluvia": [
 "editor/esquema_social_foro.py"
+],
+"Ánimo que quita la queja": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Ánimo que quita la resaca": [
 "editor/esquema_evolucion.py"

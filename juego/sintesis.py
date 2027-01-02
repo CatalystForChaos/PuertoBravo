@@ -38,8 +38,9 @@ from .sintesis_proteccion import _sonidos_proteccion  # noqa: F401
 from .sintesis_gato import _sonidos_gato  # noqa: F401
 from .sintesis_interiores import _sonidos_interiores  # noqa: F401
 from .sintesis_oidos import _sonidos_oidos  # noqa: F401
+from .sintesis_establo import _sonidos_establo  # noqa: F401
 
-VERSION_CACHE = 84
+VERSION_CACHE = 85
 
 
 def _noqueado():
@@ -1088,6 +1089,7 @@ def generar(semilla=7):
     S.update(_sonidos_gato())                                   # tu gato: ronronea, bufa y juega
     S.update(_sonidos_interiores())                             # el tren por dentro, el que pasa y el parado, y el ambiente de dentro de cada sitio
     S.update(_sonidos_oidos())                                  # los temblores, el tambor de la grada, los oficios de oído, el mar y los hijos
+    S.update(_sonidos_establo())                                # los pollitos del patio y el establo de casa
     return S
 
 

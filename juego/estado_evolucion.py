@@ -267,8 +267,11 @@ class EstadoOficiosJugados(Estado):
 
 
 class EstadoDeportes(Estado):
-    """j.deportes (deportes.py, 1.8.6, issue 141): la liga del barrio, lo que llevas de surf, las clases y tu caballo."""
-    CAMPOS = (("liga", "dp_liga", {}), ("surf", "dp_surf", 0), ("equitacion", "dp_equitacion", 0), ("caballo", "dp_caballo", {}))
+    """j.deportes (deportes.py, 1.8.6, issue 141): la liga del barrio, lo que llevas de surf, las clases, tu caballo y los
+    demás que tengas (más de uno, con un establo en casa: establo_casa.py). Cada caballo: {"n", "forma", "carino", "ultimo"} y,
+    si vive en una casa tuya, "casa"."""
+    CAMPOS = (("liga", "dp_liga", {}), ("surf", "dp_surf", 0), ("equitacion", "dp_equitacion", 0), ("caballo", "dp_caballo", {}),
+              ("mas_caballos", "dp_mas_caballos", []))
 
 
 class EstadoMetas(Estado):

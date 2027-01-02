@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Wo alles liegt</h2>
 <ul>
 <li><code>data\sonidos</code>: alle Geräusche, auf Unterordner verteilt.</li>
-<li><code>data\sonidos\por_defecto</code>: die Standardgeräusche, eine Datei je Geräusch. Es sind 1017 Dateien. Fehlt eine oder löschst du sie, legt das Spiel sie neu an.</li>
+<li><code>data\sonidos\por_defecto</code>: die Standardgeräusche, eine Datei je Geräusch. Es sind 1021 Dateien. Fehlt eine oder löschst du sie, legt das Spiel sie neu an.</li>
 <li><code>data\radio</code>: die Musik der Radiosender, eine Datei je Sender.</li>
 <li><code>data\radio\mi_musica</code>: dein eigener Sender. Kopiere die Lieder hierher, die du willst.</li>
 <li><code>data\musica</code>: die Hintergrundmusik, mit einem Ordner je Situation und mehreren Stücken in jedem.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Jede Aufnahme kommt mit einer anderen Lautstärke. Damit das nicht das Gleichgewicht des Spiels stört, bringt das Spiel ein von dir geändertes Geräusch beim Laden auf denselben Pegel wie das Original: Es misst den lautesten Abschnitt deiner Datei, vergleicht ihn mit dem des ursprünglichen Geräuschs und hebt oder senkt ihn nach Bedarf, ohne dass er übersteuert. So können Schritte nicht lauter werden als ein Schuss und ein Signal nicht unhörbar. Du kannst das unter Optionen, Ton und Musik, „Lautstärke der ausgetauschten Geräusche angleichen“, ausschalten.</p>
 <p>Kommt dir ein bestimmtes Geräusch trotzdem zu laut oder zu leise vor, geh zu Optionen, Ton und Musik, „Lautstärke jedes Geräuschs anpassen“. Dort stehen alle, in denselben Gruppen wie die Liste am Ende dieses Dokuments: Enter spielt es ab, und Pfeil links und rechts machen es leiser oder lauter, von 30 bis 200 Prozent. „Ein Geräusch suchen“ findet es über ein Wort aus seinem Namen, ohne dass du wissen musst, in welcher Gruppe es steckt. Das Menü sagt, wie viele Geräusche du geändert hast, insgesamt und in jeder Gruppe, und lässt dich ein einzelnes, eine ganze Gruppe oder alle auf die normale Lautstärke zurücksetzen. Die Einstellung wird mit deinen Optionen gespeichert und richtet sich nach dem Dateinamen, sie geht also beim Aktualisieren des Spiels nicht verloren.</p>
 <h3>Jedes Geräusch im Spiel anhören</h3>
-<p>Im Hauptmenü und im Pausemenü enthält „Die Geräusche lernen“ die 1017 Geräusche des Spiels: zuerst die Gruppe „Die wichtigsten“, dann „Ein Geräusch suchen“ und dann alle, in denselben Gruppen und in derselben Reihenfolge wie die Liste am Ende dieses Dokuments. Geh in eine Gruppe und drücke Enter auf einem Geräusch: Das Spiel sagt, wie es heißt und was es bedeutet, und spielt es allein ab, mit dem Paket, das du gewählt hast. Bei „Ein Geräusch suchen“ tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine deiner Aufnahmen geworden ist, ohne das Geräusch beim Spielen auslösen zu müssen.</p>
+<p>Im Hauptmenü und im Pausemenü enthält „Die Geräusche lernen“ die 1021 Geräusche des Spiels: zuerst die Gruppe „Die wichtigsten“, dann „Ein Geräusch suchen“ und dann alle, in denselben Gruppen und in derselben Reihenfolge wie die Liste am Ende dieses Dokuments. Geh in eine Gruppe und drücke Enter auf einem Geräusch: Das Spiel sagt, wie es heißt und was es bedeutet, und spielt es allein ab, mit dem Paket, das du gewählt hast. Bei „Ein Geräusch suchen“ tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine deiner Aufnahmen geworden ist, ohne das Geräusch beim Spielen auslösen zu müssen.</p>
 
 <h2>3. Soundpakete</h2>
 <p>Ein Paket ist ein Ordner mit Dateien, die so heißen wie die Geräusche des Spiels. Pakete gehören nach <code>data\sonidos</code>, jedes in einen eigenen Unterordner neben <code>por_defecto</code>, und du wählst sie im Spiel unter Optionen, Ton und Musik, „Soundpaket“, mit Pfeil links und rechts. Den Wechsel hörst du sofort, und deine Dateien in <code>data\sonidos\por_defecto</code> bleiben unberührt: Um zurückzukehren, wähle „Vorgabe“.</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>Die Lautstärke jedes Geräuschs im Paket wird an die des Originals angeglichen, wie oben erklärt.</li>
 <li>Die mitgelieferten Pakete bringen genau dieselben Dateien wie <code>por_defecto</code> mit, mit denselben Namen: nicht eine mehr und nicht eine weniger. Ihre Aufnahmen sind gemeinfrei (Lizenz CC0) und stammen von kenney.nl, opengameart.org, freesound.org und bigsoundbank.com.</li>
 <li>Die Töne der Rollenspielkanäle (<code>chat_personaje</code>, <code>chat_fuera</code> und <code>chat_accion</code>) und der Ton beim Warten auf den Server (<code>espera_servidor</code>) sind in jedem Paket absichtlich die normalen: Sie sind ein Code aus Tönen, und es hilft, wenn sie immer gleich klingen.</li>
-<li>Diese Pakete sind standardmäßig installiert: „Alternativ“, mit 1017 Geräuschen, „Raumklang“, mit 1017 Geräuschen, „Realistisch“, mit 1017 Geräuschen, „Retro“, mit 1017 Geräuschen. Jedes bringt alle Geräusche des Spiels mit: Sie ersetzen alles, was nicht zur Orientierung dient, durch gemeinfreie Aufnahmen und behalten bei den Orientierungsgeräuschen das Original: Signale, Töne, Ampeln, Radar, Ortungsgeräte und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jedes Geräusch stammt und welche original sind.</li>
+<li>Diese Pakete sind standardmäßig installiert: „Alternativ“, mit 1021 Geräuschen, „Raumklang“, mit 1021 Geräuschen, „Realistisch“, mit 1021 Geräuschen, „Retro“, mit 1021 Geräuschen. Jedes bringt alle Geräusche des Spiels mit: Sie ersetzen alles, was nicht zur Orientierung dient, durch gemeinfreie Aufnahmen und behalten bei den Orientierungsgeräuschen das Original: Signale, Töne, Ampeln, Radar, Ortungsgeräte und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jedes Geräusch stammt und welche original sind.</li>
 </ul>
 <h3>Normale und erweiterte Pakete</h3>
 <p>Wählst du in den Optionen ein Paket, sagt das Spiel, was für eines es ist. Ein normales Paket bringt Spielgeräusche mit denselben Namen mit. Ein erweitertes Paket bringt außerdem Geräusche mit, die das Spiel nur benutzt, wenn das Paket sie hat:</p>
@@ -150,7 +150,7 @@ li { margin-bottom: .3em; }
 <li>Waffen, der Schuss jeder einzelnen: 16 Geräusche.</li>
 <li>Kampf, Zielen und Verletzungen: 39 Geräusche.</li>
 <li>Polizei und Notdienste: 45 Geräusche.</li>
-<li>Leute auf der Straße und Tiere: 39 Geräusche.</li>
+<li>Leute auf der Straße und Tiere: 43 Geräusche.</li>
 <li>Haus, Küche und Essen: 38 Geräusche.</li>
 <li>Läden, Geld und Gegenstände: 14 Geräusche.</li>
 <li>Menüs, Handy und Hinweise des Spiels: 42 Geräusche.</li>
@@ -561,7 +561,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_ralenti</code>: Zivilwagen im Leerlauf. Ein tiefes, gleichmäßiges Brummen in Schleife von einem geparkten Auto: ein Zivilstreifenwagen mit laufendem Motor. Was immer du davor tust, sie sehen es. Es läuft in Schleife. Er dauert 1.98 Sekunden.</li>
 </ul>
 <h3>Leute auf der Straße und Tiere</h3>
-<p>39 Geräusche. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
+<p>43 Geräusche. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
 <ul>
 <li><code>ladrido</code>: Bellen. Ein Hund bellt. Ist es deiner, warnt er vor einem Feind in der Nähe, davor, dass er etwas gewittert hat, oder davor, dass jemand versucht, in einen Ort einzudringen, den er bewacht. Er dauert 1.00 Sekunden.</li>
 <li><code>mordisco</code>: Biss des Polizeihunds. Ein Polizeihund holt dich ein: ein Knurren und ein Biss. Er bremst dich oder wirft dich kurz zu Boden. Auch der deines Hundes, wenn er den beißt, der dich angreift oder in einen von ihm bewachten Ort einzudringen versucht. Er dauert 0.70 Sekunden.</li>
@@ -576,7 +576,9 @@ li { margin-bottom: .3em; }
 <li><code>gato_bufa</code>: Die Katze faucht. Ein Fauchen durch die Zähne und ein schneller Prankenhieb: Deine Katze ist sehr vernachlässigt und lässt sich nicht anfassen. Füttere sie und lass ihr Zeit. Er dauert 0.90 Sekunden.</li>
 <li><code>gato_ronronea</code>: Die Katze schnurrt. Ein tiefes, gleichmäßiges Schnurren, lauter beim Ausatmen: Deine Katze genießt das Streicheln. Er dauert 2.20 Sekunden.</li>
 <li><code>gato_juega</code>: Die Katze spielt. Pfötchen, die rennen, ein Sprung und das Glöckchen eines rollenden Spielzeugs: Deine Katze spielt mit dir oder lernt ein Kunststück. Er dauert 1.60 Sekunden.</li>
+<li><code>cepillar_caballo</code>: Ein Pferd striegeln. Drei lange Bürstenstriche und ein Schnauben: Du pflegst eines deiner Pferde. Er dauert 2.90 Sekunden.</li>
 <li><code>carterista_tiron</code>: Ein Taschendieb. Ein dumpfer Rempler, ein kurzes Streifen von Kleidung und ein paar Münzen: In der Menge hat dir ein Taschendieb Geld genommen. Er dauert 0.90 Sekunden.</li>
+<li><code>ordenar_vaca</code>: Eine Kuh melken. Milchstrahlen, die auf den Eimer treffen, und dann der Schaum: Du melkst im Stall deines Hauses. Er dauert 3.20 Sekunden.</li>
 <li><code>pato</code>: Ente. Ein paar kurze, nasale und heisere „Quak, quak“: eine Ente deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
 <li><code>evento</code>: Ereignis auf der Straße. In der Nähe passiert etwas: ein Raubüberfall, ein paar Bandenmitglieder oder eine verlorene Aktentasche. Helfen ist freiwillig. Er dauert 0.74 Sekunden.</li>
 <li><code>ganso</code>: Gans. Zwei laute, metallische Schreie, die man im ganzen Hof hört: eine Gans deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
@@ -589,6 +591,7 @@ li { margin-bottom: .3em; }
 <li><code>conejo</code>: Kaninchen. Zähne, die schnell nagen, und ein Pfotenklopfen auf den Käfigboden: ein Kaninchen aus deinem Kaninchenstall. Ertönt beim Kauf, wenn die Jungen geboren werden, und beim Schlachten. Er dauert 1.00 Sekunden.</li>
 <li><code>vaca</code>: Kuh. Auf dem Hof muht eine Kuh: Du hörst sie bei den Arbeiten des Tages. Er dauert 2.00 Sekunden.</li>
 <li><code>tm_cencerro</code>: Kuhglocken. Blecherne Kuhglocken, die bei jedem Schritt der Kuh läuten: Auf dem Land und auf den Höfen von Tierra Mansa zieht die Herde in der Nähe vorbei. Er dauert 2.60 Sekunden.</li>
+<li><code>pollitos</code>: Küken. Mehrere Küken, die gleichzeitig piepsen: Sie sind im Innenhof deines Hauses geschlüpft, oder du gibst sie einer Nachbarin. Er dauert 2.00 Sekunden.</li>
 <li><code>risa</code>: Lachen. Jemand lacht unter den Leuten in deiner Nähe. Er dauert 0.85 Sekunden.</li>
 <li><code>panico</code>: Panik auf der Straße. Viele Leute schreien und rennen gleichzeitig: Eine Schießerei, eine Explosion oder ein überfahrener Mensch hat um dich Panik ausgelöst. Er dauert 2.20 Sekunden.</li>
 <li><code>oveja</code>: Schaf. Ein zitterndes Blöken, zweimal: auf dem Land ein verirrtes Schaf. Es klingt dort, wo es ist, damit du es nach Gehör findest. Er dauert 2.00 Sekunden.</li>
@@ -597,6 +600,7 @@ li { margin-bottom: .3em; }
 <li><code>grito_hombre</code>: Schrei eines erschrockenen Mannes. Ein Mann schreit vor Schreck auf und rennt weg. Er dauert 0.63 Sekunden.</li>
 <li><code>paso_npc</code>: Schritte einer anderen Person. Jemand geht in deiner Nähe. Er dauert 0.08 Sekunden.</li>
 <li><code>cerdo</code>: Schwein. Drei tiefe Grunzer durch die Nase: auf dem Land ein Schwein, das aus dem Stall ausgebüxt ist. Es klingt dort, wo es ist. Er dauert 1.50 Sekunden.</li>
+<li><code>paja_comedero</code>: Stroh im Futtertrog. Ein Arm voll Stroh, der aufs Holz fällt, und ein paar Bissen: Du fütterst in deinem Stall. Er dauert 2.40 Sekunden.</li>
 <li><code>pavo</code>: Truthahn. Ein schnelles, gurgelndes Kollern, das tiefer wird: ein Truthahn deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
 <li><code>mascota_gato</code>: Verlorene Katze. Ein langes, klagendes Miauen, dann Stille bis zum nächsten: Es läuft in Schleife von dort, wo die verlorene Katze ist, die du suchst. Folge ihm, um näher zu kommen. Er dauert 4.20 Sekunden.</li>
 <li><code>mascota_perro</code>: Verlorener Hund. Zweimal Bellen und ein Winseln, dann Stille bis zum nächsten Mal: Es läuft in Schleife von dort, wo der verlorene Hund ist, den du suchst. Folge ihm, um näher zu kommen. Er dauert 4.60 Sekunden.</li>

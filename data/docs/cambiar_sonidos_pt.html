@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 1017. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 1021. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 1017 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 1021 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 1017, «Envolvente», com sons 1017, «Realista», com sons 1017, «Retrô», com sons 1017. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 1021, «Envolvente», com sons 1021, «Realista», com sons 1021, «Retrô», com sons 1021. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Pacotes normais e estendidos</h3>
 <p>Ao escolher um pacote em Opções, o jogo diz que tipo de pacote é. Um pacote normal traz sons do jogo com o mesmo nome. Um pacote estendido traz também sons que o jogo só usa se o pacote os tiver:</p>
@@ -150,7 +150,7 @@ li { margin-bottom: .3em; }
 <li>Armas, o tiro de cada uma: 16 sons.</li>
 <li>Combate, mira e ferimentos: 39 sons.</li>
 <li>Polícia e serviços de emergência: 45 sons.</li>
-<li>Pessoas na rua e animais: 39 sons.</li>
+<li>Pessoas na rua e animais: 43 sons.</li>
 <li>Casa, cozinha e comida: 38 sons.</li>
 <li>Lojas, dinheiro e itens: 14 sons.</li>
 <li>Menus, telefone e alertas de jogos: 42 sons.</li>
@@ -561,7 +561,7 @@ li { margin-bottom: .3em; }
 <li><code>testigo_alcanzado</code>: Você alcança a testemunha. Uma freada de solas na calçada e um ofegar assustado: você alcançou quem corria para te denunciar. Está ao seu lado: pressione Enter. Dura 1.20 segundos.</li>
 </ul>
 <h3>Pessoas na rua e animais</h3>
-<p>39 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
+<p>43 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
 <ul>
 <li><code>abejas_colmena</code>: A colmeia. A batida da tampa de madeira e o zumbido das abelhas, que aumenta ao ficarem os quadros expostos: você monta uma colmeia, ou a varroa ataca as suas. Dura 3.00 segundos.</li>
 <li><code>vertido</code>: Alguém joga lixo. Um barco ou um caminhão joga lixo perto da água onde você está: o motor e os sacos que caem. Soa de onde acontece. Dura 2.20 segundos.</li>
@@ -572,6 +572,7 @@ li { margin-bottom: .3em; }
 <li><code>tm_cencerro</code>: Chocalhos. Uns chocalhos de lata que soam a cada passo de cada vaca: no campo e nas fazendas de Tierra Mansa, o rebanho caminha perto. Dura 2.60 segundos.</li>
 <li><code>conejo</code>: Coelho. Dentes que roem depressa e uma batida de pata no chão da gaiola: um coelho da sua coelheira. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.00 segundos.</li>
 <li><code>mascota_entregar</code>: Devolver o animal. Um gemidinho contente e duas notas que sobem: você o devolveu a quem o perdeu. Dura 1.30 segundos.</li>
+<li><code>cepillar_caballo</code>: Escovar um cavalo. Três escovadas longas e um bufo: você cuida de um cavalo seu. Dura 2.90 segundos.</li>
 <li><code>evento</code>: Evento de rua. Algo está acontecendo nas proximidades: um assalto, alguns membros da gangue ou uma pasta perdida. Ajudar é opcional. Dura 0.74 segundos.</li>
 <li><code>gallina</code>: Galinhas. Uns «có, có, có» nervosos e o cacarejo longo: no campo, galinhas fugidas do galinheiro. Soam onde estão. Dura 1.90 segundos.</li>
 <li><code>ganso</code>: Ganso. Dois grasnados fortes e metálicos que se ouvem em todo o curral: um ganso da sua fazenda. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
@@ -590,12 +591,15 @@ li { margin-bottom: .3em; }
 <li><code>gato_juega</code>: O gato brinca. Patinhas que correm, um salto e o guizo de um brinquedo que rola: seu gato brinca com você ou aprende um truque. Dura 1.60 segundos.</li>
 <li><code>gato_bufa</code>: O gato bufa. Um bufo entre os dentes e uma patada rápida: seu gato está muito descuidado e não se deixa tocar. Dê comida e dê tempo a ele. Dura 0.90 segundos.</li>
 <li><code>gato_ronronea</code>: O gato ronrona. Um ronronar grave e contínuo, mais forte ao soltar o ar: seu gato está gostando do carinho. Dura 2.20 segundos.</li>
+<li><code>ordenar_vaca</code>: Ordenhar uma vaca. Jatos de leite que batem no balde e depois a espuma: você ordenha no estábulo da sua casa. Dura 3.20 segundos.</li>
 <li><code>paso_npc</code>: Os passos de outra pessoa. Alguém está andando perto de você. Dura 0.08 segundos.</li>
 <li><code>oveja</code>: Ovelha. Um balido trêmulo, duas vezes: no campo, uma ovelha perdida. Soa onde está, para encontrá-la de ouvido. Dura 2.00 segundos.</li>
+<li><code>paja_comedero</code>: Palha no comedouro. Uma braçada de palha que cai na madeira e umas mordidas: você dá comida no seu estábulo. Dura 2.40 segundos.</li>
 <li><code>panico</code>: Pânico na rua. Muita gente grita e foge ao mesmo tempo: um tiroteio, uma explosão ou um atropelamento espalhou o pânico ao seu redor. Dura 2.20 segundos.</li>
 <li><code>pato</code>: Pato. Uns «quá, quá» curtos, nasais e roucos: um pato do seu curral. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
 <li><code>mascota_coger</code>: Pegar o animal. O roçar da roupa e um ronronar tranquilo: você já o tem nos braços. Dura 1.60 segundos.</li>
 <li><code>pavo</code>: Peru. Um glu-glu rápido que gorgoleja e desce de tom: um peru do seu curral. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
+<li><code>pollitos</code>: Pintinhos. Vários pintinhos que piam ao mesmo tempo: nasceram no quintal da sua casa, ou você os dá a uma vizinha. Dura 2.00 segundos.</li>
 <li><code>cerdo</code>: Porco. Três grunhidos graves pelo nariz: no campo, um porco fugido do chiqueiro. Soa onde está. Dura 1.50 segundos.</li>
 <li><code>risa</code>: Risada. Alguém ri entre as pessoas perto de você. Dura 0.85 segundos.</li>
 <li><code>tos</code>: Tosse. Alguém tosse: quem recebeu o gás de pimenta, de onde está, ou você, se chegou em você. Dura 0.85 segundos.</li>
